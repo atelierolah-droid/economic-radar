@@ -1,0 +1,34 @@
+name: Diagnostic ONRC
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Test DNS and HTTP
+        shell: bash
+        run: |
+          set +e
+          HOST=data.gov.ro
+          BASE=https://data.gov.ro
+          ID=90bb0080-6caf-4cda-88e3-25e01681648b
+          URL="$BASE/dataset/238b4f02-19a5-446d-b4dc-780c4f3e88aa/resource/$ID/download/n_stare_firma.csv"
+          echo '=== DNS ==='
+          getent ahostsv4 "$HOST"
+          getent ahostsv6 "$HOST"
+          probe() {
+            echo "=== $1 ==="
+            shift
+            curl -sS -L --connect-timeout 12 --max-time 25 --max-filesize 1048576 -D /tmp/onrc-headers -o /tmp/onrc-body -w '\nHTTP=%{http_code} IP=%{remote_ip} DNS=%{time_namelookup} CONNECT=%{time_connect} TLS=%{time_appconnect} BYTES=%{size_download}\n' "$@"
+            echo "curl exit=$?"
+            cat /tmp/onrc-headers 2>/dev/null
+            rm -f /tmp/onrc-headers /tmp/onrc-body
+          }
+          probe 'IPv4 CKAN metadata' -4 "$BASE/api/3/action/resource_show?id=$ID"
+          probe 'IPv6 CKAN metadata' -6 "$BASE/api/3/action/resource_show?id=$ID"
+          probe 'DataStore API' -4 "$BASE/api/3/action/datastore_search?resource_id=$ID&limit=1"
+          probe 'CSV HEAD' -4 -I "$URL"
+          probe 'CSV Range first 1024 bytes' -4 -r 0-1023 "$URL"
