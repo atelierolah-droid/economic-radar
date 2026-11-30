@@ -1003,11 +1003,11 @@
       },
       {
         "date": "2026-11-30",
-        "price": 3654.699951171875
+        "price": 3654.5
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-11-30T21:20:38.245376+00:00",
+    "updated": "2026-11-30T21:23:56.168910+00:00",
     "error": null
   },
   "banks": {
@@ -1078,7 +1078,7 @@
       }
     ],
     "source": "FDIC BankFind API · failures since 2024",
-    "updated": "2026-11-30T21:20:38.933312+00:00",
+    "updated": "2026-11-30T21:23:56.416994+00:00",
     "error": null
   },
   "insolvencies": {
@@ -1087,7 +1087,7 @@
     "error": "Developer watchlist empty: add verified legal names in developers.json"
   },
   "onrc": {
-    "attempted": "2026-11-29T19:03:01.666272+00:00",
-    "error": "Could not determine delimiter"
+    "attempted": "2026-11-30T21:23:56.521828+00:00",
+    "error": "n_stare_firma.csv: unrecognized CSV header: 'COD^DENUMIRE\\r\\n'"
   }
 }
