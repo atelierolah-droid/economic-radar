@@ -36,5 +36,13 @@ def banks():
     if not out: raise ValueError('Empty FDIC results')
     return out,'FDIC BankFind API · failures since 2024'
 update('gold',gold); update('banks',banks)
-d['insolvencies']={'data':json.loads(pathlib.Path('insolvencies.json').read_text()),'updated':None,'error':None}
+from monitor_ro import collect
+old=d.get('insolvencies',{})
+try:
+    last=old.get('updated')
+    if not last or datetime.datetime.fromisoformat(last).date()!=datetime.datetime.now(datetime.timezone.utc).date() or old.get('error'):
+        rows,source,errors=collect(old.get('data'))
+        d['insolvencies']={'data':rows,'source':source,'updated':now(),'error':'; '.join(errors) or None}
+except Exception as e:
+    d['insolvencies']={**old,'error':str(e)}
 P.write_text(json.dumps(d,ensure_ascii=False,indent=2))
