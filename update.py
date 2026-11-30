@@ -45,4 +45,14 @@ try:
         d['insolvencies']={'data':rows,'source':source,'updated':now(),'error':'; '.join(errors) or None}
 except Exception as e:
     d['insolvencies']={**old,'error':str(e)}
+from onrc import collect as collect_onrc
+old_onrc=d.get('onrc',{})
+try:
+    last=old_onrc.get('attempted','')[:10]
+    if last!=now()[:10]:
+        old_onrc['attempted']=now()
+        result=collect_onrc(old_onrc.get('data'))
+        d['onrc']={'data':result,'updated':now(),'attempted':now(),'error':None}
+except Exception as e:
+    d['onrc']={**old_onrc,'error':str(e)}; print('ONRC:',e)
 P.write_text(json.dumps(d,ensure_ascii=False,indent=2))
