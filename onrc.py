@@ -23,14 +23,27 @@ def discover():
     except Exception as e: return date,urls,'Discovery failed: '+str(e)
 def rows(path):
     with open(path,'rb') as f: sample=f.read(65536)
-    for enc in ('utf-8-sig','cp1250','latin1'):
-        try: s=sample.decode(enc); break
-        except UnicodeDecodeError: pass
-    dialect=csv.Sniffer().sniff(s,delimiters=';,|\t')
+    if sample.startswith((b'\xff\xfe',b'\xfe\xff')): enc='utf-16'
+    else:
+        for enc in ('utf-8-sig','cp1250','latin1'):
+            try: sample.decode(enc,errors='strict'); break
+            except UnicodeDecodeError: pass
     with open(path,encoding=enc,newline='') as f:
-        reader=csv.DictReader(f,dialect=dialect); headers=[norm(x) for x in reader.fieldnames or []]; print(path.name,headers,flush=True)
+        header=f.readline()
+        if not header.strip() or header.lstrip().startswith('<'):
+            raise ValueError(f'{path.name}: empty file or HTML response')
+        options=[(len(next(csv.reader([header],delimiter=d))),d) for d in (';','|',',','\t')]
+        count,delimiter=max(options)
+        if count<2: raise ValueError(f'{path.name}: unrecognized CSV header: {header[:250]!r}')
+        f.seek(0)
+        reader=csv.DictReader(f,delimiter=delimiter)
+        headers=[norm(x) for x in reader.fieldnames or []]
+        print(path.name,'delimiter:',repr(delimiter),'encoding:',enc,'columns:',headers,flush=True)
         yield headers
-        for r in reader: yield {norm(k):str(v or '').strip() for k,v in r.items() if k is not None}
+        for r in reader:
+            if None in r or any(v is None for v in r.values()):
+                raise ValueError(f'{path.name}: malformed CSV record at line {reader.line_num}')
+            yield {norm(k):str(v or '').strip() for k,v in r.items()}
 def col(headers,*names):
     for n in names:
         if n in headers:return n
