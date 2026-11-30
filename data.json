@@ -1,0 +1,81 @@
+{
+  "gold": {
+    "data": null,
+    "error": "No gold data"
+  },
+  "banks": {
+    "data": [
+      {
+        "CITY": "LENEXA",
+        "FAILDATE": "7/17/2026",
+        "CERT": 25744,
+        "RESTYPE": "FAILURE",
+        "NAME": "SMALL BUSINESS BANK",
+        "ID": "4117"
+      },
+      {
+        "CITY": "KENTLAND",
+        "FAILDATE": "7/10/2026",
+        "CERT": 28722,
+        "RESTYPE": "FAILURE",
+        "NAME": "KENTLAND FS&LA",
+        "ID": "4116"
+      },
+      {
+        "CITY": "LAGRANGE",
+        "FAILDATE": "5/1/2026",
+        "CERT": 25796,
+        "RESTYPE": "FAILURE",
+        "NAME": "COMMUNITY BANK AND TRUST - WEST GEORGIA",
+        "ID": "4115"
+      },
+      {
+        "CITY": "CHICAGO",
+        "FAILDATE": "1/30/2026",
+        "CERT": 57488,
+        "RESTYPE": "FAILURE",
+        "NAME": "METROPOLITAN CAPITAL B&T",
+        "ID": "4114"
+      },
+      {
+        "CITY": "SANTA ANNA",
+        "FAILDATE": "6/27/2025",
+        "CERT": 5520,
+        "RESTYPE": "FAILURE",
+        "NAME": "SANTA ANNA NATIONAL BANK",
+        "ID": "4113"
+      },
+      {
+        "CITY": "CHICAGO",
+        "FAILDATE": "1/17/2025",
+        "CERT": 28611,
+        "RESTYPE": "FAILURE",
+        "NAME": "PULASKI SAVINGS BANK",
+        "ID": "4112"
+      },
+      {
+        "CITY": "LINDSAY",
+        "FAILDATE": "10/18/2024",
+        "CERT": 4134,
+        "RESTYPE": "FAILURE",
+        "NAME": "FIRST NB OF LINDSAY",
+        "ID": "4111"
+      },
+      {
+        "CITY": "PHILADELPHIA",
+        "FAILDATE": "4/26/2024",
+        "CERT": 27332,
+        "RESTYPE": "FAILURE",
+        "NAME": "REPUBLIC BANK",
+        "ID": "4110"
+      }
+    ],
+    "updated": "2026-11-30T18:31:44.463138+00:00",
+    "error": null
+  },
+  "insolvencies": {
+    "data": [],
+    "updated": null,
+    "error": null
+  }
+}
