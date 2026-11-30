@@ -1003,11 +1003,11 @@
       },
       {
         "date": "2026-11-30",
-        "price": 3652.89990234375
+        "price": 3658.5
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-11-30T22:07:44.896720+00:00",
+    "updated": "2026-11-30T23:22:31.974938+00:00",
     "error": null
   },
   "banks": {
@@ -1078,7 +1078,7 @@
       }
     ],
     "source": "FDIC BankFind API · failures since 2024",
-    "updated": "2026-11-30T22:07:45.115847+00:00",
+    "updated": "2026-11-30T23:22:32.698567+00:00",
     "error": null
   },
   "insolvencies": {
@@ -1087,7 +1087,7 @@
     "error": "Developer watchlist empty: add verified legal names in developers.json"
   },
   "onrc": {
-    "attempted": "2026-11-30T22:07:45.423383+00:00",
+    "attempted": "2026-11-30T23:22:32.720426+00:00",
     "error": "od_caen_autorizat.csv: <urlopen error [Errno 110] Connection timed out>"
   }
 }
