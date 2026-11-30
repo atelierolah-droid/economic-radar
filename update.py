@@ -49,10 +49,13 @@ from onrc import collect as collect_onrc
 old_onrc=d.get('onrc',{})
 try:
     last=old_onrc.get('attempted','')[:10]
-    if last!=now()[:10]:
+    if last!=now()[:10] or old_onrc.get('error') or not old_onrc.get('data'):
+        print('ONRC: starting import', flush=True)
         old_onrc['attempted']=now()
         result=collect_onrc(old_onrc.get('data'))
         d['onrc']={'data':result,'updated':now(),'attempted':now(),'error':None}
+    else:
+        print('ONRC: already updated today', flush=True)
 except Exception as e:
     d['onrc']={**old_onrc,'error':str(e)}; print('ONRC:',e)
 P.write_text(json.dumps(d,ensure_ascii=False,indent=2))

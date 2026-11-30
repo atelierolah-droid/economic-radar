@@ -1,9 +1,9 @@
-import csv, datetime as dt, json, pathlib, re, tempfile, unicodedata, urllib.request, urllib.parse, shutil
+import time, csv, datetime as dt, json, pathlib, re, tempfile, unicodedata, urllib.request, urllib.parse, shutil
 BASE='https://data.gov.ro'
 F='c2c88c9d-4824-45f1-90ec-656f1c0d8785'; N='238b4f02-19a5-446d-b4dc-780c4f3e88aa'
 IDS={'od_firme':(F,'869eac01-8480-4ac6-a18d-d0f044b0db80'),'od_caen_autorizat':(F,'7fb7f999-fb50-41cb-9a7e-ca3c8fb28a7c'),'od_stare_firma':(F,'6cf3a51a-aac2-42e5-aee1-41326b3a9aaa'),'n_versiune_caen':(N,'b4fc3a40-9bc3-47fd-898a-1a1063338d2f'),'n_stare_firma':(N,'90bb0080-6caf-4cda-88e3-25e01681648b'),'n_caen':(N,'d48734e4-8961-49f9-ba6f-2e208161ce55')}
 def norm(s): return re.sub(r'[^A-Z0-9]+','_',unicodedata.normalize('NFKD',str(s).upper()).encode('ascii','ignore').decode()).strip('_')
-def request(url): return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'EconomicRadar/4'}),timeout=120)
+def request(url, timeout=60): return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'EconomicRadar/4'}),timeout=timeout)
 def discover():
     urls={k:f'{BASE}/dataset/{p}/resource/{r}/download/{k}.csv' for k,(p,r) in IDS.items()}; date='2026-11-04'
     try:
@@ -85,15 +85,49 @@ def process(paths):
         if i in affected:out.append({'id':i,'company':r[name],'county':r[county] if county else '',**affected[i]})
     if len(found)<len(candidates)*.95 or set(affected)-found:raise ValueError(f'Incomplete company join: {len(found)}/{len(candidates)}')
     return {'total':len(found),'authorized_ids':len(candidates),'rows':sorted(out,key=lambda r:r['company']),'counts':{s:sum(r['status']==s for r in out) for s in priority},'county_field':county,'codes':sorted(codes)}
+def download(url, path):
+    if path.exists() and path.stat().st_size:
+        print('Reusing', path.name, flush=True)
+        return
+    partial=path.with_suffix('.part')
+    for attempt in range(1,4):
+        try:
+            print(f'Downloading {path.name} ({attempt}/3)', flush=True)
+            with request(url, timeout=300) as r, partial.open('wb') as f:
+                expected=r.headers.get('Content-Length')
+                shutil.copyfileobj(r,f, length=1024*1024)
+            if not partial.stat().st_size or (expected and partial.stat().st_size!=int(expected)):
+                raise ValueError('Empty or incomplete download')
+            it=rows(partial)
+            try: next(it)
+            finally: it.close()
+            partial.replace(path)
+            return
+        except Exception as e:
+            partial.unlink(missing_ok=True)
+            print(f'{path.name}: attempt {attempt}: {e}', flush=True)
+            if attempt==3: raise RuntimeError(f'{path.name}: {e}') from e
+            time.sleep(10*attempt)
+
 def collect(old):
     day,urls,warning=discover()
-    if old and old.get('edition','')>=day:return {**old,'discovery_warning':warning}
+    if old and old.get('edition','')>=day:
+        if warning and warning.startswith('Discovery failed:'): raise RuntimeError(warning)
+        return {**old,'discovery_warning':warning}
     with tempfile.TemporaryDirectory() as tmp:
         paths={}
-        for k,url in urls.items():
-            p=pathlib.Path(tmp)/(k+'.csv'); print('Downloading',k,flush=True)
-            with request(url) as r, p.open('wb') as f:shutil.copyfileobj(r,f)
+        for k in ('n_stare_firma','n_caen','n_versiune_caen','od_caen_autorizat','od_stare_firma','od_firme'):
+            p=pathlib.Path(tmp)/(k+'.csv')
+            download(urls[k],p)
             paths[k]=p
+            if k=='n_stare_firma':
+                h,it=read(p); a=col(h,*STATE); b=col(h,*DESC)
+                if not any(classify(r[b]) for r in it): raise ValueError('No recognizable insolvency labels')
+                it.close()
+            elif k=='n_caen':
+                h,it=read(p); a=col(h,*CAEN); b=col(h,*DESC)
+                if not any(r[a] in ('4110','6812') and 'DEZVOLT' in norm(r[b]) for r in it): raise ValueError('No verified development CAEN codes')
+                it.close()
         result=process(paths)
     previous={r['id'] for r in (old or {}).get('rows',[])}
     result.update(edition=day,discovery_warning=warning,new_count=sum(r['id'] not in previous for r in result['rows']) if old else None,history=((old or {}).get('history',[])+[{'date':day,'total':result['total'],**result['counts']}])[-120:])
