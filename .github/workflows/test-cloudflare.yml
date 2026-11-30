@@ -7,47 +7,13 @@ permissions:
   contents: read
 
 jobs:
-  test-download:
+  diagnostic:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
 
     steps:
-      - name: Download ONRC CSV
-        env:
-          ONRC_TOKEN: ${{ secrets.ONRC_TOKEN }}
+      - name: Cloudflare location
         run: |
           curl --fail --show-error --silent \
-            --connect-timeout 30 \
-            --max-time 900 \
-            -H "Authorization: Bearer $ONRC_TOKEN" \
-            -o /tmp/od_caen_autorizat.csv \
-            -w "HTTP: %{http_code}\nBytes: %{size_download}\nDuration: %{time_total}s\n" \
-            "https://onrc-test.atelier-olah.workers.dev/od_caen_autorizat.csv"
-
-      - name: Verify CSV
-        run: |
-          python - <<'PY'
-          import os
-
-          path = "/tmp/od_caen_autorizat.csv"
-          size = os.path.getsize(path)
-          expected = 439362305
-
-          print("Downloaded bytes:", size)
-          print("Expected bytes:", expected)
-
-          if size != expected:
-              raise SystemExit("ERROR: Unexpected file size")
-
-          with open(path, encoding="utf-8-sig") as f:
-              header = f.readline().strip()
-              print("Header:", header)
-
-              if header != "COD_INMATRICULARE^COD_CAEN_AUTORIZAT^VER_CAEN_AUTORIZAT":
-                  raise SystemExit("ERROR: Invalid CSV header")
-
-              rows = sum(1 for line in f)
-              print("Data rows:", rows)
-
-          print("SUCCESS: ONRC download verified")
-          PY
+            --max-time 30 \
+            "https://onrc-test.atelier-olah.workers.dev/diagnostic"
+          echo
