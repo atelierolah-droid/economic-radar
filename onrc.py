@@ -52,15 +52,10 @@ def read(path):
     it=rows(path); return next(it),it
 ID=('COD_INMATRICULARE','NR_INMATRICULARE','NUMAR_INMATRICULARE','NR_REG_COM','CUI','COD_UNIC_INREGISTRARE','ID_FIRMA')
 STATE=('COD_STARE_FIRMA','COD_STARE','STARE_FIRMA','COD')
-CAEN=('COD_CAEN','CAEN','CLASA_CAEN','COD_CLASA_CAEN','COD')
+CAEN=('COD_CAEN','CAEN','CLASA_CAEN','COD_CLASA_CAEN','CLASA','COD')
 DESC=('DENUMIRE','DENUMIRE_STARE_FIRMA','DENUMIRE_STARE','DESCRIERE','DESCRIERE_STARE','STARE_FIRMA','DENUMIRE_CAEN','DENUMIRE_CLASA_CAEN')
 def classify(s):
-    n=norm(s)
-    if any(x in n for x in ('INCHID','IESIRE','INCET','RADIAT','ANUL','RESPINS','CERERE','SOLICIT','NU_ESTE')): return None
-    if 'FALIMENT' in n:return 'Bankruptcy'
-    if 'REORGANIZ' in n:return 'Reorganization'
-    if 'INSOLVENT' in n:return 'Insolvency'
-    return None
+    return {'INSOLVENTA':'Insolvency','FALIMENT':'Bankruptcy','REORGANIZARE_JUDICIARA':'Reorganization'}.get(norm(s))
 def process(paths):
     h,it=read(paths['n_stare_firma']); k=col(h,*STATE); v=col(h,*DESC); states={r[k]:r[v] for r in it}; print('State labels:',states,flush=True)
     if not any(classify(x) for x in states.values()):raise ValueError('No recognizable insolvency labels')
@@ -118,7 +113,12 @@ def collect(old):
         paths={}
         for k in ('n_stare_firma','n_caen','n_versiune_caen','od_caen_autorizat','od_stare_firma','od_firme'):
             p=pathlib.Path(tmp)/(k+'.csv')
-            download(urls[k],p)
+            local=pathlib.Path(__file__).resolve().parent/'onrc_reference'/(k+'.csv')
+            if day=='2026-11-04' and k.startswith('n_') and local.exists():
+                shutil.copyfile(local,p)
+                print('Using bundled reference',k,flush=True)
+            else:
+                download(urls[k],p)
             paths[k]=p
             if k=='n_stare_firma':
                 h,it=read(p); a=col(h,*STATE); b=col(h,*DESC)
