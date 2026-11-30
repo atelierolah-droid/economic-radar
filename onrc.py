@@ -32,8 +32,8 @@ def rows(path):
         header=f.readline()
         if not header.strip() or header.lstrip().startswith('<'):
             raise ValueError(f'{path.name}: empty file or HTML response')
-        options=[(len(next(csv.reader([header],delimiter=d))),d) for d in (';','|',',','\t')]
-        count,delimiter=max(options)
+        options=[(len(next(csv.reader([header],delimiter=d))),d) for d in ('^',';','|',',','\t')]
+        count,delimiter=max(options,key=lambda item:(item[0],item[1]=='^'))
         if count<2: raise ValueError(f'{path.name}: unrecognized CSV header: {header[:250]!r}')
         f.seek(0)
         reader=csv.DictReader(f,delimiter=delimiter)
