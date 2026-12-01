@@ -6039,11 +6039,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 3630.0
+        "price": 3629.0
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-01T23:13:04.245670+00:00",
+    "updated": "2026-12-01T23:19:46.575700+00:00",
     "error": null
   },
   "banks": {
@@ -6127,7 +6127,7 @@
       }
     ],
     "source": "FDIC BankFind API + lista oficială FDIC · din 2024",
-    "updated": "2026-12-01T23:13:07.750826+00:00",
+    "updated": "2026-12-01T23:19:47.614994+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6622,8 +6622,8 @@
       "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-01T23:13:15.540324+00:00",
-    "attempted": "2026-12-01T23:13:15.540332+00:00",
+    "updated": "2026-12-01T23:19:54.028262+00:00",
+    "attempted": "2026-12-01T23:19:54.028267+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17323,14 +17323,14 @@
       },
       {
         "date": "2026-12-01",
-        "price": 571.7136098431286,
-        "usd_price": 3630.0,
+        "price": 571.5561129809129,
+        "usd_price": 3629.0,
         "fx_rate": 4.8987,
         "fx_date": "2026-12-01"
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-01T23:13:04.357583+00:00",
+    "updated": "2026-12-01T23:19:46.672511+00:00",
     "error": null
   },
   "brent": {
@@ -23377,7 +23377,7 @@
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-01T23:13:07.873329+00:00",
+    "updated": "2026-12-01T23:19:47.760131+00:00",
     "error": null
   },
   "eur_ron": {
@@ -29536,7 +29536,7 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-01T23:13:15.279432+00:00",
+    "updated": "2026-12-01T23:19:53.728361+00:00",
     "error": null
   },
   "gasoline": {
@@ -35579,11 +35579,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 0.6695968791435452
+        "price": 0.6702309342933601
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-01T23:13:15.397446+00:00",
+    "updated": "2026-12-01T23:19:53.850647+00:00",
     "error": null
   },
   "diesel": {
@@ -41630,7 +41630,7 @@
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-01T23:13:15.514282+00:00",
+    "updated": "2026-12-01T23:19:53.955428+00:00",
     "error": null
   },
   "property_sales": {
