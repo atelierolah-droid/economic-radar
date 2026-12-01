@@ -118,3 +118,5 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Datele nu a
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA:',e));
 window.addEventListener('offline',()=>{document.documentElement.dataset.offline='true';});
+
+(()=>{const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const panel=document.getElementById('ios-install'),button=document.getElementById('ios-install-button'),help=document.getElementById('ios-install-help');if(!panel||!button||!help||!ios||standalone)return;panel.hidden=false;button.addEventListener('click',()=>{help.hidden=!help.hidden;button.setAttribute('aria-expanded',String(!help.hidden));});})();
