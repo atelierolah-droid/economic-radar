@@ -385,7 +385,7 @@ def editorial(d):
 
 
     # AI rewrites only the verified editorial facts; charts and calculations stay in Python.
-    import os, hashlib, urllib.request
+    import os, hashlib, urllib.request, urllib.error
     archive=d.get('editorial',{})
     previous=archive.get(edition,{})
     fingerprint=hashlib.sha256(json.dumps(articles,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
@@ -395,7 +395,7 @@ def editorial(d):
     if previous.get('ai_fingerprint')==fingerprint and previous.get('ai_ok'):
         articles=previous['articles']
         ai_ok=True
-    elif articles and os.environ.get('GROQ_API_KEY') and attempted!=today.isoformat():
+    elif articles and os.environ.get('GROQ_API_KEY') and (attempted!=today.isoformat() or os.environ.get('GITHUB_EVENT_NAME')=='workflow_dispatch'):
         attempted=today.isoformat()
         try:
             prompt=('Ești redactor economic român. Rescrie fiecare secțiune într-un singur paragraf jurnalistic coerent, simplu și natural, pentru arhitecți și dezvoltatori. '
@@ -416,6 +416,8 @@ def editorial(d):
             articles=revised
             ai_ok=True
             print('Editorial AI: generated')
+        except urllib.error.HTTPError as exc:
+            print('Editorial AI: HTTP '+str(exc.code))
         except Exception as exc:
             print('Editorial AI: fallback ('+type(exc).__name__+')')
     if ai_ok:note+=' Redactare asistată de AI (GPT-OSS 120B prin Groq); interpretarea poate conține erori.'
