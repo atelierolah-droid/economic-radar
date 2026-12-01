@@ -10,19 +10,28 @@ def update(key,fn):
     except Exception as e:
         d.setdefault(key,{'data':None})['error']=str(e); print(key, str(e))
 def gold():
+    today=datetime.datetime.now(datetime.timezone.utc).date()
+    try: cutoff=today.replace(year=today.year-6)
+    except ValueError: cutoff=today.replace(year=today.year-6,day=28)
+    start=int(datetime.datetime.combine(cutoff,datetime.time.min,tzinfo=datetime.timezone.utc).timestamp())
+    end=int(datetime.datetime.now(datetime.timezone.utc).timestamp())+86400
+    def validate(out):
+        out=sorted((r for r in out if cutoff.isoformat()<=r['date']<=today.isoformat() and math.isfinite(r['price']) and r['price']>0),key=lambda r:r['date'])
+        if not out or datetime.date.fromisoformat(out[0]['date'])>cutoff+datetime.timedelta(days=14) or datetime.date.fromisoformat(out[-1]['date'])<today-datetime.timedelta(days=10): raise ValueError('Incomplete six-year gold history')
+        return out
     errors=[]
     for host in ['query1.finance.yahoo.com','query2.finance.yahoo.com']:
         try:
-            j=json.loads(get('https://'+host+'/v8/finance/chart/GC%3DF?range=1y&interval=1d'))['chart']['result'][0]
+            j=json.loads(get('https://'+host+'/v8/finance/chart/GC%3DF?period1='+str(start)+'&period2='+str(end)+'&interval=1d'))['chart']['result'][0]
             out=[{'date':datetime.datetime.fromtimestamp(t,datetime.timezone.utc).date().isoformat(),'price':p} for t,p in zip(j['timestamp'],j['indicators']['quote'][0]['close']) if p is not None and math.isfinite(p) and p>0]
             if not out: raise ValueError('Empty futures history')
-            return out,'Yahoo Finance GC=F · gold futures, USD/oz'
+            return validate(out),'Yahoo Finance GC=F · gold futures, USD/oz'
         except Exception as e: errors.append(str(e))
     try:
         rows=csv.DictReader(io.StringIO(get('https://stooq.com/q/d/l/?s=xauusd&i=d')))
         out=[{'date':r['Date'],'price':float(r['Close'])} for r in rows if r.get('Close') not in (None,'','N/D')]
         if not out: raise ValueError('Empty spot history')
-        return sorted(out,key=lambda r:r['date'])[-365:],'Stooq XAU/USD · spot, USD/oz'
+        return validate(out),'Stooq XAU/USD · spot, USD/oz'
     except Exception as e: raise ValueError('Gold sources unavailable: '+ '; '.join(errors+[str(e)]))
 def banks():
     q=urllib.parse.urlencode({'fields':'NAME,CITY,STATE,FAILDATE,CERT,RESTYPE','sort_by':'FAILDATE','sort_order':'DESC','limit':1000,'format':'json'})
