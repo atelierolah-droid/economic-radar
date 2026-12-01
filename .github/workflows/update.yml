@@ -22,6 +22,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python update.py
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - run: |
           git config user.name 'economic-radar-bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
