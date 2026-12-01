@@ -69,6 +69,37 @@ try:
 except Exception as e:
     d['onrc'] = {**old_onrc, 'attempted': now(), 'error': str(e)}
     print('ONRC:', e)
+# Preserve one aggregate snapshot per ONRC publication date.
+# Stored in data.json so the existing workflow persists it automatically.
+history = d.get('onrc_history', [])
+if not isinstance(history, list):
+    raise ValueError('Invalid ONRC history; refusing to overwrite it')
+by_date = {row['snapshot_date']: row for row in history}
+archive = ONRC_FILE.with_name('onrc_history.json')
+if archive.exists():
+    for row in json.loads(archive.read_text(encoding='utf-8-sig')):
+        date = datetime.date.fromisoformat(row['snapshot_date']).isoformat()
+        if row.get('dataset_signature') and all(type(row.get(k)) is int and row[k]>=0 for k in ('total_firme_romania','total_dezvoltatori_identificati','insolventa','faliment')):
+            by_date.setdefault(date,row)
+for snapshot in (old_onrc.get('data'), d.get('onrc', {}).get('data')):
+    if not isinstance(snapshot, dict) or not snapshot.get('dataset_signature'):
+        continue
+    date = snapshot.get('snapshot_date')
+    counts = snapshot.get('statistici_nationale')
+    if not isinstance(counts, dict) or not date:
+        continue
+    try:
+        date = datetime.date.fromisoformat(date).isoformat()
+    except (ValueError, TypeError):
+        continue
+    row = {'snapshot_date': date, 'dataset_signature': snapshot['dataset_signature'],
+           'total_firme_romania': snapshot.get('total_firme_romania'),
+           'total_dezvoltatori_identificati': snapshot.get('total_dezvoltatori_identificati'),
+           'insolventa': counts.get('insolventa', 0), 'faliment': counts.get('faliment', 0)}
+    if all(type(row[k]) is int and row[k] >= 0 for k in ('total_firme_romania', 'total_dezvoltatori_identificati', 'insolventa', 'faliment')):
+        by_date[date] = row
+d['onrc_history'] = [by_date[k] for k in sorted(by_date)]
+
 tmp = P.with_suffix('.tmp')
 tmp.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
 tmp.replace(P)
