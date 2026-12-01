@@ -1,4 +1,8 @@
 
+const radarTabs=[...document.querySelectorAll('.radar-nav [role=tab]')];
+function activateRadar(i,focus=false){radarTabs.forEach((b,j)=>{b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j});if(focus)radarTabs[i].focus()}
+radarTabs.forEach((b,i)=>{b.addEventListener('click',()=>activateRadar(i));b.addEventListener('keydown',e=>{let j=e.key==='ArrowRight'?(i+1)%radarTabs.length:e.key==='ArrowLeft'?(i+radarTabs.length-1)%radarTabs.length:e.key==='Home'?0:e.key==='End'?radarTabs.length-1:-1;if(j>=0){e.preventDefault();activateRadar(j,true)}})});
+
 (()=>{const tabs=[...document.querySelectorAll('#market-section [role="tab"]')];function activate(tab){for(const t of tabs){const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!active;}}tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(t));t.addEventListener('keydown',e=>{let n=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(n>=0){e.preventDefault();activate(tabs[n]);tabs[n].focus();}});});})();
 
 function formatDate(v){if(v==null||v==='')return '—';if(typeof v==='string'){let m=v.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T)/);if(m&&v.length===10)return m[3]+'.'+m[2]+'.'+m[1];m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return m[2].padStart(2,'0')+'.'+m[1].padStart(2,'0')+'.'+m[3];m=v.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);if(m)return m[1].padStart(2,'0')+'.'+m[2].padStart(2,'0')+'.'+m[3]}let d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('ro-RO',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}).format(d):String(v)}
@@ -80,6 +84,24 @@ function renderProperty(d){
  buttons.forEach((b,i)=>b.addEventListener('click',()=>{tab=i;buttons.forEach((x,j)=>x.setAttribute('aria-selected',String(i===j)));draw()}));select.addEventListener('change',draw);draw();
 }
 
+
+function editorialVisual(d,edition,host){
+ const fmt=n=>n.toLocaleString('ro-RO',{maximumFractionDigits:1}),prev=m=>(Number(m.slice(0,4))-1)+m.slice(4);
+ const mort=new Map((d.property_mortgages?.data?.NATIONAL||[]).filter(r=>r[0]<edition));
+ const sales=new Map((d.property_sales?.data?.series?.NATIONAL||[]).filter(r=>r[0]<edition).map(r=>[r[0],r[1]]));
+ const comparable=map=>{const ms=[...map.keys()].filter(m=>map.has(prev(m))).sort();return ms.filter(m=>m.slice(0,4)===ms.at(-1)?.slice(0,4))};
+ const months=comparable(mort);if(!months.length)return;
+ const box=document.createElement('div');box.className='editorial-chart';const title=document.createElement('h4');title.textContent='Ipoteci înregistrate în România · luni comparabile';box.append(title);
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 760 280');svg.setAttribute('role','img');svg.setAttribute('aria-label',title.textContent);
+ const add=(tag,attrs,txt)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt!==undefined)n.textContent=txt;svg.append(n);return n};
+ const max=Math.max(1,...months.flatMap(m=>[mort.get(m),mort.get(prev(m))])),step=680/months.length,w=Math.min(32,step*.35);
+ for(let i=0;i<=4;i++){const y=225-i*48;add('line',{x1:65,x2:745,y1:y,y2:y,stroke:'#354354'});add('text',{x:58,y:y+4,'text-anchor':'end',fill:'#a6b3c3','font-size':11},fmt(max*i/4))}
+ months.forEach((m,i)=>{const x=65+step*(i+.5);[prev(m),m].forEach((k,j)=>{const v=mort.get(k),h=192*v/max;const r=add('rect',{x:x+(j?2:-w-2),y:225-h,width:w,height:h,rx:3,fill:j?'#64c58b':'#6099e8'});const t=document.createElementNS(ns,'title');t.textContent=k+': '+fmt(v);r.append(t)});add('text',{x,y:245,'text-anchor':'middle',fill:'#a6b3c3','font-size':11},m.slice(5))});
+ add('text',{x:270,y:270,fill:'#6099e8','font-size':13},prev(months[0]).slice(0,4));add('text',{x:440,y:270,fill:'#64c58b','font-size':13},months[0].slice(0,4));box.append(svg);
+ const a=months.reduce((s,m)=>s+mort.get(prev(m)),0),b=months.reduce((s,m)=>s+mort.get(m),0);if(a>0){const v=100*(b/a-1),p=document.createElement('div');p.className='value';p.style.color=v<0?'#f28b82':'#64c58b';p.textContent=(v>0?'+':'')+fmt(v)+'%';box.append(p)}
+ const cap=document.createElement('small');cap.textContent='Sursa: ANCPI / Champions Radar. Numai lunile cu date în ambii ani.';box.append(cap);host.append(box);
+ const sm=comparable(sales);if(!sm.length)return;const wrap=document.createElement('div');wrap.className='scroll';const table=document.createElement('table');const head=table.insertRow();['Luna','An anterior','An curent','Diferență'].forEach(v=>{const t=document.createElement('th');t.textContent=v;head.append(t)});sm.forEach(m=>{const a=sales.get(prev(m)),b=sales.get(m),r=table.insertRow();[m,fmt(a),fmt(b),a>0?fmt(100*(b/a-1))+'%':'—'].forEach(v=>{r.insertCell().textContent=v})});const h=document.createElement('h4');h.textContent='Tranzacții imobiliare · comparație anuală';wrap.append(h,table);host.append(wrap);
+}
 function renderConclusions(d){
  const host=el('conclusions');host.replaceChildren();
  const archive=d.editorial||{},months=Object.keys(archive).filter(m=>/^\d{4}-\d{2}$/.test(m)).sort().reverse();
@@ -88,7 +110,7 @@ function renderConclusions(d){
  const content=document.createElement('div');host.append(select,content);
  const label=m=>new Intl.DateTimeFormat('ro-RO',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01'));
  for(const m of months){const o=document.createElement('option');o.value=m;o.textContent=label(m);select.append(o)}
- function draw(){content.replaceChildren();const e=archive[select.value],h=document.createElement('h2'),note=document.createElement('p');h.textContent='Ediția '+label(select.value);note.textContent=e.note;content.append(h,note);for(const r of e.articles||[]){const a=document.createElement('article'),c=document.createElement('small'),t=document.createElement('h3'),p=document.createElement('p'),src=document.createElement('small');c.textContent=r.category.toUpperCase();t.textContent=r.title;p.textContent=r.body;src.textContent='Perioada: '+r.period+' · Sursa: '+r.source;a.append(c,t,p,src);content.append(a)}}
+ function draw(){content.replaceChildren();const e=archive[select.value],h=document.createElement('h2'),note=document.createElement('p');h.textContent='Ediția '+label(select.value);note.textContent=e.note;content.append(h,note);let idx=0;for(const r of e.articles||[]){const a=document.createElement('article'),c=document.createElement('small'),t=document.createElement('h3'),p=document.createElement('p'),src=document.createElement('small');c.textContent=r.category.toUpperCase();t.textContent=r.title;p.textContent=r.body;src.textContent='Perioada: '+r.period+' · Sursa: '+r.source;a.append(c,t,p,src);content.append(a);if(idx++===0&&select.value===months[0])editorialVisual(d,select.value,a)}}
  select.addEventListener('change',draw);draw();
 }
 
