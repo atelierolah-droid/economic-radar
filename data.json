@@ -6043,7 +6043,7 @@
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-01T22:37:53.572342+00:00",
+    "updated": "2026-12-01T22:40:18.013405+00:00",
     "error": null
   },
   "banks": {
@@ -6127,7 +6127,7 @@
       }
     ],
     "source": "FDIC BankFind API + lista oficială FDIC · din 2024",
-    "updated": "2026-12-01T22:37:54.769960+00:00",
+    "updated": "2026-12-01T22:40:19.243353+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6622,8 +6622,8 @@
       "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-01T22:38:00.735531+00:00",
-    "attempted": "2026-12-01T22:38:00.735539+00:00",
+    "updated": "2026-12-01T22:40:26.354366+00:00",
+    "attempted": "2026-12-01T22:40:26.354380+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17330,7 +17330,7 @@
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-01T22:37:53.652422+00:00",
+    "updated": "2026-12-01T22:40:18.578234+00:00",
     "error": null
   },
   "brent": {
@@ -23377,7 +23377,7 @@
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-01T22:37:54.983727+00:00",
+    "updated": "2026-12-01T22:40:19.418520+00:00",
     "error": null
   },
   "eur_ron": {
@@ -29536,7 +29536,7 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-01T22:38:00.388246+00:00",
+    "updated": "2026-12-01T22:40:25.901711+00:00",
     "error": null
   },
   "gasoline": {
@@ -35583,7 +35583,7 @@
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-01T22:38:00.493962+00:00",
+    "updated": "2026-12-01T22:40:26.065962+00:00",
     "error": null
   },
   "diesel": {
@@ -41630,7 +41630,7 @@
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-01T22:38:00.709283+00:00",
+    "updated": "2026-12-01T22:40:26.203710+00:00",
     "error": null
   },
   "property_sales": {
@@ -93472,34 +93472,34 @@
         {
           "category": "Analiză economică",
           "title": "Cererea imobiliară prezintă semne de încetinire",
-          "body": "În 2026, în lunile pentru care există statistici comparabile (ianuarie, februarie, aprilie, mai), numărul tranzacțiilor imobiliare a scăzut cu 8,7%, iar cel al ipotecilor a scăzut cu 9,3% față de anul precedent. În mai 2026, numărul imobilelor vândute a fost de 50.314, față de 50.734 în aceeași lună a anului anterior. În iunie 2026, numărul ipotecilor înregistrate a fost de 32.663, față de 27.235 în aceeași lună a anului anterior. Reducerea simultană a celor doi indicatori sugerează o piață mai prudentă, în care investitorii ar putea analiza mai atent lansarea proiectelor. Pentru arhitecți, studiile de fezabilitate și dimensionarea realistă a investițiilor rămân utile. Ipotecile nu reprezintă exclusiv credite pentru achiziții, iar lunile lipsă nu sunt estimate. Statisticile sunt publicate cu întârziere și nu descriu situația din luna curentă.",
+          "body": "În 2026, pentru lunile în care există statistici comparabile (ianuarie, februarie, aprilie, mai), numărul tranzacţiilor imobiliare a scăzut cu 8,7 % și cel al creditelor ipotecare cu 9,3 % față de anul precedent. În mai 2026 s-au vândut 50.314 imobile, comparativ cu 50.734 în aceeaşi lună a anului anterior, iar în iunie 2026 numărul ipotecilor înregistrate a fost de 32.663, față de 27.235 în iunie 2025. Aceste scăderi simultane sugerează o piaţă mai prudentă, în care investitorii ar putea analiza cu atenție lansarea de noi proiecte – o ipoteză ce nu poate fi confirmată doar prin aceste date. Pentru arhitecţi, studiile de fezabilitate şi dimensionarea realistă a investiţiilor rămân instrumente utile. Este important de reţinut că ipotecile nu reprezintă exclusiv credite pentru achiziţii, lunile fără date nu sunt estimate, iar statisticile sunt publicate cu întârziere și nu reflectă situaţia din luna curentă.",
           "period": "2026-01, 2026-02, 2026-04, 2026-05",
           "source": "ANCPI / Anuntat.ro / Champions Radar"
         },
         {
           "category": "Analiză economică",
           "title": "Dezvoltatori și riscul contractual",
-          "body": "Ultima ediție ONRC identifică 82.656 firme cu CAEN de dezvoltare, dintre care 336 cu stare de insolvență și 742 cu stare de faliment. Aceste stocuri includ firme neactive și nu reprezintă proceduri nou-deschise. În contextul reducerii tranzacțiilor și ipotecilor, verificarea solvabilității înainte de contractare este cu atât mai utilă. Pentru proiectare: avans, facturare pe faze și limitarea creanțelor neîncasate.",
+          "body": "Ultima ediţie a Registrului Naţional al Comerţului (ONRC) identifică 82.656 de firme cu cod CAEN aferent dezvoltării imobiliare, dintre care 336 se află în stare de insolvență şi 742 în stare de faliment; aceste numere includ firme inactive şi nu reflectă proceduri nou‑deschise. În contextul reducerii tranzacţiilor şi al scăderii creditelor ipotecare, verificarea solvabilităţii partenerului înainte de semnarea unui contract devine o practică recomandată – o observație susţinută de datele de mai sus. Pentru proiectare, se recomandă utilizarea avansului, facturarea pe faze şi limitarea creanţelor neîncasate, pentru a diminua riscul contractual.",
           "period": "2026-11-04",
           "source": "ONRC / data.gov.ro"
         },
         {
           "category": "Analiză economică",
           "title": "Energie, curs valutar și costurile construcțiilor",
-          "body": "Petrolul brent a încheiat perioada disponibilă (noiembrie 2026) la 95,660 USD/baril; față de finalul lunii precedente, cotația a scăzut cu 18,7%. Motorina ulsd a încheiat perioada disponibilă (noiembrie 2026) la 0,963 USD/litru; față de finalul lunii precedente, cotația a scăzut cu 23,9%. Benzina rbob a încheiat perioada disponibilă (noiembrie 2026) la 0,643 USD/litru; față de finalul lunii precedente, cotația a scăzut cu 26,5%. Cursul euro a încheiat perioada disponibilă (noiembrie 2026) la 5,345 lei/euro; față de finalul lunii precedente, cotația a rămas aproape neschimbat. Aurul a încheiat perioada disponibilă (noiembrie 2026) la 578,201 lei/gram; față de finalul lunii precedente, cotația a scăzut cu 3,6%. Energia și cursul valutar pot influența transportul și materialele importate, dar aceste cotații nu sunt prețuri de șantier. Pentru proiectele cu execuție amânată, este prudent ca devizele să fie actualizate înainte de contractare. Aurul oferă context financiar, nu un semnal direct despre cererea de construcții.",
+          "body": "În noiembrie 2026, preţul petrolului Brent a încheiat perioada disponibilă la 95,660 USD/baril, în scădere cu 18,7 % faţă de luna precedentă; motorina ULSD a ajuns la 0,963 USD/litru, scăzând cu 23,9 %, iar benzina RBOB la 0,643 USD/litru, cu o reducere de 26,5 %. Cursul euro a rămas aproape neschimbat la 5,345 lei/euro, iar preţul aurului a scăzut cu 3,6 % la 578,201 lei/gram. Aceste evoluţii pot influenţa costurile de transport şi achiziţia de materiale importate, deşi nu reprezintă preţuri de şantier. Pentru proiectele cu execuţie amânată, este prudent să se actualizeze devizele înainte de contractare – o recomandare bazată pe posibilitatea fluctuaţiilor de costuri.",
           "period": "2026-11-30",
           "source": "Seriile de piață Economic Radar"
         },
         {
           "category": "Analiză economică",
           "title": "Direcții profesionale și oportunități",
-          "body": "Prioritate pentru studii de fezabilitate, optimizarea suprafețelor și bugetelor, renovări și proiecte etapizate.  Randările și studiile preliminare pot sprijini deciziile investitorilor. Petrolul și cursul valutar oferă context pentru transport și importuri, dar nu măsoară costul efectiv al construcțiilor. Actualizați devizele înainte de contractare. Pentru o prognoză mai solidă sunt necesare autorizațiile de construire, costurile construcțiilor și dobânzile creditelor.",
+          "body": "Prioritatea pentru arhitecţi şi dezvoltatori se concentrează pe studii de fezabilitate, optimizarea suprafeţelor şi a bugetelor, renovări şi proiecte etapizate; randările şi studiile preliminare pot sprijini deciziile investitorilor. Deşi preţurile petrolului şi cursul valutar oferă context pentru transport şi importuri, ele nu măsoară costul efectiv al construcţiilor. Pentru o prognoză solidă sunt necesare autorizaţiile de construire, costurile reale ale construcţiilor şi dobânzile creditelor, elemente care pot completa analiza de piaţă.",
           "period": "2026-01, 2026-02, 2026-04, 2026-05",
           "source": "Interpretare editorială automată"
         }
       ],
-      "note": "Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real. Redactare pe baza regulilor statistice.",
-      "ai_ok": false,
+      "note": "Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real. Redactare asistată de AI (GPT-OSS 120B prin Groq); interpretarea poate conține erori.",
+      "ai_ok": true,
       "ai_fingerprint": "b1fb9f7d26d2bfc714f6c3d10a44586f99f272064e86b27721ebe64d6dc1525e",
       "ai_attempt_date": "2026-12-02"
     }
