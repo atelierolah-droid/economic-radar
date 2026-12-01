@@ -1007,11 +1007,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 3679.10009765625
+        "price": 3691.39990234375
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-01T11:01:19.177757+00:00",
+    "updated": "2026-12-01T12:25:19.840812+00:00",
     "error": null
   },
   "banks": {
@@ -1082,7 +1082,7 @@
       }
     ],
     "source": "FDIC BankFind API · failures since 2024",
-    "updated": "2026-12-01T11:01:19.896505+00:00",
+    "updated": "2026-12-01T12:25:20.403676+00:00",
     "error": null
   },
   "insolvencies": {
@@ -1093,7 +1093,7 @@
   "onrc": {
     "data": null,
     "status": "awaiting_first_analysis",
-    "attempted": "2026-12-01T11:01:25.195931+00:00",
-    "error": null
+    "attempted": "2026-12-01T12:26:00.792352+00:00",
+    "error": "HTTP Error 404: Not Found"
   }
 }
