@@ -6043,7 +6043,7 @@
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-01T22:26:43.049585+00:00",
+    "updated": "2026-12-01T22:32:26.105089+00:00",
     "error": null
   },
   "banks": {
@@ -6127,7 +6127,7 @@
       }
     ],
     "source": "FDIC BankFind API + lista oficială FDIC · din 2024",
-    "updated": "2026-12-01T22:26:44.091767+00:00",
+    "updated": "2026-12-01T22:32:27.099454+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6622,8 +6622,8 @@
       "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-01T22:26:50.693244+00:00",
-    "attempted": "2026-12-01T22:26:50.693251+00:00",
+    "updated": "2026-12-01T22:32:33.541815+00:00",
+    "attempted": "2026-12-01T22:32:33.541824+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17330,7 +17330,7 @@
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-01T22:26:43.307004+00:00",
+    "updated": "2026-12-01T22:32:26.248445+00:00",
     "error": null
   },
   "brent": {
@@ -23377,7 +23377,7 @@
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-01T22:26:44.200410+00:00",
+    "updated": "2026-12-01T22:32:27.222151+00:00",
     "error": null
   },
   "eur_ron": {
@@ -29536,7 +29536,7 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-01T22:26:50.416671+00:00",
+    "updated": "2026-12-01T22:32:33.220044+00:00",
     "error": null
   },
   "gasoline": {
@@ -35583,7 +35583,7 @@
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-01T22:26:50.585452+00:00",
+    "updated": "2026-12-01T22:32:33.331825+00:00",
     "error": null
   },
   "diesel": {
@@ -41630,7 +41630,7 @@
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-01T22:26:50.673858+00:00",
+    "updated": "2026-12-01T22:32:33.414085+00:00",
     "error": null
   },
   "property_sales": {
@@ -93501,7 +93501,7 @@
       "note": "Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real. Redactare pe baza regulilor statistice.",
       "ai_ok": false,
       "ai_fingerprint": "b1fb9f7d26d2bfc714f6c3d10a44586f99f272064e86b27721ebe64d6dc1525e",
-      "ai_attempt_date": ""
+      "ai_attempt_date": "2026-12-02"
     }
   }
 }
