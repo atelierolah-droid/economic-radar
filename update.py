@@ -345,7 +345,44 @@ def editorial(d):
             latest=hist[-1]
             section('Dezvoltatori și riscul contractual',f'Ultima ediție ONRC identifică {num(latest["total_dezvoltatori_identificati"])} firme cu CAEN de dezvoltare, dintre care {num(latest["insolventa"])} cu stare de insolvență și {num(latest["faliment"])} cu stare de faliment. Aceste stocuri includ firme neactive și nu reprezintă proceduri nou-deschise. '+('În contextul reducerii tranzacțiilor și ipotecilor, verificarea solvabilității înainte de contractare este cu atât mai utilă.' if weak else 'Evoluția cererii nu înlocuiește verificarea individuală a clienților.')+' Pentru proiectare: avans, facturare pe faze și limitarea creanțelor neîncasate.',latest['snapshot_date'],'ONRC / data.gov.ro')
         section('Direcții profesionale și oportunități',('Prioritate pentru studii de fezabilitate, optimizarea suprafețelor și bugetelor, renovări și proiecte etapizate. ' if weak else 'Urmăriți oportunitățile de fezabilitate și proiectare, fără a extrapola automat creșterea tranzacțiilor în comenzi noi. ')+' Randările și studiile preliminare pot sprijini deciziile investitorilor. Petrolul și cursul valutar oferă context pentru transport și importuri, dar nu măsoară costul efectiv al construcțiilor. Actualizați devizele înainte de contractare. Pentru o prognoză mai solidă sunt necesare autorizațiile de construire, costurile construcțiilor și dobânzile creditelor.',period,'Interpretare editorială automată')
-    articles=narrative+[r for r in articles if r['category']!='Arhitectură și construcții']
+
+    # One readable editorial paragraph per topic, rather than a list of indicator cards.
+    names=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie']
+    def pretty(m): return names[int(m[5:7])-1]+' '+m[:4]
+    def direction(a,b):
+        p=pct(a,b)
+        if p is None:return 'a ajuns la '+num(b)
+        if abs(p)<0.05:return 'a rămas aproape neschimbat'
+        return ('a crescut' if p>0 else 'a scăzut')+' cu '+f'{abs(p):.1f}'.replace('.',',')+'%'
+    def summarize(values,label):
+        if not values:return ''
+        m=max(values); old=shift(m,-12); v=values[m]
+        return f'În {pretty(m)}, {label} a fost de {num(v)}'+(f', față de {num(values[old])} în aceeași lună a anului anterior.' if old in values else '.')
+    if narrative and common:
+        body=f'În {end[:4]}, în lunile pentru care există statistici comparabile ({", ".join(names[int(m[5:7])-1] for m in months)}), numărul tranzacțiilor imobiliare {direction(sum(sv[shift(m,-12)] for m in months),sum(sv[m] for m in months))}, iar cel al ipotecilor {direction(sum(mv[shift(m,-12)] for m in months),sum(mv[m] for m in months))} față de anul precedent. '
+        body+=summarize(sv,'numărul imobilelor vândute')+' '+summarize(mv,'numărul ipotecilor înregistrate')+' '
+        body+=('Reducerea simultană a celor doi indicatori sugerează o piață mai prudentă, în care investitorii ar putea analiza mai atent lansarea proiectelor. ' if weak else 'Creșterea ambilor indicatori sugerează o activitate imobiliară mai intensă, fără a garanta apariția unor proiecte noi. ' if strong else 'Evoluțiile diferite nu permit conturarea unei tendințe uniforme a pieței. ')
+        body+='Pentru arhitecți, studiile de fezabilitate și dimensionarea realistă a investițiilor rămân utile. Ipotecile nu reprezintă exclusiv credite pentru achiziții, iar lunile lipsă nu sunt estimate.'
+        if min(max(sv),max(mv))<shift(edition,-2):body+=' Statisticile sunt publicate cu întârziere și nu descriu situația din luna curentă.'
+        narrative[0]['body']=body
+    elif sv or mv:
+        section('Piața imobiliară', (summarize(sv,'numărul imobilelor vândute')+' '+summarize(mv,'numărul ipotecilor înregistrate')).strip()+' Nu există suficiente luni comune pentru o comparație cumulată.',edition,'ANCPI / Anuntat.ro / Champions Radar')
+    business=[r for r in articles if r['category']=='Mediul de afaceri']
+    if business and not any(r['title']=='Dezvoltatori și riscul contractual' for r in narrative):
+        section('Mediul de afaceri și riscul contractual',' '.join(r['body'] for r in business),business[0]['period'],'ONRC / data.gov.ro')
+    market=[r for r in articles if r['category']=='Piețe']
+    if market:
+        sentences=[]
+        for key,label,unit in [('brent','petrolul Brent','USD/baril'),('diesel','motorina ULSD','USD/litru'),('gasoline','benzina RBOB','USD/litru'),('eur_ron','cursul euro','lei/euro'),('gold_ron','aurul','lei/gram')]:
+            rr=sorted((r for r in d.get(key,{}).get('data',[]) if r['date'][:7]<edition and r['price']>0),key=lambda r:r['date'])
+            if not rr:continue
+            last=rr[-1]; pm=shift(last['date'][:7],-1); first=next((r for r in reversed(rr) if r['date'][:7]==pm),None)
+            val=f'{last["price"]:.3f}'.replace('.',',')
+            sentences.append(f'{label.capitalize()} a încheiat perioada disponibilă ({pretty(last["date"][:7])}) la {val} {unit}'+(f'; față de finalul lunii precedente, cotația {direction(first["price"],last["price"])}.' if first else '.'))
+        section('Energie, curs valutar și costurile construcțiilor',' '.join(sentences)+' Energia și cursul valutar pot influența transportul și materialele importate, dar aceste cotații nu sunt prețuri de șantier. Pentru proiectele cu execuție amânată, este prudent ca devizele să fie actualizate înainte de contractare. Aurul oferă context financiar, nu un semnal direct despre cererea de construcții.',', '.join(sorted(set(r['period'] for r in market))),'Seriile de piață Economic Radar')
+    # Place the practical outlook at the end, not between the statistical sections.
+    articles=[r for r in narrative if r['title']!='Direcții profesionale și oportunități']+[r for r in narrative if r['title']=='Direcții profesionale și oportunități']
+
 
     archive=d.get('editorial',{})
     archive[edition]={'edition':edition,'articles':articles,'note':'Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real.'}
