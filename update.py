@@ -36,26 +36,38 @@ def banks():
     if not out: raise ValueError('Empty FDIC results')
     return out,'FDIC BankFind API · failures since 2024'
 update('gold',gold); update('banks',banks)
-from monitor_ro import collect
 old=d.get('insolvencies',{})
 try:
+    from monitor_ro import collect
     last=old.get('updated')
     if not last or datetime.datetime.fromisoformat(last).date()!=datetime.datetime.now(datetime.timezone.utc).date() or old.get('error'):
         rows,source,errors=collect(old.get('data'))
         d['insolvencies']={'data':rows,'source':source,'updated':now(),'error':'; '.join(errors) or None}
 except Exception as e:
     d['insolvencies']={**old,'error':str(e)}
-from onrc import collect as collect_onrc
-old_onrc=d.get('onrc',{})
+ONRC_URL = 'https://codeberg.org/Atelierolah/onrc-test/raw/branch/main/onrc_result.json'
+old_onrc = d.get('onrc', {})
 try:
-    last=old_onrc.get('attempted','')[:10]
-    if last!=now()[:10] or old_onrc.get('error') or not old_onrc.get('data'):
-        print('ONRC: starting import', flush=True)
-        old_onrc['attempted']=now()
-        result=collect_onrc(old_onrc.get('data'))
-        d['onrc']={'data':result,'updated':now(),'attempted':now(),'error':None}
+    result = json.loads(get(ONRC_URL))
+    if result.get('status') == 'awaiting_first_analysis':
+        previous = old_onrc.get('data')
+        if isinstance(previous, dict) and previous.get('dataset_signature'):
+            d['onrc'] = {**old_onrc, 'attempted': now(), 'error': 'Source awaiting analysis; previous snapshot retained'}
+        else:
+            d['onrc'] = {'data': None, 'status': 'awaiting_first_analysis', 'attempted': now(), 'error': None}
     else:
-        print('ONRC: already updated today', flush=True)
+        for key in ('total_firme_romania', 'total_dezvoltatori_identificati'):
+            if type(result.get(key)) is not int or result[key] < 0:
+                raise ValueError('Invalid ONRC count: ' + key)
+        for key in ('statistici_nationale', 'statistici_judete'):
+            if not isinstance(result.get(key), dict):
+                raise ValueError('Invalid ONRC statistics: ' + key)
+        if not result.get('snapshot_date') or not result.get('dataset_signature'):
+            raise ValueError('Missing ONRC snapshot metadata')
+        d['onrc'] = {'data': result, 'source': ONRC_URL, 'updated': now(), 'attempted': now(), 'error': None}
 except Exception as e:
-    d['onrc']={**old_onrc,'error':str(e)}; print('ONRC:',e)
-P.write_text(json.dumps(d,ensure_ascii=False,indent=2))
+    d['onrc'] = {**old_onrc, 'attempted': now(), 'error': str(e)}
+    print('ONRC:', e)
+tmp = P.with_suffix('.tmp')
+tmp.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
+tmp.replace(P)
