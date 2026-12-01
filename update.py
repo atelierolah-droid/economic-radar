@@ -45,10 +45,11 @@ try:
         d['insolvencies']={'data':rows,'source':source,'updated':now(),'error':'; '.join(errors) or None}
 except Exception as e:
     d['insolvencies']={**old,'error':str(e)}
-ONRC_URL = 'https://codeberg.org/Atelierolah/onrc-test/raw/branch/main/onrc_result.json'
+ONRC_URL = 'https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json'
+ONRC_FILE = pathlib.Path(__file__).resolve().parent / 'onrc_result.json'
 old_onrc = d.get('onrc', {})
 try:
-    result = json.loads(get(ONRC_URL))
+    result = json.loads(ONRC_FILE.read_text(encoding="utf-8-sig"))
     if result.get('status') == 'awaiting_first_analysis':
         previous = old_onrc.get('data')
         if isinstance(previous, dict) and previous.get('dataset_signature'):
