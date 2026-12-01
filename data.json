@@ -6039,11 +6039,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 3631.0
+        "price": 3632.0
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-01T22:05:08.456046+00:00",
+    "updated": "2026-12-01T22:15:57.285871+00:00",
     "error": null
   },
   "banks": {
@@ -6127,7 +6127,7 @@
       }
     ],
     "source": "FDIC BankFind API + lista oficială FDIC · din 2024",
-    "updated": "2026-12-01T22:05:09.733706+00:00",
+    "updated": "2026-12-01T22:15:58.681755+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6622,8 +6622,8 @@
       "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-01T22:05:18.690024+00:00",
-    "attempted": "2026-12-01T22:05:18.690036+00:00",
+    "updated": "2026-12-01T22:16:06.341926+00:00",
+    "attempted": "2026-12-01T22:16:06.341935+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17323,14 +17323,14 @@
       },
       {
         "date": "2026-12-01",
-        "price": 571.8711067053443,
-        "usd_price": 3631.0,
+        "price": 572.02860356756,
+        "usd_price": 3632.0,
         "fx_rate": 4.8987,
         "fx_date": "2026-12-01"
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-01T22:05:09.164978+00:00",
+    "updated": "2026-12-01T22:15:57.904323+00:00",
     "error": null
   },
   "brent": {
@@ -23373,11 +23373,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 92.02999877929688
+        "price": 92.0
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-01T22:05:09.861044+00:00",
+    "updated": "2026-12-01T22:15:58.958433+00:00",
     "error": null
   },
   "eur_ron": {
@@ -29536,7 +29536,7 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-01T22:05:18.070805+00:00",
+    "updated": "2026-12-01T22:16:05.781044+00:00",
     "error": null
   },
   "gasoline": {
@@ -35579,11 +35579,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 0.671393295253908
+        "price": 0.6714989186259394
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-01T22:05:18.168860+00:00",
+    "updated": "2026-12-01T22:16:06.035094+00:00",
     "error": null
   },
   "diesel": {
@@ -41626,11 +41626,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 0.9905131198903734
+        "price": 0.9908301159735181
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-01T22:05:18.286532+00:00",
+    "updated": "2026-12-01T22:16:06.317597+00:00",
     "error": null
   },
   "property_sales": {
@@ -93472,7 +93472,7 @@
         {
           "category": "Analiză economică",
           "title": "Cererea imobiliară prezintă semne de încetinire",
-          "body": "În cele 4 luni comparabile din 2026, vânzările au evoluat de la 183.457 la 167.474 (-8,7%), iar ipotecile de la 105.388 la 95.616 (-9,3%). Ambele serii indică o activitate mai redusă; dezvoltatorii pot deveni mai selectivi în lansarea proiectelor. Sunt incluse exclusiv lunile prezente în ambele serii și în anul anterior. Datele nu măsoară direct comenzile de proiectare.",
+          "body": "În 2026, în lunile pentru care există statistici comparabile (ianuarie, februarie, aprilie, mai), numărul tranzacțiilor imobiliare a scăzut cu 8,7%, iar cel al ipotecilor a scăzut cu 9,3% față de anul precedent. În mai 2026, numărul imobilelor vândute a fost de 50.314, față de 50.734 în aceeași lună a anului anterior. În iunie 2026, numărul ipotecilor înregistrate a fost de 32.663, față de 27.235 în aceeași lună a anului anterior. Reducerea simultană a celor doi indicatori sugerează o piață mai prudentă, în care investitorii ar putea analiza mai atent lansarea proiectelor. Pentru arhitecți, studiile de fezabilitate și dimensionarea realistă a investițiilor rămân utile. Ipotecile nu reprezintă exclusiv credite pentru achiziții, iar lunile lipsă nu sunt estimate. Statisticile sunt publicate cu întârziere și nu descriu situația din luna curentă.",
           "period": "2026-01, 2026-02, 2026-04, 2026-05",
           "source": "ANCPI / Anuntat.ro / Champions Radar"
         },
@@ -93485,87 +93485,17 @@
         },
         {
           "category": "Analiză economică",
+          "title": "Energie, curs valutar și costurile construcțiilor",
+          "body": "Petrolul brent a încheiat perioada disponibilă (noiembrie 2026) la 95,660 USD/baril; față de finalul lunii precedente, cotația a scăzut cu 18,7%. Motorina ulsd a încheiat perioada disponibilă (noiembrie 2026) la 0,963 USD/litru; față de finalul lunii precedente, cotația a scăzut cu 23,9%. Benzina rbob a încheiat perioada disponibilă (noiembrie 2026) la 0,643 USD/litru; față de finalul lunii precedente, cotația a scăzut cu 26,5%. Cursul euro a încheiat perioada disponibilă (noiembrie 2026) la 5,345 lei/euro; față de finalul lunii precedente, cotația a rămas aproape neschimbat. Aurul a încheiat perioada disponibilă (noiembrie 2026) la 578,201 lei/gram; față de finalul lunii precedente, cotația a scăzut cu 3,6%. Energia și cursul valutar pot influența transportul și materialele importate, dar aceste cotații nu sunt prețuri de șantier. Pentru proiectele cu execuție amânată, este prudent ca devizele să fie actualizate înainte de contractare. Aurul oferă context financiar, nu un semnal direct despre cererea de construcții.",
+          "period": "2026-11-30",
+          "source": "Seriile de piață Economic Radar"
+        },
+        {
+          "category": "Analiză economică",
           "title": "Direcții profesionale și oportunități",
           "body": "Prioritate pentru studii de fezabilitate, optimizarea suprafețelor și bugetelor, renovări și proiecte etapizate.  Randările și studiile preliminare pot sprijini deciziile investitorilor. Petrolul și cursul valutar oferă context pentru transport și importuri, dar nu măsoară costul efectiv al construcțiilor. Actualizați devizele înainte de contractare. Pentru o prognoză mai solidă sunt necesare autorizațiile de construire, costurile construcțiilor și dobânzile creditelor.",
           "period": "2026-01, 2026-02, 2026-04, 2026-05",
           "source": "Interpretare editorială automată"
-        },
-        {
-          "category": "Imobiliare",
-          "title": "Tranzacții imobiliare — ultima statistică disponibilă",
-          "body": "În 2026-05, au fost înregistrate 50.314. Față de 2025-05: -0,8%. Seria este întârziată; nu descrie luna curentă.",
-          "period": "2026-05",
-          "source": "ANCPI / Anuntat.ro"
-        },
-        {
-          "category": "Imobiliare",
-          "title": "Ipoteci în creștere anuală",
-          "body": "În 2026-06, au fost înregistrate 32.663. Față de 2025-06: +19,9%. Variația cumulată pe trei luni față de anul anterior: +7,5%. Seria este întârziată; nu descrie luna curentă.",
-          "period": "2026-06",
-          "source": "ANCPI / Champions Radar"
-        },
-        {
-          "category": "Mediul de afaceri",
-          "title": "Firme înregistrate",
-          "body": "La 2026-11-04: 4.228.296. Față de ediția 2026-10-19: +0,1%. Totaluri de stoc, nu intrări noi; firmele identificate nu sunt neapărat active.",
-          "period": "2026-11-04",
-          "source": "ONRC / data.gov.ro"
-        },
-        {
-          "category": "Mediul de afaceri",
-          "title": "Firme cu CAEN de dezvoltare",
-          "body": "La 2026-11-04: 82.656. Față de ediția 2026-10-19: +0,3%. Totaluri de stoc, nu intrări noi; firmele identificate nu sunt neapărat active.",
-          "period": "2026-11-04",
-          "source": "ONRC / data.gov.ro"
-        },
-        {
-          "category": "Mediul de afaceri",
-          "title": "Dezvoltatori cu stare de insolvență",
-          "body": "La 2026-11-04: 336. Față de ediția 2026-10-19: +1,8%. Totaluri de stoc, nu intrări noi; firmele identificate nu sunt neapărat active.",
-          "period": "2026-11-04",
-          "source": "ONRC / data.gov.ro"
-        },
-        {
-          "category": "Mediul de afaceri",
-          "title": "Dezvoltatori cu stare de faliment",
-          "body": "La 2026-11-04: 742. Față de ediția 2026-10-19: -0,5%. Totaluri de stoc, nu intrări noi; firmele identificate nu sunt neapărat active.",
-          "period": "2026-11-04",
-          "source": "ONRC / data.gov.ro"
-        },
-        {
-          "category": "Piețe",
-          "title": "Aur",
-          "body": "Ultima cotație din 2026-11: 578.201 lei/g. Variație între ultimele cotații ale lunilor consecutive: -3,6%.",
-          "period": "2026-11-30",
-          "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)"
-        },
-        {
-          "category": "Piețe",
-          "title": "Petrol Brent",
-          "body": "Ultima cotație din 2026-11: 95.660 USD/baril. Variație între ultimele cotații ale lunilor consecutive: -18,7%.",
-          "period": "2026-11-30",
-          "source": "Yahoo Finance BZ=F · contracte futures Brent"
-        },
-        {
-          "category": "Piețe",
-          "title": "Benzină RBOB",
-          "body": "Ultima cotație din 2026-11: 0.643 USD/l. Variație între ultimele cotații ale lunilor consecutive: -26,5%.",
-          "period": "2026-11-30",
-          "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA"
-        },
-        {
-          "category": "Piețe",
-          "title": "Motorină ULSD",
-          "body": "Ultima cotație din 2026-11: 0.963 USD/l. Variație între ultimele cotații ale lunilor consecutive: -23,9%.",
-          "period": "2026-11-30",
-          "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA"
-        },
-        {
-          "category": "Piețe",
-          "title": "EUR/RON",
-          "body": "Ultima cotație din 2026-11: 5.345 lei/euro. Variație între ultimele cotații ale lunilor consecutive: -0,0%.",
-          "period": "2026-11-30",
-          "source": "BCE · curs de referință EUR/RON"
         }
       ],
       "note": "Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real."
