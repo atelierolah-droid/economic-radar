@@ -34,16 +34,67 @@ def gold():
         return validate(out),'Stooq XAU/USD · spot, USD/oz'
     except Exception as e: raise ValueError('Gold sources unavailable: '+ '; '.join(errors+[str(e)]))
 def banks():
-    q=urllib.parse.urlencode({'fields':'NAME,CITY,STATE,FAILDATE,CERT,RESTYPE','sort_by':'FAILDATE','sort_order':'DESC','limit':1000,'format':'json'})
-    obj=json.loads(get('https://api.fdic.gov/banks/failures?'+q))
-    out=[]
-    for x in obj['data']:
-        r=x['data']; date=r.get('FAILDATE','')
-        try: dt=datetime.datetime.strptime(date,'%m/%d/%Y')
-        except ValueError: dt=datetime.datetime.fromisoformat(date)
-        if dt.year>=2024 and r.get('RESTYPE')=='FAILURE': out.append(r)
-    if not out: raise ValueError('Empty FDIC results')
-    return out,'FDIC BankFind API · failures since 2024'
+    from html.parser import HTMLParser
+    import re
+    errors=[]
+    def parsedate(value):
+        for fmt in ('%m/%d/%Y','%Y-%m-%d','%B %d, %Y','%b %d, %Y'):
+            try: return datetime.datetime.strptime(value.strip(),fmt).date()
+            except ValueError: pass
+        raise ValueError('Unknown FDIC date: '+value)
+    records={}
+    def add(row):
+        dt=parsedate(row['FAILDATE'])
+        if dt.year<2024: return
+        cert=int(row['CERT'])
+        row={**row,'CERT':cert,'FAILDATE':dt.isoformat(),'RESTYPE':'FAILURE'}
+        records[(cert,dt)]=row
+    for row in d.get('banks',{}).get('data') or []:
+        add(row)
+    sources=[]
+    try:
+        q=urllib.parse.urlencode({'fields':'NAME,CITY,STATE,FAILDATE,CERT,RESTYPE','sort_by':'FAILDATE','sort_order':'DESC','limit':1000,'format':'json'})
+        obj=json.loads(get('https://api.fdic.gov/banks/failures?'+q))
+        for x in obj['data']:
+            row=x['data']
+            if row.get('RESTYPE')=='FAILURE': add(row)
+        sources.append('FDIC BankFind API')
+    except Exception as e: errors.append('API: '+str(e))
+    class Tables(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.rows=[]; self.row=None; self.cell=None
+        def handle_starttag(self,tag,attrs):
+            if tag=='tr': self.row=[]
+            elif tag in ('td','th') and self.row is not None: self.cell=[]
+        def handle_data(self,data):
+            if self.cell is not None: self.cell.append(data)
+        def handle_endtag(self,tag):
+            if tag in ('td','th') and self.cell is not None:
+                self.row.append(' '.join(''.join(self.cell).split())); self.cell=None
+            elif tag=='tr' and self.row is not None:
+                self.rows.append(self.row); self.row=None
+    try:
+        parser=Tables(); parser.feed(get('https://www.fdic.gov/bank-failures/failed-bank-list'))
+        header=None; found=[]
+        for row in parser.rows:
+            normalized=[re.sub(r'[^a-z]','',x.lower()) for x in row]
+            if all(any(k in x for x in normalized) for k in ('bankname','city','cert','closingdate')):
+                header=[next(i for i,x in enumerate(normalized) if k in x) for k in ('bankname','city','cert','closingdate')]
+                continue
+            if header is None or len(row)<=max(header): continue
+            name,city,cert,closed=(row[i] for i in header)
+            if not cert.isdigit(): continue
+            dt=parsedate(closed)
+            if dt.year>=2024: found.append({'NAME':name,'CITY':city,'CERT':int(cert),'FAILDATE':dt.isoformat(),'RESTYPE':'FAILURE'})
+        if not found: raise ValueError('No recent rows parsed from official FDIC table')
+        for row in found: add(row)
+        sources.append('lista oficială FDIC')
+    except Exception as e: errors.append('Lista oficială: '+str(e))
+    if not sources: raise ValueError('; '.join(errors))
+    if not records: raise ValueError('Empty FDIC results')
+    if errors: print('FDIC partial coverage:', '; '.join(errors))
+    return sorted(records.values(),key=lambda r:r['FAILDATE'],reverse=True),' + '.join(sources)+' · din 2024'+(' · verificare incompletă: '+'; '.join(errors) if errors else '')
 update('gold',gold)
 def gold_ron():
     import bisect
