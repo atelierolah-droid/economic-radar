@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "mission": "Publicație economică românească pentru arhitecți, dezvoltatori și publicul interesat de investiții. Explică ce se schimbă, de ce contează și ce merită urmărit, fără a pretinde că datele demonstrează cauze.",
+  "style": [
+    "Un paragraf coerent pe temă, 80–130 de cuvinte.",
+    "Titlu jurnalistic care exprimă ideea principală.",
+    "Maximum două valori statistice esențiale pe paragraf; anii și perioadele nu sunt valori statistice.",
+    "Fără YoY, MoM, jargon, enumerări lunare sau paranteze pline de cifre.",
+    "Graficele și tabelele prezintă detaliile; articolul le interpretează.",
+    "Nu repeta recomandări generice între capitole."
+  ],
+  "methodology": [
+    "Compară numai perioade cu date disponibile în ambii ani; explică lacunele și întârzierile.",
+    "Ipotecile înregistrate nu sunt echivalente cu creditele pentru cumpărarea locuințelor.",
+    "Stările ONRC sunt stocuri la data ediției, pot include firme inactive și nu sunt proceduri noi.",
+    "Cotațiile energiei și valutarului nu sunt costuri efective de șantier.",
+    "Nu deduce cererea de proiectare direct din tranzacții; formulează implicațiile ca posibilități.",
+    "Edițiile precedente sunt interpretări, nu surse statistice; verifică-le în raport cu datele noi."
+  ],
+  "example": {
+    "title": "Piața imobiliară dă semne de stabilizare",
+    "body": "Piața imobiliară din România a început anul 2026 cu o activitate considerabil mai redusă decât în anul precedent. Totuși, situația pare să se îmbunătățească treptat. Dacă în ianuarie s-au vândut cu aproximativ 20% mai puține imobile decât în ianuarie 2025, în mai diferența era aproape inexistentă. Creșterea numărului de ipoteci înregistrate în iunie reprezintă un alt semnal încurajator. Este însă prea devreme să vorbim despre o revenire confirmată, mai ales că statisticile disponibile sunt întârziate. Pentru arhitecți și dezvoltatori, această evoluție sugerează că pregătirea unor proiecte noi poate fi oportună, cu condiția unei evaluări prudente a cererii și a bugetelor.",
+    "note": "Exemplu de stil din datele istorice disponibile în decembrie 2026; nu reutiliza cifrele sau concluzia dacă datele noi diferă."
+  },
+  "avoid": "În ianuarie X tranzacții, în februarie Y tranzacții, cu o scădere YoY de Z%. Nu transforma articolul într-un tabel narativ.",
+  "topics": [
+    "Piața imobiliară: schimbări de ritm și relația dintre tranzacții și ipoteci.",
+    "Dezvoltatori: evoluția stocurilor ONRC și riscul contractual.",
+    "Energie și curs valutar: implicații posibile pentru bugete.",
+    "Perspective profesionale: oportunități și indicatori care lipsesc."
+  ]
+}
