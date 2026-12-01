@@ -30,7 +30,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public
-          cp index.html data.json public/
+          cp index.html data.json app.js public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
