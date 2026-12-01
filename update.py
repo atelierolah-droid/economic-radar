@@ -267,6 +267,67 @@ for key,fn in [('property_sales',sales),('property_mortgages',mortgages)]:
     if d.get(key,{}).get('updated','')[:10]!=now()[:10] or d.get(key,{}).get('error'):
         update(key,fn)
 
+# Monthly editorial: deterministic, no external API. Past editions are retained.
+def editorial(d):
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    today=dt.datetime.now(ZoneInfo('Europe/Bucharest')).date()
+    edition=today.strftime('%Y-%m')
+    def shift(m,n):
+        y,b=map(int,m.split('-')); q=y*12+b-1+n
+        return f'{q//12:04d}-{q%12+1:02d}'
+    def num(x): return f'{x:,.0f}'.replace(',','.')
+    def pct(a,b): return 100*(b/a-1) if a>0 else None
+    def change(a,b):
+        p=pct(a,b)
+        return 'comparație procentuală indisponibilă' if p is None else f'{p:+.1f}%'.replace('.',',')
+    articles=[]
+    def add(category,title,body,period,source):
+        articles.append(dict(category=category,title=title,body=body,period=period,source=source))
+    def monthly(rows,label,source):
+        values={r[0]:r[1] for r in rows if r[0]<edition}
+        if not values:return
+        m=max(values); v=values[m]; prev=shift(m,-12); prior=values.get(prev)
+        p=pct(prior,v) if prior else None
+        title=label+(' în creștere anuală' if p is not None and p>=10 else ' în scădere anuală' if p is not None and p<=-10 else ' — ultima statistică disponibilă')
+        body=f'În {m}, au fost înregistrate {num(v)}.'
+        if prior is not None:body+=f' Față de {prev}: {change(prior,v)}.'
+        else:body+=' Luna comparabilă din anul anterior lipsește.'
+        last=[shift(m,-i) for i in range(3)]; old=[shift(x,-12) for x in last]
+        if all(x in values for x in last+old):body+=' Variația cumulată pe trei luni față de anul anterior: '+change(sum(values[x] for x in old),sum(values[x] for x in last))+'.'
+        if m<shift(edition,-2):body+=' Seria este întârziată; nu descrie luna curentă.'
+        add('Imobiliare',title,body,m,source)
+    sales=d.get('property_sales',{}).get('data',{}).get('series',{}).get('NATIONAL',[])
+    mort=d.get('property_mortgages',{}).get('data',{}).get('NATIONAL',[])
+    monthly(sales,'Tranzacții imobiliare','ANCPI / Anuntat.ro')
+    monthly(mort,'Ipoteci','ANCPI / Champions Radar')
+    hist=sorted((r for r in d.get('onrc_history',[]) if r.get('snapshot_date','')[:7]<edition),key=lambda r:r['snapshot_date'])
+    if hist:
+        b=hist[-1]; a=next((r for r in reversed(hist[:-1]) if r['snapshot_date'][:7]<b['snapshot_date'][:7]),None)
+        for k,label in [('total_firme_romania','Firme înregistrate'),('total_dezvoltatori_identificati','Firme cu CAEN de dezvoltare'),('insolventa','Dezvoltatori cu stare de insolvență'),('faliment','Dezvoltatori cu stare de faliment')]:
+            v=b.get(k)
+            if not isinstance(v,int) or v<0:continue
+            body=f'La {b["snapshot_date"]}: {num(v)}.'
+            if a and isinstance(a.get(k),int) and a[k]>=0:body+=f' Față de ediția {a["snapshot_date"]}: {change(a[k],v)}.'
+            body+=' Totaluri de stoc, nu intrări noi; firmele identificate nu sunt neapărat active.'
+            add('Mediul de afaceri',label,body,b['snapshot_date'],'ONRC / data.gov.ro')
+    for key,label,unit in [('gold_ron','Aur','lei/g'),('brent','Petrol Brent','USD/baril'),('gasoline','Benzină RBOB','USD/l'),('diesel','Motorină ULSD','USD/l'),('eur_ron','EUR/RON','lei/euro')]:
+        rows=sorted((r for r in d.get(key,{}).get('data',[]) if r['date'][:7]<edition and r['price']>0),key=lambda r:r['date'])
+        if not rows:continue
+        b=rows[-1]; m=b['date'][:7]; prev=shift(m,-1)
+        a=next((r for r in reversed(rows) if r['date'][:7]==prev),None)
+        body=f'Ultima cotație din {m}: {b["price"]:.3f} {unit}.'
+        if a:body+=' Variație între ultimele cotații ale lunilor consecutive: '+change(a['price'],b['price'])+'.'
+        if m<shift(edition,-1):body+=' Date întârziate.'
+        add('Piețe',label,body,b['date'],str(d[key].get('source','Sursa seriei')))
+    if sales:
+        add('Arhitectură și construcții','Implicații pentru proiectare','Urmăriți tranzacțiile și ipotecile pentru contextul cererii, nu ca prognoză a comenzilor. Verificați fezabilitatea investițiilor, solvabilitatea clienților și actualizați estimările de cost înaintea contractării. Autorizațiile de construire și costurile efective ale construcțiilor nu sunt încă măsurate aici.',max(r[0] for r in sales),'Interpretare editorială automată')
+    archive=d.get('editorial',{})
+    archive[edition]={'edition':edition,'articles':articles,'note':'Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real.'}
+    d['editorial']=archive
+
+editorial(d)
+
 tmp = P.with_suffix('.tmp')
 tmp.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
 tmp.replace(P)
