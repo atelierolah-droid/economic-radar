@@ -6039,11 +6039,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 3631.5
+        "price": 3631.0
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-01T21:52:09.699792+00:00",
+    "updated": "2026-12-01T22:05:08.456046+00:00",
     "error": null
   },
   "banks": {
@@ -6127,7 +6127,7 @@
       }
     ],
     "source": "FDIC BankFind API + lista oficială FDIC · din 2024",
-    "updated": "2026-12-01T21:52:11.198665+00:00",
+    "updated": "2026-12-01T22:05:09.733706+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6622,8 +6622,8 @@
       "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-01T21:52:17.563851+00:00",
-    "attempted": "2026-12-01T21:52:17.563865+00:00",
+    "updated": "2026-12-01T22:05:18.690024+00:00",
+    "attempted": "2026-12-01T22:05:18.690036+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17323,14 +17323,14 @@
       },
       {
         "date": "2026-12-01",
-        "price": 571.9498551364521,
-        "usd_price": 3631.5,
+        "price": 571.8711067053443,
+        "usd_price": 3631.0,
         "fx_rate": 4.8987,
         "fx_date": "2026-12-01"
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-01T21:52:10.288346+00:00",
+    "updated": "2026-12-01T22:05:09.164978+00:00",
     "error": null
   },
   "brent": {
@@ -23373,11 +23373,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 92.06999969482422
+        "price": 92.02999877929688
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-01T21:52:11.386406+00:00",
+    "updated": "2026-12-01T22:05:09.861044+00:00",
     "error": null
   },
   "eur_ron": {
@@ -29536,7 +29536,7 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-01T21:52:17.288993+00:00",
+    "updated": "2026-12-01T22:05:18.070805+00:00",
     "error": null
   },
   "gasoline": {
@@ -35579,11 +35579,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 0.6717366814341793
+        "price": 0.671393295253908
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-01T21:52:17.402944+00:00",
+    "updated": "2026-12-01T22:05:18.168860+00:00",
     "error": null
   },
   "diesel": {
@@ -41626,11 +41626,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 0.9903017471792599
+        "price": 0.9905131198903734
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-01T21:52:17.492180+00:00",
+    "updated": "2026-12-01T22:05:18.286532+00:00",
     "error": null
   },
   "property_sales": {
@@ -93470,6 +93470,27 @@
       "edition": "2026-12",
       "articles": [
         {
+          "category": "Analiză economică",
+          "title": "Cererea imobiliară prezintă semne de încetinire",
+          "body": "În cele 4 luni comparabile din 2026, vânzările au evoluat de la 183.457 la 167.474 (-8,7%), iar ipotecile de la 105.388 la 95.616 (-9,3%). Ambele serii indică o activitate mai redusă; dezvoltatorii pot deveni mai selectivi în lansarea proiectelor. Sunt incluse exclusiv lunile prezente în ambele serii și în anul anterior. Datele nu măsoară direct comenzile de proiectare.",
+          "period": "2026-01, 2026-02, 2026-04, 2026-05",
+          "source": "ANCPI / Anuntat.ro / Champions Radar"
+        },
+        {
+          "category": "Analiză economică",
+          "title": "Dezvoltatori și riscul contractual",
+          "body": "Ultima ediție ONRC identifică 82.656 firme cu CAEN de dezvoltare, dintre care 336 cu stare de insolvență și 742 cu stare de faliment. Aceste stocuri includ firme neactive și nu reprezintă proceduri nou-deschise. În contextul reducerii tranzacțiilor și ipotecilor, verificarea solvabilității înainte de contractare este cu atât mai utilă. Pentru proiectare: avans, facturare pe faze și limitarea creanțelor neîncasate.",
+          "period": "2026-11-04",
+          "source": "ONRC / data.gov.ro"
+        },
+        {
+          "category": "Analiză economică",
+          "title": "Direcții profesionale și oportunități",
+          "body": "Prioritate pentru studii de fezabilitate, optimizarea suprafețelor și bugetelor, renovări și proiecte etapizate.  Randările și studiile preliminare pot sprijini deciziile investitorilor. Petrolul și cursul valutar oferă context pentru transport și importuri, dar nu măsoară costul efectiv al construcțiilor. Actualizați devizele înainte de contractare. Pentru o prognoză mai solidă sunt necesare autorizațiile de construire, costurile construcțiilor și dobânzile creditelor.",
+          "period": "2026-01, 2026-02, 2026-04, 2026-05",
+          "source": "Interpretare editorială automată"
+        },
+        {
           "category": "Imobiliare",
           "title": "Tranzacții imobiliare — ultima statistică disponibilă",
           "body": "În 2026-05, au fost înregistrate 50.314. Față de 2025-05: -0,8%. Seria este întârziată; nu descrie luna curentă.",
@@ -93545,13 +93566,6 @@
           "body": "Ultima cotație din 2026-11: 5.345 lei/euro. Variație între ultimele cotații ale lunilor consecutive: -0,0%.",
           "period": "2026-11-30",
           "source": "BCE · curs de referință EUR/RON"
-        },
-        {
-          "category": "Arhitectură și construcții",
-          "title": "Implicații pentru proiectare",
-          "body": "Urmăriți tranzacțiile și ipotecile pentru contextul cererii, nu ca prognoză a comenzilor. Verificați fezabilitatea investițiilor, solvabilitatea clienților și actualizați estimările de cost înaintea contractării. Autorizațiile de construire și costurile efective ale construcțiilor nu sunt încă măsurate aici.",
-          "period": "2026-05",
-          "source": "Interpretare editorială automată"
         }
       ],
       "note": "Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real."
