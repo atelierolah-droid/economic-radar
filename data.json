@@ -1007,11 +1007,11 @@
       },
       {
         "date": "2026-12-01",
-        "price": 3690.800048828125
+        "price": 3646.800048828125
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-01T12:34:56.941464+00:00",
+    "updated": "2026-12-01T15:24:57.163295+00:00",
     "error": null
   },
   "banks": {
@@ -1082,7 +1082,7 @@
       }
     ],
     "source": "FDIC BankFind API · failures since 2024",
-    "updated": "2026-12-01T12:34:57.456476+00:00",
+    "updated": "2026-12-01T15:24:57.804746+00:00",
     "error": null
   },
   "insolvencies": {
@@ -1577,8 +1577,18 @@
       "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-01T12:34:57.584201+00:00",
-    "attempted": "2026-12-01T12:34:57.584209+00:00",
+    "updated": "2026-12-01T15:24:57.955334+00:00",
+    "attempted": "2026-12-01T15:24:57.955343+00:00",
     "error": null
-  }
+  },
+  "onrc_history": [
+    {
+      "snapshot_date": "2026-11-04",
+      "dataset_signature": "46982c08e74a1608106d108d59080b4a45018afb423ca8feaa0ad8c1ca1d0f24",
+      "total_firme_romania": 4228296,
+      "total_dezvoltatori_identificati": 82656,
+      "insolventa": 336,
+      "faliment": 742
+    }
+  ]
 }
