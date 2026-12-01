@@ -6039,82 +6039,95 @@
       },
       {
         "date": "2026-12-01",
-        "price": 3638.5
+        "price": 3636.199951171875
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-01T17:15:04.485700+00:00",
+    "updated": "2026-12-01T17:23:07.956509+00:00",
     "error": null
   },
   "banks": {
     "data": [
       {
-        "CITY": "LENEXA",
-        "FAILDATE": "7/17/2026",
+        "NAME": "United Fidelity Bank, fsb",
+        "CITY": "Evansville",
+        "CERT": 29566,
+        "FAILDATE": "2026-11-27",
+        "RESTYPE": "FAILURE"
+      },
+      {
+        "NAME": "Nano Banc",
+        "CITY": "Irvine",
+        "CERT": 58590,
+        "FAILDATE": "2026-09-25",
+        "RESTYPE": "FAILURE"
+      },
+      {
+        "NAME": "Tioga-Franklin Savings Bank",
+        "CITY": "Philadelphia",
+        "CERT": 33802,
+        "FAILDATE": "2026-08-21",
+        "RESTYPE": "FAILURE"
+      },
+      {
+        "NAME": "Small Business Bank",
+        "CITY": "Lenexa",
         "CERT": 25744,
-        "RESTYPE": "FAILURE",
-        "NAME": "SMALL BUSINESS BANK",
-        "ID": "4117"
+        "FAILDATE": "2026-07-17",
+        "RESTYPE": "FAILURE"
       },
       {
-        "CITY": "KENTLAND",
-        "FAILDATE": "7/10/2026",
+        "NAME": "Kentland Federal Savings and Loan Association",
+        "CITY": "Kentland",
         "CERT": 28722,
-        "RESTYPE": "FAILURE",
-        "NAME": "KENTLAND FS&LA",
-        "ID": "4116"
+        "FAILDATE": "2026-07-10",
+        "RESTYPE": "FAILURE"
       },
       {
-        "CITY": "LAGRANGE",
-        "FAILDATE": "5/1/2026",
+        "NAME": "Community Bank and Trust - West Georgia",
+        "CITY": "LaGrange",
         "CERT": 25796,
-        "RESTYPE": "FAILURE",
-        "NAME": "COMMUNITY BANK AND TRUST - WEST GEORGIA",
-        "ID": "4115"
+        "FAILDATE": "2026-05-01",
+        "RESTYPE": "FAILURE"
       },
       {
-        "CITY": "CHICAGO",
-        "FAILDATE": "1/30/2026",
+        "NAME": "Metropolitan Capital Bank & Trust",
+        "CITY": "Chicago",
         "CERT": 57488,
-        "RESTYPE": "FAILURE",
-        "NAME": "METROPOLITAN CAPITAL B&T",
-        "ID": "4114"
+        "FAILDATE": "2026-01-30",
+        "RESTYPE": "FAILURE"
       },
       {
-        "CITY": "SANTA ANNA",
-        "FAILDATE": "6/27/2025",
+        "NAME": "The Santa Anna National Bank",
+        "CITY": "Santa Anna",
         "CERT": 5520,
-        "RESTYPE": "FAILURE",
-        "NAME": "SANTA ANNA NATIONAL BANK",
-        "ID": "4113"
+        "FAILDATE": "2025-06-27",
+        "RESTYPE": "FAILURE"
       },
       {
-        "CITY": "CHICAGO",
-        "FAILDATE": "1/17/2025",
+        "NAME": "Pulaski Savings Bank",
+        "CITY": "Chicago",
         "CERT": 28611,
-        "RESTYPE": "FAILURE",
-        "NAME": "PULASKI SAVINGS BANK",
-        "ID": "4112"
+        "FAILDATE": "2025-01-17",
+        "RESTYPE": "FAILURE"
       },
       {
-        "CITY": "LINDSAY",
-        "FAILDATE": "10/18/2024",
+        "NAME": "The First National Bank of Lindsay",
+        "CITY": "Lindsay",
         "CERT": 4134,
-        "RESTYPE": "FAILURE",
-        "NAME": "FIRST NB OF LINDSAY",
-        "ID": "4111"
+        "FAILDATE": "2024-10-18",
+        "RESTYPE": "FAILURE"
       },
       {
-        "CITY": "PHILADELPHIA",
-        "FAILDATE": "4/26/2024",
+        "NAME": "Republic First Bank dba Republic Bank",
+        "CITY": "Philadelphia",
         "CERT": 27332,
-        "RESTYPE": "FAILURE",
-        "NAME": "REPUBLIC BANK",
-        "ID": "4110"
+        "FAILDATE": "2024-04-26",
+        "RESTYPE": "FAILURE"
       }
     ],
-    "source": "FDIC BankFind API · failures since 2024",
-    "updated": "2026-12-01T17:15:05.825277+00:00",
+    "source": "FDIC BankFind API + lista oficială FDIC · din 2024",
+    "updated": "2026-12-01T17:23:09.839737+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6609,8 +6622,8 @@
       "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-01T17:15:05.914419+00:00",
-    "attempted": "2026-12-01T17:15:05.914439+00:00",
+    "updated": "2026-12-01T17:23:10.020916+00:00",
+    "attempted": "2026-12-01T17:23:10.020927+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17310,14 +17323,14 @@
       },
       {
         "date": "2026-12-01",
-        "price": 573.0523331719623,
-        "usd_price": 3638.5,
+        "price": 572.6900826985895,
+        "usd_price": 3636.199951171875,
         "fx_rate": 4.8987,
         "fx_date": "2026-12-01"
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-01T17:15:05.285961+00:00",
+    "updated": "2026-12-01T17:23:08.518069+00:00",
     "error": null
   }
 }
