@@ -418,6 +418,14 @@ def editorial(d):
             print('Editorial AI: generated')
         except urllib.error.HTTPError as exc:
             print('Editorial AI: HTTP '+str(exc.code))
+            try:
+                detail=json.loads(exc.read(8192)).get('error',{})
+                if isinstance(detail,dict):
+                    for field in ('type','code','message'):
+                        value=str(detail.get(field,'')).replace(os.environ.get('GROQ_API_KEY','') or '\\x00','[REDACTED]')
+                        print('Groq '+field+': '+repr(value[:500]))
+            except Exception:
+                print('Groq: no JSON error details')
         except Exception as exc:
             print('Editorial AI: fallback ('+type(exc).__name__+')')
     if ai_ok:note+=' Redactare asistată de AI (GPT-OSS 120B prin Groq); interpretarea poate conține erori.'
