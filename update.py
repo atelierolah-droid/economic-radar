@@ -221,6 +221,52 @@ for snapshot in (old_onrc.get('data'), d.get('onrc', {}).get('data')):
         by_date[date] = row
 d['onrc_history'] = [by_date[k] for k in sorted(by_date)]
 
+# Real estate: retain last successful data on source failure.
+def region_key(s):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFKD',s.upper()) if c.isascii() and c.isalnum())
+REGIONS=set('ALBA ARAD ARGES BACAU BIHOR BISTRITANASAUD BOTOSANI BRAILA BRASOV BUCURESTI BUZAU CALARASI CARASSEVERIN CLUJ CONSTANTA COVASNA DAMBOVITA DOLJ GALATI GIURGIU GORJ HARGHITA HUNEDOARA IALOMITA IASI ILFOV MARAMURES MEHEDINTI MURES NEAMT OLT PRAHOVA SALAJ SATUMARE SIBIU SUCEAVA TELEORMAN TIMIS TULCEA VALCEA VASLUI VRANCEA'.split())
+def month_key(s):
+    if len(s)!=7 or datetime.date.fromisoformat(s+'-01').isoformat()[:7]!=s: raise ValueError('Invalid month')
+    return s
+def sales():
+    fields=['total_imobile','apartamente_unitati_individuale','intravilan_cu_constructii','intravilan_fara_constructii','extravilan_agricol','extravilan_neagricol']
+    raw=get('https://anuntat.ro/piata-imobiliara/date/romania.csv')
+    rows=csv.DictReader(io.StringIO(raw),dialect=csv.Sniffer().sniff(raw[:8192],delimiters=',;\t'))
+    months={}; labels={}
+    for r in rows:
+        m=month_key(r['luna']); k=region_key(r['judet']); v=[int(r[x]) for x in fields]
+        if k not in REGIONS or min(v)<0 or v[0]!=sum(v[1:]) or k in months.setdefault(m,{}): raise ValueError('Invalid or duplicate sales row')
+        months[m][k]=v[:4]+[sum(v[4:])]; labels[k]=r['judet']
+    if not months or any(set(x)!=REGIONS for x in months.values()): raise ValueError('Incomplete county coverage')
+    out={k:[] for k in REGIONS|{'NATIONAL'}}
+    for m,rs in sorted(months.items()):
+        for k,v in rs.items(): out[k].append([m,*v])
+        out['NATIONAL'].append([m,*map(sum,zip(*rs.values()))])
+    return {'series':out,'labels':labels},'ANCPI, prelucrare Anuntat.ro'
+def mortgages():
+    obj=json.loads(get('https://remaxchampions.ro/data/indicatori/ipoteci.json'))
+    if obj['meta']['id']!='ipoteci': raise ValueError('Wrong indicator')
+    out={}
+    for name,rows in obj['valori'].items():
+        k=region_key(name)
+        if k in out: raise ValueError('Duplicate region')
+        vals={}
+        for m,v in rows:
+            month_key(m)
+            if m in vals or type(v) not in (int,float) or not math.isfinite(v) or v<0 or int(v)!=v: raise ValueError('Invalid mortgage count')
+            vals[m]=int(v)
+        out[k]=vals
+    if set(out)!=REGIONS|{'NATIONAL'} or not out['NATIONAL']: raise ValueError('Incomplete mortgage coverage')
+    for k in REGIONS:
+        if set(out[k])!=set(out['NATIONAL']): raise ValueError('Incomplete mortgage months')
+    for m,v in out['NATIONAL'].items():
+        if sum(out[k][m] for k in REGIONS)!=v: raise ValueError('Mortgage total mismatch')
+    return {k:sorted(v.items()) for k,v in out.items()},'ANCPI, prelucrare Champions Radar · CC BY 4.0'
+for key,fn in [('property_sales',sales),('property_mortgages',mortgages)]:
+    if d.get(key,{}).get('updated','')[:10]!=now()[:10] or d.get(key,{}).get('error'):
+        update(key,fn)
+
 tmp = P.with_suffix('.tmp')
 tmp.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
 tmp.replace(P)
