@@ -133,6 +133,19 @@ def brent():
             return rows,'Yahoo Finance BZ=F · contracte futures Brent'
         except Exception as e: errors.append(str(e))
     raise ValueError('; '.join(errors))
+def fuel(symbol, label):
+    start,end=market_window()
+    a=int(datetime.datetime.combine(start,datetime.time.min,tzinfo=datetime.timezone.utc).timestamp())
+    b=int(datetime.datetime.now(datetime.timezone.utc).timestamp())+86400
+    errors=[]
+    for host in ('query1.finance.yahoo.com','query2.finance.yahoo.com'):
+        try:
+            j=json.loads(get('https://'+host+'/v8/finance/chart/'+urllib.parse.quote(symbol,safe='')+'?period1='+str(a)+'&period2='+str(b)+'&interval=1d'))['chart']['result'][0]
+            rows=[{'date':datetime.datetime.fromtimestamp(t,datetime.timezone.utc).date().isoformat(),'price':p/3.785411784} for t,p in zip(j['timestamp'],j['indicators']['quote'][0]['close']) if p is not None and math.isfinite(p) and p>0]
+            if len(rows)<2: raise ValueError('Empty fuel history')
+            return rows,'Yahoo Finance '+symbol+' · '+label+' · USD/litru, conversie din USD/galon SUA'
+        except Exception as e: errors.append(str(e))
+    raise ValueError('; '.join(errors))
 def eur_ron():
     start,end=market_window()
     url='https://data-api.ecb.europa.eu/service/data/EXR/D.RON.EUR.SP00.A?startPeriod='+start.isoformat()+'&endPeriod='+end.isoformat()+'&format=csvdata'
@@ -141,6 +154,8 @@ def eur_ron():
     return sorted(rows,key=lambda r:r['date']),'BCE · curs de referință EUR/RON'
 update('brent',brent)
 update('eur_ron',eur_ron)
+update('gasoline',lambda: fuel('RB=F','RBOB gasoline futures, NYMEX'))
+update('diesel',lambda: fuel('HO=F','NY Harbor ULSD futures, NYMEX'))
 
 old=d.get('insolvencies',{})
 try:
