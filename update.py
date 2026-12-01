@@ -44,7 +44,26 @@ def banks():
         if dt.year>=2024 and r.get('RESTYPE')=='FAILURE': out.append(r)
     if not out: raise ValueError('Empty FDIC results')
     return out,'FDIC BankFind API · failures since 2024'
-update('gold',gold); update('banks',banks)
+update('gold',gold)
+def gold_ron():
+    import bisect
+    rows=d.get('gold',{}).get('data')
+    if not rows: raise ValueError('Gold history unavailable')
+    start=datetime.date.fromisoformat(rows[0]['date'])-datetime.timedelta(days=10)
+    end=datetime.date.fromisoformat(rows[-1]['date'])
+    url='https://api.frankfurter.dev/v1/'+start.isoformat()+'..'+end.isoformat()+'?base=USD&symbols=RON'
+    rates=json.loads(get(url))['rates']
+    days=sorted(k for k,v in rates.items() if isinstance(v.get('RON'),(int,float)) and v['RON']>0)
+    out=[]
+    for row in rows:
+        i=bisect.bisect_right(days,row['date'])-1
+        if i<0 or (datetime.date.fromisoformat(row['date'])-datetime.date.fromisoformat(days[i])).days>7: raise ValueError('Missing historical USD/RON rate: '+row['date'])
+        rate=rates[days[i]]['RON']
+        out.append({'date':row['date'],'price':row['price']*rate/31.1034768,'usd_price':row['price'],'fx_rate':rate,'fx_date':days[i]})
+    if d['gold'].get('error'): raise ValueError(d['gold']['error'])
+    return out,d['gold']['source']+' · Frankfurter USD/RON (ECB reference rates)'
+update('gold_ron',gold_ron)
+update('banks',banks)
 old=d.get('insolvencies',{})
 try:
     from monitor_ro import collect
