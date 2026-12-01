@@ -379,7 +379,7 @@ def editorial(d):
             last=rr[-1]; pm=shift(last['date'][:7],-1); first=next((r for r in reversed(rr) if r['date'][:7]==pm),None)
             val=f'{last["price"]:.3f}'.replace('.',',')
             sentences.append(f'{label.capitalize()} a încheiat perioada disponibilă ({pretty(last["date"][:7])}) la {val} {unit}'+(f'; față de finalul lunii precedente, cotația {direction(first["price"],last["price"])}.' if first else '.'))
-        section('Energie, curs valutar și costurile construcțiilor',' '.join(sentences)+' Energia și cursul valutar pot influența transportul și materialele importate, dar aceste cotații nu sunt prețuri de șantier. Pentru proiectele cu execuție amânată, este prudent ca devizele să fie actualizate înainte de contractare. Aurul oferă context financiar, nu un semnal direct despre cererea de construcții.',', '.join(sorted(set(r['period'] for r in market))),'Seriile de piață Economic Radar')
+        section('Energie, curs valutar și costurile construcțiilor',' '.join(sentences)+' Energia și cursul valutar pot influența transportul și materialele importate, dar aceste cotații nu sunt prețuri de șantier. Pentru proiectele cu execuție amânată, este prudent ca devizele să fie actualizate înainte de contractare. Aurul oferă context financiar, nu un semnal direct despre cererea de construcții.',', '.join(sorted(set(r['period'] for r in market))),'Seriile de piață Radar economic')
     # Place the practical outlook at the end, not between the statistical sections.
     articles=[r for r in narrative if r['title']!='Direcții profesionale și oportunități']+[r for r in narrative if r['title']=='Direcții profesionale și oportunități']
 
@@ -403,7 +403,7 @@ def editorial(d):
         past_editions.append({'edition':month,'articles':[{k:r.get(k) for k in ('title','body','period','source')} for r in entry.get('articles',[])][:8]})
     facts['editorial_context']=editorial_context
     facts['past_editions']=past_editions
-    fingerprint=hashlib.sha256(json.dumps({'version':4,'facts':facts},ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+    fingerprint=hashlib.sha256(json.dumps({'version':5,'facts':facts},ensure_ascii=False,sort_keys=True).encode()).hexdigest()
     note='Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real.'
     attempted=previous.get('ai_attempt_date','')
     ai_ok=False
@@ -434,7 +434,32 @@ def editorial(d):
                 title=new['title']; body=new['body']
                 if not isinstance(title,str) or not isinstance(body,str) or not 5<=len(title)<=180 or not 80<=len(body)<=4500:raise ValueError('section format')
                 revised.append(dict(original,title=title.strip(),body=' '.join(body.split())))
-            articles=revised
+            import re
+            import unicodedata
+            def romanian_text(value):
+                return unicodedata.normalize('NFC',value.translate(str.maketrans('şŞţŢ','șȘțȚ')))
+            def numeric_tokens(value):
+                return re.findall(r'(?<!\w)[+−-]?\d+(?:[.,]\d+)*',value)
+            proof_prompt=('Ești corector profesionist de limba română. Verifică fiecare titlu și paragraf cu maximă rigoare: ortografie conform DOOM3, diacritice corecte, acorduri, flexiune, sintaxă, punctuație, cratime și exprimare idiomatică. '
+                          'Corectează exclusiv erorile lingvistice. Păstrează sensul, toate cifrele, perioadele, concluziile, ordinea și stilul. Nu adăuga informații și nu rescrie inutil. '
+                          'Returnează exclusiv un obiect JSON cu cheia sections, cu aceeași listă de obiecte title și body.')
+            proof_input=[{'title':r['title'],'body':r['body']} for r in revised]
+            proof_payload=dict(payload,messages=[{'role':'system','content':proof_prompt},{'role':'user','content':json.dumps(proof_input,ensure_ascii=False)}],temperature=0.1)
+            proof_req=urllib.request.Request(req.full_url,data=json.dumps(proof_payload).encode(),headers=dict(req.header_items()),method='POST')
+            with urllib.request.urlopen(proof_req,timeout=90) as response:
+                proof=json.load(response)
+            corrected=json.loads(proof['choices'][0]['message']['content'])['sections']
+            if not isinstance(corrected,list) or len(corrected)!=len(revised):raise ValueError('proofreading section count')
+            checked=[]
+            for original,new in zip(revised,corrected):
+                fields={}
+                for field in ('title','body'):
+                    value=new[field]
+                    if not isinstance(value,str) or not value.strip() or numeric_tokens(value)!=numeric_tokens(original[field]):raise ValueError('proofreading changed numeric data')
+                    fields[field]=romanian_text(' '.join(value.split()))
+                checked.append(dict(original,**fields))
+            articles=checked
+            print('Editorial AI: Romanian proofreading completed')
             ai_ok=True
             print('Editorial AI: generated')
         except urllib.error.HTTPError as exc:
