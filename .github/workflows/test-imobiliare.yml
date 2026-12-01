@@ -1,0 +1,45 @@
+name: Test surse imobiliare
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Test CSV and JSON
+        run: |
+          python3 - <<'PY'
+          import urllib.request, csv, json, io
+          sources = {
+              'vanzari': 'https://anuntat.ro/piata-imobiliara/date/romania.csv',
+              'ipoteci': 'https://remaxchampions.ro/data/indicatori/ipoteci.json'
+          }
+          errors = []
+          for name, url in sources.items():
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'EconomicRadar/1.0'}), timeout=45) as r:
+                      raw = r.read(10000001)
+                      print(name, 'HTTP', r.status, 'bytes', len(raw), flush=True)
+                  assert len(raw) <= 10000000
+                  s = raw.decode('utf-8-sig')
+                  if name == 'vanzari':
+                      dialect = csv.Sniffer().sniff(s[:8192], delimiters=',;\t')
+                      rows = list(csv.DictReader(io.StringIO(s), dialect=dialect))
+                      assert rows and len(rows[0]) > 1
+                      print('Columns:', list(rows[0]), 'Rows:', len(rows))
+                      print('First:', rows[0], 'Last:', rows[-1])
+                  else:
+                      d = json.loads(s)
+                      assert d['meta']['id'] == 'ipoteci'
+                      assert isinstance(d['valori'], dict) and d['valori']
+                      print('Regions:', len(d['valori']), 'Latest:', d['meta']['ultima_perioada'])
+                      print('Series lengths:', {k:len(v) for k,v in d['valori'].items()})
+                  print(name, 'OK')
+              except Exception as e:
+                  errors.append(name)
+                  print(name, 'ERROR', repr(e))
+          if errors:
+              raise SystemExit('Failed: ' + ', '.join(errors))
+          PY
