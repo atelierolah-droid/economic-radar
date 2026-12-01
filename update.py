@@ -322,6 +322,31 @@ def editorial(d):
         add('Piețe',label,body,b['date'],str(d[key].get('source','Sursa seriei')))
     if sales:
         add('Arhitectură și construcții','Implicații pentru proiectare','Urmăriți tranzacțiile și ipotecile pentru contextul cererii, nu ca prognoză a comenzilor. Verificați fezabilitatea investițiilor, solvabilitatea clienților și actualizați estimările de cost înaintea contractării. Autorizațiile de construire și costurile efective ale construcțiilor nu sunt încă măsurate aici.',max(r[0] for r in sales),'Interpretare editorială automată')
+
+    # Connect indicators into a single editorial narrative, using comparable periods.
+    sv=dict((r[0],r[1]) for r in sales if r[0]<edition)
+    mv=dict((r[0],r[1]) for r in mort if r[0]<edition)
+    common=sorted(m for m in sv if m in mv and shift(m,-12) in sv and shift(m,-12) in mv)
+    narrative=[]
+    def section(title,body,period,source):
+        narrative.append(dict(category='Analiză economică',title=title,body=body,period=period,source=source))
+    if common:
+        end=common[-1]
+        months=[m for m in common if m[:4]==end[:4]]
+        a=sum(sv[shift(m,-12)] for m in months); b=sum(sv[m] for m in months)
+        c=sum(mv[shift(m,-12)] for m in months); e=sum(mv[m] for m in months)
+        sp=pct(a,b); mp=pct(c,e)
+        period=', '.join(months)
+        weak=sp is not None and mp is not None and sp<0 and mp<0
+        strong=sp is not None and mp is not None and sp>0 and mp>0
+        headline='Cererea imobiliară prezintă semne de încetinire' if weak else 'Tranzacțiile și ipotecile cresc în perioadele comparabile' if strong else 'Semnale mixte pe piața imobiliară'
+        section(headline,f'În cele {len(months)} luni comparabile din {end[:4]}, vânzările au evoluat de la {num(a)} la {num(b)} ({change(a,b)}), iar ipotecile de la {num(c)} la {num(e)} ({change(c,e)}). '+('Ambele serii indică o activitate mai redusă; dezvoltatorii pot deveni mai selectivi în lansarea proiectelor.' if weak else 'Indicatorii trebuie interpretați împreună, fără a confunda ipotecile cu achizițiile finanțate prin credit.')+' Sunt incluse exclusiv lunile prezente în ambele serii și în anul anterior. Datele nu măsoară direct comenzile de proiectare.',period,'ANCPI / Anuntat.ro / Champions Radar')
+        if hist:
+            latest=hist[-1]
+            section('Dezvoltatori și riscul contractual',f'Ultima ediție ONRC identifică {num(latest["total_dezvoltatori_identificati"])} firme cu CAEN de dezvoltare, dintre care {num(latest["insolventa"])} cu stare de insolvență și {num(latest["faliment"])} cu stare de faliment. Aceste stocuri includ firme neactive și nu reprezintă proceduri nou-deschise. '+('În contextul reducerii tranzacțiilor și ipotecilor, verificarea solvabilității înainte de contractare este cu atât mai utilă.' if weak else 'Evoluția cererii nu înlocuiește verificarea individuală a clienților.')+' Pentru proiectare: avans, facturare pe faze și limitarea creanțelor neîncasate.',latest['snapshot_date'],'ONRC / data.gov.ro')
+        section('Direcții profesionale și oportunități',('Prioritate pentru studii de fezabilitate, optimizarea suprafețelor și bugetelor, renovări și proiecte etapizate. ' if weak else 'Urmăriți oportunitățile de fezabilitate și proiectare, fără a extrapola automat creșterea tranzacțiilor în comenzi noi. ')+' Randările și studiile preliminare pot sprijini deciziile investitorilor. Petrolul și cursul valutar oferă context pentru transport și importuri, dar nu măsoară costul efectiv al construcțiilor. Actualizați devizele înainte de contractare. Pentru o prognoză mai solidă sunt necesare autorizațiile de construire, costurile construcțiilor și dobânzile creditelor.',period,'Interpretare editorială automată')
+    articles=narrative+[r for r in articles if r['category']!='Arhitectură și construcții']
+
     archive=d.get('editorial',{})
     archive[edition]={'edition':edition,'articles':articles,'note':'Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real.'}
     d['editorial']=archive
