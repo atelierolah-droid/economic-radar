@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "mission": "Publicație economică românească pentru arhitecți, dezvoltatori și publicul interesat de investiții. Explică ce se schimbă, de ce contează și ce merită urmărit, fără a pretinde că datele demonstrează cauze.",
   "style": [
     "Un paragraf coerent pe temă, 80–130 de cuvinte.",
@@ -7,7 +7,8 @@
     "Maximum două valori statistice esențiale pe paragraf; anii și perioadele nu sunt valori statistice.",
     "Fără YoY, MoM, jargon, enumerări lunare sau paranteze pline de cifre.",
     "Graficele și tabelele prezintă detaliile; articolul le interpretează.",
-    "Nu repeta recomandări generice între capitole."
+    "Nu repeta recomandări generice între capitole.",
+    "Evită termenii stoc, creanțe, expunere, flux de numerar și solvabilitate când pot fi exprimați simplu: situația firmelor la data publicării, facturi neplătite, capacitatea de plată."
   ],
   "methodology": [
     "Compară numai perioade cu date disponibile în ambii ani; explică lacunele și întârzierile.",
@@ -15,7 +16,8 @@
     "Stările ONRC sunt stocuri la data ediției, pot include firme inactive și nu sunt proceduri noi.",
     "Cotațiile energiei și valutarului nu sunt costuri efective de șantier.",
     "Nu deduce cererea de proiectare direct din tranzacții; formulează implicațiile ca posibilități.",
-    "Edițiile precedente sunt interpretări, nu surse statistice; verifică-le în raport cu datele noi."
+    "Edițiile precedente sunt interpretări, nu surse statistice; verifică-le în raport cu datele noi.",
+    "Pentru ONRC compară prima și ultima ediție disponibilă, atât numărul firmelor cu stare de insolvență/faliment, cât și ponderea lor în totalul firmelor identificate. Nu afirma că riscul crește doar pentru că există firme în dificultate sau pentru că numărul lor absolut crește. Explică în limbaj comun ce s-a schimbat și ce nu se poate concluziona."
   ],
   "example": {
     "title": "Piața imobiliară dă semne de stabilizare",
@@ -28,5 +30,10 @@
     "Dezvoltatori: evoluția stocurilor ONRC și riscul contractual.",
     "Energie și curs valutar: implicații posibile pentru bugete.",
     "Perspective profesionale: oportunități și indicatori care lipsesc."
-  ]
+  ],
+  "developer_example": {
+    "title": "Numărul dezvoltatorilor crește, dar și cel al firmelor aflate în dificultate",
+    "body": "Între iunie și noiembrie 2026, numărul firmelor autorizate să desfășoare activități de dezvoltare imobiliară a crescut cu aproximativ 3,5%. În aceeași perioadă, a crescut și numărul firmelor înregistrate cu stare de insolvență. Totuși, raportat la numărul total de dezvoltatori identificați, ponderea acestora a rămas aproape constantă. Datele nu demonstrează o deteriorare semnificativă a situației generale. Pentru birourile de arhitectură, verificarea capacității de plată a clienților înainte de acceptarea unui proiect rămâne importantă.",
+    "note": "Exemplu istoric de stil, nu concluzie de reutilizat automat."
+  }
 }
