@@ -130,26 +130,29 @@ window.addEventListener('offline',()=>{document.documentElement.dataset.offline=
 async function renderOnrcMonthly(){
  const panels=[0,1,2,3].map(i=>document.querySelector('.onrc-month-'+i));
  try{
- const response=await fetch('onrc_monthly_v7_2026.json',{cache:'no-store'});if(!response.ok)throw Error('Date indisponibile');
+ const response=await fetch('onrc_monthly_v83.json',{cache:'no-store'});if(!response.ok)throw Error('Date indisponibile');
  const d=await response.json();
  panels.forEach((panel,i)=>{
  const heading=panel.querySelector('h3');heading.textContent=['Înmatriculări · lunar','Dezvoltatori identificați după data înmatriculării','Intrări în insolvență observate · intervale','Intrări în faliment observate · intervale'][i];
  panel.querySelector('p')?.remove();
- const note=document.createElement('p');note.textContent=i<2?'Sursa: ONRC, ediția '+formatDate(d.registration_snapshot)+' · Firme prezente în arhivă; CAEN la data ediției, nu la înființare. Ultima lună este parțială.':'Rezultate provizorii V7: tranziții din stări fără indicatorul respectiv, nu strict din starea activă. Nomenclator 2026 nevalidat; intervalele nu reprezintă luni calendaristice.';
+ const note=document.createElement('p');note.textContent=i<2?'Sursa: ONRC, ediția '+formatDate(d.registration_snapshot)+' · Firme prezente în arhivă; CAEN la data ediției, nu la înființare. Ultima lună este parțială.':'V8.3 · Identitate verificată și nomenclatoare oficiale. Aparițiile codurilor și tranzițiile stricte sunt distincte. Intervalele nu sunt luni calendaristice; aceeași firmă poate contribui de mai multe ori.';
  const select=document.createElement('select');select.setAttribute('aria-label','Perioada');for(const n of [0,1,3,5,10]){const o=document.createElement('option');o.value=n;o.textContent=n?n+(n===1?' an':' ani'):'Tot istoricul';select.append(o)}
- const chart=document.createElement('div');chart.id='onrc-v7-chart-'+i;panel.append(note,select,chart);if(i<2){const warning=document.createElement('p');warning.textContent='Iulie–noiembrie 2026: date provizorii, supuse revizuirii. Noiembrie: numai până la 4 noiembrie.';warning.style.color='#e5bd69';panel.insertBefore(warning,select);}
+ const chart=document.createElement('div');chart.id='onrc-v83-chart-'+i;panel.append(note,select,chart);if(i<2){const warning=document.createElement('p');warning.textContent='Iulie–noiembrie 2026: date provizorii, supuse revizuirii. Noiembrie: numai până la 4 noiembrie.';warning.style.color='#e5bd69';panel.insertBefore(warning,select);}
+ const metric=document.createElement('select'),population=document.createElement('select');
+ if(i>=2){metric.setAttribute('aria-label','Indicator juridic');population.setAttribute('aria-label','Populație');const options=i===2?[['new_1107','Apariție cod insolvență (1107)'],['active_to_insolvency','Funcționare → insolvență']]:[['new_1070','Apariție cod faliment (1070)'],['active_to_bankruptcy','Funcționare → faliment'],['insolvency_to_bankruptcy','Insolvență → faliment']];for(const [v,t] of options){const o=document.createElement('option');o.value=v;o.textContent=t;metric.append(o)}for(const [v,t] of [['developers','Dezvoltatori imobiliari'],['count','Toate firmele']]){const o=document.createElement('option');o.value=v;o.textContent=t;population.append(o)}panel.insertBefore(metric,chart);panel.insertBefore(population,chart);metric.addEventListener('change',draw);population.addEventListener('change',draw);}
  function draw(){
  chart.replaceChildren();const cutoff=new Date(d.registration_snapshot);cutoff.setUTCFullYear(cutoff.getUTCFullYear()-Number(select.value));
  if(i<2){const rows=d.monthly.filter(r=>!Number(select.value)||r.month>=cutoff.toISOString().slice(0,7)).map(r=>({date:r.month+'-01',price:r[i===0?'registrations':'developers']}));if(rows.length>1)renderGold(rows,'firme',chart.id,i===0?'#60a5fa':'#22c55e',true);else chart.textContent='Date insuficiente';return}
  const rows=d.transitions.filter(r=>!Number(select.value)||Date.parse(r.end)>=+cutoff);
- const table=document.createElement('table'),head=table.insertRow();for(const label of ['Interval observat','Toate firmele','Dezvoltatori']){const th=document.createElement('th');th.textContent=label;head.append(th)}
- const key=i===2?'insolvencies':'bankruptcies';for(const r of rows){const row=table.insertRow();cell(row,formatDate(r.start)+' – '+formatDate(r.end));cell(row,r[key].toLocaleString('ro-RO'));cell(row,r['developer_'+key].toLocaleString('ro-RO'))}
- const wrap=document.createElement('div');wrap.className='scroll';wrap.append(table);chart.append(wrap);
- const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 900 '+(rows.length*46+30));svg.style.minWidth='760px';svg.setAttribute('role','img');svg.setAttribute('aria-label',heading.textContent);
+ const key=metric.value, field=population.value;
+ const table=document.createElement('table'),head=table.insertRow();for(const label of ['Interval observat','Zile','Toate firmele','Dezvoltatori']){const th=document.createElement('th');th.textContent=label;head.append(th)}
+ for(const r of rows){const row=table.insertRow();[formatDate(r.start)+' – '+formatDate(r.end),r.days,r.metrics[key].count.toLocaleString('ro-RO'),r.metrics[key].developers.toLocaleString('ro-RO')].forEach(v=>cell(row,v))}
+ const wrap=document.createElement('div');wrap.className='scroll';wrap.append(table);
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 900 '+(rows.length*46+30));svg.style.minWidth='760px';svg.setAttribute('role','img');svg.setAttribute('aria-label',metric.options[metric.selectedIndex].textContent+' · '+population.options[population.selectedIndex].textContent);
  const add=(tag,attrs,txt)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;svg.append(e);return e};
- const max=Math.max(1,...rows.map(r=>r[key]));rows.forEach((r,j)=>{const y=12+j*46;add('text',{x:5,y:y+15,fill:'#a6b3c3','font-size':12},formatDate(r.start)+' – '+formatDate(r.end));add('rect',{x:245,y,width:570*r[key]/max,height:20,fill:i===2?'#f59e0b':'#ef4444'});add('text',{x:250+570*r[key]/max,y:y+15,fill:'#e5eaf0','font-size':12},r[key].toLocaleString('ro-RO'))});const sw=document.createElement('div');sw.className='scroll';sw.append(svg);chart.prepend(sw);
+ const max=Math.max(1,...rows.map(r=>r.metrics[key][field]));rows.forEach((r,j)=>{const y=12+j*46,v=r.metrics[key][field];add('text',{x:5,y:y+15,fill:'#a6b3c3','font-size':12},formatDate(r.start)+' – '+formatDate(r.end));add('rect',{x:245,y,width:570*v/max,height:20,fill:i===2?'#f59e0b':'#ef4444'});add('text',{x:250+570*v/max,y:y+15,fill:'#e5eaf0','font-size':12},v.toLocaleString('ro-RO'))});const sw=document.createElement('div');sw.className='scroll';sw.append(svg);chart.append(sw,wrap);
  }select.addEventListener('change',draw);draw();
  });
- }catch(e){for(const p of panels){if(p){const n=document.createElement('p');n.textContent='Istoricul V7 nu a putut fi încărcat.';p.append(n)}}}
+ }catch(e){for(const p of panels){if(p){const n=document.createElement('p');n.textContent='Istoricul V8.3 nu a putut fi încărcat.';p.append(n)}}}
 }
 renderOnrcMonthly();
