@@ -156,3 +156,22 @@ async function renderOnrcMonthly(){
  }catch(e){root.textContent='Istoricul ONRC nu a putut fi încărcat.';console.error(e)}
 }
 renderOnrcMonthly();
+
+async function renderINS(){
+ const section=document.createElement('section');section.id='ins-section';document.getElementById('radar-property').append(section);
+ const h=document.createElement('h2');h.textContent='Construcții și locuințe · INS TEMPO';section.append(h);
+ const note=document.createElement('p');note.textContent='Se încarcă arhiva INS+…';section.append(note);
+ try{
+ const response=await fetch('ins_history.json',{cache:'no-store'});if(!response.ok)throw Error('Arhiva nu este încă publicată');const data=await response.json();
+ const labels=['Autorizații de construire','Suprafață utilă autorizată','Locuințe finalizate'],units=['autorizații','m²','locuințe'],colors=['#60a5fa','#22c55e','#e5bd69'];
+ const select=document.createElement('select');select.setAttribute('aria-label','Județ INS');select.style.cssText='background:#263b50;color:#e5eaf0;padding:8px;margin-bottom:12px';
+ for(const k of ['NATIONAL',...Object.keys(data.series).filter(k=>k!=='NATIONAL').sort((a,b)=>a.localeCompare(b,'ro'))]){const o=document.createElement('option');o.value=k;o.textContent=k==='NATIONAL'?'România':k;select.append(o)}
+ const tabs=document.createElement('div');tabs.className='market-tabs';const period=document.createElement('div');period.className='market-tabs';const chart=document.createElement('div');chart.id='ins-history-chart';const title=document.createElement('h3');let tab=0,years=0;
+ const draw=()=>{const rows=(data.series[select.value]?.[tab]||[]).map(([p,v])=>({date:p.length===4?p+'-01-01':p+'-01',price:v,interval:p}));const end=rows.at(-1)?.date;const cutoff=end?Number(end.slice(0,4))-years+1:0;const filtered=rows.filter(r=>!years||Number(r.date.slice(0,4))>=cutoff);title.textContent=labels[tab]+' · '+select.options[select.selectedIndex].textContent;chart.replaceChildren();if(filtered.length)renderGold(filtered,units[tab],chart.id,colors[tab],tab!==2);else chart.textContent='Date indisponibile.';note.textContent=(tab===2?'Serie anuală; fonduri publice și private.':'Serie lunară; clădiri rezidențiale, exclusiv colectivități; include extinderi.')+' Total național agregat din județe și medii; combinațiile absente nu sunt imputate. Date preliminare, neconfruntate integral cu INS. Generație: '+data.generation;};
+ labels.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.type='button';b.setAttribute('aria-selected',String(i===0));b.onclick=()=>{tab=i;[...tabs.children].forEach((x,j)=>x.setAttribute('aria-selected',String(i===j)));draw()};tabs.append(b)});
+ [0,10,5,3,1].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n?n+' ani':'Tot istoricul';b.setAttribute('aria-selected',String(n===0));b.onclick=()=>{years=n;[...period.children].forEach(x=>x.setAttribute('aria-selected',String(x===b)));draw()};period.append(b)});
+ const source=document.createElement('p');source.append('Sursa: INS, TEMPO-Online, LOC108A / LOC104A, actualizat 2026. Prelucrare INS+ (ins.gov2.ro) și Radar economic. ');const a=document.createElement('a');a.href='https://data.gov.ro/base/images/logoinst/OGL-ROU-1.0.pdf';a.textContent='Licența pentru Guvernare Deschisă v1.0';source.append(a);
+ section.append(select,tabs,period,title,chart,source);select.onchange=draw;draw();
+ }catch(e){note.textContent='Date INS indisponibile momentan: '+e.message;}
+}
+renderINS();
