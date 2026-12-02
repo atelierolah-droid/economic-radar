@@ -30,7 +30,9 @@ function renderHistory(rows){
  }
  }select.addEventListener('change',draw);draw();
 }
+const legislativeEvents=[{"date":"2025-08-01","type":"fiscal","label":"TVA locuințe – Legea 141/2025","description":"Schimbarea regimului TVA; derogare tranzitorie de 9% pentru achiziții eligibile până la 31 iulie 2026.","url":"https://legis.medleg.ro/legislatie/2025-lege-141"},{"date":"2026-08-01","type":"fiscal","label":"Expirarea derogării TVA de 9%","description":"Termenul tranzitoriu prevăzut la art. III din Legea 141/2025 se încheie la 31 iulie 2026.","url":"https://legis.medleg.ro/legislatie/2025-lege-141"},{"date":"2026-08-25","type":"urbanism","label":"Intrarea în vigoare a CATUC","description":"Legea 169/2026, Monitorul Oficial 661 din 10 august 2026. Procedurile anterior inițiate au reguli tranzitorii.","url":"https://legislatie.just.ro/Public/DetaliiDocumentAfis/313329"},{"date":"2026-08-26","type":"urbanism","label":"Formulare noi de autorizare","description":"Ordinul MDLPA 975/2026, Monitorul Oficial 711. Formularele devin obligatorii; cererile anterioare păstrează formularele aplicabile la depunere.","url":"https://legislatie.just.ro/Public/DetaliiDocument/313678"}];
 function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=false){
+ const annotate=hostId==='propertyChart'||hostId==='ins-history-chart'||unit==='firme';let showLegislation=true;const eventColor=e=>e.type==='urbanism'?'#d7a24c':'#c084fc';
  const g=rows.filter(r=>Number.isFinite(r.price)&&Number.isFinite(Date.parse(r.date))).sort((a,b)=>a.date.localeCompare(b.date));if(!g.length)return;
  const host=el(hostId);host.replaceChildren();const ns='http://www.w3.org/2000/svg',W=1000,H=350,L=90,R=975,T=22,B=285;
  const fullFirst=Date.parse(g[0].date),fullLast=Date.parse(g.at(-1).date);let first=fullFirst,last=fullLast;
@@ -39,11 +41,17 @@ function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=
  const x=t=>L+(R-L)*(t-first)/(last-first||1),y=v=>B-(B-T)*(v-lo)/(hi-lo),fmt=v=>v.toLocaleString('ro-RO',{maximumFractionDigits:unit==='lei/euro'?4:2}),date=monthly?t=>new Intl.DateTimeFormat('ro-RO',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(t)):formatDate;
  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.minWidth='760px';svg.setAttribute('aria-label','Evoluția cotației în '+unit);svg.setAttribute('role','img');
  function add(tag,attrs,label){let e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(label!==undefined)e.textContent=label;svg.append(e);return e}
- let cursor,dot;function draw(){svg.replaceChildren();
+ let cursor,dot;const legend=document.createElement('div');function draw(){svg.replaceChildren();legend.replaceChildren();
  add('text',{x:L,y:14,fill:'#a6b3c3','font-size':12},unit);
  for(let v=lo;v<=hi;v+=step){add('line',{x1:L,x2:R,y1:y(v),y2:y(v),stroke:'#435063','stroke-dasharray':'3 3'});add('text',{x:L-10,y:y(v)+4,fill:'#a6b3c3','text-anchor':'end','font-size':12},fmt(v))}
  for(let i=0;i<=6;i++){let t=first+(last-first)*i/6,xx=x(t);add('line',{x1:xx,x2:xx,y1:T,y2:B,stroke:'#435063',opacity:.6});add('text',{x:xx,y:B+20,fill:'#a6b3c3','text-anchor':'middle','font-size':12},date(t))}
  const visible=g.filter(r=>Date.parse(r.date)>=first&&Date.parse(r.date)<=last);let segments=[],seg=[];for(const r of visible){if(monthly&&seg.length&&Date.parse(r.date)-Date.parse(seg.at(-1).date)>32*86400000){segments.push(seg);seg=[]}seg.push(r)}if(seg.length)segments.push(seg);for(const part of segments){add('polyline',{points:part.map(r=>x(Date.parse(r.date))+','+y(r.price)).join(' '),fill:'none',stroke:color,'stroke-width':2});if(monthly)for(const r of part)add('circle',{cx:x(Date.parse(r.date)),cy:y(r.price),r:2.5,fill:color});}
+ if(annotate&&showLegislation){
+ const visibleEvents=legislativeEvents.filter(e=>Date.parse(e.date)>=first&&Date.parse(e.date)<=last);
+ if(visibleEvents.length){const heading=document.createElement('p');heading.textContent='Evenimente legislative în intervalul vizibil · nu implică o relație cauzală';legend.append(heading);}
+ visibleEvents.forEach((e,i)=>{const xx=x(Date.parse(e.date)),c=eventColor(e);const line=add('line',{x1:xx,x2:xx,y1:T,y2:B,stroke:c,'stroke-width':2,'stroke-dasharray':'5 4'});const tooltip=document.createElementNS(ns,'title');tooltip.textContent=e.date+' · '+e.label;line.append(tooltip);add('text',{x:Math.min(R-8,Math.max(L+8,xx)),y:T+12+(i%4)*15,fill:c,'font-size':12,'text-anchor':'middle'},String(i+1));
+ const item=document.createElement('p');item.style.cssText='font-size:0.9em;margin:6px 0';const a=document.createElement('a');a.href=e.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(i+1)+'. '+e.date+' · '+e.label;a.style.color=c;item.append(a,document.createTextNode(' — '+e.description));legend.append(item);});
+ }
  cursor=add('line',{y1:T,y2:B,stroke:'#a6b3c3',visibility:'hidden'});dot=add('circle',{r:5,fill:color,visibility:'hidden'});}
  draw();
  const readout=document.createElement('p');readout.textContent=(g.at(-1).interval?'Ultimul interval: ':monthly?'Ultima lună: ':'Ultima cotație: ')+(g.at(-1).interval||date(last))+' · '+fmt(g.at(-1).price)+' '+unit;
@@ -54,13 +62,13 @@ function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=
  const controls=document.createElement('div');controls.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap';
  const reset=document.createElement('button');reset.textContent='Resetează zoom';reset.style.cssText='padding:8px 12px;background:#263b50;color:#e5eaf0;border:1px solid #435063;border-radius:6px;cursor:pointer';
  const hint=document.createElement('small');hint.textContent='Scroll pe grafic: apropiere / depărtare. Trage graficul pentru deplasare.';
- controls.append(reset,hint);
+ controls.append(reset,hint);if(annotate){const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.onchange=()=>{showLegislation=cb.checked;draw()};label.append(cb,document.createTextNode(' Marcaje legislative'));controls.append(label);}
  function view(a,b){let span=Math.min(fullLast-fullFirst,b-a);first=Math.max(fullFirst,Math.min(a,fullLast-span));last=first+span;draw();readout.textContent='Interval vizibil: '+date(first)+' – '+date(last);}
  reset.onclick=()=>view(fullFirst,fullLast);
  function fraction(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return Math.max(0,Math.min(1,(p.matrixTransform(svg.getScreenCTM().inverse()).x-L)/(R-L)))}
  svg.addEventListener('wheel',e=>{if(fullLast<=fullFirst)return;e.preventDefault();let k=fraction(e),span=last-first,n=Math.min(fullLast-fullFirst,Math.max(Math.min((monthly?95:14)*86400000,fullLast-fullFirst),span*Math.exp(Math.max(-2,Math.min(2,e.deltaY*.002))))),anchor=first+k*span;view(anchor-k*n,anchor+(1-k)*n)},{passive:false});
  let drag=null;svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={k:fraction(e),a:first,b:last};svg.setPointerCapture(e.pointerId)});svg.addEventListener('pointermove',e=>{if(drag){let delta=(drag.k-fraction(e))*(drag.b-drag.a);view(drag.a+delta,drag.b+delta)}});svg.addEventListener('pointerup',()=>drag=null);svg.addEventListener('pointercancel',()=>drag=null);svg.addEventListener('lostpointercapture',()=>drag=null);
- const scroll=document.createElement('div');scroll.className='scroll';scroll.append(svg);host.append(controls,scroll,range,readout);let summary=document.createElement('p');summary.textContent=date(fullFirst)+' – '+date(fullLast)+' · Minim: '+fmt(min)+' · Maxim: '+fmt(max)+' '+unit+' · '+g.length+(monthly?' luni disponibile':g[0].interval?' intervale observate':' cotații');host.append(summary);
+ const scroll=document.createElement('div');scroll.className='scroll';scroll.append(svg);host.append(controls,scroll,range,readout);let summary=document.createElement('p');summary.textContent=date(fullFirst)+' – '+date(fullLast)+' · Minim: '+fmt(min)+' · Maxim: '+fmt(max)+' '+unit+' · '+g.length+(monthly?' luni disponibile':g[0].interval?' intervale observate':' cotații');host.append(summary);if(annotate)host.append(legend);
 }
 const marketSpecs=[["brent","Petrol Brent","USD/baril","#c084fc"],["diesel","Motorină · NY Harbor ULSD","USD/litru","#60a5fa"],["gasoline","Benzină · RBOB","USD/litru","#f97316"],["eur_ron","Curs EUR/RON","lei/euro","#22c55e"]];
 function renderMarkets(d){for(const [k,title,unit,color] of marketSpecs){const series=d[k];const rows=Array.isArray(series?.data)?series.data:[];el(k+'Status').textContent=series?status(series):'Colectarea datelor nu este încă disponibilă.';el(k+'Source').textContent=series?.source||'';if(rows.length){let last=rows.at(-1);el(k+'Value').textContent=last.price.toLocaleString('ro-RO',{maximumFractionDigits:k==='eur_ron'?4:2})+' '+unit;renderGold(rows,unit,k+'Chart',color)}}}
