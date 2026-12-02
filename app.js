@@ -108,6 +108,11 @@ function renderConclusions(d){
  if(!months.length){host.textContent='Prima ediție va fi publicată după actualizarea datelor.';return}
  const select=document.createElement('select');select.setAttribute('aria-label','Ediția lunară');select.style.cssText='background:#263b50;color:#e5eaf0;padding:10px';
  const content=document.createElement('div');host.append(select,content);
+ const notice=document.createElement('article');
+ const nt=document.createElement('h3');nt.textContent='Înmatriculări ONRC: scădere și întârzieri administrative';
+ const np=document.createElement('p');np.textContent='În ediția ONRC din 4 noiembrie 2026, pentru iulie–octombrie sunt identificați 953 de dezvoltatori înmatriculați, față de 1.663 în aceleași luni din 2025 (−42,7%). Ministerul Justiției a raportat la 18 noiembrie acumularea de cereri restante în august–octombrie și a propus măsuri pentru accelerarea soluționării. Scăderea observată nu poate fi atribuită integral contracției economice. Valorile recente sunt provizorii și necesită recalculare la edițiile următoare.';
+ const source=document.createElement('a');source.href='https://www.just.ro/ministerul-justitiei-propune-masuri-urgente-pentru-reducerea-intarzierilor-si-consolidarea-capacitatii-de-solutionare-a-cererilor-la-oficiul-national-al-registrului-comertului-18-noiembrie-2026/';source.textContent='Sursa oficială: Ministerul Justiției, 18.11.2026';notice.append(nt,np,source);host.insertBefore(notice,select);
+
  const label=m=>new Intl.DateTimeFormat('ro-RO',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01'));
  for(const m of months){const o=document.createElement('option');o.value=m;o.textContent=label(m);select.append(o)}
  function draw(){content.replaceChildren();const e=archive[select.value],h=document.createElement('h2'),note=document.createElement('p');h.textContent='Ediția '+label(select.value);note.textContent=e.note;content.append(h,note);let idx=0;for(const r of e.articles||[]){const a=document.createElement('article'),c=document.createElement('small'),t=document.createElement('h3'),p=document.createElement('p'),src=document.createElement('small');c.textContent=r.category.toUpperCase();t.textContent=r.title;p.textContent=r.body;src.textContent='Perioada: '+r.period+' · Sursa: '+r.source;a.append(c,t,p,src);content.append(a);if(idx++===0&&select.value===months[0])editorialVisual(d,select.value,a)}}
@@ -132,7 +137,7 @@ async function renderOnrcMonthly(){
  panel.querySelector('p')?.remove();
  const note=document.createElement('p');note.textContent=i<2?'Sursa: ONRC, ediția '+formatDate(d.registration_snapshot)+' · Firme prezente în arhivă; CAEN la data ediției, nu la înființare. Ultima lună este parțială.':'Rezultate provizorii V7: tranziții din stări fără indicatorul respectiv, nu strict din starea activă. Nomenclator 2026 nevalidat; intervalele nu reprezintă luni calendaristice.';
  const select=document.createElement('select');select.setAttribute('aria-label','Perioada');for(const n of [0,1,3,5,10]){const o=document.createElement('option');o.value=n;o.textContent=n?n+(n===1?' an':' ani'):'Tot istoricul';select.append(o)}
- const chart=document.createElement('div');chart.id='onrc-v7-chart-'+i;panel.append(note,select,chart);
+ const chart=document.createElement('div');chart.id='onrc-v7-chart-'+i;panel.append(note,select,chart);if(i<2){const warning=document.createElement('p');warning.textContent='Iulie–noiembrie 2026: date provizorii, supuse revizuirii. Noiembrie: numai până la 4 noiembrie.';warning.style.color='#e5bd69';panel.insertBefore(warning,select);}
  function draw(){
  chart.replaceChildren();const cutoff=new Date(d.registration_snapshot);cutoff.setUTCFullYear(cutoff.getUTCFullYear()-Number(select.value));
  if(i<2){const rows=d.monthly.filter(r=>!Number(select.value)||r.month>=cutoff.toISOString().slice(0,7)).map(r=>({date:r.month+'-01',price:r[i===0?'registrations':'developers']}));if(rows.length>1)renderGold(rows,'firme',chart.id,i===0?'#60a5fa':'#22c55e',true);else chart.textContent='Date insuficiente';return}
