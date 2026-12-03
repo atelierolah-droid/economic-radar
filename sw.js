@@ -1,4 +1,4 @@
-const CACHE='radar-economic-v2';
+const CACHE='radar-economic-v3';
 const ROOT=new URL('./',self.location.href);
 const SHELL=['./','index.html','app.js','manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
