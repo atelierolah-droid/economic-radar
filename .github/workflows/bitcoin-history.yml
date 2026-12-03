@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -27,5 +29,9 @@ jobs:
           git add bitcoin_history.json
           git diff --cached --quiet && exit 0
           git commit -m "Refresh BTC USD history"
-          git pull --rebase
-          git push
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase
+            if git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
