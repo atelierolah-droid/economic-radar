@@ -32,10 +32,12 @@ function renderHistory(rows){
 }
 const legislativeEvents=[{"date":"2025-08-01","type":"fiscal","label":"TVA locuințe – Legea 141/2025","description":"Schimbarea regimului TVA; derogare tranzitorie de 9% pentru achiziții eligibile până la 31 iulie 2026.","url":"https://legis.medleg.ro/legislatie/2025-lege-141"},{"date":"2026-08-01","type":"fiscal","label":"Expirarea derogării TVA de 9%","description":"Termenul tranzitoriu prevăzut la art. III din Legea 141/2025 se încheie la 31 iulie 2026.","url":"https://legis.medleg.ro/legislatie/2025-lege-141"},{"date":"2026-08-25","type":"urbanism","label":"Intrarea în vigoare a CATUC","description":"Legea 169/2026, Monitorul Oficial 661 din 10 august 2026. Procedurile anterior inițiate au reguli tranzitorii.","url":"https://legislatie.just.ro/Public/DetaliiDocumentAfis/313329"},{"date":"2026-08-26","type":"urbanism","label":"Formulare noi de autorizare","description":"Ordinul MDLPA 975/2026, Monitorul Oficial 711. Formularele devin obligatorii; cererile anterioare păstrează formularele aplicabile la depunere.","url":"https://legislatie.just.ro/Public/DetaliiDocument/313678"}];
 function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=false){
- const annotate=hostId==='propertyChart'||hostId==='ins-history-chart'||unit==='firme';let showLegislation=true;const eventColor=e=>e.type==='urbanism'?'#d7a24c':'#c084fc';
+ const onrc=hostId==='onrc-all-chart'||hostId==='onrc-dev-chart';
+ const intervalPoints=onrc&&!monthly;
+ const annotate=onrc||hostId==='propertyChart'||hostId==='ins-history-chart'||unit==='firme';let showLegislation=true;const eventColor=e=>e.type==='urbanism'?'#d7a24c':'#c084fc';
  const g=rows.filter(r=>Number.isFinite(r.price)&&Number.isFinite(Date.parse(r.date))).sort((a,b)=>a.date.localeCompare(b.date));if(!g.length)return;
  const host=el(hostId);host.replaceChildren();const ns='http://www.w3.org/2000/svg',W=1000,H=350,L=90,R=975,T=22,B=285;
- const fullFirst=Date.parse(g[0].date),fullLast=Date.parse(g.at(-1).date);let first=fullFirst,last=fullLast;
+ const fullFirst=Date.parse(intervalPoints?g[0].start:g[0].date),fullLast=Date.parse(g.at(-1).date);let first=fullFirst,last=fullLast;
  const min=Math.min(...g.map(r=>r.price)),max=Math.max(...g.map(r=>r.price));
  const raw=Math.max((max-min)/6,unit==='lei/euro'?0.001:0.01),power=10**Math.floor(Math.log10(raw)),step=power*[1,2,5,10].find(n=>n*power>=raw),lo=Math.max(0,Math.floor(min/step)*step),hi=Math.max(lo+step,Math.ceil(max/step)*step);
  const x=t=>L+(R-L)*(t-first)/(last-first||1),y=v=>B-(B-T)*(v-lo)/(hi-lo),fmt=v=>v.toLocaleString('ro-RO',{maximumFractionDigits:unit==='lei/euro'?4:2}),date=monthly?t=>new Intl.DateTimeFormat('ro-RO',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(t)):formatDate;
@@ -45,7 +47,7 @@ function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=
  add('text',{x:L,y:14,fill:'#a6b3c3','font-size':12},unit);
  for(let v=lo;v<=hi;v+=step){add('line',{x1:L,x2:R,y1:y(v),y2:y(v),stroke:'#435063','stroke-dasharray':'3 3'});add('text',{x:L-10,y:y(v)+4,fill:'#a6b3c3','text-anchor':'end','font-size':12},fmt(v))}
  for(let i=0;i<=6;i++){let t=first+(last-first)*i/6,xx=x(t);add('line',{x1:xx,x2:xx,y1:T,y2:B,stroke:'#435063',opacity:.6});add('text',{x:xx,y:B+20,fill:'#a6b3c3','text-anchor':'middle','font-size':12},date(t))}
- const visible=g.filter(r=>Date.parse(r.date)>=first&&Date.parse(r.date)<=last);let segments=[],seg=[];for(const r of visible){if(monthly&&seg.length&&Date.parse(r.date)-Date.parse(seg.at(-1).date)>32*86400000){segments.push(seg);seg=[]}seg.push(r)}if(seg.length)segments.push(seg);for(const part of segments){add('polyline',{points:part.map(r=>x(Date.parse(r.date))+','+y(r.price)).join(' '),fill:'none',stroke:color,'stroke-width':2});if(monthly)for(const r of part)add('circle',{cx:x(Date.parse(r.date)),cy:y(r.price),r:2.5,fill:color});}
+ const visible=g.filter(r=>Date.parse(r.date)>=first&&Date.parse(r.date)<=last);let segments=[],seg=[];for(const r of visible){if(monthly&&seg.length&&Date.parse(r.date)-Date.parse(seg.at(-1).date)>32*86400000){segments.push(seg);seg=[]}seg.push(r)}if(seg.length)segments.push(seg);for(const part of segments){if(!intervalPoints)add('polyline',{points:part.map(r=>x(Date.parse(r.date))+','+y(r.price)).join(' '),fill:'none',stroke:color,'stroke-width':2});if(monthly||intervalPoints)for(const r of part)add('circle',{cx:x(Date.parse(r.date)),cy:y(r.price),r:intervalPoints?4:2.5,fill:color});}
  if(annotate&&showLegislation){
  const visibleEvents=legislativeEvents.filter(e=>Date.parse(e.date)>=first&&Date.parse(e.date)<=last);
  if(visibleEvents.length){const heading=document.createElement('p');heading.textContent='Evenimente legislative în intervalul vizibil · nu implică o relație cauzală';legend.append(heading);}
@@ -57,7 +59,8 @@ function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=
  const readout=document.createElement('p');readout.textContent=(g.at(-1).interval?'Ultimul interval: ':monthly?'Ultima lună: ':'Ultima cotație: ')+(g.at(-1).interval||date(last))+' · '+fmt(g.at(-1).price)+' '+unit;
  const range=document.createElement('input');range.type='range';range.min=0;range.max=g.length-1;range.value=g.length-1;range.style.width='100%';range.setAttribute('aria-label','Selectează data cotației');
  function show(i){let r=g[i],t=Date.parse(r.date);if(t<first||t>last)return;let xx=x(t);cursor.setAttribute('x1',xx);cursor.setAttribute('x2',xx);cursor.setAttribute('visibility','visible');dot.setAttribute('cx',xx);dot.setAttribute('cy',y(r.price));dot.setAttribute('visibility','visible');range.value=i;readout.textContent=(r.interval||date(Date.parse(r.date)))+' · '+fmt(r.price)+' '+unit}
- range.addEventListener('input',()=>show(Number(range.value)));svg.addEventListener('pointermove',e=>{let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(svg.getScreenCTM().inverse());let t=first+(q.x-L)/(R-L)*(last-first);let i=0,j=g.length-1;while(i<j){let m=(i+j)>>1;if(Date.parse(g[m].date)<t)i=m+1;else j=m}if(i>0&&Math.abs(Date.parse(g[i-1].date)-t)<Math.abs(Date.parse(g[i].date)-t))i--;show(i)});
+ range.addEventListener('input',()=>show(Number(range.value)));function nearestPoint(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(svg.getScreenCTM().inverse());let t=first+(q.x-L)/(R-L)*(last-first);let i=0,j=g.length-1;while(i<j){let m=(i+j)>>1;if(Date.parse(g[m].date)<t)i=m+1;else j=m}if(i>0&&Math.abs(Date.parse(g[i-1].date)-t)<Math.abs(Date.parse(g[i].date)-t))i--;show(i)}
+ svg.addEventListener('pointermove',nearestPoint);if(onrc)svg.addEventListener('click',nearestPoint);
  svg.style.userSelect='none';svg.style.cursor='crosshair';
  const controls=document.createElement('div');controls.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap';
  const reset=document.createElement('button');reset.textContent='Resetează zoom';reset.style.cssText='padding:8px 12px;background:#263b50;color:#e5eaf0;border:1px solid #435063;border-radius:6px;cursor:pointer';
@@ -138,7 +141,7 @@ window.addEventListener('offline',()=>{document.documentElement.dataset.offline=
 async function renderOnrcMonthly(){
  const root=el('onrc-history');
  try{
- const response=await fetch('onrc_monthly_v83.json',{cache:'no-store'});if(!response.ok)throw Error('Date indisponibile');
+ const response=await fetch('onrc_monthly_v90.json',{cache:'no-store'});if(!response.ok)throw Error('Date indisponibile');
  const d=await response.json();
  root.replaceChildren();const h=document.createElement('h2');h.textContent='Evoluția istorică ONRC';root.append(h);
  for(const dev of [false,true]){
@@ -149,18 +152,45 @@ async function renderOnrcMonthly(){
  const select=document.createElement('select');select.setAttribute('aria-label','Interval istoric');for(const n of [0,10,5,3,1]){const o=document.createElement('option');o.value=n;o.textContent=n?n+(n===1?' an':' ani'):'Tot istoricul';select.append(o)}
  const note=document.createElement('p'),chart=document.createElement('div');chart.id=dev?'onrc-dev-chart':'onrc-all-chart';
  let tab=0;const buttons=labels.map((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(i===0));b.onclick=()=>{tab=i;buttons.forEach((x,j)=>x.setAttribute('aria-selected',String(i===j)));draw()};tabs.append(b);return b});
- box.append(title,tabs,select,note,chart);root.append(box);
+ const mode=document.createElement('select');
+ mode.setAttribute('aria-label','Unitatea evenimentelor');
+ for(const [value,text] of [['count','Număr de evenimente'],['rate','Evenimente la 30 de zile']]){
+   const option=document.createElement('option');option.value=value;option.textContent=text;mode.append(option);
+ }
+ mode.addEventListener('change',draw);
+ box.append(title,tabs,select,mode,note,chart);root.append(box);
  function draw(){
  chart.replaceChildren();const cutoff=new Date(d.registration_snapshot);cutoff.setUTCFullYear(cutoff.getUTCFullYear()-Number(select.value));const filter=day=>!Number(select.value)||day>=cutoff.toISOString().slice(0,10);
- let rows;
- if(tab===0){rows=d.monthly.filter(r=>filter(r.month+'-01')).map(r=>({date:r.month+'-01',price:r[dev?'developers':'registrations']}));note.textContent='Înmatriculări lunare din ediția '+formatDate(d.registration_snapshot)+'. '+(dev?'CAEN 6812 Rev.3 / 4110 Rev.2 autorizat la data ediției. ':'')+'Iulie–noiembrie 2026: date provizorii; noiembrie numai până la 4 noiembrie.'}
- else{const key=tab===1?'new_1107':'new_1070';rows=d.transitions.filter(r=>filter(r.end)).map(r=>({date:r.end,price:r.metrics[key][dev?'developers':'count'],interval:formatDate(r.start)+' – '+formatDate(r.end)+' ('+r.days+' zile)'}));note.textContent='Cazuri noi observate între ediții ONRC (V8.3), nu totaluri de stări. Punctele sunt plasate la data ediției finale; intervalele au durate diferite. Istoric disponibil din mai 2025.'}
+ mode.hidden=tab===0;
+ let rows,unit='firme';
+ if(tab===0){
+   rows=d.monthly.filter(r=>filter(r.month+'-01')).map(r=>{
+     const start=r.month+'-01',endDate=new Date(start+'T00:00:00Z');
+     endDate.setUTCMonth(endDate.getUTCMonth()+1,0);
+     const end=endDate.toISOString().slice(0,10)<d.registration_snapshot?endDate.toISOString().slice(0,10):d.registration_snapshot;
+     const days=(Date.parse(end)-Date.parse(start))/86400000+1;
+     return {date:start,price:r[dev?'developers':'registrations'],interval:formatDate(start)+' – '+formatDate(end)+' ('+days+' zile)'};
+   });
+   note.textContent='Înmatriculări lunare din ediția '+formatDate(d.registration_snapshot)+'. '+(dev?'CAEN 6812 Rev.3 / 4110 Rev.2 autorizat la data ediției. ':'')+'Iulie–noiembrie 2026: date provizorii; noiembrie numai până la 4 noiembrie.';
+ }else{
+   const normalized=mode.value==='rate';
+   unit=normalized?'evenimente / 30 zile':'evenimente';
+   rows=d.intervals.filter(r=>filter(r[1])).flatMap(([start,end,days,all,developers])=>{
+     const count=(dev?developers:all)?.[tab-1];
+     if(!Number.isFinite(count))return [];
+     const interval=formatDate(start)+' – '+formatDate(end)+' ('+days+' zile)'+(normalized?' · '+count+' evenimente observate':'');
+     return [{start,date:end,price:normalized?count*30/days:count,interval}];
+   });
+   note.textContent='Apariții ale codului explicit '+(tab===1?'1107 (insolvență)':'1070 (faliment)')+' între două ediții consecutive, cu identitatea firmei verificată. Fiecare punct este plasat la sfârșitul intervalului.'+
+     (dev?' Acoperirea CAEN începe cu intervalul 18 martie – 5 mai 2025.':' Istoricul începe cu ediția din 21 octombrie 2013.')+
+     (normalized?' Echivalentul la 30 de zile este numărul observat × 30 / durata intervalului.':'');
+ }
  if(!rows.length){chart.textContent='Date indisponibile pentru intervalul selectat.';return}
- renderGold(rows,'firme',chart.id,['#60a5fa','#f59e0b','#ef4444'][tab],tab===0);
+ renderGold(rows,unit,chart.id,['#60a5fa','#f59e0b','#ef4444'][tab],tab===0);
  }
  select.addEventListener('change',draw);draw();
  }
- const source=document.createElement('p');source.textContent='Sursa: ONRC / data.gov.ro · CC BY 4.0 · V8.3';root.append(source);
+ const source=document.createElement('p');source.textContent='Sursa: ONRC / data.gov.ro · CC BY 4.0. Reconstrucție istorică V9.0 și ediții moderne V8.3, unite la 5 mai 2025. Valorile acoperă intervalele dintre ediții; data exactă a evenimentului în interiorul intervalului este necunoscută. Ultima actualizare: '+formatDate(d.updated);root.append(source);
  }catch(e){root.textContent='Istoricul ONRC nu a putut fi încărcat.';console.error(e)}
 }
 renderOnrcMonthly();
