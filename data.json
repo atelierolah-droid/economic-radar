@@ -6039,11 +6039,11 @@
       },
       {
         "date": "2026-12-07",
-        "price": 3797.0
+        "price": 3821.60009765625
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-07T06:29:05.777819+00:00",
+    "updated": "2026-12-07T08:55:18.628753+00:00",
     "error": null
   },
   "banks": {
@@ -6127,7 +6127,7 @@
       }
     ],
     "source": "FDIC BankFind API + lista oficială FDIC · din 2024",
-    "updated": "2026-12-07T06:29:07.278237+00:00",
+    "updated": "2026-12-07T08:55:20.040788+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6622,8 +6622,8 @@
       "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-07T06:29:19.000817+00:00",
-    "attempted": "2026-12-07T06:29:19.000824+00:00",
+    "updated": "2026-12-07T08:55:21.182958+00:00",
+    "attempted": "2026-12-07T08:55:21.182966+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17323,14 +17323,14 @@
       },
       {
         "date": "2026-12-07",
-        "price": 604.6321258850393,
-        "usd_price": 3797.0,
+        "price": 608.5494314796872,
+        "usd_price": 3821.60009765625,
         "fx_rate": 4.9529,
         "fx_date": "2026-12-04"
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-07T06:29:06.462693+00:00",
+    "updated": "2026-12-07T08:55:19.198526+00:00",
     "error": null
   },
   "brent": {
@@ -23377,7 +23377,7 @@
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-07T06:29:07.561973+00:00",
+    "updated": "2026-12-07T08:55:20.250931+00:00",
     "error": null
   },
   "eur_ron": {
@@ -29533,7 +29533,7 @@
     ],
     "source": "BCE · curs de referință EUR/RON",
     "updated": "2026-12-07T06:29:18.496520+00:00",
-    "error": null
+    "error": "HTTP Error 503: Service Temporarily Unavailable"
   },
   "gasoline": {
     "data": [
@@ -35575,11 +35575,11 @@
       },
       {
         "date": "2026-12-07",
-        "price": 0.6617245683086022
+        "price": 0.6610377329645342
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-07T06:29:18.728794+00:00",
+    "updated": "2026-12-07T08:55:21.011175+00:00",
     "error": null
   },
   "diesel": {
@@ -41622,11 +41622,11 @@
       },
       {
         "date": "2026-12-07",
-        "price": 0.92700613844952
+        "price": 0.9283798721211813
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-07T06:29:18.981796+00:00",
+    "updated": "2026-12-07T08:55:21.132604+00:00",
     "error": null
   },
   "property_sales": {
