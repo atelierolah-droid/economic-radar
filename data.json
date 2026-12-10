@@ -6039,95 +6039,106 @@
       },
       {
         "date": "2026-12-10",
-        "price": 3804.300048828125
+        "price": 3789.300048828125
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-10T06:57:57.811244+00:00",
+    "updated": "2026-12-10T09:22:56.138030+00:00",
     "error": null
   },
   "banks": {
     "data": [
       {
-        "NAME": "United Fidelity Bank, fsb",
-        "CITY": "Evansville",
-        "CERT": 29566,
+        "CITY": "EVANSVILLE",
         "FAILDATE": "2026-11-27",
-        "RESTYPE": "FAILURE"
+        "CERT": 29566,
+        "RESTYPE": "FAILURE",
+        "NAME": "UNITED FIDELITY BANK FSB",
+        "ID": "4120"
       },
       {
-        "NAME": "Nano Banc",
-        "CITY": "Irvine",
-        "CERT": 58590,
+        "CITY": "IRVINE",
         "FAILDATE": "2026-09-25",
-        "RESTYPE": "FAILURE"
+        "CERT": 58590,
+        "RESTYPE": "FAILURE",
+        "NAME": "NANO BANC",
+        "ID": "4119"
       },
       {
-        "NAME": "Tioga-Franklin Savings Bank",
-        "CITY": "Philadelphia",
-        "CERT": 33802,
+        "CITY": "PHILADELPHIA",
         "FAILDATE": "2026-08-21",
-        "RESTYPE": "FAILURE"
+        "CERT": 33802,
+        "RESTYPE": "FAILURE",
+        "NAME": "TIOGA-FRANKLIN SAVINGS BANK",
+        "ID": "4118"
       },
       {
-        "NAME": "Small Business Bank",
-        "CITY": "Lenexa",
-        "CERT": 25744,
+        "CITY": "LENEXA",
         "FAILDATE": "2026-07-17",
-        "RESTYPE": "FAILURE"
+        "CERT": 25744,
+        "RESTYPE": "FAILURE",
+        "NAME": "SMALL BUSINESS BANK",
+        "ID": "4117"
       },
       {
-        "NAME": "Kentland Federal Savings and Loan Association",
-        "CITY": "Kentland",
-        "CERT": 28722,
+        "CITY": "KENTLAND",
         "FAILDATE": "2026-07-10",
-        "RESTYPE": "FAILURE"
+        "CERT": 28722,
+        "RESTYPE": "FAILURE",
+        "NAME": "KENTLAND FS&LA",
+        "ID": "4116"
       },
       {
-        "NAME": "Community Bank and Trust - West Georgia",
-        "CITY": "LaGrange",
-        "CERT": 25796,
+        "CITY": "LAGRANGE",
         "FAILDATE": "2026-05-01",
-        "RESTYPE": "FAILURE"
+        "CERT": 25796,
+        "RESTYPE": "FAILURE",
+        "NAME": "COMMUNITY BANK AND TRUST - WEST GEORGIA",
+        "ID": "4115"
       },
       {
-        "NAME": "Metropolitan Capital Bank & Trust",
-        "CITY": "Chicago",
-        "CERT": 57488,
+        "CITY": "CHICAGO",
         "FAILDATE": "2026-01-30",
-        "RESTYPE": "FAILURE"
+        "CERT": 57488,
+        "RESTYPE": "FAILURE",
+        "NAME": "METROPOLITAN CAPITAL B&T",
+        "ID": "4114"
       },
       {
-        "NAME": "The Santa Anna National Bank",
-        "CITY": "Santa Anna",
-        "CERT": 5520,
+        "CITY": "SANTA ANNA",
         "FAILDATE": "2025-06-27",
-        "RESTYPE": "FAILURE"
+        "CERT": 5520,
+        "RESTYPE": "FAILURE",
+        "NAME": "SANTA ANNA NATIONAL BANK",
+        "ID": "4113"
       },
       {
-        "NAME": "Pulaski Savings Bank",
-        "CITY": "Chicago",
-        "CERT": 28611,
+        "CITY": "CHICAGO",
         "FAILDATE": "2025-01-17",
-        "RESTYPE": "FAILURE"
+        "CERT": 28611,
+        "RESTYPE": "FAILURE",
+        "NAME": "PULASKI SAVINGS BANK",
+        "ID": "4112"
       },
       {
-        "NAME": "The First National Bank of Lindsay",
-        "CITY": "Lindsay",
-        "CERT": 4134,
+        "CITY": "LINDSAY",
         "FAILDATE": "2024-10-18",
-        "RESTYPE": "FAILURE"
+        "CERT": 4134,
+        "RESTYPE": "FAILURE",
+        "NAME": "FIRST NB OF LINDSAY",
+        "ID": "4111"
       },
       {
-        "NAME": "Republic First Bank dba Republic Bank",
-        "CITY": "Philadelphia",
-        "CERT": 27332,
+        "CITY": "PHILADELPHIA",
         "FAILDATE": "2024-04-26",
-        "RESTYPE": "FAILURE"
+        "CERT": 27332,
+        "RESTYPE": "FAILURE",
+        "NAME": "REPUBLIC BANK",
+        "ID": "4110"
       }
     ],
-    "source": "FDIC BankFind API + lista oficială FDIC · din 2024",
-    "updated": "2026-12-10T06:57:59.289871+00:00",
+    "source": "FDIC BankFind API · din 2024 · verificare incompletă: Lista oficială: HTTP Error 403: Forbidden",
+    "updated": "2026-12-10T09:22:57.346024+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6622,8 +6633,8 @@
       "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-10T06:58:10.863993+00:00",
-    "attempted": "2026-12-10T06:58:10.864003+00:00",
+    "updated": "2026-12-10T09:23:10.292748+00:00",
+    "attempted": "2026-12-10T09:23:10.292755+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17323,14 +17334,14 @@
       },
       {
         "date": "2026-12-10",
-        "price": 601.330226852922,
-        "usd_price": 3804.300048828125,
+        "price": 598.9592378964719,
+        "usd_price": 3789.300048828125,
         "fx_rate": 4.9164,
         "fx_date": "2026-12-09"
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-10T06:57:58.550149+00:00",
+    "updated": "2026-12-10T09:22:57.013881+00:00",
     "error": null
   },
   "brent": {
@@ -23373,11 +23384,11 @@
       },
       {
         "date": "2026-12-10",
-        "price": 87.9800033569336
+        "price": 89.45999908447266
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-10T06:57:59.554738+00:00",
+    "updated": "2026-12-10T09:22:57.455706+00:00",
     "error": null
   },
   "eur_ron": {
@@ -29532,7 +29543,7 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-10T06:58:10.227733+00:00",
+    "updated": "2026-12-10T09:23:10.081828+00:00",
     "error": null
   },
   "gasoline": {
@@ -35575,11 +35586,11 @@
       },
       {
         "date": "2026-12-10",
-        "price": 0.6554636909700349
+        "price": 0.6517652983608033
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-10T06:58:10.517247+00:00",
+    "updated": "2026-12-10T09:23:10.176815+00:00",
     "error": null
   },
   "diesel": {
@@ -41622,11 +41633,11 @@
       },
       {
         "date": "2026-12-10",
-        "price": 0.8898635568568184
+        "price": 0.8872746820303562
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-10T06:58:10.809151+00:00",
+    "updated": "2026-12-10T09:23:10.268327+00:00",
     "error": null
   },
   "property_sales": {
