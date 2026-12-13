@@ -127,46 +127,62 @@ const historicINS=[[1997, 234, null, null], [1998, 262, null, null], [1999, 294,
 const onrcArchive=fetch('onrc_monthly_v90.json',{cache:'no-store'})
  .then(r=>r.ok?r.json():null).catch(()=>null);
 
-async function renderAnnualHistory(panel,rows){
+async function renderAnnualHistory(panel){
  const archive=await onrcArchive;
- const totals=new Map(),modern=new Map(rows.map(r=>[r[0],r[1]]));
- const legacy=new Map(historicINS.map(r=>[r[0],r]));
+ const totals=new Map();
+
  for(const r of archive?.monthly||[]){
    const year=Number(r.month.slice(0,4));
    if(!totals.has(year))totals.set(year,new Map());
    totals.get(year).set(r.month,r);
  }
- const end=Math.max(2027,...totals.keys(),...modern.keys());
+ const end=Math.max(2027,...totals.keys());
  const details=document.createElement('details');
  details.id='annual-firms';
- details.innerHTML=`<summary style="cursor:pointer;padding:14px 0;font-weight:600">Istoric anual ONRC și INS · 1990–${end}</summary>
+ details.innerHTML=`<summary style="cursor:pointer;padding:14px 0;font-weight:600">Înmatriculări anuale ONRC · 1990–${end}</summary>
  <p>ONRC · Firme grupate după anul înmatriculării. Activitatea de dezvoltare este cea autorizată la data ediției <span></span>. În 1990 sunt disponibile doar trei luni. Din iulie până în noiembrie 2026 datele sunt provizorii.</p>
- <p>INS · Întreprinderi active în anul respectiv. În 2008 apar ambele clasificări CAEN. Valorile se citesc separat. Grupa 701 cuprinde și cumpărarea și vânzarea de imobile proprii.</p>
- <div class="scroll" tabindex="0" aria-label="Istoric anual pe surse"><table>
- <thead><tr><th rowspan="2">An</th><th colspan="2">ONRC · Înmatriculări</th><th colspan="2">INS · Dezvoltare imobiliară</th><th colspan="2">INS · Alte serii Rev. 1</th></tr>
- <tr><th>Toate firmele</th><th>Cu CAEN de dezvoltare</th><th>7011 · Rev. 1</th><th>4110 · Rev. 2</th><th>Bunuri proprii · 701</th><th>Clădiri și geniu civil · 4521</th></tr></thead><tbody></tbody></table></div>
+ <div class="scroll" tabindex="0" aria-label="Înmatriculări ONRC"><table>
+ <thead><tr><th>An</th><th>Toate firmele</th><th>Cu CAEN de dezvoltare imobiliară</th></tr></thead><tbody></tbody></table></div>
  <p>— Date indisponibile. Anii incompleți includ doar lunile publicate. Ultima lună din ediție poate fi parțială.</p>
- <small>Arhivă INS TEMPO prin INS+ · CAEN Rev. 1 ·
- <a href="https://api-ins.gov2.ro/api/datasets/INT101L/download?format=csv">Clase · INT101L</a> ·
- <a href="https://api-ins.gov2.ro/api/datasets/INT101K/download?format=csv">Grupe · INT101K</a> ·
- <a href="https://api-ins.gov2.ro/api/datasets/INT101B/download?format=csv">Diviziuni · INT101B</a></small>`;
+`;
  details.querySelector('span').textContent=archive?.registration_snapshot?formatDate(archive.registration_snapshot):'indisponibilă';
  const body=details.querySelector('tbody');
  for(let y=end;y>=1990;y--){
-   const months=totals.get(y),old=legacy.get(y),row=body.insertRow();
+   const months=totals.get(y),row=body.insertRow();
    const sum=key=>months&&[...months.values()].every(r=>Number.isInteger(r[key]))?[...months.values()].reduce((v,r)=>v+r[key],0):null;
    const label=months&&months.size<12?' · '+months.size+' luni':y>new Date().getFullYear()?' · viitor':'';
    cell(row,y+label).style.whiteSpace='nowrap';
-   for(const v of [sum('registrations'),sum('developers'),old?.[2],modern.get(y),old?.[1],old?.[3]]){
+   for(const v of [sum('registrations'),sum('developers')]){
      cell(row,Number.isFinite(v)?v.toLocaleString('ro-RO'):'—');
    }
  }
- panel.querySelector('details').before(details);
+ panel.prepend(details);
 }
+function renderOnrcArchive(){
+ const panel=document.createElement('section');
+ panel.id='onrc-archive';
+ el('onrc-history').after(panel);
+ panel.innerHTML=`<h2>Arhiva ONRC</h2>
+ <details id="insolvency-reports"><summary style="cursor:pointer;padding:14px 0;font-weight:600">Insolvențe · rapoarte istorice 2009–2013</summary>
+ <p>România · Toate domeniile. Fiecare rând acoperă strict perioada indicată. Rapoartele rămân separate de graficele calculate între edițiile ONRC.</p>
+ <div class="scroll"><table><thead><tr><th>Perioadă</th><th>Firme</th><th>Sursă</th></tr></thead><tbody>
+ <tr><td>2009 · an complet</td><td>19.894</td><td rowspan="2"><a href="https://www.fonduri-ue.ro/2007/res/filepicker_users/cd25a597fd-62/Documente_Suport/Rapoarte/2_Rapoarte_POSCCE/13.07/RAI_POS_CCE_2010.pdf#page=42">Raport POS CCE, p. 42 · date ONRC</a></td></tr>
+ <tr><td>2010 · an complet</td><td>21.692</td></tr>
+ <tr><td>2011 · ianuarie–mai</td><td>9.177</td><td><a href="https://www.onrc.ro/documente/presa/comunicat_21_06_2011/5-L85-1.pdf">ONRC · suma a cinci luni</a></td></tr>
+ <tr><td>2012 · ianuarie–iunie</td><td>8.821</td><td rowspan="2"><a href="https://www.onrc.ro/documente/presa/comunicat_17_07_2013/5-L85-1.pdf">ONRC · semestrul I</a></td></tr>
+ <tr><td>2013 · ianuarie–iunie</td><td>8.215</td></tr>
+ </tbody></table></div>
+ <p>În raportul din 2010, indicatorul pentru 2009 este descris ca incapacitate de plată. Pentru 1990–2008 lipsesc totalurile ONRC verificate. Pentru 2011–2013 sunt disponibile aici doar perioade parțiale.</p>
+ <small>Reper separat pentru 2008 · <a href="https://www.mediafax.ro/economic/aproape-50-000-de-firme-au-intrat-in-insolventa-in-3-ani-7697899">Mediafax</a> citează 15.683 de cereri aprobate. Cifra nu intră în seria ONRC.</small></details>`;
+ renderAnnualHistory(panel);
+}
+renderOnrcArchive();
+
 function renderEnterprises(data){
  const panel=document.createElement('section');
- el('onrc-history').before(panel);
- panel.innerHTML=`<h2>Întreprinderi active · INS</h2>
+ el('radar-firms').append(panel);
+ panel.id='ins-comparison';
+ panel.innerHTML=`<details><summary style="cursor:pointer;font-size:18px;font-weight:600">Comparație opțională · Întreprinderi active INS</summary>
  <p>România · CAEN Rev. 2 · Date anuale. INS numără întreprinderile active din fiecare clasă. ONRC include firmele cu activitatea autorizată, inclusiv ca activitate secundară. Cele două totaluri nu sunt direct comparabile.</p>
  <div class="grid"></div>
  <details><summary style="cursor:pointer;padding:14px 0">Detaliu INS · CAEN Rev. 2 din 2008</summary>
@@ -174,10 +190,20 @@ function renderEnterprises(data){
  <small></small><p>INS TEMPO prin <a href="https://ins.gov2.ro/">INS+</a> · Verificare între matricile
  <a href="https://statistici.insse.ro/tempoins/index.jsp?page=tempo3&amp;ind=INT101W">INT101W</a>,
  <a href="https://statistici.insse.ro/tempoins/index.jsp?page=tempo3&amp;ind=INT101V">INT101V</a> și
- <a href="https://statistici.insse.ro/tempoins/index.jsp?page=tempo3&amp;ind=INT101P">INT101P</a>.</p>`;
+ <a href="https://statistici.insse.ro/tempoins/index.jsp?page=tempo3&amp;ind=INT101P">INT101P</a>.</p>
+ <details><summary style="cursor:pointer">Arhivă INS · CAEN Rev. 1 · 1997–2008</summary>
+ <p>Grupa 701 include și cumpărarea și vânzarea de imobile proprii. Pentru 2008 sunt disponibile ambele clasificări. Valorile se citesc separat.</p>
+ <div class="scroll"><table><thead><tr><th>An</th><th>Bunuri proprii · 701</th><th>Dezvoltare imobiliară · 7011</th><th>Clădiri și geniu civil · 4521</th></tr></thead><tbody id="ins-legacy"></tbody></table></div>
+ <small>Arhivă INS TEMPO prin INS+ · CAEN Rev. 1 ·
+ <a href="https://api-ins.gov2.ro/api/datasets/INT101L/download?format=csv">Clase · INT101L</a> ·
+ <a href="https://api-ins.gov2.ro/api/datasets/INT101K/download?format=csv">Grupe · INT101K</a> ·
+ <a href="https://api-ins.gov2.ro/api/datasets/INT101B/download?format=csv">Diviziuni · INT101B</a></small></details></details>`;
  const rows=data?.rows||[],note=panel.querySelector('small');
- renderAnnualHistory(panel,rows);
- if(!rows.length){panel.querySelector('details').hidden=true;note.textContent='Seria INS nu este disponibilă.';return}
+ for(const [year,...values] of [...historicINS].reverse()){
+   const row=el('ins-legacy').insertRow();cell(row,year);
+   values.forEach(v=>cell(row,v==null?'—':v.toLocaleString('ro-RO')));
+ }
+ if(!rows.length){panel.querySelector('details details').hidden=true;note.textContent='Seria INS nu este disponibilă.';return}
  const last=rows.at(-1),prev=rows.at(-2),fmt=n=>n.toLocaleString('ro-RO');
  const labels=['Dezvoltare imobiliară · 4110','Construcții de clădiri · 4120','Total diviziunea 41 · 4110 + 4120'];
  labels.forEach((label,i)=>{
