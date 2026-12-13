@@ -16,6 +16,7 @@ jobs:
           node-version: '22'
       - run: node --test stress_v4.test.js stress_v41.test.js
       - run: node stress_v41.js
+      - run: cat stress_v41_report.json
       - uses: actions/upload-artifact@v4
         with:
           name: stress-v41-report
