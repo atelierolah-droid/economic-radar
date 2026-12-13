@@ -76,7 +76,7 @@ function marketChart(rows,unit,id='chart',color){
  period.onchange=refresh;
  refresh();
 }
-function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=false,historyAxis=false){
+function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=false,historyAxis=false,cofaceMode=null){
  const onrc=hostId==='onrc-all-chart'||hostId==='onrc-dev-chart';
  const annual=onrc&&rows[0]?.annual;
  const intervalPoints=onrc&&!monthly&&!annual;
@@ -84,6 +84,12 @@ function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=
  const g=rows.filter(r=>Number.isFinite(r.price)&&Number.isFinite(Date.parse(r.date))).sort((a,b)=>a.date.localeCompare(b.date));if(!g.length)return;
  const host=el(hostId);host.replaceChildren();const ns='http://www.w3.org/2000/svg',W=1000,H=350,L=90,R=975,T=22,B=285;
  const fullFirst=Date.parse(intervalPoints?g[0].start:g[0].date),fullLast=Date.parse(g.at(-1).date);const axisStart=historyAxis?Date.UTC(1990,0,1):fullFirst,axisEnd=historyAxis?Date.UTC(2026,11,31):fullLast;let first=axisStart,last=axisEnd;
+ const rate=cofaceMode==='rate';
+ const extra=cofaceMode?cofacePoints(fullFirst,rate):[];
+ const accent='#0d9e97',secondaryMax=rate?3000:20000;
+ const secondaryY=v=>B-(B-T)*v/secondaryMax;
+ const extraY=r=>rate||r.whole?secondaryY(r.value):y(r.value);
+ const extraText=r=>'Coface · '+r.label+' · '+fmt(r.count)+' insolvențe'+(rate?' · '+fmt(r.value)+' la 30 de zile':'');
  const min=Math.min(...g.map(r=>r.price)),max=Math.max(...g.map(r=>r.price));
  const raw=Math.max((max-min)/6,unit==='lei/euro'?0.001:0.01),power=10**Math.floor(Math.log10(raw)),step=power*[1,2,5,10].find(n=>n*power>=raw),lo=Math.max(0,Math.floor(min/step)*step),hi=Math.max(lo+step,Math.ceil(max/step)*step);
  const x=t=>L+(R-L)*(t-first)/(last-first||1),y=v=>B-(B-T)*(v-lo)/(hi-lo),fmt=v=>v.toLocaleString('ro-RO',{maximumFractionDigits:unit==='lei/euro'?4:2}),date=annual?t=>String(new Date(t).getUTCFullYear()):monthly?t=>new Intl.DateTimeFormat('ro-RO',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(t)):formatDate;
@@ -94,10 +100,26 @@ function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=
  for(let v=lo;v<=hi;v+=step){add('line',{x1:L,x2:R,y1:y(v),y2:y(v),stroke:'#435063','stroke-dasharray':'3 3'});add('text',{x:L-10,y:y(v)+4,fill:'#a6b3c3','text-anchor':'end','font-size':12},fmt(v))}
  if(historyAxis&&first===axisStart&&last===axisEnd){for(let year=1990;year<=2026;year+=4)add('text',{x:x(Date.UTC(year,0,1)),y:B+20,fill:'#a6b3c3','text-anchor':'middle','font-size':12},year)}else if((annual&&last-first<6*366*86400000)||(monthly&&first!==last&&last-first<180*86400000)){for(const r of g){const t=Date.parse(r.date);if(t>=first&&t<=last)add('text',{x:x(t),y:B+20,fill:'#a6b3c3','text-anchor':'middle','font-size':12},date(t))}}else for(let i=0;i<=(first===last?0:6);i++){let t=first+(last-first)*i/6,xx=x(t);add('line',{x1:xx,x2:xx,y1:T,y2:B,stroke:'#435063',opacity:.6});add('text',{x:xx,y:B+20,fill:'#a6b3c3','text-anchor':'middle','font-size':12},date(t))}
  const visible=g.filter(r=>Date.parse(r.date)>=first&&Date.parse(r.date)<=last);let segments=[],seg=[];for(const r of visible){if(monthly&&seg.length&&Date.parse(r.date)-Date.parse(seg.at(-1).date)>32*86400000){segments.push(seg);seg=[]}seg.push(r)}if(seg.length)segments.push(seg);for(const part of segments){if(!intervalPoints)add('polyline',{points:part.map(r=>x(Date.parse(r.date))+','+y(r.price)).join(' '),fill:'none',stroke:color,'stroke-width':2});if(monthly||intervalPoints||annual)for(const r of part)add('circle',{cx:x(Date.parse(r.date)),cy:y(r.price),r:intervalPoints?4:2.5,fill:color});}
+ if(extra.length){
+   const visibleExtra=extra.filter(r=>r.t>=first&&r.t<=last);
+   const second=visibleExtra.some(r=>rate||r.whole);
+   svg.setAttribute('viewBox','0 0 '+(second?W+44:W)+' '+H);
+   if(second){
+     add('text',{x:R+56,y:14,fill:accent,'font-size':12,'text-anchor':'end'},rate?'Coface / 30 zile':'Coface / an');
+     for(let i=0;i<=4;i++)add('text',{x:R+8,y:secondaryY(i*secondaryMax/4)+4,fill:accent,'font-size':11},fmt(i*secondaryMax/4));
+   }
+   for(const r of visibleExtra){
+     const cx=x(r.t),cy=extraY(r);
+     const mark=r.whole?add('rect',{x:cx-4,y:cy-4,width:8,height:8,fill:accent}):add('circle',{cx,cy,r:2.6,fill:accent});
+     mark.dataset.coface=r.count;
+     const tip=document.createElementNS(ns,'title');tip.textContent=extraText(r);mark.append(tip);
+   }
+   if(first<fullFirst&&last>fullFirst)add('line',{x1:x(fullFirst),x2:x(fullFirst),y1:T,y2:B,stroke:'#94a3b8','stroke-dasharray':'4 4'});
+ }
  if(historyAxis&&first===axisStart&&fullFirst>first+365*86400000){
-   const boundary=x(fullFirst);
+   const boundary=x(extra[0]?.start??fullFirst);
    add('rect',{x:L,y:T,width:boundary-L,height:B-T,fill:'#94a3b8',opacity:0.09});
-   add('text',{x:(L+boundary)/2,y:(T+B)/2,fill:'#94a3b8','font-size':14,'text-anchor':'middle'},annual?'Fără date INS':'Fără observații între ediții');
+   add('text',{x:(L+boundary)/2,y:(T+B)/2,fill:'#94a3b8','font-size':14,'text-anchor':'middle'},extra.length?'Fără date confirmate':annual?'Fără date INS':'Fără observații între ediții');
  }
  if(annotate&&showLegislation){
  const visibleEvents=legislativeEvents.filter(e=>Date.parse(e.date)>=first&&Date.parse(e.date)<=last);
@@ -105,12 +127,20 @@ function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=
  visibleEvents.forEach((e,i)=>{const xx=x(Date.parse(e.date)),c=eventColor(e);const line=add('line',{x1:xx,x2:xx,y1:T,y2:B,stroke:c,'stroke-width':2,'stroke-dasharray':'5 4'});const tooltip=document.createElementNS(ns,'title');tooltip.textContent=e.date+' · '+e.label;line.append(tooltip);add('text',{x:Math.min(R-8,Math.max(L+8,xx)),y:T+12+(i%4)*15,fill:c,'font-size':12,'text-anchor':'middle'},String(i+1));
  const item=document.createElement('p');item.style.cssText='font-size:0.9em;margin:6px 0';const a=document.createElement('a');a.href=e.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(i+1)+'. '+e.date+' · '+e.label;a.style.color=c;item.append(a,document.createTextNode(' — '+e.description));legend.append(item);});
  }
- cursor=add('line',{y1:T,y2:B,stroke:'#a6b3c3',visibility:'hidden'});dot=add('circle',{r:5,fill:color,visibility:'hidden'});}
+ cursor=add('line',{y1:T,y2:B,stroke:'#a6b3c3',visibility:'hidden'});dot=add('circle',{r:5,fill:color,visibility:'hidden'});if(extra.length){dot.style.pointerEvents='none';cursor.style.pointerEvents='none'}}
  draw();
  const readout=document.createElement('p');readout.textContent=(g.at(-1).interval?'Ultimul interval: ':monthly?'Ultima lună: ':'Ultima cotație: ')+(g.at(-1).interval||date(last))+' · '+fmt(g.at(-1).price)+' '+unit;
  const range=document.createElement('input');range.type='range';range.min=0;range.max=g.length-1;range.value=g.length-1;range.style.width='100%';range.setAttribute('aria-label','Selectează data cotației');
- function show(i){let r=g[i],t=Date.parse(r.date);if(t<first||t>last)return;let xx=x(t);cursor.setAttribute('x1',xx);cursor.setAttribute('x2',xx);cursor.setAttribute('visibility','visible');dot.setAttribute('cx',xx);dot.setAttribute('cy',y(r.price));dot.setAttribute('visibility','visible');range.value=i;readout.textContent=(r.interval||date(Date.parse(r.date)))+' · '+fmt(r.price)+' '+unit}
- range.addEventListener('input',()=>show(Number(range.value)));function nearestPoint(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(svg.getScreenCTM().inverse());let t=first+(q.x-L)/(R-L)*(last-first);if(onrc&&g.length>1&&(t<fullFirst||t>fullLast+(annual?365:monthly?30:0)*86400000)){cursor.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');readout.textContent='Date indisponibile pentru această perioadă.';return}let i=0,j=g.length-1;while(i<j){let m=(i+j)>>1;if(Date.parse(g[m].date)<t)i=m+1;else j=m}if(i>0&&Math.abs(Date.parse(g[i-1].date)-t)<Math.abs(Date.parse(g[i].date)-t))i--;show(i)}
+ function show(i){let r=g[i],t=Date.parse(r.date);if(t<first||t>last)return;let xx=x(t);if(extra.length)dot.setAttribute('fill',color);cursor.setAttribute('x1',xx);cursor.setAttribute('x2',xx);cursor.setAttribute('visibility','visible');dot.setAttribute('cx',xx);dot.setAttribute('cy',y(r.price));dot.setAttribute('visibility','visible');range.value=i;readout.textContent=(r.interval||date(Date.parse(r.date)))+' · '+fmt(r.price)+' '+unit}
+ range.addEventListener('input',()=>show(Number(range.value)));function nearestPoint(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(svg.getScreenCTM().inverse());let t=first+(q.x-L)/(R-L)*(last-first);if(extra.length&&t<fullFirst){
+   const r=extra.find(r=>t>=r.start&&t<r.end);
+   if(r&&r.t>=first&&r.t<=last){
+     cursor.setAttribute('x1',x(r.t));cursor.setAttribute('x2',x(r.t));cursor.setAttribute('visibility','visible');
+     dot.setAttribute('cx',x(r.t));dot.setAttribute('cy',extraY(r));dot.setAttribute('fill',accent);dot.setAttribute('visibility','visible');
+     readout.textContent=extraText(r);return;
+   }
+ }
+ if(onrc&&g.length>1&&(t<fullFirst||t>fullLast+(annual?365:monthly?30:0)*86400000)){cursor.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');readout.textContent='Date indisponibile pentru această perioadă.';return}let i=0,j=g.length-1;while(i<j){let m=(i+j)>>1;if(Date.parse(g[m].date)<t)i=m+1;else j=m}if(i>0&&Math.abs(Date.parse(g[i-1].date)-t)<Math.abs(Date.parse(g[i].date)-t))i--;show(i)}
  svg.addEventListener('pointermove',nearestPoint);if(onrc)svg.addEventListener('click',nearestPoint);
  svg.style.userSelect='none';svg.style.cursor='crosshair';
  const controls=document.createElement('div');controls.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap';
@@ -260,62 +290,20 @@ window.addEventListener('offline',()=>{document.documentElement.dataset.offline=
 
 
 // Fixed historical supplement. Never append these counts to ONRC intervals.
-function showCofaceHistory(host){
+function cofacePoints(before,rate){
  const annual=[9230, 10431, 14104, 14483, 18421];
  const monthly=[1897, 1903, 1887, 1506, 1544, 1880, 852, 575, 2021, 1932, 2222, 1431, 1709, 1849, 2160, 1847, 2097, 2127, 811, 658, 2061, 2202, 2379, 1599, 2159, 2420, 2560, 2340, 2396, 2343, 1322, 1007, 2444, 2724, 2504, 1623, 2101, 2441, 2368, 2690, 1945, 2310, 1517, 1050, 2313, 4070, 2976, 2143];
- const ns='http://www.w3.org/2000/svg';
- const block=document.createElement('div');
- block.id='coface-history';
- block.style.cssText='border-top:1px solid #8794a655;padding-top:14px;margin-top:12px';
- block.innerHTML=`<strong>Coface · Insolvențe nou-deschise în România</strong>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:12px 0"></div>
- <small>Surse Coface · <a href="https://media.hotnews.ro/assets/document/2015/01/29/19233883-0.pdf#page=5">2005–2009, tabelul 3</a> și <a href="https://media.hotnews.ro/assets/document/2019/02/20/22986455-0.pdf#page=4">2010–2013, tabelul 1</a>. Fiecare grafic are scară proprie. Punctele reprezintă totaluri anuale sau lunare, fără interpolare. Pentru 1990–2004 lipsesc valori confirmate.</small>
- <p style="font-size:.9em">ONRC măsoară schimbări de stare între ediții. Coface numără proceduri deschise după metodologia proprie. Ultimele luni din 2013 se suprapun parțial cu primul interval ONRC. Seriile nu se însumează. Minimul, maximul și conversia la 30 de zile de mai sus se aplică exclusiv datelor ONRC.</p>`;
- function plot(values,byYear){
-   const section=document.createElement('div');
-   section.style.minWidth='0';
-   const label=byYear?'Anual · 2005–2009':'Lunar · 2010–2013';
-   const heading=document.createElement('strong');heading.textContent=label;
-   const svg=document.createElementNS(ns,'svg');
-   svg.setAttribute('viewBox','0 0 400 175');svg.style.cssText='display:block;width:100%;min-width:0;cursor:crosshair;touch-action:pan-y';
-   svg.setAttribute('role','img');svg.setAttribute('aria-label','Insolvențe Coface · '+label);
-   const output=document.createElement('div');
-   output.style.cssText='font-size:.9em;font-variant-numeric:tabular-nums';
-   const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=values.length-1;
-   slider.style.cssText='width:100%;margin:4px 0;accent-color:#db7a1e';slider.setAttribute('aria-label','Selectează perioada Coface · '+label);
-   const x=i=>58+320*i/(values.length-1),y=v=>140-122*v/(byYear?20000:4500);
-   const fmt=v=>v.toLocaleString('ro-RO');
-   const period=i=>byYear?String(2005+i):new Intl.DateTimeFormat('ro-RO',{month:'long',year:'numeric',timeZone:'UTC'}).format(Date.UTC(2010,i,1));
-   function add(tag,attrs,txt){
-     const n=document.createElementNS(ns,tag);
-     for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
-     if(txt!==undefined)n.textContent=txt;
-     svg.append(n);return n;
-   }
-   for(const v of byYear?[0,5000,10000,15000,20000]:[0,1500,3000,4500]){
-     add('line',{x1:53,x2:386,y1:y(v),y2:y(v),stroke:'currentColor',opacity:.18});
-     add('text',{x:47,y:y(v)+4,'text-anchor':'end',fill:'currentColor','font-size':11},fmt(v));
-   }
-   const focus=add('circle',{r:7,stroke:'currentColor',fill:'none'});
-   values.forEach((v,i)=>{
-     if(byYear||i%12===0)add('text',{x:x(i),y:161,'text-anchor':'middle',fill:'currentColor','font-size':12},byYear?2005+i:2010+i/12);
-     const point=add('circle',{cx:x(i),cy:y(v),r:byYear?4.5:3.1,fill:'#e68a28','data-count':v});
-     const tip=document.createElementNS(ns,'title');tip.textContent='Coface · '+period(i)+' · '+fmt(v);point.append(tip);
-   });
-   function show(i){
-     focus.setAttribute('cx',x(i));focus.setAttribute('cy',y(values[i]));
-     slider.value=i;output.textContent='Coface · '+period(i)+' · '+fmt(values[i])+' insolvențe';
-     slider.setAttribute('aria-valuetext',output.textContent);
-   }
-   function pick(e){
-     const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-     show(Math.max(0,Math.min(values.length-1,Math.round((pos.x-58)*(values.length-1)/320))));
-   }
-   svg.onpointermove=pick;svg.onclick=pick;slider.oninput=()=>show(+slider.value);
-   show(values.length-1);section.append(heading,svg,slider,output);block.querySelector('div').append(section);
+ const points=[];
+ function period(year,month,count){
+   const whole=month===null;
+   const start=Date.UTC(year,month??0,1),end=Date.UTC(year,whole?12:month+1,1);
+   if(end>before)return;
+   const label=whole?String(year):new Intl.DateTimeFormat('ro-RO',{month:'long',year:'numeric',timeZone:'UTC'}).format(start);
+   points.push({start,end,t:(start+end)/2,whole,label,count,value:rate?count*30*86400000/(end-start):count});
  }
- plot(annual,true);plot(monthly,false);
- host.append(block);
+ annual.forEach((v,i)=>period(2005+i,null,v));
+ monthly.forEach((v,i)=>period(2010+Math.floor(i/12),i%12,v));
+ return points;
 }
 
 async function renderOnrcMonthly(){
@@ -383,11 +371,17 @@ async function renderOnrcMonthly(){
      (normalized?' Echivalentul la 30 de zile este numărul observat × 30 / durata intervalului.':'');
  }
  if(!dev&&tab===0)note.append(' INS · 2008–2024 în comparația anuală de sub grafic.');
- if(!dev&&tab===1)note.append(' Rapoarte 2009–2013 în tabelul de sub grafic.');
+
  if(!rows.length){chart.textContent='Date indisponibile pentru intervalul selectat.';return}
  for(const row of rows)row.interval='ONRC · '+row.interval;
- renderGold(rows,unit,chart.id,['#60a5fa','#f59e0b','#ef4444'][tab],tab===0,!Number(select.value));
- if(!dev&&tab===1&&!Number(select.value))showCofaceHistory(chart);
+ const supplement=!dev&&tab===1&&!Number(select.value);
+ renderGold(rows,unit,chart.id,['#60a5fa','#f59e0b','#ef4444'][tab],tab===0,!Number(select.value),supplement?mode.value:null);
+ if(supplement){
+   const foot=document.createElement('p');
+   foot.style.cssText='font-size:.9em;line-height:1.55;border-top:1px solid #8794a655;padding-top:10px';
+   foot.innerHTML=`<strong style="color:#0d9e97">Coface</strong> · pătrate pentru <a href="https://media.hotnews.ro/assets/document/2015/01/29/19233883-0.pdf#page=5">2005–2009, anual</a> și puncte turcoaz pentru <a href="https://media.hotnews.ro/assets/document/2019/02/20/22986455-0.pdf#page=4">ianuarie 2010 – septembrie 2013, lunar</a>. <strong>ONRC</strong> · puncte portocalii pentru intervalele dintre ediții, începând cu 21 octombrie 2013. ${mode.value==='rate'?'Axa din dreapta arată echivalentul Coface la 30 de zile, calculat după durata fiecărei perioade. Axa din stânga arată ONRC.':'Axa din dreapta indică totalurile anuale Coface. Axa din stânga indică valorile lunare Coface și valorile pe interval ONRC.'} Seriile au metodologii diferite. Statisticile de mai sus includ doar ONRC.<br>Valorile Coface pentru octombrie (4.070), noiembrie (2.976) și decembrie (2.143) 2013 apar doar aici, deoarece lunile se suprapun cu primul interval ONRC.`;
+   chart.append(foot);
+ }
  }
  select.addEventListener('change',draw);draw();
  }
