@@ -259,6 +259,65 @@ window.addEventListener('offline',()=>{document.documentElement.dataset.offline=
 (()=>{const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const panel=document.getElementById('ios-install'),button=document.getElementById('ios-install-button'),help=document.getElementById('ios-install-help');if(!panel||!button||!help||!ios||standalone)return;panel.hidden=false;button.addEventListener('click',()=>{help.hidden=!help.hidden;button.setAttribute('aria-expanded',String(!help.hidden));});})();
 
 
+// Fixed historical supplement. Never append these counts to ONRC intervals.
+function showCofaceHistory(host){
+ const annual=[9230, 10431, 14104, 14483, 18421];
+ const monthly=[1897, 1903, 1887, 1506, 1544, 1880, 852, 575, 2021, 1932, 2222, 1431, 1709, 1849, 2160, 1847, 2097, 2127, 811, 658, 2061, 2202, 2379, 1599, 2159, 2420, 2560, 2340, 2396, 2343, 1322, 1007, 2444, 2724, 2504, 1623, 2101, 2441, 2368, 2690, 1945, 2310, 1517, 1050, 2313, 4070, 2976, 2143];
+ const ns='http://www.w3.org/2000/svg';
+ const block=document.createElement('div');
+ block.id='coface-history';
+ block.style.cssText='border-top:1px solid #8794a655;padding-top:14px;margin-top:12px';
+ block.innerHTML=`<strong>Coface · Insolvențe nou-deschise în România</strong>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:12px 0"></div>
+ <small>Surse Coface · <a href="https://media.hotnews.ro/assets/document/2015/01/29/19233883-0.pdf#page=5">2005–2009, tabelul 3</a> și <a href="https://media.hotnews.ro/assets/document/2019/02/20/22986455-0.pdf#page=4">2010–2013, tabelul 1</a>. Fiecare grafic are scară proprie. Punctele reprezintă totaluri anuale sau lunare, fără interpolare. Pentru 1990–2004 lipsesc valori confirmate.</small>
+ <p style="font-size:.9em">ONRC măsoară schimbări de stare între ediții. Coface numără proceduri deschise după metodologia proprie. Ultimele luni din 2013 se suprapun parțial cu primul interval ONRC. Seriile nu se însumează. Minimul, maximul și conversia la 30 de zile de mai sus se aplică exclusiv datelor ONRC.</p>`;
+ function plot(values,byYear){
+   const section=document.createElement('div');
+   section.style.minWidth='0';
+   const label=byYear?'Anual · 2005–2009':'Lunar · 2010–2013';
+   const heading=document.createElement('strong');heading.textContent=label;
+   const svg=document.createElementNS(ns,'svg');
+   svg.setAttribute('viewBox','0 0 400 175');svg.style.cssText='display:block;width:100%;min-width:0;cursor:crosshair;touch-action:pan-y';
+   svg.setAttribute('role','img');svg.setAttribute('aria-label','Insolvențe Coface · '+label);
+   const output=document.createElement('div');
+   output.style.cssText='font-size:.9em;font-variant-numeric:tabular-nums';
+   const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=values.length-1;
+   slider.style.cssText='width:100%;margin:4px 0;accent-color:#db7a1e';slider.setAttribute('aria-label','Selectează perioada Coface · '+label);
+   const x=i=>58+320*i/(values.length-1),y=v=>140-122*v/(byYear?20000:4500);
+   const fmt=v=>v.toLocaleString('ro-RO');
+   const period=i=>byYear?String(2005+i):new Intl.DateTimeFormat('ro-RO',{month:'long',year:'numeric',timeZone:'UTC'}).format(Date.UTC(2010,i,1));
+   function add(tag,attrs,txt){
+     const n=document.createElementNS(ns,tag);
+     for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+     if(txt!==undefined)n.textContent=txt;
+     svg.append(n);return n;
+   }
+   for(const v of byYear?[0,5000,10000,15000,20000]:[0,1500,3000,4500]){
+     add('line',{x1:53,x2:386,y1:y(v),y2:y(v),stroke:'currentColor',opacity:.18});
+     add('text',{x:47,y:y(v)+4,'text-anchor':'end',fill:'currentColor','font-size':11},fmt(v));
+   }
+   const focus=add('circle',{r:7,stroke:'currentColor',fill:'none'});
+   values.forEach((v,i)=>{
+     if(byYear||i%12===0)add('text',{x:x(i),y:161,'text-anchor':'middle',fill:'currentColor','font-size':12},byYear?2005+i:2010+i/12);
+     const point=add('circle',{cx:x(i),cy:y(v),r:byYear?4.5:3.1,fill:'#e68a28','data-count':v});
+     const tip=document.createElementNS(ns,'title');tip.textContent='Coface · '+period(i)+' · '+fmt(v);point.append(tip);
+   });
+   function show(i){
+     focus.setAttribute('cx',x(i));focus.setAttribute('cy',y(values[i]));
+     slider.value=i;output.textContent='Coface · '+period(i)+' · '+fmt(values[i])+' insolvențe';
+     slider.setAttribute('aria-valuetext',output.textContent);
+   }
+   function pick(e){
+     const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+     show(Math.max(0,Math.min(values.length-1,Math.round((pos.x-58)*(values.length-1)/320))));
+   }
+   svg.onpointermove=pick;svg.onclick=pick;slider.oninput=()=>show(+slider.value);
+   show(values.length-1);section.append(heading,svg,slider,output);block.querySelector('div').append(section);
+ }
+ plot(annual,true);plot(monthly,false);
+ host.append(block);
+}
+
 async function renderOnrcMonthly(){
  const root=el('onrc-history');
  try{
@@ -328,6 +387,7 @@ async function renderOnrcMonthly(){
  if(!rows.length){chart.textContent='Date indisponibile pentru intervalul selectat.';return}
  for(const row of rows)row.interval='ONRC · '+row.interval;
  renderGold(rows,unit,chart.id,['#60a5fa','#f59e0b','#ef4444'][tab],tab===0,!Number(select.value));
+ if(!dev&&tab===1&&!Number(select.value))showCofaceHistory(chart);
  }
  select.addEventListener('change',draw);draw();
  }
