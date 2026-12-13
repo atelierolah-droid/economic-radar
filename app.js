@@ -13,6 +13,193 @@
  btn.addEventListener('click',()=>{mode=mode==='light'?'dark':'light';try{localStorage.setItem(key,mode)}catch(_){}apply()});apply();
 })();
 
+// Independent, read-only snapshot of Economic Radar's existing national series.
+function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'})){
+ const groups=['Firme din România','Dezvoltatori imobiliari','Piață imobiliară','Piețe financiare','Bănci SUA'];
+ const metrics=[],day=86400000,now=Date.parse(today),finite=Number.isFinite;
+ const fmt=v=>v.toLocaleString('ro-RO',{maximumFractionDigits:2});
+ const monthsAgo=(m,n)=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-1-n,1)).toISOString().slice(0,7);
+ const age=(date,limit)=>{
+   const delta=(now-Date.parse(date))/day;
+   return !finite(delta)||delta<0?'Dată invalidă':delta>limit?'Date vechi':'';
+ };
+ function add(group,name,weight,source,period,value,delta,rule,limit,issue='',unit='%'){
+   const valid=finite(delta);
+   const adverse=rule==='scădere'?-delta:rule==='creștere'?delta:Math.abs(delta);
+   const reason=issue||(!valid?'Comparație indisponibilă':'');
+   const score=reason?null:Math.min(100,Math.max(0,100*adverse/limit));
+   metrics.push({group,name,weight,source,period,value,change:valid?(delta>0?'+':'')+fmt(delta)+unit:'—',rule,limit,unit,reason,score});
+ }
+ const pct=(a,b)=>finite(a)&&a>=0&&finite(b)&&b>0?100*(a/b-1):null;
+ function activity(group,name,weight,src,rows,annual=false,issue=''){
+   const pairs=new Map((rows||[]).filter(r=>finite(r[1])&&r[1]>=0));
+   const last=[...pairs.keys()].filter(m=>annual?m<today.slice(0,4):m<today.slice(0,7)).sort().at(-1);
+   const months=last?(annual?[last]:[monthsAgo(last,2),monthsAgo(last,1),last]):[];
+   const prev=months.map(m=>annual?String(+m-1):monthsAgo(m,12));
+   const sum=keys=>keys.length&&keys.every(m=>pairs.has(m))?keys.reduce((v,k)=>v+pairs.get(k),0):null;
+   const a=sum(months),b=sum(prev);
+   const stale=last?(annual?(+today.slice(0,4)-last>2?'Date vechi':''):age(monthsAgo(last,-1)+'-01',120)):'Date indisponibile';
+   add(group,name,weight,src,last?(annual?last:months[0]+' – '+last)+' față de anul anterior':'—',
+     a===null?'—':fmt(a),pct(a,b),'scădere',25,issue||stale||(!annual&&a===null?'Luni lipsă':!annual&&b===null?'Lipsesc luni din anul anterior':''));
+ }
+ for(let i=0;i<2;i++){
+   const reg=(onrc.monthly||[]).filter(r=>r.month<onrc.registration_snapshot?.slice(0,7)).map(r=>[r.month,i?r.developers:r.registrations]);
+   activity(i,'Înmatriculări',5,'ONRC',reg,false,reg.slice(-3).some(([m])=>m>='2026-07'&&m<='2026-11')?'Date provizorii':'');
+   for(let j=0;j<2;j++){
+     const intervals=(onrc.intervals||[]).slice(-6);
+     function rate(a){
+       if(a.length!==3||!a.every(r=>finite(r[3+i]?.[j])&&r[3+i][j]>=0&&r[2]>0&&(Date.parse(r[1])-Date.parse(r[0]))/day===r[2]))return null;
+       return a.reduce((s,r)=>s+r[3+i][j],0)*30/a.reduce((s,r)=>s+r[2],0);
+     }
+     const a=rate(intervals.slice(-3)),b=rate(intervals.slice(0,-3)),last=intervals.at(-1)?.[1];
+     const ok=intervals.length===6&&intervals.every((r,k)=>!k||r[0]===intervals[k-1][1]);
+     add(i,j?'Falimente':'Insolvențe',i?(j?7:8):10,'ONRC',ok?intervals[3][0]+' – '+last+' față de '+intervals[0][0]+' – '+intervals[3][0]:'—',
+       finite(a)?fmt(a)+' / 30 zile':'—',pct(a,b),'creștere',40,ok?age(last,90):'Intervale incomplete');
+   }
+ }
+ const sales=d.property_sales,mort=d.property_mortgages,build=ins.series?.NATIONAL;
+ activity(2,'Imobile vândute',10,'ANCPI',sales?.data?.series?.NATIONAL,false,sales?.error?'Actualizare incompletă':'');
+ activity(2,'Ipoteci',6,'ANCPI',mort?.data?.NATIONAL,false,mort?.error?'Actualizare incompletă':'');
+ activity(2,'Autorizații rezidențiale',6,'INS',build?.[0]);
+ activity(2,'Suprafață utilă autorizată (m²)',4,'INS',build?.[1]);
+ activity(2,'Locuințe terminate',4,'INS',build?.[2],true);
+ for(const [feed,name,weight,rule,limit,unit] of [
+   [d.gold_ron,'Aur',3,'amplitudine',12,'lei/g'],[btc,'Bitcoin',2,'amplitudine',30,'USD'],
+   [d.brent,'Brent',3,'amplitudine',25,'USD/baril'],[d.gasoline,'Benzină',1.5,'amplitudine',20,'USD/l'],
+   [d.diesel,'Motorină',1.5,'amplitudine',20,'USD/l'],[d.eur_ron,'EUR/RON',4,'creștere',4,'lei/euro']]){
+   const rows=(feed?.data||[]).filter(r=>finite(r.price)&&r.price>0&&Date.parse(r.date)<=now).sort((a,b)=>a.date.localeCompare(b.date));
+   const last=rows.at(-1),end=Date.parse(last?.date);
+   const base=rows.findLast(r=>end-Date.parse(r.date)>=30*day&&end-Date.parse(r.date)<=35*day);
+   add(3,name,weight,'Cotații',last?(base?.date||'—')+' – '+last.date:'—',last?fmt(last.price)+' '+unit:'—',
+     pct(last?.price,base?.price),rule,limit,!last?'Date indisponibile':feed.error?'Actualizare incompletă':age(last.date,7));
+ }
+ const fdic=d.banks,through=fdic?.updated?.slice(0,10),end=Date.parse(through);
+ const failures=new Map((fdic?.data||[]).filter(r=>r.CERT&&r.FAILDATE).map(r=>[r.CERT,Date.parse(r.FAILDATE)]));
+ const count=t=>[...failures.values()].filter(v=>v<=t&&v>t-365*day).length;
+ const recent=count(end),prior=count(end-365*day);
+ const usable=failures.size&&end-730*day>=Date.parse('2024-01-01')&&[...failures.values()].every(finite);
+ add(4,'Falimente bancare',10,'FDIC',through?'365 zile până la '+through+' față de cele 365 precedente':'—',
+   usable?recent+' față de '+prior:'—',usable?recent-prior:null,'creștere',5,!usable?'Istoric insuficient':fdic.error?'Actualizare incompletă':age(through,7),' cazuri');
+ const valid=metrics.filter(m=>m.score!==null);
+ const weight=rows=>rows.reduce((s,m)=>s+m.weight,0);
+ const mean=rows=>weight(rows)?rows.reduce((s,m)=>s+m.score*m.weight,0)/weight(rows):null;
+ const coverage=weight(valid);
+ const parts=groups.map((name,i)=>{
+   const all=metrics.filter(m=>m.group===i),used=valid.filter(m=>m.group===i);
+   return {name,score:mean(used),weight:weight(all),used:weight(used)};
+ });
+ const score=coverage>=60&&parts.filter(g=>g.used).length>=3?mean(valid):null;
+ return {score,coverage,parts,metrics,today};
+}
+
+function setupStressTab(){
+ const nav=document.getElementById('nav-property'),panel=document.createElement('main');
+ const button=nav.cloneNode(false);button.id='nav-stress';button.textContent='Stres economic';
+ button.setAttribute('aria-controls','radar-stress');nav.before(button);
+ panel.id='radar-stress';panel.hidden=true;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',button.id);
+ document.getElementById('radar-property').before(panel);
+ const style=document.createElement('style');
+ style.textContent=`
+ #radar-stress{--line:#8293aa55;--muted:#a7b8cc;--ok:#49caa2;--warn:#f0b858;--high:#fb847e;font-variant-numeric:tabular-nums}
+ html[data-theme=light] #radar-stress{--muted:#526476;--ok:#087962;--warn:#995909;--high:#ba3737}
+ #radar-stress .es-head{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}
+ #radar-stress h2{margin:0 0 12px;font-size:21px}
+ #radar-stress .es-total{font-size:clamp(48px,6vw,74px);font-weight:650;letter-spacing:-.05em;line-height:1.2}
+ #radar-stress .es-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+ #radar-stress .es-track{height:7px;border-radius:4px;background:var(--line);margin:7px 0 12px;overflow:hidden}
+ #radar-stress .es-track i{height:100%;display:block;border-radius:4px}
+ #radar-stress .es-scale{height:10px;margin:17px 0 8px;position:relative;background:linear-gradient(to right,#179679 0 20%,#85b552 20% 40%,#deb435 40% 60%,#df822e 60% 80%,#ca4949 80%);border-radius:4px}
+ #radar-stress .es-scale i{position:absolute;width:4px;height:20px;top:-5px;background:currentColor;outline:2px solid Canvas;border-radius:2px}
+ #radar-stress .es-meta{font-size:13px;color:var(--muted);line-height:1.5}
+ #radar-stress .es-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr));gap:12px;margin:12px 0 24px}
+ #radar-stress article{margin:0;min-width:0;padding:16px}
+ #radar-stress article h3{margin:4px 0 12px;font-size:17px}
+ #radar-stress .es-number{font-weight:600;font-size:21px}
+ #radar-stress summary{cursor:pointer;font-weight:600}
+ #radar-stress details p{line-height:1.6}
+ #radar-stress select{font:inherit;padding:8px;border-radius:7px;background:transparent;color:inherit;border:1px solid var(--line);max-width:100%}
+ #radar-stress option{background:Canvas;color:CanvasText}
+ @media(max-width:720px){#radar-stress .es-head{grid-template-columns:1fr;gap:18px}}
+ `;
+ document.head.append(style);
+ let pending=false,loaded=0;
+ async function render(){
+   if(pending||Date.now()-loaded<60000)return;
+   pending=true;
+   panel.innerHTML='<section role="status">Se verifică seriile disponibile…</section>';
+   try{
+     const inputs=await Promise.all(['data.json','onrc_monthly_v90.json','ins_history.json','bitcoin_history.json'].map(async path=>{
+       try{
+         const r=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+         return r.ok?(await r.json()||{}):{};
+       }catch{return {}}
+     }));
+     const {score,coverage,parts,metrics,today}=economicStress(...inputs);
+     const f=n=>!Number.isFinite(n)?'—':n.toLocaleString('ro-RO',{maximumFractionDigits:1});
+     const color=n=>n===null?'var(--muted)':n<40?'var(--ok)':n<60?'var(--warn)':'var(--high)';
+     const bar=n=>`<div class="es-track"><i style="width:${n??0}%;background:${color(n)}"></i></div>`;
+     const level=score===null?'Acoperire insuficientă':['Redus','Moderat','Atenție','Ridicat','Sever'][Math.min(4,Math.floor(score/20))];
+     const used=metrics.filter(m=>m.score!==null);
+     const strongest=used.filter(m=>m.score>0).sort((a,b)=>b.weight*b.score-a.weight*a.score).slice(0,2);
+     panel.innerHTML=`<section class="es-head"><div>
+       <div class="es-meta">ROMÂNIA · INDICE EXPERIMENTAL · ${formatDate(today)}</div>
+       <h2>Stres economic</h2>
+       <div><span class="es-total" style="color:${color(score)}">${f(score)}</span> / 100 &nbsp; <strong>${level}</strong></div>
+       <div class="es-scale">${score===null?'':'<i style="left:calc('+score+'% - 2px)"></i>'}</div>
+       <div class="es-row es-meta"><span>0 · Redus</span><span>100 · Sever</span></div>
+       <p><b>${f(coverage)}% acoperire</b> · ${used.length} din ${metrics.length} indicatori incluși</p>
+       <div class="es-meta">Scorul măsoară deteriorarea indicatorilor la date diferite. Zero puncte pot însemna o scădere a insolvențelor, chiar dacă există cazuri. Nu estimează probabilitatea unei crize.</div>
+       </div><div><h2>Stres pe domenii</h2>${parts.map(g=>`<div class="es-row"><strong>${g.name}</strong><b style="color:${color(g.score)}">${f(g.score)} / 100</b></div>
+       <div class="es-meta">Pondere inclusă ${f(g.used)}% din ${f(g.weight)}%</div>${bar(g.score)}`).join('')}</div></section>
+       ${score!==null&&strongest.length?'<p><b>Contribuțiile cele mai mari</b> · '+strongest.map(m=>m.name+' ('+parts[m.group].name+') +'+f(m.score*m.weight/coverage)+' puncte').join(' · ')+'</p>':''}
+       <div class="es-row"><h2>Indicatori individuali</h2>
+       <select aria-label="Filtrează indicatorii"><option value="all">Toți indicatorii</option>${parts.map((g,i)=>'<option value="'+i+'">'+g.name+'</option>').join('')}<option value="out">Excluși din calcul</option></select></div>
+       <div class="es-cards"></div>
+       <section><details><summary>Cum se calculează scorul</summary>
+       <p>Fiecare indicator pornește de la zero. Schimbarea în direcția de stres indicată pe card crește scorul liniar până la 100 la pragul afișat. Amplitudinea măsoară variația absolută în ambele sensuri. O ameliorare la un indicator direcțional valorează zero.</p>
+       <p>Înmatriculările ONRC, vânzările, ipotecile și autorizațiile compară suma ultimelor trei luni complete disponibile cu aceleași luni din anul anterior. Pentru locuințele terminate comparăm doi ani succesivi. ONRC măsoară noile apariții ale stărilor de insolvență și faliment în ultimele trei intervale față de cele trei anterioare. Împărțim fiecare total la durata cumulată în zile și îl înmulțim cu 30.</p>
+       <p>Piețele compară ultima cotație cu cea de acum 30 de zile sau cu ultima disponibilă cu cel mult cinci zile mai devreme. Pentru FDIC comparăm numărul de bănci din două perioade consecutive de 365 de zile.</p>
+       <p>Scorul general este media ponderată a indicatorilor eligibili. Contribuția în puncte este scorul individual înmulțit cu ponderea sa și împărțit la acoperire. Pentru fiecare domeniu calculăm media cu ponderile disponibile în acel domeniu. Filtrul schimbă doar afișarea.</p>
+       <p>Excludem comparațiile incomplete, valorile provizorii și seriile cu erori. Vechimea maximă este de 7 zile pentru piețe și actualizarea FDIC, 90 de zile pentru intervalele ONRC, 120 de zile de la sfârșitul lunii pentru seriile lunare și doi ani calendaristici pentru seria anuală. Scorul general cere minimum 60% din ponderi și trei domenii.</p>
+       <p>Pragurile și ponderile sunt ipoteze de lucru, fără validare istorică. Scara are cinci trepte delimitate la 20, 40, 60 și 80. Un scor mic poate coexista cu date lipsă. Indicatorii corelați pot reflecta același fenomen.</p>
+       <p>Folosim seriile naționale din Radar Economic. Județele, componentele vânzărilor, stocurile de firme și concluziile editoriale nu se adună din nou. Dosarele neconfirmate nu intră în calcul. Datele SUA și cotațiile internaționale descriu contextul extern. Un scor de 100 arată atingerea pragului ales pentru indicator. Nu înseamnă că o criză este certă.</p>
+       </details></section>`;
+     const more=document.createElement('details');
+     more.innerHTML='<summary>Date de context · fără pondere suplimentară</summary>';
+     const context=text=>{const p=document.createElement('p');p.textContent=text;more.append(p)};
+     const main=inputs[0],stock=main.onrc?.data,counts=stock?.statistici_nationale;
+     if(counts)context('ONRC · '+formatDate(stock.snapshot_date)+' · Din '+f(counts.total)+' firme cu activitate de dezvoltare autorizată, '+f(counts.insolventa)+' figurează în insolvență, '+f(counts.faliment)+' în faliment și '+f(counts.reorganizare_judiciara)+' în reorganizare. Aceste valori descriu situația la data ediției.');
+     const national=main.property_sales?.data?.series?.NATIONAL||[],detail=national.findLast(r=>r.length===6&&r.slice(1).every(Number.isFinite));
+     if(detail)context('ANCPI · ultima defalcare disponibilă în '+detail[0]+' · '+f(detail[2])+' apartamente, '+f(detail[3])+' imobile în intravilan cu construcții, '+f(detail[4])+' în intravilan fără construcții și '+f(detail[5])+' în extravilan.');
+     const loans=new Map(main.property_mortgages?.data?.NATIONAL||[]),common=national.findLast(r=>r[1]>0&&loans.has(r[0]));
+     if(common)context('Ipoteci la 100 de vânzări · '+f(100*loans.get(common[0])/common[1])+' în '+common[0]+'. Acest raport nu indică procentul achizițiilor finanțate prin credit.');
+     if(!main.insolvencies?.data?.length)context('Monitorizarea dosarelor nu furnizează în prezent date utilizabile. O listă goală nu confirmă absența cazurilor.');
+     panel.lastElementChild.append(document.createElement('hr'),more);
+     const cards=panel.querySelector('.es-cards'),select=panel.querySelector('select');
+     function filter(){
+       cards.replaceChildren();
+       for(const m of metrics){
+         if(select.value!=='all'&&(select.value==='out'?m.score!==null:+select.value!==m.group))continue;
+         const card=document.createElement('article');
+         card.innerHTML=`<div class="es-meta">${parts[m.group].name} · ${m.source}</div><h3>${m.name}</h3>
+         <div class="es-row"><span class="es-number"></span><b></b></div>
+         <div class="es-meta es-period"></div><br>
+         <div class="es-row"><strong style="color:${color(m.score)}">${m.reason||'Stres '+f(m.score)+' / 100'}</strong>
+         <span class="es-meta">${m.reason?'Exclus':score===null?'Inclus':'+'+f(m.score*m.weight/coverage)+' pct.'}</span></div>
+         ${bar(m.score)}<div class="es-meta">Pondere ${f(m.weight)}% · Prag ${m.rule} ${m.limit}${m.unit}</div>`;
+         card.querySelector('.es-number').textContent=m.value;card.querySelector('b').textContent=m.change;
+         card.querySelector('.es-period').textContent=m.period;
+         cards.append(card);
+       }
+       if(!cards.children.length)cards.textContent='Niciun indicator în această selecție.';
+     }
+     select.onchange=filter;filter();loaded=Date.now();
+   }catch(error){console.error(error);panel.textContent='Calculul nu a putut fi finalizat. Redeschide secțiunea pentru a reîncerca.'}
+   finally{pending=false}
+ }
+ new MutationObserver(()=>{if(!panel.hidden)render()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+}
+setupStressTab();
 const radarTabs=[...document.querySelectorAll('.radar-nav [role=tab]')];
 function activateRadar(i,focus=false){radarTabs.forEach((b,j)=>{b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j});if(focus)radarTabs[i].focus()}
 radarTabs.forEach((b,i)=>{b.addEventListener('click',()=>activateRadar(i));b.addEventListener('keydown',e=>{let j=e.key==='ArrowRight'?(i+1)%radarTabs.length:e.key==='ArrowLeft'?(i+radarTabs.length-1)%radarTabs.length:e.key==='Home'?0:e.key==='End'?radarTabs.length-1:-1;if(j>=0){e.preventDefault();activateRadar(j,true)}})});
