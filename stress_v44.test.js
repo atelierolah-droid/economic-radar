@@ -1,0 +1,1 @@
+const {test}=require('node:test');const a=require('node:assert/strict');const {indexGrowth}=require('./stress_v41');test('annual index growth requires matching prior month',()=>{a.deepEqual(indexGrowth([{period:'2024-01-31',value:100},{period:'2025-01-31',value:110},{period:'2025-02-28',value:120}]).map(x=>Math.round(x.value)),[10]);});
