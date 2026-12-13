@@ -14,6 +14,26 @@
 })();
 
 // Independent, read-only snapshot of Economic Radar's existing national series.
+function onrcStressComponents(rows,i,j,today){
+ const day=86400000, t=Date.parse(today), finite=Number.isFinite;
+ const sorted=rows.filter(r=>Date.parse(r[1])<=t).slice().sort((a,b)=>a[0].localeCompare(b[0]));
+ function rate(end,days){const start=end-days*day;let count=0,covered=0,cursor=start;
+ for(const r of sorted){const a=Date.parse(r[0]),b=Date.parse(r[1]);if(b<=start||a>=end)continue;
+ const l=Math.max(a,start),h=Math.min(b,end);if(l!==cursor||!finite(r[3+i]?.[j])||r[3+i][j]<0||r[2]<=0||b-a!==r[2]*day)return null;
+ count+=r[3+i][j]*(h-l)/(b-a);covered+=h-l;cursor=h;}
+ return covered===days*day?count*30/days:null;}
+ const end=Date.parse(sorted.at(-1)?.[1]),a=rate(end,90),b=rate(end-90*day,90),c=rate(end-180*day,90),y=rate(end-365*day,90);
+ const pct=(x,z)=>finite(x)&&finite(z)&&z>0?100*(x/z-1):null;
+ const short=pct(a,b),annual=pct(a,y),prior=pct(b,c),acc=finite(short)&&finite(prior)?short-prior:null;
+ const hist=[];for(let e=end-90*day;e>=Date.parse(sorted[0]?.[0])+90*day;e-=90*day){const v=rate(e,90);if(finite(v))hist.push(v);}
+ const level=finite(a)&&hist.length>=12?100*(hist.filter(v=>v<a).length+0.5*hist.filter(v=>v===a).length)/hist.length:null;
+ const scale=x=>finite(x)?Math.max(0,Math.min(100,x/40*100)):null;
+ const components=[['Nivel istoric',40,level],['Variație anuală',30,scale(annual)],['Tendință scurtă',20,scale(short)],['Accelerare',10,scale(acc)]];
+ const coverage=components.reduce((n,x)=>n+(finite(x[2])?x[1]:0),0);
+ const score=coverage>=75&&finite(level)?components.reduce((n,x)=>n+(finite(x[2])?x[1]*x[2]:0),0)/coverage:null;
+ return {a,short,annual,acc,components,coverage,score,historicalWindows:hist.length,last:sorted.at(-1)?.[1]};
+}
+
 function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'})){
  const groups=['Firme din România','Dezvoltatori imobiliari','Piață imobiliară','Piețe financiare','Bănci SUA'];
  const metrics=[],day=86400000,now=Date.parse(today),finite=Number.isFinite;
@@ -46,15 +66,14 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
    const reg=(onrc.monthly||[]).filter(r=>r.month<onrc.registration_snapshot?.slice(0,7)).map(r=>[r.month,i?r.developers:r.registrations]);
    activity(i,'Înmatriculări',5,'ONRC',reg,false,reg.slice(-3).some(([m])=>m>='2026-07'&&m<='2026-11')?'Date provizorii':'');
    for(let j=0;j<2;j++){
-     const intervals=(onrc.intervals||[]).slice(-6);
-     function rate(a){
-       if(a.length!==3||!a.every(r=>finite(r[3+i]?.[j])&&r[3+i][j]>=0&&r[2]>0&&(Date.parse(r[1])-Date.parse(r[0]))/day===r[2]))return null;
-       return a.reduce((s,r)=>s+r[3+i][j],0)*30/a.reduce((s,r)=>s+r[2],0);
-     }
-     const a=rate(intervals.slice(-3)),b=rate(intervals.slice(0,-3)),last=intervals.at(-1)?.[1];
-     const ok=intervals.length===6&&intervals.every((r,k)=>!k||r[0]===intervals[k-1][1]);
-     add(i,j?'Falimente':'Insolvențe',i?(j?7:8):10,'ONRC',ok?intervals[3][0]+' – '+last+' față de '+intervals[0][0]+' – '+intervals[3][0]:'—',
-       finite(a)?fmt(a)+' / 30 zile':'—',pct(a,b),'creștere',40,ok?age(last,90):'Intervale incomplete');
+     const x=onrcStressComponents(onrc.intervals||[],i,j,today);
+     add(i,j?'Falimente':'Insolvențe',i?(j?7:8):10,'ONRC',x.last?'90 zile până la '+x.last:'—',
+       finite(x.a)?fmt(x.a)+' / 30 zile':'—',x.short,'creștere',40,x.last?age(x.last,90):'Date indisponibile');
+     const m=metrics.at(-1);m.components=x.components;m.confidence=x.coverage;m.historicalWindows=x.historicalWindows;
+     m.reason=(x.last?age(x.last,90):'Date indisponibile')|| (x.score===null?'Istoric sau componente insuficiente':'');
+     m.score=m.reason?null:x.score;
+     m.value+=' · acoperire componente '+x.coverage+'% · '+x.historicalWindows+' ferestre istorice';
+     m.change+=' · '+x.components.map(([n,w,v])=>n+': '+(finite(v)?fmt(v):'—')+'/100 ('+w+'%)').join(' · ');
    }
  }
  const sales=d.property_sales,mort=d.property_mortgages,build=ins.series?.NATIONAL;
@@ -88,7 +107,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
    const all=metrics.filter(m=>m.group===i),used=valid.filter(m=>m.group===i);
    return {name,score:mean(used),weight:weight(all),used:weight(used)};
  });
- const score=coverage>=60&&parts.filter(g=>g.used).length>=3?mean(valid):null;
+ const score=coverage>=75&&parts.filter(g=>g.used).length>=3?mean(valid):null;
  return {score,coverage,parts,metrics,today};
 }
 
@@ -148,7 +167,7 @@ function setupStressTab(){
        <div class="es-scale">${score===null?'':'<i style="left:calc('+score+'% - 2px)"></i>'}</div>
        <div class="es-row es-meta"><span>0 · Redus</span><span>100 · Sever</span></div>
        <p><b>${f(coverage)}% acoperire</b> · ${used.length} din ${metrics.length} indicatori incluși</p>
-       <div class="es-meta">Scorul măsoară deteriorarea indicatorilor la date diferite. Zero puncte pot însemna o scădere a insolvențelor, chiar dacă există cazuri. Nu estimează probabilitatea unei crize.</div>
+       <div class="es-meta">Scorul măsoară deteriorarea indicatorilor la date diferite. Pentru insolvențe și falimente, nivelul istoric contează chiar când tendința se ameliorează. Nu estimează probabilitatea unei crize.</div>
        </div><div><h2>Stres pe domenii</h2>${parts.map(g=>`<div class="es-row"><strong>${g.name}</strong><b style="color:${color(g.score)}">${f(g.score)} / 100</b></div>
        <div class="es-meta">Pondere inclusă ${f(g.used)}% din ${f(g.weight)}%</div>${bar(g.score)}`).join('')}</div></section>
        ${score!==null&&strongest.length?'<p><b>Contribuțiile cele mai mari</b> · '+strongest.map(m=>m.name+' ('+parts[m.group].name+') +'+f(m.score*m.weight/coverage)+' puncte').join(' · ')+'</p>':''}
@@ -157,10 +176,10 @@ function setupStressTab(){
        <div class="es-cards"></div>
        <section><details><summary>Cum se calculează scorul</summary>
        <p>Fiecare indicator pornește de la zero. Schimbarea în direcția de stres indicată pe card crește scorul liniar până la 100 la pragul afișat. Amplitudinea măsoară variația absolută în ambele sensuri. O ameliorare la un indicator direcțional valorează zero.</p>
-       <p>Înmatriculările ONRC, vânzările, ipotecile și autorizațiile compară suma ultimelor trei luni complete disponibile cu aceleași luni din anul anterior. Pentru locuințele terminate comparăm doi ani succesivi. ONRC măsoară noile apariții ale stărilor de insolvență și faliment în ultimele trei intervale față de cele trei anterioare. Împărțim fiecare total la durata cumulată în zile și îl înmulțim cu 30.</p>
+       <p>Înmatriculările ONRC, vânzările, ipotecile și autorizațiile compară suma ultimelor trei luni complete disponibile cu aceleași luni din anul anterior. Pentru locuințele terminate comparăm doi ani succesivi. ONRC: ferestre de 90 zile, normalizate la 30 zile prin repartizare uniformă în intervalele raportate (estimare). Nivel istoric 40% (minimum 12 ferestre anterioare neintersectate), variație anuală 30%, tendință 20%, accelerare 10%. Componentele lipsă sunt excluse; scorul necesită nivel istoric și minimum 75% acoperire a componentelor. Pragul de 40% deteriorare este experimental.</p>
        <p>Piețele compară ultima cotație cu cea de acum 30 de zile sau cu ultima disponibilă cu cel mult cinci zile mai devreme. Pentru FDIC comparăm numărul de bănci din două perioade consecutive de 365 de zile.</p>
        <p>Scorul general este media ponderată a indicatorilor eligibili. Contribuția în puncte este scorul individual înmulțit cu ponderea sa și împărțit la acoperire. Pentru fiecare domeniu calculăm media cu ponderile disponibile în acel domeniu. Filtrul schimbă doar afișarea.</p>
-       <p>Excludem comparațiile incomplete, valorile provizorii și seriile cu erori. Vechimea maximă este de 7 zile pentru piețe și actualizarea FDIC, 90 de zile pentru intervalele ONRC, 120 de zile de la sfârșitul lunii pentru seriile lunare și doi ani calendaristici pentru seria anuală. Scorul general cere minimum 60% din ponderi și trei domenii.</p>
+       <p>Excludem comparațiile incomplete, valorile provizorii și seriile cu erori. Vechimea maximă este de 7 zile pentru piețe și actualizarea FDIC, 90 de zile pentru intervalele ONRC, 120 de zile de la sfârșitul lunii pentru seriile lunare și doi ani calendaristici pentru seria anuală. Scorul general cere minimum 75% din ponderi și trei domenii.</p>
        <p>Pragurile și ponderile sunt ipoteze de lucru, fără validare istorică. Scara are cinci trepte delimitate la 20, 40, 60 și 80. Un scor mic poate coexista cu date lipsă. Indicatorii corelați pot reflecta același fenomen.</p>
        <p>Folosim seriile naționale din Radar Economic. Județele, componentele vânzărilor, stocurile de firme și concluziile editoriale nu se adună din nou. Dosarele neconfirmate nu intră în calcul. Datele SUA și cotațiile internaționale descriu contextul extern. Un scor de 100 arată atingerea pragului ales pentru indicator. Nu înseamnă că o criză este certă.</p>
        </details></section>`;
