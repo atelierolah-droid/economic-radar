@@ -124,7 +124,17 @@ function renderMarkets(d){for(const [k,title,unit,color] of marketSpecs){const s
 function renderSalesSummary(d){
  const rows=new Map((d.property_sales?.data?.series?.NATIONAL||[]).filter(r=>/^2026-(0[1-9]|1[0-2])$/.test(r[0])&&Number.isFinite(r[1])&&r[1]>=0).map(r=>[r[0],r[1]]));
  el('sales2026').textContent=rows.size?[...rows.values()].reduce((a,b)=>a+b,0).toLocaleString('ro-RO'):'—';
- el('sales2026Date').textContent=rows.size?rows.size+' luni disponibile · '+[...rows.keys()].sort().map(m=>m.slice(5)).join(', ')+' · ANCPI':'Date indisponibile';
+ const months='ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie'.split(' ');
+ const last=Number([...rows.keys()].sort().at(-1)?.slice(5));
+ const missing=months.slice(0,last).filter((_,i)=>!rows.has('2026-'+String(i+1).padStart(2,'0')));
+ const info=el('sales2026Date');
+ info.textContent=rows.size?(rows.size===12?'Total anual':'Total parțial · '+rows.size+' luni până în '+months[last-1])+(missing.length?' · Lipsesc '+missing.join(', '):''):'Date indisponibile';
+ const link=document.createElement('a');
+ link.href='https://www.ancpi.ro/#stats-tranzactii';link.textContent='ANCPI';
+ const extra=document.createElement('a');
+ extra.href='https://remaxchampions.ro/data/indicatori/vanzari.json';extra.textContent='Champions Radar';
+ info.append(document.createElement('br'),link,' · ',extra);
+ if(d.property_sales?.error)info.append(' · Actualizare incompletă');
 }
 function renderProperty(d){
  const sales=d.property_sales?.data, mortgages=d.property_mortgages?.data;
@@ -139,6 +149,7 @@ function renderProperty(d){
   rows=rows.filter(r=>Number.isFinite(r.price));
   host.replaceChildren();el('propertyTitle').textContent=labels[tab]+' · '+select.options[select.selectedIndex].textContent;
   el('propertyStatus').textContent=(tab<5?status(d.property_sales):tab===5?status(d.property_mortgages):'Vânzări: '+status(d.property_sales)+' · Ipoteci: '+status(d.property_mortgages));
+  if(tab!==5&&rows.length)el('propertyStatus').textContent+=' · Ultima lună disponibilă pentru selecție: '+rows.at(-1).date.slice(0,7);
   if(!rows.length){host.textContent='Date indisponibile momentan.';return}
   renderGold(rows,tab===6?'%':tab===5?'ipoteci':'imobile','propertyChart',colors[tab],true);
  }

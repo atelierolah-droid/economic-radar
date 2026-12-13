@@ -245,8 +245,11 @@ def sales():
         out['NATIONAL'].append([m,*map(sum,zip(*rs.values()))])
     return {'series':out,'labels':labels},'ANCPI, prelucrare Anuntat.ro'
 def mortgages():
-    obj=json.loads(get('https://remaxchampions.ro/data/indicatori/ipoteci.json'))
-    if obj['meta']['id']!='ipoteci': raise ValueError('Wrong indicator')
+    return champions('ipoteci')
+
+def champions(indicator):
+    obj=json.loads(get(f'https://remaxchampions.ro/data/indicatori/{indicator}.json'))
+    if obj['meta']['id']!=indicator: raise ValueError('Wrong indicator')
     out={}
     for name,rows in obj['valori'].items():
         k=region_key(name)
@@ -263,9 +266,56 @@ def mortgages():
     for m,v in out['NATIONAL'].items():
         if sum(out[k][m] for k in REGIONS)!=v: raise ValueError('Mortgage total mismatch')
     return {k:sorted(v.items()) for k,v in out.items()},'ANCPI, prelucrare Champions Radar · CC BY 4.0'
-for key,fn in [('property_sales',sales),('property_mortgages',mortgages)]:
-    if d.get(key,{}).get('updated','')[:10]!=now()[:10] or d.get(key,{}).get('error'):
-        update(key,fn)
+def ancpi_totals(html):
+    import re
+    names='ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie'.split()
+    panel=html.partition('id="stats-tranzactii"')[2].partition('</tbody>')[0]
+    totals={}
+    for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>',panel,re.S):
+        cells=[re.sub('<[^>]*>','',s).strip() for s in re.findall(r'<t[hd]\b[^>]*>(.*?)</t[hd]>',row,re.S)]
+        if len(cells)!=2 or cells[1]=='fără comunicat': continue
+        if not re.fullmatch(r'[1-9]\d{0,2}(?:\.\d{3})+|[1-9]\d*',cells[1]): continue
+        name,year=cells[0].lower().split()
+        month=month_key(f'{year}-{names.index(name)+1:02d}')
+        if month in totals: raise ValueError('Lună ANCPI duplicată')
+        totals[month]=int(cells[1].replace('.',''))
+    if not totals: raise ValueError('Tabel ANCPI indisponibil')
+    return totals
+
+def refresh_sales():
+    previous=d.get('property_sales',{}).get('data') or {}
+    series={k:{r[0]:r[1:] for r in previous.get('series',{}).get(k,[])} for k in previous.get('series') or sorted(REGIONS|{'NATIONAL'})}
+    labels=previous.get('labels',{})
+    errors=[]
+    try:
+        detail,_=sales()
+        labels=detail['labels']
+        for k,rows in detail['series'].items():
+            series[k].update({r[0]:r[1:] for r in rows})
+    except Exception as exc: errors.append('Anuntat.ro: '+str(exc))
+    try:
+        extra,_=champions('vanzari')
+        for k,rows in extra.items():
+            for month,value in rows:
+                if month>='2026-01' and len(series[k].get(month,[]))<5:
+                    series[k][month]=[value]
+    except Exception as exc: errors.append('Champions Radar: '+str(exc))
+    try:
+        official=ancpi_totals(get('https://www.ancpi.ro/'))
+        for month,value in official.items():
+            if month in series['NATIONAL'] and series['NATIONAL'][month][0]!=value:
+                errors.append('Total diferit de ANCPI în '+month)
+                continue
+            series['NATIONAL'][month]=series['NATIONAL'].get(month,[value])
+    except Exception as exc: errors.append('ANCPI: '+str(exc))
+    if not series['NATIONAL']: return dict(data=previous,source='ANCPI',updated='',error=' / '.join(errors))
+    data={'series':{k:[[m,*v] for m,v in sorted(rows.items())] for k,rows in series.items()},'labels':labels}
+    return dict(data=data,source='ANCPI · Anuntat.ro · Champions Radar (CC BY 4.0)',updated=now() if len(errors)<3 else d.get('property_sales',{}).get('updated',''),error=' / '.join(errors) or None)
+
+if (d.get('property_sales',{}).get('updated') or '')[:10]!=now()[:10] or d.get('property_sales',{}).get('error'):
+    d['property_sales']=refresh_sales()
+if d.get('property_mortgages',{}).get('updated','')[:10]!=now()[:10] or d.get('property_mortgages',{}).get('error'):
+    update('property_mortgages',mortgages)
 
 # Monthly editorial: deterministic, no external API. Past editions are retained.
 def editorial(d):
@@ -299,7 +349,7 @@ def editorial(d):
         add('Imobiliare',title,body,m,source)
     sales=d.get('property_sales',{}).get('data',{}).get('series',{}).get('NATIONAL',[])
     mort=d.get('property_mortgages',{}).get('data',{}).get('NATIONAL',[])
-    monthly(sales,'Tranzacții imobiliare','ANCPI / Anuntat.ro')
+    monthly(sales,'Tranzacții imobiliare',d['property_sales']['source'])
     monthly(mort,'Ipoteci','ANCPI / Champions Radar')
     hist=sorted((r for r in d.get('onrc_history',[]) if r.get('snapshot_date','')[:7]<edition),key=lambda r:r['snapshot_date'])
     if hist:
