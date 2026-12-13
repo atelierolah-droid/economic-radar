@@ -8,12 +8,13 @@ function anticipativeV3(d,onrc,ins){
  const dates=rows.map(r=>Date.parse(r[1])).filter(F);const last=dates.at(-1);const results=[];
  for(const horizon of [90,180,365])for(let j=0;j<2;j++){
  let next=-Infinity;const samples=[];
- for(const t of dates){if(t<next||t+horizon>last)continue;const x=features(t),s=score(x),a=rate(t-90*day,t,j),b=rate(t,t+horizon*day,j);if(!F(s)||!F(a)||a<=0||!F(b))continue;next=t+horizon*day;const change=100*(b/a-1);samples.push({date:new Date(t).toISOString().slice(0,10),score:s,change,event:change>=20});}
+ for(const t of dates){if(t<next||t+horizon*day>last)continue;const x=features(t),s=score(x),a=rate(t-90*day,t,j),b=rate(t,t+horizon*day,j);if(!F(s)||!F(a)||a<=0||!F(b))continue;next=t+horizon*day;const change=100*(b/a-1);samples.push({date:new Date(t).toISOString().slice(0,10),score:s,change,event:change>=20});}
  const cut=Math.floor(samples.length*.6),train=samples.slice(0,cut),test=samples.slice(cut);const base=train.length?train.filter(x=>x.event).length/train.length:null;
  const brier=(a,p)=>a.length?a.reduce((s,x)=>s+(p(x)-Number(x.event))**2,0)/a.length:null;
  const positives=test.filter(x=>x.event),negatives=test.filter(x=>!x.event);const auc=positives.length&&negatives.length?positives.reduce((s,p)=>s+negatives.reduce((v,n)=>v+(p.score>n.score?1:p.score===n.score?.5:0),0),0)/(positives.length*negatives.length):null;
  results.push({horizon,target:j?'Falimente':'Insolvențe',n:samples.length,train:train.length,test:test.length,events:positives.length,auc,baselineBrier:F(base)?brier(test,()=>base):null,scoreBrier:brier(test,x=>x.score/100),samples});
  }
+ if(!F(last))return {asOf:null,score:null,features:[],results};
  const current=features(last);return {asOf:new Date(last).toISOString().slice(0,10),score:score(current),features:names.map((name,i)=>({name,score:current[i]})),results};
 }
 if(typeof module!=='undefined')module.exports=anticipativeV3;
