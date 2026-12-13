@@ -317,6 +317,50 @@ if (d.get('property_sales',{}).get('updated') or '')[:10]!=now()[:10] or d.get('
 if d.get('property_mortgages',{}).get('updated','')[:10]!=now()[:10] or d.get('property_mortgages',{}).get('error'):
     update('property_mortgages',mortgages)
 
+# INS TEMPO annual enterprises, national CAEN Rev.2. Keep the last validated release.
+def enterprise_series(fetch):
+    groups={'INT101W':('4110','4120'),'INT101V':('411','412'),'INT101P':('41',)}
+    classes=['0-9 persoane','10-49 persoane','50-249 persoane','250 persoane si peste']
+    cells={code:{} for codes in groups.values() for code in codes}
+    for matrix,codes in groups.items():
+        raw=fetch('https://api-ins.gov2.ro/api/datasets/'+matrix+'/download?format=csv')
+        for row in csv.DictReader(io.StringIO(raw)):
+            code=row['ECON_ACTIVITY'].split()[0]
+            if code not in codes: continue
+            year=int(row['TIME_PERIOD'])
+            size=classes.index(row['SIZE_CLASS'])
+            value=float(row['OBS_VALUE'])
+            group=cells[code].setdefault(year,{})
+            if row['UNIT_MEASURE']!='Numar' or not value.is_integer() or value<0 or size in group:
+                raise ValueError('Observație INS invalidă sau duplicată')
+            group[size]=int(value)
+    end=max(cells['41'])
+    years=range(2008,end+1)
+    if end<2024 or any(set(x)!=set(years) for x in cells.values()):
+        raise ValueError('Serii INS incomplete')
+    out=[]
+    for year in years:
+        dev,builders,division=[cells[c][year] for c in ('4110','4120','41')]
+        if (dev!=cells['411'][year] or builders!=cells['412'][year] or
+            len(division)!=4 or set(dev)|set(builders)!=set(division) or
+            any(dev.get(i,0)+builders.get(i,0)!=division[i] for i in division)):
+            raise ValueError('Diferență între matricile INS în '+str(year))
+        out.append([year,sum(dev.values()),sum(builders.values()),sum(division.values())])
+    return out
+
+def refresh_enterprises():
+    old=d.get('ins_enterprises',{})
+    if old.get('checked','')[:10]==now()[:10]: return
+    try:
+        rows=enterprise_series(get)
+        if len(rows)<len(old.get('rows',[])): raise ValueError('Arhivă INS mai scurtă')
+        d['ins_enterprises']={'rows':rows,'checked':now(),'error':None}
+    except Exception as exc:
+        print('INS TEMPO',exc)
+        d['ins_enterprises']={**old,'checked':now(),'error':'Actualizarea INS a eșuat.'}
+
+refresh_enterprises()
+
 # Monthly editorial: deterministic, no external API. Past editions are retained.
 def editorial(d):
     import datetime as dt
