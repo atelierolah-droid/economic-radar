@@ -1,6 +1,10 @@
 name: Update Economic Radar
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update.yml
   schedule:
     - cron: '17 * * * *'
 permissions:
@@ -21,10 +25,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python update.py
+      - if: github.event_name != 'push'
+        run: python update.py
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      - run: |
+      - if: github.event_name != 'push'
+        run: |
           git config user.name 'economic-radar-bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data.json
@@ -32,7 +38,15 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public
-          cp index.html data.json app.js manifest.webmanifest sw.js public/
+          cp index.html data.json app.js manifest.webmanifest sw.js onrc_monthly_v90.json ins_history.json bitcoin_history.json public/
+          python - <<'PY'
+          import json, pathlib, re
+          root = pathlib.Path('public')
+          for name in re.findall(r'''fetch\(['"]([\w.-]+\.json)['"]''', (root / 'app.js').read_text()):
+              if not json.loads((root / name).read_text()):
+                  raise ValueError(f'Empty archive: {name}')
+              print('Verified', name)
+          PY
           python - <<'PY'
           import struct, zlib, math
           from pathlib import Path
