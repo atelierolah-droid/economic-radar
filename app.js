@@ -31,6 +31,26 @@ function legalStress(rows,i,j,today){
  return {score:reason?null:used.reduce((s,x)=>s+x.w*x.s,0)/coverage,reason,coverage,history:hist.length,components,a,short,annual,previous};
 }
 
+function anticipativeV3(d,onrc,ins){
+ const day=86400000, F=Number.isFinite, month=(t,n=0)=>new Date(Date.UTC(new Date(t).getUTCFullYear(),new Date(t).getUTCMonth()+n,1)).toISOString().slice(0,7);
+ const rows=onrc.intervals||[], maps=[new Map((onrc.monthly||[]).filter(r=>r.month<onrc.registration_snapshot?.slice(0,7)&&!r.partial&&!(r.month>='2026-07'&&r.month<='2026-11')).map(r=>[r.month,r.registrations])),new Map(ins.series?.NATIONAL?.[0]||[]),new Map((d.property_sales?.data?.series?.NATIONAL||[]).map(r=>r.slice(0,2))),new Map(d.property_mortgages?.data?.NATIONAL||[])];
+ const names=['Înmatriculări','Autorizații','Vânzări','Ipoteci'];
+ function rate(a,b,j){let p=a,total=0;for(const r of rows){const l=Math.max(a,Date.parse(r[0])),u=Math.min(b,Date.parse(r[1]));if(u<=l)continue;if(l!==p||!F(r[3]?.[j])||r[3][j]<0||r[2]*day!==Date.parse(r[1])-Date.parse(r[0]))return null;total+=r[3][j]*(u-l)/(r[2]*day);p=u;}return p===b?total*30*day/(b-a):null;}
+ function features(t){return maps.map(m=>{const keys=[-4,-5,-6].map(n=>month(t,n)),old=[-16,-17,-18].map(n=>month(t,n));const sum=k=>k.every(x=>F(m.get(x))&&m.get(x)>=0)?k.reduce((s,x)=>s+m.get(x),0):null;const a=sum(keys),b=sum(old);return F(a)&&F(b)&&b>0?Math.max(0,Math.min(100,100*(1-a/b)/.25)):null;});}
+ const score=x=>{const v=x.filter(F);return v.length>=3?v.reduce((s,z)=>s+z,0)/v.length:null;};
+ const dates=rows.map(r=>Date.parse(r[1])).filter(F);const last=dates.at(-1);const results=[];
+ for(const horizon of [90,180,365])for(let j=0;j<2;j++){
+ let next=-Infinity;const samples=[];
+ for(const t of dates){if(t<next||t+horizon*day>last)continue;const x=features(t),s=score(x),a=rate(t-90*day,t,j),b=rate(t,t+horizon*day,j);if(!F(s)||!F(a)||a<=0||!F(b))continue;next=t+horizon*day;const change=100*(b/a-1);samples.push({date:new Date(t).toISOString().slice(0,10),score:s,change,event:change>=20});}
+ const cut=Math.floor(samples.length*.6),train=samples.slice(0,cut),test=samples.slice(cut);const base=train.length?train.filter(x=>x.event).length/train.length:null;
+ const brier=(a,p)=>a.length?a.reduce((s,x)=>s+(p(x)-Number(x.event))**2,0)/a.length:null;
+ const positives=test.filter(x=>x.event),negatives=test.filter(x=>!x.event);const auc=positives.length&&negatives.length?positives.reduce((s,p)=>s+negatives.reduce((v,n)=>v+(p.score>n.score?1:p.score===n.score?.5:0),0),0)/(positives.length*negatives.length):null;
+ results.push({horizon,target:j?'Falimente':'Insolvențe',n:samples.length,train:train.length,test:test.length,events:positives.length,auc,baselineBrier:F(base)?brier(test,()=>base):null,scoreBrier:brier(test,x=>x.score/100),samples});
+ }
+ if(!F(last))return {asOf:null,score:null,features:[],results};
+ const current=features(last);return {asOf:new Date(last).toISOString().slice(0,10),score:score(current),features:names.map((name,i)=>({name,score:current[i]})),results};
+}
+
 function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'})){
  const groups=['Firme din România','Dezvoltatori imobiliari','Piață imobiliară','Piețe financiare','Bănci SUA'];
  const metrics=[],day=86400000,now=Date.parse(today),finite=Number.isFinite;
@@ -174,6 +194,10 @@ function setupStressTab(){
        <p>Pragurile și ponderile sunt ipoteze de lucru, fără validare istorică. Scara are cinci trepte delimitate la 20, 40, 60 și 80. Un scor mic poate coexista cu date lipsă. Indicatorii corelați pot reflecta același fenomen.</p>
        <p>Folosim seriile naționale din Radar Economic. Județele, componentele vânzărilor, stocurile de firme și concluziile editoriale nu se adună din nou. Dosarele neconfirmate nu intră în calcul. Datele SUA și cotațiile internaționale descriu contextul extern. Un scor de 100 arată atingerea pragului ales pentru indicator. Nu înseamnă că o criză este certă.</p>
        </details></section>`;
+     const forecast=anticipativeV3(inputs[0],inputs[1],inputs[2]);
+     const lead=document.createElement('section');
+     lead.innerHTML='<h2>Avertizare timpurie · V3 experimental</h2><p>Scor: <b>'+f(forecast.score)+' / 100</b> · '+forecast.features.filter(x=>Number.isFinite(x.score)).length+' / 4 indicatori disponibili</p><p class="es-meta">Referință ONRC: '+(forecast.asOf||'—')+'. Comparație anuală a trei luni, decalaj de publicare de minimum trei luni complete. Minimum trei serii necesare. Nu este probabilitate de criză; validarea predictivă este insuficientă.</p>'+forecast.features.map(x=>'<div class="es-row"><span>'+x.name+'</span><b>'+f(x.score)+'</b></div>').join('')+'<p class="es-meta">Test retrospectiv pe date revizuite, nu pe ediții istorice disponibile în timp real.</p>';
+     panel.insertBefore(lead,panel.firstChild.nextSibling);
      const more=document.createElement('details');
      more.innerHTML='<summary>Date de context · fără pondere suplimentară</summary>';
      const context=text=>{const p=document.createElement('p');p.textContent=text;more.append(p)};
