@@ -1,13 +1,21 @@
 {
-  "updated": "2026-12-13T23:41:14.321571+00:00",
+  "updated": "2026-12-13T23:46:22.806174+00:00",
   "sources": {
     "Money.ro": {
-      "ok": true,
-      "count": 17
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     "Economedia": {
       "ok": true,
       "count": 100
+    },
+    "Profit.ro": {
+      "ok": true,
+      "count": 39
+    },
+    "Ziarul Financiar": {
+      "ok": true,
+      "count": 38
     },
     "HotNews": {
       "ok": true,
@@ -17,41 +25,33 @@
       "ok": true,
       "count": 100
     },
-    "Profit.ro": {
+    "CNBC": {
       "ok": true,
-      "count": 38
+      "count": 49
     },
-    "Ziarul Financiar": {
+    "IMF": {
       "ok": true,
-      "count": 36
+      "count": 23
     },
     "Reuters": {
       "ok": true,
       "count": 68
     },
-    "Financial Times": {
+    "BBC": {
       "ok": true,
-      "count": 20
-    },
-    "CNBC": {
-      "ok": true,
-      "count": 49
+      "count": 29
     },
     "Associated Press": {
       "ok": true,
       "count": 30
     },
-    "BBC": {
+    "Financial Times": {
       "ok": true,
-      "count": 29
+      "count": 20
     },
     "ECB": {
-      "ok": true,
-      "count": 42
-    },
-    "IMF": {
-      "ok": true,
-      "count": 23
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
     }
   },
   "items": [
@@ -166,6 +166,17 @@
       "published": "2026-12-13T19:54:13+00:00",
       "topics": [
         "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Paradoxul României, explicat de economistul-șef al ING: Suntem cel mai mare producător de gaze din… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQVEJHeFRGeDV2eFJLWjA1SFkzdDVRX2IyV3E3SV85Y1RMMnU2STVlODhfMTA4cnVDZnhRVms1M0tZYWo1TGRMaEJFYWk3dUNCT3c1cFgzSXBuYXMyTl9QbjNRNVlfbkxTUmpiQmFQNWozRGpOQUVpdE83TFUwcVAwdnB4MWEwUi02YUN0SjZ6NXBPMzcxSnRfVjViRjh2NlplVmdGbWJ2aC11QTFqajRsY3FrbVRFVmZwUTZYSG5YbldmOV94UzNkT18xcTVBTTg0NXpDeDhuVmNVdGljdW0xV0ZzdWtwWnl5Zk1YSm5LQl9aV2g1WUZxbklONTd0ZzRfN0Mxc1lSWFDSAY4CQVVfeXFMT19nUWRtYmZ0T0s4Mk13dUs2QVhsUzhOb0tNUnZKSEsyWmdYblZZblc2RDRtZ01sLTNNSk5rdzhOLUhTOVFNQVkza1o1dXhaZDlYdGZKTElNNlk3Nkx3MGVhVTZ6d0dsc1JOb3lTRWpEeXVQTjZmcENselJYbXdqYTEzS2RyQ1h4WllTZW1kZVlweEluNC1nWkx6aFJ0TmtMRXJjSmUzbU1lelp3ZUdud1JjeWdLaU9JcVBnbFpsbnhNMnhCaWdzX0F3S0REMFlqZ3RNR21jT0JLSXJ1QkY4UnBXMXBDSm9mUmFHbjB4WW8ybTVxVU1pRUNhd2cwM1B6UjFBMEh5RW5kc3ctdHln?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-13T19:53:37+00:00",
+      "topics": [
+        "Macroeconomie",
+        "Energie și piețe"
       ],
       "region": "romania"
     },
@@ -753,16 +764,6 @@
       "region": "romania"
     },
     {
-      "title": "At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam - AP News",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQmtVYmdubzRUc0dudDM4bDNCRHZObmJQckxHeUV0SUhhWk1PUndmNWpYcDdlVzYxMkpTSW5rTC1MdGlEd2ZaM0kyQi1WQmE3bm5uN3k1MmloTTVaSHRQZWQydTRnQlI3NXRfdmxiZ1VvUzlwcnI3R2lmaEYwVVdkWFhaMnRxSEhVa1hjQXFMNUt3bl91MTctYU01cmR3RmRJTEh3?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-12T18:24:00+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
       "title": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb - CNBC",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZXpZRnJKbUZYMjRkM0JmT01pUTZEdVNOTTdpamV2VFBaUFJIRDhQb2tYZ2tXd18yckZtWlA2QVZteHE4R0lKZmNheXJ2S016WU1FQUNtMkptd0h4U2lpWFFrdjlWT1JYeXpFZ2s2UEF6MUtPVzVpZXRYNmhmWU5nazhqd3lTTlVKSG5NNU8yaml4NHphN3ZNcHRKRTZhOVh1M0pJSXpKS23SAa4BQVVfeXFMTlVxS3FjN3RfdG1oaU5seFdwYlQwUXh0X1dLWkhGYS1CUFFLWG1KWWRMNDN2c0tsNmo0c2pBWk9FMFZXXzZicGFERGpGOS1Xa1J4N1YySU1Kb2tZalFCTzc0UFQ4QUtGMG1BZGg0X2gtVXB0OWM3WGRYb2VnNExkc1plWFpTZ09KVWs5V1pCN1AxcU96V2I3TXNscFI5ZDIyQ215RUNCZHIzWm5ON1h3?oc=5",
       "source": "CNBC",
@@ -781,6 +782,16 @@
         "Macroeconomie"
       ],
       "region": "romania"
+    },
+    {
+      "title": "At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam - AP News",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQmtVYmdubzRUc0dudDM4bDNCRHZObmJQckxHeUV0SUhhWk1PUndmNWpYcDdlVzYxMkpTSW5rTC1MdGlEd2ZaM0kyQi1WQmE3bm5uN3k1MmloTTVaSHRQZWQydTRnQlI3NXRfdmxiZ1VvUzlwcnI3R2lmaEYwVVdkWFhaMnRxSEhVa1hjQXFMNUt3bl91MTctYU01cmR3RmRJTEh3?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-12T17:34:46+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
     },
     {
       "title": "Când scade factura la curent? 17.000 MW de noi capacități din regenerabil în România au… - Economica.net",
@@ -1275,6 +1286,16 @@
       "region": "international"
     },
     {
+      "title": "Economy, Tech, AI, Work, Personal Finance, Market news - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBSemU2Q2g3a2hhblNxOWtsSEREV3BGek8zYmd3ckxYQ0dsY3JxaUJqdU9jTlhsbUVIdm9WaFF2STlkQQ?oc=5",
+      "source": "BBC",
+      "published": "2026-12-11T22:35:47+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
       "title": "'Fast Money' traders discuss AI's wild week - CNBC",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNGY0TU9qM3hnNDFqbzRiR3dxLWpDVkVPa1Y5S0d4bV9OTTZ1RV9iQlpjZ21IYTFxazBrU0ZOY0pCcEVNNEVxZllONnY0SUtLaXBJUGZVZlhjVVZDZGViMFhaWVIzd0tRMzlNS1cwQ0pwUkpmY25kaExnRlNxSkhTQXBPbm1tSTFLX2JN?oc=5",
       "source": "CNBC",
@@ -1481,16 +1502,6 @@
       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQcEF6OGowUnE1UnZsamVOcWs5by15cHVxc04zQ2xDcEpoQUFCYzFxSGVJS3pfNVF3MzVyOEd2ZTJuYzZXOGEzakVIU2JfXzBqenlGT1BKMk5pNjdRaHE2dUZIeERRY2FreWFRV3c2RWJGVXhCMnQ5WmFFU1hOTUxxYUxNdHdwSkxWZHVSSkVob2xnTXppbmxnZWU5UjV6VTZPSEhSWjJpNXFxcDI4eUM5Z3ZreTBra2FlUVptRHByTmlkN0RSRDJ5b0ZFd2NheE80TTFTU1NTSQ?oc=5",
       "source": "Economedia",
       "published": "2026-12-11T19:15:55+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Capacitatea de rafinare a Rusiei a coborât la cel mai redus nivel de la destrămarea… - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMixgJBVV95cUxOQkdJbGFfdFJ5UnA3dzFBR09nV1UyRGN0OFluUDZZM2NDYzJEaXA5cmlaNkpVU05yd25HYTlGUXVQNk9sYjVsSzV5d1E2QWhiY2VIWTF1c3prV3RvNEZJaHRiN0RKVng4bVpZcVZNWWJLNUNwcjl6RHA5M2xjXzlCZmJvbmFnd2c4WFdOV09xNW1KQmtIdEZ6czNCMU9nQjNTdkVfZ3R0aUNUNG1QNkRCMzJWN0NIZzNjcXQ2OVhRcVRQUzFBd3BOTmgySWRRSWF2WXpPS2NHVXd6YloxSUtUZW92Z0tRbnBKcTdiZWlEcHZFcG5peVU5ZVZMQnJoMGJaMXdJOWR0ZjJXSno2cVBlcXNyWUh0Z3pIalJiMEt1Z3dkVWpEbVFEQnBISzVBdnNmOGw3QTRSTGFmMW9CdklyeEo3QUdkd9IBywJBVV95cUxNUXRCOGZoenNVM1JQMmdFRXZwa05EVnZpRUtBdDloaXc4bENBUE5yeG5Nc0RxMzdBRnNCYVd0a2EtUlpUdlJDMC00V2ZhOW9TMG9YdVIyRkJRNGczVXVWS2lCNnpnd2xpRGVZQkVkU2pHSEc4ZEp0UnZzcWxHM2J6a25tbkF3T2JlQ0lfMnFjT0hjVWZiYnExZ1dpODRSWnpzVThMN3hVWUZ3d3dlcWNHNDMyc3BCSGVWYzBOVUpaZ0ozQ29wRlYzX2lhRDRiZjQxM3ptSi1ES3REY3hJSEZUTHJYemhpNm95SDdFQ1hkQ1A3MFhLWEIzQWVYOVhDYlRYTGJZeWFwajc5bzlnajRXRV93VFpmMWpLemJEMjkzLWlrSVdWSl9CQU9qdDN2MmxYQXc3cjRESDNFd1U2MGlJaVBCV0lBV2RTV3Y0?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-11T19:02:26+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -1854,7 +1865,7 @@
       "title": "South African rand flat as focus shifts to domestic inflation readings next week - Reuters",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZVJoRG1JNkQyRkx1VTdJcU9XSG1fTzg3bWQ3b01yNXhkQnZGS0h0b1VCcG5YYUNfcVJPbTRkSlRxWlJsQTc2dXpsdTBWTzU1SWNkcHVpVFktZmp2YXhVRFhqTHQzSDkwdk5lenpwdE5OMzdHT2VBUXktSXVhUHI3bEVNWXNPWWs5Q3J2X2g5c01HZWR5MmZ0SjM2Rk5WUlRjMWRlZXVTT1ZqTXB0WndrNHNFY0YyTWc5OV9HeDFIako?oc=5",
       "source": "Reuters",
-      "published": "2026-12-11T07:51:43+00:00",
+      "published": "2026-12-11T07:51:00+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -2058,16 +2069,6 @@
       "published": "2026-12-10T18:03:25+00:00",
       "topics": [
         "Bănci și creditare"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Inflation lingers at uncomfortable levels, challenging consumers and the Fed - AP News",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONjhmWERzQkI3VXp0NFJCNlZxUHI0bEpEenZqYXFZTFBROUdRTW1TRmUxRnRYajVCTHJYdVVQYnhDUklEZEZnY0VKVmJEOWtnY1kzZ2RCamE3UmtEQVN6U2dqUkh4V0tXcnpRYnNfNU42LTc4bUVuUExrNGhYYjNGTnM5U29lUm1PVVNWM2ZEdWhXbnA0R0d1dXZyMlZnSS1YNWc?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-10T17:44:00+00:00",
-      "topics": [
-        "Macroeconomie"
       ],
       "region": "international"
     }
