@@ -121,19 +121,62 @@ function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=
 const marketSpecs=[["brent","Petrol Brent","USD/baril","#c084fc"],["diesel","Motorină · NY Harbor ULSD","USD/litru","#60a5fa"],["gasoline","Benzină · RBOB","USD/litru","#f97316"],["eur_ron","Curs EUR/RON","lei/euro","#22c55e"]];
 function renderMarkets(d){for(const [k,title,unit,color] of marketSpecs){const series=d[k];const rows=Array.isArray(series?.data)?series.data:[];el(k+'Status').textContent=series?status(series):'Colectarea datelor nu este încă disponibilă.';el(k+'Source').textContent=series?.source||'';if(rows.length){let last=rows.at(-1);el(k+'Value').textContent=last.price.toLocaleString('ro-RO',{maximumFractionDigits:k==='eur_ron'?4:2})+' '+unit;marketChart(rows,unit,k+'Chart',color)}}}
 
+// Fixed CAEN Rev.1 archive from INS TEMPO via INS+ (INT101K, INT101L).
+// Year, group 701, class 7011, class 4521. Checked against INT101B by size.
+const historicINS=[[1997, 234, null, null], [1998, 262, null, null], [1999, 294, null, null], [2000, 305, null, null], [2001, 338, null, null], [2002, 350, 121, 7895], [2003, 610, 201, 8772], [2004, 1104, 364, 11264], [2005, 1716, 658, 14236], [2006, 2429, 980, 17729], [2007, 3601, 1628, 24476], [2008, 4535, 2174, 25372]];
+const onrcArchive=fetch('onrc_monthly_v90.json',{cache:'no-store'})
+ .then(r=>r.ok?r.json():null).catch(()=>null);
+
+async function renderAnnualHistory(panel,rows){
+ const archive=await onrcArchive;
+ const totals=new Map(),modern=new Map(rows.map(r=>[r[0],r[1]]));
+ const legacy=new Map(historicINS.map(r=>[r[0],r]));
+ for(const r of archive?.monthly||[]){
+   const year=Number(r.month.slice(0,4));
+   if(!totals.has(year))totals.set(year,new Map());
+   totals.get(year).set(r.month,r);
+ }
+ const end=Math.max(2027,...totals.keys(),...modern.keys());
+ const details=document.createElement('details');
+ details.id='annual-firms';
+ details.innerHTML=`<summary style="cursor:pointer;padding:14px 0;font-weight:600">Istoric anual ONRC și INS · 1990–${end}</summary>
+ <p>ONRC · Firme grupate după anul înmatriculării. Activitatea de dezvoltare este cea autorizată la data ediției <span></span>. În 1990 sunt disponibile doar trei luni. Din iulie până în noiembrie 2026 datele sunt provizorii.</p>
+ <p>INS · Întreprinderi active în anul respectiv. În 2008 apar ambele clasificări CAEN. Valorile se citesc separat. Grupa 701 cuprinde și cumpărarea și vânzarea de imobile proprii.</p>
+ <div class="scroll" tabindex="0" aria-label="Istoric anual pe surse"><table>
+ <thead><tr><th rowspan="2">An</th><th colspan="2">ONRC · Înmatriculări</th><th colspan="2">INS · Dezvoltare imobiliară</th><th colspan="2">INS · Alte serii Rev. 1</th></tr>
+ <tr><th>Toate firmele</th><th>Cu CAEN de dezvoltare</th><th>7011 · Rev. 1</th><th>4110 · Rev. 2</th><th>Bunuri proprii · 701</th><th>Clădiri și geniu civil · 4521</th></tr></thead><tbody></tbody></table></div>
+ <p>— Date indisponibile. Anii incompleți includ doar lunile publicate. Ultima lună din ediție poate fi parțială.</p>
+ <small>Arhivă INS TEMPO prin INS+ · CAEN Rev. 1 ·
+ <a href="https://api-ins.gov2.ro/api/datasets/INT101L/download?format=csv">Clase · INT101L</a> ·
+ <a href="https://api-ins.gov2.ro/api/datasets/INT101K/download?format=csv">Grupe · INT101K</a> ·
+ <a href="https://api-ins.gov2.ro/api/datasets/INT101B/download?format=csv">Diviziuni · INT101B</a></small>`;
+ details.querySelector('span').textContent=archive?.registration_snapshot?formatDate(archive.registration_snapshot):'indisponibilă';
+ const body=details.querySelector('tbody');
+ for(let y=end;y>=1990;y--){
+   const months=totals.get(y),old=legacy.get(y),row=body.insertRow();
+   const sum=key=>months&&[...months.values()].every(r=>Number.isInteger(r[key]))?[...months.values()].reduce((v,r)=>v+r[key],0):null;
+   const label=months&&months.size<12?' · '+months.size+' luni':y>new Date().getFullYear()?' · viitor':'';
+   cell(row,y+label).style.whiteSpace='nowrap';
+   for(const v of [sum('registrations'),sum('developers'),old?.[2],modern.get(y),old?.[1],old?.[3]]){
+     cell(row,Number.isFinite(v)?v.toLocaleString('ro-RO'):'—');
+   }
+ }
+ panel.querySelector('details').before(details);
+}
 function renderEnterprises(data){
  const panel=document.createElement('section');
  el('onrc-history').before(panel);
  panel.innerHTML=`<h2>Întreprinderi active · INS</h2>
  <p>România · CAEN Rev. 2 · Date anuale. INS numără întreprinderile active din fiecare clasă. ONRC include firmele cu activitatea autorizată, inclusiv ca activitate secundară. Cele două totaluri nu sunt direct comparabile.</p>
  <div class="grid"></div>
- <details><summary style="cursor:pointer;padding:14px 0">Evoluție anuală · număr de întreprinderi</summary>
+ <details><summary style="cursor:pointer;padding:14px 0">Detaliu INS · CAEN Rev. 2 din 2008</summary>
  <div class="scroll"><table><thead><tr><th>An</th><th>Dezvoltare imobiliară (4110)</th><th>Construcții de clădiri (4120)</th><th>Total diviziunea 41</th></tr></thead><tbody></tbody></table></div></details>
  <small></small><p>INS TEMPO prin <a href="https://ins.gov2.ro/">INS+</a> · Verificare între matricile
  <a href="https://statistici.insse.ro/tempoins/index.jsp?page=tempo3&amp;ind=INT101W">INT101W</a>,
  <a href="https://statistici.insse.ro/tempoins/index.jsp?page=tempo3&amp;ind=INT101V">INT101V</a> și
  <a href="https://statistici.insse.ro/tempoins/index.jsp?page=tempo3&amp;ind=INT101P">INT101P</a>.</p>`;
  const rows=data?.rows||[],note=panel.querySelector('small');
+ renderAnnualHistory(panel,rows);
  if(!rows.length){panel.querySelector('details').hidden=true;note.textContent='Seria INS nu este disponibilă.';return}
  const last=rows.at(-1),prev=rows.at(-2),fmt=n=>n.toLocaleString('ro-RO');
  const labels=['Dezvoltare imobiliară · 4110','Construcții de clădiri · 4120','Total diviziunea 41 · 4110 + 4120'];
@@ -230,8 +273,7 @@ window.addEventListener('offline',()=>{document.documentElement.dataset.offline=
 async function renderOnrcMonthly(){
  const root=el('onrc-history');
  try{
- const response=await fetch('onrc_monthly_v90.json',{cache:'no-store'});if(!response.ok)throw Error('Date indisponibile');
- const d=await response.json();
+ const d=await onrcArchive;if(!d)throw Error('Date indisponibile');
  root.replaceChildren();const h=document.createElement('h2');h.textContent='Evoluția istorică ONRC';root.append(h);
  for(const dev of [false,true]){
  const box=document.createElement('article');box.style.marginBottom='20px';
