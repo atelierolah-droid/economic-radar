@@ -6,11 +6,15 @@ from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
 from pathlib import Path
 SOURCES={'Ziarul Financiar':'zf.ro','Economica.net':'economica.net','Profit.ro':'profit.ro','Economedia':'economedia.ro','HotNews':'hotnews.ro','Money.ro':'money.ro'}
-TOPICS={'Imobiliare și construcții':'imobiliare|construc|autoriza|locuin|dezvoltator','Companii și insolvențe':'insolven|faliment|compani|firme','Bănci și creditare':'banc|credit|dobând|robor|bnr','Macroeconomie':'economie|pib|recesi|infla|deficit|șomaj|consum|industri'}
+INTERNATIONAL={'Reuters':'reuters.com','Financial Times':'ft.com','CNBC':'cnbc.com','BBC':'bbc.com','Associated Press':'apnews.com','IMF':'imf.org','ECB':'ecb.europa.eu'}
+TOPICS={'Imobiliare și construcții':'imobiliare|construc|autoriza|locuin|dezvoltator|housing|property|real estate|mortgage','Companii și insolvențe':'insolven|faliment|compani|firme|bankrupt|default|layoff','Bănci și creditare':'banc|credit|dobând|robor|bnr|bank|interest rate|federal reserve|central bank','Macroeconomie':'economie|pib|recesi|infla|deficit|șomaj|consum|industri|econom|gdp|recession|unemployment|growth|tariff|trade','Energie și piețe':'energie|petrol|gaze|energy|oil|gas|brent|stocks|markets'}
 def collect(item):
  name,domain=item
+ international=name in INTERNATIONAL
+ region='international' if international else 'romania'
  q='site:'+domain+' (economie OR insolvență OR imobiliare OR inflație OR PIB OR creditare) when:14d'
- url='https://news.google.com/rss/search?'+urlencode({'q':q,'hl':'ro','gl':'RO','ceid':'RO:ro'})
+ if international:q='site:'+domain+' (economy OR recession OR inflation OR banking OR housing OR oil OR GDP) when:14d'
+ url='https://news.google.com/rss/search?'+urlencode({'q':q,'hl':'en-US' if international else 'ro','gl':'US' if international else 'RO','ceid':'US:en' if international else 'RO:ro'})
  with urlopen(Request(url,headers={'User-Agent':'EconomicRadar/1.0'}),timeout=20) as r: root=ET.fromstring(r.read(3000000))
  rows=[]
  for node in root.findall('./channel/item'):
@@ -24,7 +28,7 @@ def collect(item):
   now=datetime.now(timezone.utc)
   if not title or date<now-timedelta(days=14) or date>now:continue
   topics=[k for k,v in TOPICS.items() if re.search(v,title,re.I)]
-  if topics:rows.append({'title':title,'url':link,'source':name,'published':date.isoformat(),'topics':topics})
+  if topics:rows.append({'title':title,'url':link,'source':name,'published':date.isoformat(),'topics':topics,'region':region})
  return rows
 def main():
  p=Path('press.json')
@@ -32,7 +36,7 @@ def main():
  except (OSError,ValueError):old={}
  items=[]; status={}
  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-  futures={pool.submit(collect,x):x[0] for x in SOURCES.items()}
+  futures={pool.submit(collect,x):x[0] for x in {**SOURCES,**INTERNATIONAL}.items()}
   for f in concurrent.futures.as_completed(futures):
    name=futures[f]
    try:
@@ -42,10 +46,10 @@ def main():
     for row in old.get('items',[]):
      if row.get('source')==name:
       try:
-       if datetime.fromisoformat(row['published'])>=datetime.now(timezone.utc)-timedelta(days=14):items.append(row)
+       if datetime.fromisoformat(row['published'])>=datetime.now(timezone.utc)-timedelta(days=14):items.append({**row,'region':'international' if name in INTERNATIONAL else 'romania'})
       except (ValueError,KeyError):pass
  unique={}
  for row in sorted(items,key=lambda x:x['published'],reverse=True):unique.setdefault(row['title'].casefold(),row)
- p.write_text(json.dumps({'updated':datetime.now(timezone.utc).isoformat(),'sources':status,'items':list(unique.values())[:150]},ensure_ascii=False,indent=2))
+ p.write_text(json.dumps({'updated':datetime.now(timezone.utc).isoformat(),'sources':status,'items':sorted([r for r in unique.values() if r.get('region')=='romania'][:100]+[r for r in unique.values() if r.get('region')=='international'][:100],key=lambda r:r['published'],reverse=True)},ensure_ascii=False,indent=2))
  print('Press:',len(unique),'articles;',status)
 if __name__=='__main__':main()
