@@ -64,7 +64,13 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
  }
  for(let i=0;i<2;i++){
    const reg=(onrc.monthly||[]).filter(r=>r.month<onrc.registration_snapshot?.slice(0,7)).map(r=>[r.month,i?r.developers:r.registrations]);
-   activity(i,'Înmatriculări',5,'ONRC',reg,false,reg.slice(-3).some(([m])=>m>='2026-07'&&m<='2026-11')?'Date provizorii':'');
+   const provisional=reg.filter(([m])=>m>='2026-07');
+   const confirmed=reg.filter(([m])=>m<'2026-07');
+   activity(i,'Înmatriculări',5,'ONRC',confirmed);
+   const registration=metrics.at(-1);
+   if(provisional.length){activity(i,'Înmatriculări – date recente provizorii',0,'ONRC',reg);
+     const preview=metrics.at(-1);preview.partial=true;preview.value+=' · provizoriu, exclus din indice';}
+
    for(let j=0;j<2;j++){
      const x=onrcStressComponents(onrc.intervals||[],i,j,today);
      add(i,j?'Falimente':'Insolvențe',i?(j?7:8):10,'ONRC',x.last?'90 zile până la '+x.last:'—',
@@ -99,7 +105,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
  const usable=failures.size&&end-730*day>=Date.parse('2024-01-01')&&[...failures.values()].every(finite);
  add(4,'Falimente bancare',10,'FDIC',through?'365 zile până la '+through+' față de cele 365 precedente':'—',
    usable?recent+' față de '+prior:'—',usable?recent-prior:null,'creștere',5,!usable?'Istoric insuficient':fdic.error?'Actualizare incompletă':age(through,7),' cazuri');
- const valid=metrics.filter(m=>m.score!==null&&!m.partial);
+ const valid=metrics.filter(m=>m.score!==null&&!m.partial&&m.weight>0);
  const weight=rows=>rows.reduce((s,m)=>s+m.weight,0);
  const mean=rows=>weight(rows)?rows.reduce((s,m)=>s+m.score*m.weight,0)/weight(rows):null;
  const coverage=weight(valid);
@@ -158,7 +164,7 @@ function setupStressTab(){
      const color=n=>n===null?'var(--muted)':n<40?'var(--ok)':n<60?'var(--warn)':'var(--high)';
      const bar=n=>`<div class="es-track"><i style="width:${n??0}%;background:${color(n)}"></i></div>`;
      const level=score===null?'Acoperire insuficientă':['Redus','Moderat','Atenție','Ridicat','Sever'][Math.min(4,Math.floor(score/20))];
-     const used=metrics.filter(m=>m.score!==null&&!m.partial);
+     const used=metrics.filter(m=>m.score!==null&&!m.partial&&m.weight>0);
      const strongest=used.filter(m=>m.score>0).sort((a,b)=>b.weight*b.score-a.weight*a.score).slice(0,2);
      panel.innerHTML=`<section class="es-head"><div>
        <div class="es-meta">ROMÂNIA · INDICE EXPERIMENTAL · ${formatDate(today)}</div>
