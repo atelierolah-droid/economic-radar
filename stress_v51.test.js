@@ -33,3 +33,9 @@ test('quarterly totals remain separate and require valid prior year',()=>{
  d.property_mortgages.data.NATIONAL.push(['2025-09',123]);
  a.equal(quarterlyCheck(d,'2026-12-14').mortgages.change,null);
 });
+test('chart uses independent controls for series and date ranges',()=>{
+ const html=require('node:fs').readFileSync('stress_v5.html','utf8');
+ a.ok(html.includes("range=el('#range')")&&html.includes("mode=el('#mode')"));
+ a.equal((html.match(/<select id="range"/g)||[]).length,1);
+ a.equal((html.match(/<select id="mode"/g)||[]).length,1);
+});

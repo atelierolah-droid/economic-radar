@@ -23,7 +23,7 @@ header{border-bottom:1px solid #bacac8;padding-bottom:16px}strong{letter-spacing
 <p id="registration"></p><p id="quarter"></p></section></main>
 <script type="application/json" id="payload">__DATA__</script>
 <script>
-const el=s=>document.querySelector(s),h=JSON.parse(el('#payload').textContent),c=el('canvas'),g=c.getContext('2d'),slider=el('input'),range=el('select');
+const el=s=>document.querySelector(s),h=JSON.parse(el('#payload').textContent),c=el('canvas'),g=c.getContext('2d'),slider=el('input'),range=el('#range');
 const fmt=x=>x==null?'—':x.toLocaleString('ro-RO',{maximumFractionDigits:1}),label=d=>new Date(d+'T00:00:00Z').toLocaleDateString('ro-RO',{month:'long',year:'numeric',timeZone:'UTC'});
 let a=[],pos,rows=h.rows,fixed=false;
 const mode=el('#mode'),original=el('#rule').textContent;
