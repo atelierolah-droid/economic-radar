@@ -30,7 +30,7 @@ function onrcStressComponents(rows,i,j,today){
  const scale=x=>finite(x)?Math.max(0,Math.min(100,x/40*100)):null;
  const components=[['Nivel istoric',40,level],['Variație anuală',30,scale(annual)],['Tendință scurtă',20,scale(short)],['Accelerare',10,scale(acc)]];
  const coverage=components.reduce((n,x)=>n+(finite(x[2])?x[1]:0),0);
- const score=coverage>=75&&finite(level)?components.reduce((n,x)=>n+(finite(x[2])?x[1]*x[2]:0),0)/coverage:null;
+ const score=coverage>0?components.reduce((n,x)=>n+(finite(x[2])?x[1]*x[2]:0),0)/coverage:null;
  return {a,short,annual,acc,components,coverage,score,historicalWindows:hist.length,last:sorted.at(-1)?.[1]};
 }
 
@@ -71,7 +71,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
        finite(x.a)?fmt(x.a)+' / 30 zile':'—',x.short,'creștere',40,x.last?age(x.last,90):'Date indisponibile');
      const m=metrics.at(-1);m.components=x.components;m.confidence=x.coverage;m.historicalWindows=x.historicalWindows;
      m.reason=(x.last?age(x.last,90):'Date indisponibile')|| (x.score===null?'Istoric sau componente insuficiente':'');
-     m.score=m.reason?null:x.score;
+     m.score=m.reason?null:x.score; m.partial=x.coverage<75||!finite(x.components[0][2]); if(m.partial&&m.score!==null)m.value+=' · scor parțial (neinclus în indicele general)';
      m.value+=' · acoperire componente '+x.coverage+'% · '+x.historicalWindows+' ferestre istorice';
      m.change+=' · '+x.components.map(([n,w,v])=>n+': '+(finite(v)?fmt(v):'—')+'/100 ('+w+'%)').join(' · ');
    }
@@ -99,7 +99,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
  const usable=failures.size&&end-730*day>=Date.parse('2024-01-01')&&[...failures.values()].every(finite);
  add(4,'Falimente bancare',10,'FDIC',through?'365 zile până la '+through+' față de cele 365 precedente':'—',
    usable?recent+' față de '+prior:'—',usable?recent-prior:null,'creștere',5,!usable?'Istoric insuficient':fdic.error?'Actualizare incompletă':age(through,7),' cazuri');
- const valid=metrics.filter(m=>m.score!==null);
+ const valid=metrics.filter(m=>m.score!==null&&!m.partial);
  const weight=rows=>rows.reduce((s,m)=>s+m.weight,0);
  const mean=rows=>weight(rows)?rows.reduce((s,m)=>s+m.score*m.weight,0)/weight(rows):null;
  const coverage=weight(valid);
@@ -158,7 +158,7 @@ function setupStressTab(){
      const color=n=>n===null?'var(--muted)':n<40?'var(--ok)':n<60?'var(--warn)':'var(--high)';
      const bar=n=>`<div class="es-track"><i style="width:${n??0}%;background:${color(n)}"></i></div>`;
      const level=score===null?'Acoperire insuficientă':['Redus','Moderat','Atenție','Ridicat','Sever'][Math.min(4,Math.floor(score/20))];
-     const used=metrics.filter(m=>m.score!==null);
+     const used=metrics.filter(m=>m.score!==null&&!m.partial);
      const strongest=used.filter(m=>m.score>0).sort((a,b)=>b.weight*b.score-a.weight*a.score).slice(0,2);
      panel.innerHTML=`<section class="es-head"><div>
        <div class="es-meta">ROMÂNIA · INDICE EXPERIMENTAL · ${formatDate(today)}</div>
@@ -176,7 +176,7 @@ function setupStressTab(){
        <div class="es-cards"></div>
        <section><details><summary>Cum se calculează scorul</summary>
        <p>Fiecare indicator pornește de la zero. Schimbarea în direcția de stres indicată pe card crește scorul liniar până la 100 la pragul afișat. Amplitudinea măsoară variația absolută în ambele sensuri. O ameliorare la un indicator direcțional valorează zero.</p>
-       <p>Înmatriculările ONRC, vânzările, ipotecile și autorizațiile compară suma ultimelor trei luni complete disponibile cu aceleași luni din anul anterior. Pentru locuințele terminate comparăm doi ani succesivi. ONRC: ferestre de 90 zile, normalizate la 30 zile prin repartizare uniformă în intervalele raportate (estimare). Nivel istoric 40% (minimum 12 ferestre anterioare neintersectate), variație anuală 30%, tendință 20%, accelerare 10%. Componentele lipsă sunt excluse; scorul necesită nivel istoric și minimum 75% acoperire a componentelor. Pragul de 40% deteriorare este experimental.</p>
+       <p>Înmatriculările ONRC, vânzările, ipotecile și autorizațiile compară suma ultimelor trei luni complete disponibile cu aceleași luni din anul anterior. Pentru locuințele terminate comparăm doi ani succesivi. ONRC: ferestre de 90 zile, normalizate la 30 zile prin repartizare uniformă în intervalele raportate (estimare). Nivel istoric 40% (minimum 12 ferestre anterioare neintersectate), variație anuală 30%, tendință 20%, accelerare 10%. Componentele lipsă sunt excluse; scorurile parțiale sunt afișate pentru orice componentă disponibilă; includerea în indicele general necesită nivel istoric și minimum 75% acoperire a componentelor. Pragul de 40% deteriorare este experimental.</p>
        <p>Piețele compară ultima cotație cu cea de acum 30 de zile sau cu ultima disponibilă cu cel mult cinci zile mai devreme. Pentru FDIC comparăm numărul de bănci din două perioade consecutive de 365 de zile.</p>
        <p>Scorul general este media ponderată a indicatorilor eligibili. Contribuția în puncte este scorul individual înmulțit cu ponderea sa și împărțit la acoperire. Pentru fiecare domeniu calculăm media cu ponderile disponibile în acel domeniu. Filtrul schimbă doar afișarea.</p>
        <p>Excludem comparațiile incomplete, valorile provizorii și seriile cu erori. Vechimea maximă este de 7 zile pentru piețe și actualizarea FDIC, pentru ONRC și seriile lunare acceptăm observațiile din anul curent chiar dacă depășesc 90/120 de zile; perioada afișată indică vechimea, iar pentru anii anteriori păstrăm limitele de 90/120 de zile și doi ani calendaristici pentru seria anuală. Scorul general cere minimum 75% din ponderi și trei domenii.</p>
@@ -198,7 +198,7 @@ function setupStressTab(){
      function filter(){
        cards.replaceChildren();
        for(const m of metrics){
-         if(select.value!=='all'&&(select.value==='out'?m.score!==null:+select.value!==m.group))continue;
+         if(select.value!=='all'&&(select.value==='out'?m.score!==null&&!m.partial:+select.value!==m.group))continue;
          const card=document.createElement('article');
          card.innerHTML=`<div class="es-meta">${parts[m.group].name} · ${m.source}</div><h3>${m.name}</h3>
          <div class="es-row"><span class="es-number"></span><b></b></div>
