@@ -1,0 +1,17 @@
+name: Stress V3.2 validation
+on:
+  push:
+    branches: [stress-v3-validation]
+    paths: ['stress_v32.js','stress_v32.test.js','.github/workflows/stress-v32.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test stress_v32.test.js
