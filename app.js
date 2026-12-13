@@ -150,11 +150,17 @@ function setupStressTab(){
  @media(max-width:720px){#radar-stress .es-head{grid-template-columns:1fr;gap:18px}}
  `;
  document.head.append(style);
+ style.textContent+='#radar-stress .v51-line{border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:nowrap;align-items:center}#radar-stress .v51-link{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-weight:600}';
+ panel.innerHTML="<section id=\"scor-v51\"><div class=\"es-head\"><div>\n<div class=\"es-meta\">ROMÂNIA · V5.1 · 14.12.2026</div>\n<h2>Stres economic</h2>\n<div><span class=\"es-total\" style=\"color:var(--high)\">68,1</span> / 100 · <b>Ridicat</b></div>\n<div class=\"es-scale\"><i style=\"left:68.1%\"></i></div>\n<div class=\"es-row es-meta\"><span>0 · Redus</span><span>100 · Sever</span></div>\n<p><b>80% acoperire eligibilă</b><br>5 din 6 domenii incluse · 19 din 20 de indicatori calculabili</p>\n<div class=\"es-meta\">Raport experimental la 14 decembrie 2026. Scorul rămâne fix până la publicarea unui nou raport. Nu indică probabilitatea unei recesiuni.</div></div>\n<div><h2>Stres pe domenii</h2><div class=\"es-row\"><span>Sistem financiar</span><b>45,5</b></div><div class=\"es-track\"><i style=\"width:45.50%;background:var(--warn)\"></i></div><div class=\"es-row\"><span>Companii</span><small>Acoperire insuficientă</small></div><br><div class=\"es-row\"><span>Piață imobiliară</span><b>87,1</b></div><div class=\"es-track\"><i style=\"width:87.12%;background:var(--high)\"></i></div><div class=\"es-row\"><span>Economie reală</span><b>84,9</b></div><div class=\"es-track\"><i style=\"width:84.85%;background:var(--high)\"></i></div><div class=\"es-row\"><span>Populație</span><b>57,4</b></div><div class=\"es-track\"><i style=\"width:57.42%;background:var(--warn)\"></i></div><div class=\"es-row\"><span>Fiscal și extern</span><b>72,2</b></div><div class=\"es-track\"><i style=\"width:72.17%;background:var(--high)\"></i></div></div></div>\n<p>Cele mai mari scoruri apar în imobiliare și economia reală. În noiembrie, numărul ipotecilor a scăzut cu 17,9% față de noiembrie 2025. În septembrie, suprafața autorizată a scăzut cu 32,7% față de aceeași lună din 2025.</p>\n<div class=\"es-meta\">Companiile sunt excluse din scorul general. Înmatriculările confirmate se opresc în iunie, iar cele două serii disponibile acoperă doar 67% din domeniu. Indicatorii de insolvență și faliment rămân vizibili mai jos.</div>\n</section>\n<section><div class=\"es-row\"><h2>Comparație istorică · 11 serii fixe</h2><b class=\"es-number\">75,9 / 100</b></div>\n<p>În noiembrie 2026, scorul comparativ a fost 75,9. Maximul din 2008–2009 a fost 91,0 în martie 2009, iar cel din 2022 a fost 77,9 în iunie. Comparația folosește un set separat de indicatori și date revizuite.</p>\n<a class=\"v51-link\" href=\"stress-preview.html?v=51\">Explorează istoricul și perioadele de criză →</a></section>\n<section><details><summary>Scorurile celor 20 de indicatori și sursele</summary><p>Valorile sunt scoruri de stres pe o scară de la 0 la 100. Ponderile sunt cele inițiale, înainte de excluderi.</p><h3>Sistem financiar · 25%</h3><div class=\"es-row v51-line\"><span>ROBOR 3M<br><small>CursBNR.ro (secondary) · 11.2026</small></span><b>41,9</b></div><div class=\"es-row v51-line\"><span>Dobânda BNR<br><small>BNR via BIS · 11.2026</small></span><b>57,5</b></div><div class=\"es-row v51-line\"><span>Credite neperformante<br><small>ECB CBD2 · 06.2026 · provizoriu</small></span><b>32,6</b></div><div class=\"es-row v51-line\"><span>Dinamica creditării în EUR<br><small>ECB BSI · 10.2026 · provizoriu</small></span><b>50,0</b></div><h3>Companii · 20% · exclus din indice</h3><div class=\"es-row v51-line\"><span>Insolvențe<br><small>ONRC · 11.2026</small></span><b>64,1</b></div><div class=\"es-row v51-line\"><span>Falimente<br><small>ONRC · 11.2026</small></span><b>25,6</b></div><div class=\"es-row v51-line\"><span>Înmatriculări<br><small>ONRC · 06.2026 · date vechi</small></span><b>—</b></div><h3>Piață imobiliară · 20%</h3><div class=\"es-row v51-line\"><span>Vânzări de imobile<br><small>ANCPI · 11.2026</small></span><b>67,1</b></div><div class=\"es-row v51-line\"><span>Ipoteci<br><small>ANCPI · 11.2026</small></span><b>87,4</b></div><div class=\"es-row v51-line\"><span>Autorizații rezidențiale<br><small>INS · 09.2026</small></span><b>99,3</b></div><div class=\"es-row v51-line\"><span>Suprafață autorizată<br><small>INS · 09.2026</small></span><b>94,7</b></div><h3>Economie reală · 15%</h3><div class=\"es-row v51-line\"><span>Producție industrială<br><small>Eurostat · 09.2026</small></span><b>94,5</b></div><div class=\"es-row v51-line\"><span>Comerț cu amănuntul<br><small>Eurostat · 10.2026</small></span><b>82,2</b></div><div class=\"es-row v51-line\"><span>PIB<br><small>Eurostat · 09.2026</small></span><b>77,9</b></div><h3>Populație · 10%</h3><div class=\"es-row v51-line\"><span>Șomaj<br><small>Eurostat · 10.2026</small></span><b>38,1</b></div><div class=\"es-row v51-line\"><span>Inflație IAPC<br><small>Eurostat · 10.2026</small></span><b>52,0</b></div><div class=\"es-row v51-line\"><span>Salariul brut real pe salariat<br><small>Eurostat (derived) · 09.2026 · provizoriu</small></span><b>82,2</b></div><h3>Fiscal și extern · 10%</h3><div class=\"es-row v51-line\"><span>Deficit public ajustat<br><small>Eurostat ESA 2010 · 06.2026 · provizoriu</small></span><b>90,0</b></div><div class=\"es-row v51-line\"><span>Randamentul obligațiunilor<br><small>Eurostat · 11.2026</small></span><b>51,0</b></div><div class=\"es-row v51-line\"><span>Soldul contului curent / încasări<br><small>Eurostat (derived) · 09.2026</small></span><b>75,6</b></div></details>\n<hr><details><summary>Metodologie și limite</summary>\n<p>Scorul fiecărui indicator reflectă poziția sa în propriul istoric, orientată spre valori nefavorabile. Sunt necesare cel puțin 36 de observații anterioare. Pragul de acoperire este 75% atât pentru fiecare domeniu, cât și pentru indice. Ponderile domeniilor eligibile sunt ajustate după acoperire și renormalizate.</p>\n<p>ROBOR provine dintr-o sursă secundară. Creditarea în euro include efecte de curs. Salariile reale și soldul extern sunt indicatori derivați. Fără observațiile provizorii și estimate marcate în seriile BCE și în noile serii macroeconomice, acoperirea eligibilă scade la 53,75%, sub pragul de calcul.</p>\n<a href=\"https://github.com/atelierolah-droid/economic-radar/actions/runs/49179593335\">Raport de validare V5.1</a></details></section>";
+ const archive=document.createElement('section');
+ archive.innerHTML='<details><summary>Metodologia anterioară · calcul separat</summary><p>Scorul de mai jos folosește vechile ponderi și datele curente ale site-ului. Nu este inclus în V5.1.</p><div></div></details>';
+ panel.append(archive);
+ const legacyBody=archive.querySelector('div'),legacyToggle=archive.querySelector('details');
  let pending=false,loaded=0;
  async function render(){
    if(pending||Date.now()-loaded<60000)return;
    pending=true;
-   panel.innerHTML='<section role="status">Se verifică seriile disponibile…</section>';
+   legacyBody.innerHTML='<section role="status">Se verifică seriile disponibile…</section>';
    try{
      const inputs=await Promise.all(['data.json','onrc_monthly_v90.json','ins_history.json','bitcoin_history.json'].map(async path=>{
        try{
@@ -169,7 +175,7 @@ function setupStressTab(){
      const level=score===null?'Date indisponibile':coverage<75?'Scor parțial · acoperire redusă':['Redus','Moderat','Atenție','Ridicat','Sever'][Math.min(4,Math.floor(score/20))];
      const used=metrics.filter(m=>m.score!==null&&m.weight>0&&!m.unconfirmed);
      const strongest=used.filter(m=>m.score>0).sort((a,b)=>b.weight*b.score-a.weight*a.score).slice(0,2);
-     panel.innerHTML=`<section class="es-head"><div>
+     legacyBody.innerHTML=`<section class="es-head"><div>
        <div class="es-meta">ROMÂNIA · INDICE EXPERIMENTAL · ${formatDate(today)}</div>
        <h2>Stres economic</h2>
        <div><span class="es-total" style="color:${color(score)}">${f(score)}</span> / 100 &nbsp; <strong>${level}</strong></div>
@@ -202,8 +208,8 @@ function setupStressTab(){
      const loans=new Map(main.property_mortgages?.data?.NATIONAL||[]),common=national.findLast(r=>r[1]>0&&loans.has(r[0]));
      if(common)context('Ipoteci la 100 de vânzări · '+f(100*loans.get(common[0])/common[1])+' în '+common[0]+'. Acest raport nu indică procentul achizițiilor finanțate prin credit.');
      if(!main.insolvencies?.data?.length)context('Monitorizarea dosarelor nu furnizează în prezent date utilizabile. O listă goală nu confirmă absența cazurilor.');
-     panel.lastElementChild.append(document.createElement('hr'),more);
-     const cards=panel.querySelector('.es-cards'),select=panel.querySelector('select');
+     legacyBody.lastElementChild.append(document.createElement('hr'),more);
+     const cards=legacyBody.querySelector('.es-cards'),select=legacyBody.querySelector('select');
      function filter(){
        cards.replaceChildren();
        for(const m of metrics){
@@ -222,10 +228,11 @@ function setupStressTab(){
        if(!cards.children.length)cards.textContent='Niciun indicator în această selecție.';
      }
      select.onchange=filter;filter();loaded=Date.now();
-   }catch(error){console.error(error);panel.textContent='Calculul nu a putut fi finalizat. Redeschide secțiunea pentru a reîncerca.'}
+   }catch(error){console.error(error);legacyBody.textContent='Calculul nu a putut fi finalizat. Redeschide secțiunea pentru a reîncerca.'}
    finally{pending=false}
  }
- new MutationObserver(()=>{if(!panel.hidden)render()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+ legacyToggle.addEventListener('toggle',()=>{if(legacyToggle.open)render()});
+
 }
 setupStressTab();
 function setupPressTab(){
@@ -254,6 +261,10 @@ setupPressTab();
 const radarTabs=[...document.querySelectorAll('.radar-nav [role=tab]')];
 function activateRadar(i,focus=false){radarTabs.forEach((b,j)=>{b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j});if(focus)radarTabs[i].focus()}
 radarTabs.forEach((b,i)=>{b.addEventListener('click',()=>activateRadar(i));b.addEventListener('keydown',e=>{let j=e.key==='ArrowRight'?(i+1)%radarTabs.length:e.key==='ArrowLeft'?(i+radarTabs.length-1)%radarTabs.length:e.key==='Home'?0:e.key==='End'?radarTabs.length-1:-1;if(j>=0){e.preventDefault();activateRadar(j,true)}})});
+document.querySelector('a[href="#stres-economic"]')?.addEventListener('click',()=>document.getElementById('nav-stress').click());
+function showPublishedStress(){if(location.hash==='#stres-economic')document.getElementById('nav-stress').click()}
+window.addEventListener('hashchange',showPublishedStress);showPublishedStress();
+
 
 (()=>{const tabs=[...document.querySelectorAll('#market-section [role="tab"]')];function activate(tab){for(const t of tabs){const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!active;}}tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(t));t.addEventListener('keydown',e=>{let n=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(n>=0){e.preventDefault();activate(tabs[n]);tabs[n].focus();}});});})();
 
