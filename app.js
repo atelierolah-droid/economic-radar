@@ -14,6 +14,15 @@
 })();
 
 // Independent, read-only snapshot of Economic Radar's existing national series.
+function confirmedRegistration(row,snapshot){
+  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(row.month)||!/^\d{4}-\d{2}-\d{2}$/.test(snapshot))return false;
+  if(row.month>=snapshot.slice(0,7)||row.partial||row.provisional||row.complete===false)return false;
+  const [year,month]=snapshot.split('-').map(Number);
+  // Conservative fallback where the source provides no finality flag.
+  const cutoff=new Date(Date.UTC(year,month-5,1)).toISOString().slice(0,7);
+  return row.complete===true||row.month<cutoff;
+}
+
 function legalStress(rows,i,j,today){
  const day=86400000, F=Number.isFinite, clamp=x=>Math.max(0,Math.min(100,x));
  const data=rows.map(r=>({a:Date.parse(r[0])/day,b:Date.parse(r[1])/day,n:r[3+i]?.[j],d:r[2]})).filter(r=>F(r.a)&&F(r.b)&&r.b-r.a===r.d&&r.d>0&&F(r.n)&&r.n>=0).sort((a,b)=>a.a-b.a);
@@ -34,7 +43,7 @@ function legalStress(rows,i,j,today){
 function anticipativeV31(d,onrc,ins){
  const day=86400000,F=Number.isFinite,month=(t,n)=>new Date(Date.UTC(new Date(t).getUTCFullYear(),new Date(t).getUTCMonth()+n,1)).toISOString().slice(0,7);
  const rows=onrc.intervals||[],names=['Înmatriculări','Autorizații','Suprafață autorizată','Vânzări','Ipoteci'];
- const maps=[new Map((onrc.monthly||[]).filter(r=>r.month<onrc.registration_snapshot?.slice(0,7)&&!r.partial&&!(r.month>='2026-07'&&r.month<='2026-11')).map(r=>[r.month,r.registrations])),new Map(ins.series?.NATIONAL?.[0]||[]),new Map(ins.series?.NATIONAL?.[1]||[]),new Map((d.property_sales?.data?.series?.NATIONAL||[]).map(r=>r.slice(0,2))),new Map(d.property_mortgages?.data?.NATIONAL||[])];
+ const maps=[new Map((onrc.monthly||[]).filter(r=>confirmedRegistration(r,onrc.registration_snapshot)).map(r=>[r.month,r.registrations])),new Map(ins.series?.NATIONAL?.[0]||[]),new Map(ins.series?.NATIONAL?.[1]||[]),new Map((d.property_sales?.data?.series?.NATIONAL||[]).map(r=>r.slice(0,2))),new Map(d.property_mortgages?.data?.NATIONAL||[])];
  const dates=rows.map(r=>Date.parse(r[1])).filter(F),last=dates.at(-1);
  function rate(a,b,j){let p=a,total=0;for(const r of rows){const l=Math.max(a,Date.parse(r[0])),u=Math.min(b,Date.parse(r[1]));if(u<=l)continue;if(l!==p||!F(r[3]?.[j])||r[3][j]<0||r[2]*day!==Date.parse(r[1])-Date.parse(r[0]))return null;total+=r[3][j]*(u-l)/(r[2]*day);p=u;}return p===b?total*30*day/(b-a):null;}
  function features(t){return maps.map(m=>{const sum=ks=>ks.every(k=>F(m.get(k))&&m.get(k)>=0)?ks.reduce((s,k)=>s+m.get(k),0):null;const a=sum([-4,-5,-6].map(n=>month(t,n))),b=sum([-16,-17,-18].map(n=>month(t,n)));return F(a)&&F(b)&&b>0?Math.max(0,Math.min(100,400*(1-a/b))):null;});}
@@ -81,8 +90,8 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
      a===null?'—':fmt(a),pct(a,b),'scădere',25,issue||stale||(!annual&&a===null?'Luni lipsă':!annual&&b===null?'Lipsesc luni din anul anterior':''));
  }
  for(let i=0;i<2;i++){
-   const reg=(onrc.monthly||[]).filter(r=>r.month<onrc.registration_snapshot?.slice(0,7)).map(r=>[r.month,i?r.developers:r.registrations]);
-   activity(i,'Înmatriculări',5,'ONRC',reg,false,reg.slice(-3).some(([m])=>m>='2026-07'&&m<='2026-11')?'Date provizorii':'');
+   const reg=(onrc.monthly||[]).filter(r=>confirmedRegistration(r,onrc.registration_snapshot)).map(r=>[r.month,i?r.developers:r.registrations]);
+   activity(i,'Înmatriculări',5,'ONRC',reg);
    for(let j=0;j<2;j++){
      const rows=onrc.intervals||[],last=rows.at(-1)?.[1],v=legalStress(rows,i,j,today);
      metrics.push({group:i,name:j?'Falimente':'Insolvențe',weight:i?(j?7:8):10,source:'ONRC',period:last?'90 zile până la '+last+' · comparație cu 90 zile precedente':'—',value:finite(v.a)?fmt(v.a)+' / 30 zile':'—',change:finite(v.short)?(v.short>0?'+':'')+fmt(v.short)+'%':'—',reason:v.reason,score:v.score,legal:v});
@@ -169,7 +178,7 @@ function setupStressTab(){
      const f=n=>!Number.isFinite(n)?'—':n.toLocaleString('ro-RO',{maximumFractionDigits:1});
      const color=n=>n===null?'var(--muted)':n<40?'var(--ok)':n<60?'var(--warn)':'var(--high)';
      const bar=n=>`<div class="es-track"><i style="width:${n??0}%;background:${color(n)}"></i></div>`;
-     const level=score===null?'Acoperire insuficientă':['Redus','Moderat','Atenție','Ridicat','Sever'][Math.min(4,Math.floor(score/20))];
+     const level=score===null?'Acoperire insuficientă':coverage<75?'Scor parțial · acoperire redusă':['Redus','Moderat','Atenție','Ridicat','Sever'][Math.min(4,Math.floor(score/20))];
      const used=metrics.filter(m=>m.score!==null);
      const strongest=used.filter(m=>m.score>0).sort((a,b)=>b.weight*b.score-a.weight*a.score).slice(0,2);
      panel.innerHTML=`<section class="es-head"><div>
@@ -191,7 +200,7 @@ function setupStressTab(){
        <p>Înmatriculările ONRC, vânzările, ipotecile și autorizațiile compară suma ultimelor trei luni complete disponibile cu aceleași luni din anul anterior. Pentru locuințele terminate comparăm doi ani succesivi. Pentru insolvențe și falimente ONRC folosim ferestre de 90 zile până la ultima ediție, cu repartizare proporțională a evenimentelor în intervalele care intersectează ferestrele (estimare, nu date exacte). Nivelul este percentila față de ferestrele istorice neîntrepătrunse anterioare (minimum patru), cu pondere 40%; variația față de fereastra decalată cu 365 zile are 30%; variația față de precedentele 90 zile are 20%; diferența dintre ultimele două variații consecutive are 10%. Creșterea de 40% sau accelerarea de 40 puncte procentuale atinge 100 pentru componenta respectivă. Componentele indisponibile sunt excluse și ponderile rămase renormalizate dacă acoperă minimum 60%. Acoperirea componentelor și numărul ferestrelor istorice sunt afișate separat; nu reprezintă probabilități statistice. Suportul istoric este etichetat descriptiv: redus sub 8 ferestre, limitat între 8 și 19, extins de la 20; pragurile nu sunt validate. Nivelul folosește numărul de cazuri, nu rata per firmă activă.</p>
        <p>Piețele compară ultima cotație cu cea de acum 30 de zile sau cu ultima disponibilă cu cel mult cinci zile mai devreme. Pentru FDIC comparăm numărul de bănci din două perioade consecutive de 365 de zile.</p>
        <p>Scorul general este media ponderată a indicatorilor eligibili. Contribuția în puncte este scorul individual înmulțit cu ponderea sa și împărțit la acoperire. Pentru fiecare domeniu calculăm media cu ponderile disponibile în acel domeniu. Filtrul schimbă doar afișarea.</p>
-       <p>Excludem comparațiile incomplete, valorile provizorii și seriile cu erori. Vechimea maximă este de 7 zile pentru piețe și actualizarea FDIC, 90 de zile pentru intervalele ONRC, 120 de zile de la sfârșitul lunii pentru seriile lunare și doi ani calendaristici pentru seria anuală. Scorul general cere minimum 60% din ponderi și trei domenii.</p>
+       <p>În lipsa confirmării explicite, tratăm ultimele patru luni încheiate înaintea instantaneului ONRC ca provizorii pentru înmatriculări. Excludem comparațiile incomplete, valorile provizorii și seriile cu erori. Vechimea maximă este de 7 zile pentru piețe și actualizarea FDIC, 90 de zile pentru intervalele ONRC, 120 de zile de la sfârșitul lunii pentru seriile lunare și doi ani calendaristici pentru seria anuală. Scorul general cere minimum 60% din ponderi și trei domenii.</p>
        <p>Pragurile și ponderile sunt ipoteze de lucru, fără validare istorică. Scara are cinci trepte delimitate la 20, 40, 60 și 80. Un scor mic poate coexista cu date lipsă. Indicatorii corelați pot reflecta același fenomen.</p>
        <p>Folosim seriile naționale din Radar Economic. Județele, componentele vânzărilor, stocurile de firme și concluziile editoriale nu se adună din nou. Dosarele neconfirmate nu intră în calcul. Datele SUA și cotațiile internaționale descriu contextul extern. Un scor de 100 arată atingerea pragului ales pentru indicator. Nu înseamnă că o criză este certă.</p>
        </details></section>`;

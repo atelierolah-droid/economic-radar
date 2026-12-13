@@ -2,7 +2,7 @@ name: Stress V4.1 real data validation
 on:
   push:
     branches: [stress-v4-validation]
-    paths: ['stress_v41.js','stress_v41.test.js','.github/workflows/stress-v41.yml']
+    paths: ['stress_v4*.js','app.js','update.py','*sales*.py','ancpi_recovery.json','*.json','.github/workflows/stress-v41.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test stress_v44.test.js stress_v4.test.js stress_v41.test.js stress_v43_quality.test.js
+      - run: node --test stress_v*.test.js
+      - run: python3 -m unittest test_sales_history
       - run: node stress_v41.js
       - run: cat stress_v41_report.json
       - uses: actions/upload-artifact@v4

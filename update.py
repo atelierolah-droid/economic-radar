@@ -314,6 +314,8 @@ def refresh_sales():
 
 if (d.get('property_sales',{}).get('updated') or '')[:10]!=now()[:10] or d.get('property_sales',{}).get('error'):
     d['property_sales']=refresh_sales()
+from sales_history import preserve_sales
+preserve_sales(d['property_sales'])
 if d.get('property_mortgages',{}).get('updated','')[:10]!=now()[:10] or d.get('property_mortgages',{}).get('error'):
     update('property_mortgages',mortgages)
 
