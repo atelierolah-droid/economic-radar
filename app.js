@@ -41,7 +41,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
  const monthsAgo=(m,n)=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-1-n,1)).toISOString().slice(0,7);
  const age=(date,limit)=>{
    const delta=(now-Date.parse(date))/day;
-   return !finite(delta)||delta<0?'Dată invalidă':delta>limit?'Date vechi':'';
+   return !finite(delta)||delta<0?'Dată invalidă':date.slice(0,4)===today.slice(0,4)&&limit>=90?'':delta>limit?'Date vechi':'';
  };
  function add(group,name,weight,source,period,value,delta,rule,limit,issue='',unit='%'){
    const valid=finite(delta);
@@ -58,7 +58,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
    const prev=months.map(m=>annual?String(+m-1):monthsAgo(m,12));
    const sum=keys=>keys.length&&keys.every(m=>pairs.has(m))?keys.reduce((v,k)=>v+pairs.get(k),0):null;
    const a=sum(months),b=sum(prev);
-   const stale=last?(annual?(+today.slice(0,4)-last>2?'Date vechi':''):age(monthsAgo(last,-1)+'-01',120)):'Date indisponibile';
+   const stale=last?(annual?(+today.slice(0,4)-last>2?'Date vechi':''):last.slice(0,4)===today.slice(0,4)?'':age(monthsAgo(last,-1)+'-01',120)):'Date indisponibile';
    add(group,name,weight,src,last?(annual?last:months[0]+' – '+last)+' față de anul anterior':'—',
      a===null?'—':fmt(a),pct(a,b),'scădere',25,issue||stale||(!annual&&a===null?'Luni lipsă':!annual&&b===null?'Lipsesc luni din anul anterior':''));
  }
@@ -179,7 +179,7 @@ function setupStressTab(){
        <p>Înmatriculările ONRC, vânzările, ipotecile și autorizațiile compară suma ultimelor trei luni complete disponibile cu aceleași luni din anul anterior. Pentru locuințele terminate comparăm doi ani succesivi. ONRC: ferestre de 90 zile, normalizate la 30 zile prin repartizare uniformă în intervalele raportate (estimare). Nivel istoric 40% (minimum 12 ferestre anterioare neintersectate), variație anuală 30%, tendință 20%, accelerare 10%. Componentele lipsă sunt excluse; scorul necesită nivel istoric și minimum 75% acoperire a componentelor. Pragul de 40% deteriorare este experimental.</p>
        <p>Piețele compară ultima cotație cu cea de acum 30 de zile sau cu ultima disponibilă cu cel mult cinci zile mai devreme. Pentru FDIC comparăm numărul de bănci din două perioade consecutive de 365 de zile.</p>
        <p>Scorul general este media ponderată a indicatorilor eligibili. Contribuția în puncte este scorul individual înmulțit cu ponderea sa și împărțit la acoperire. Pentru fiecare domeniu calculăm media cu ponderile disponibile în acel domeniu. Filtrul schimbă doar afișarea.</p>
-       <p>Excludem comparațiile incomplete, valorile provizorii și seriile cu erori. Vechimea maximă este de 7 zile pentru piețe și actualizarea FDIC, 90 de zile pentru intervalele ONRC, 120 de zile de la sfârșitul lunii pentru seriile lunare și doi ani calendaristici pentru seria anuală. Scorul general cere minimum 75% din ponderi și trei domenii.</p>
+       <p>Excludem comparațiile incomplete, valorile provizorii și seriile cu erori. Vechimea maximă este de 7 zile pentru piețe și actualizarea FDIC, pentru ONRC și seriile lunare acceptăm observațiile din anul curent chiar dacă depășesc 90/120 de zile; perioada afișată indică vechimea, iar pentru anii anteriori păstrăm limitele de 90/120 de zile și doi ani calendaristici pentru seria anuală. Scorul general cere minimum 75% din ponderi și trei domenii.</p>
        <p>Pragurile și ponderile sunt ipoteze de lucru, fără validare istorică. Scara are cinci trepte delimitate la 20, 40, 60 și 80. Un scor mic poate coexista cu date lipsă. Indicatorii corelați pot reflecta același fenomen.</p>
        <p>Folosim seriile naționale din Radar Economic. Județele, componentele vânzărilor, stocurile de firme și concluziile editoriale nu se adună din nou. Dosarele neconfirmate nu intră în calcul. Datele SUA și cotațiile internaționale descriu contextul extern. Un scor de 100 arată atingerea pragului ales pentru indicator. Nu înseamnă că o criză este certă.</p>
        </details></section>`;
