@@ -1,0 +1,80 @@
+'use strict';
+const {calculate}=require('./stress_v4');
+const {legalRates,confirmedRegistration,provisional}=require('./stress_v46');
+const day=86400000;
+function monthEnds(asOf){
+ const dates=[];
+ for(let m=1;;m++){
+   const date=new Date(Date.UTC(1990,m,0)).toISOString().slice(0,10);
+   if(date>asOf)break;
+   dates.push(date);
+ }
+ return dates;
+}
+// Availability is a scenario cutoff only. Never write it into source observations.
+function replay(series,intervals,asOf,delay=0){
+ const cutoff=new Date(Date.parse(asOf)-delay*day).toISOString().slice(0,10);
+ const inputs=series.map(s=>{
+   let rows=s.observations;
+   if(['insolvencies','bankruptcies'].includes(s.id)&&rows.length){
+     rows=legalRates(intervals,s.id==='insolvencies'?0:1,cutoff);
+   }
+   const observations=[];
+   for(const o of rows){
+     if(o.period>asOf)continue;
+     const available=o.published??(o.period<=cutoff?o.period:null);
+     if(!available||available>asOf)continue;
+     observations.push({...o,scenarioDate:available});
+   }
+   return {...s,observations};
+ });
+ const r=calculate({asOf,series:inputs},o=>o.scenarioDate);
+ const p=provisional(r);
+ return {date:asOf,score:r.score,coverage:r.coverage,partial:p.score,raw:p.coverage,
+   count:p.included.length,domains:Object.fromEntries(Object.entries(r.domains).map(([k,v])=>[k,v.score]))};
+}
+function summarize(rows){
+ const valid=rows.filter(x=>x.score!==null);
+ const peak=valid.reduce((top,x)=>!top||x.score>top.score?x:top,null);
+ return {months:rows.length,eligible:valid.length,peak:peak&&{date:peak.date,score:peak.score}};
+}
+function sensitivity(r){
+ if(r.score===null)return [];
+ const out=[];
+ for(const [name,d] of Object.entries(r.domains)){
+   if(d.score===null)continue;
+   for(const multiplier of [.8,1.2]){
+     const delta=(multiplier-1)*d.weight*d.coverage;
+     const coverage=(r.coverage+delta)/(1+(multiplier-1)*d.weight);
+     out.push({name,multiplier,coverage,score:coverage>=.75-1e-10?
+       (r.score*r.coverage+delta*d.score)/(r.coverage+delta):null});
+   }
+ }
+ return out;
+}
+function registrationAudit(onrc,asOf,maxAgeDays){
+ const rows=onrc.monthly.filter(x=>x.month<onrc.registration_snapshot.slice(0,7)).sort((a,b)=>a.month.localeCompare(b.month));
+ const confirmed=rows.filter(x=>confirmedRegistration(x,onrc.registration_snapshot));
+ const last=confirmed.at(-1)?.month;
+ const ageDays=last?(Date.parse(asOf)-Date.UTC(+last.slice(0,4),+last.slice(5),0))/day:null;
+ return {snapshot:onrc.registration_snapshot,last,ageDays,maxAgeDays,
+   pending:rows.filter(x=>!confirmedRegistration(x,onrc.registration_snapshot)).map(x=>x.month),
+   requiresExplicitConfirmation:true,reason:'Four-month fallback exceeds 90-day limit. Use a finality flag or independent monthly validation.'};
+}
+function history(series,onrc,current){
+ const rows=monthEnds(current.asOf).map(date=>{
+   const base=replay(series,onrc.intervals,date);
+   const delayed=replay(series,onrc.intervals,date,30);
+   return {...base,delayed:delayed.score,delayedCoverage:delayed.coverage};
+ });
+ const windows={};
+ for(const [a,b] of [[2008,2009],[2020,2020],[2022,2022]]){
+   const subset=rows.filter(x=>+x.date.slice(0,4)>=a&&+x.date.slice(0,4)<=b);
+   windows[a]={...summarize(subset),delayedEligible:subset.filter(x=>x.delayed!==null).length};
+ }
+ return {method:'Revised data by reference period. Unknown release dates use period end or a 30-day delay in the sensitivity scenario. Known dates respected. Not a real-time backtest.',
+   asOf:current.asOf,publicationReady:false,windows,summary:summarize(rows),
+   firstEligible:rows.find(x=>x.score!==null)?.date??null,
+   sensitivity:sensitivity(current),registrations:registrationAudit(onrc,current.asOf,series.find(x=>x.id==='registrations').maxAgeDays),rows};
+}
+module.exports={history,replay,monthEnds,summarize,sensitivity,registrationAudit};
