@@ -52,16 +52,19 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
  }
  const pct=(a,b)=>finite(a)&&a>=0&&finite(b)&&b>0?100*(a/b-1):null;
  function activity(group,name,weight,src,rows,annual=false,issue=''){
-   const pairs=new Map((rows||[]).filter(r=>finite(r[1])&&r[1]>=0));
-   const last=[...pairs.keys()].filter(m=>annual?m<today.slice(0,4):m<today.slice(0,7)).sort().at(-1);
-   const months=last?(annual?[last]:[monthsAgo(last,2),monthsAgo(last,1),last]):[];
-   const prev=months.map(m=>annual?String(+m-1):monthsAgo(m,12));
-   const sum=keys=>keys.length&&keys.every(m=>pairs.has(m))?keys.reduce((v,k)=>v+pairs.get(k),0):null;
-   const a=sum(months),b=sum(prev);
-   const stale=last?(annual?(+today.slice(0,4)-last>2?'Date vechi':''):last.slice(0,4)===today.slice(0,4)?'':age(monthsAgo(last,-1)+'-01',120)):'Date indisponibile';
-   add(group,name,weight,src,last?(annual?last:months[0]+' – '+last)+' față de anul anterior':'—',
-     a===null?'—':fmt(a),pct(a,b),'scădere',25,issue||stale||(!annual&&a===null?'Luni lipsă':!annual&&b===null?'Lipsesc luni din anul anterior':''));
+ const pairs=new Map((rows||[]).filter(r=>finite(r[1])&&r[1]>=0));
+ const keys=[...pairs.keys()].filter(m=>annual?m<today.slice(0,4):m<today.slice(0,7)).sort().reverse();
+ const sum=ks=>ks.length&&ks.every(m=>pairs.has(m))?ks.reduce((v,k)=>v+pairs.get(k),0):null;
+ let chosen=null;
+ for(const n of annual?[1]:[3,2,1]){for(const last of keys){if(!annual&&last.slice(0,4)!==today.slice(0,4))continue;
+ const months=annual?[last]:Array.from({length:n},(_,k)=>monthsAgo(last,n-1-k));
+ const prev=months.map(m=>annual?String(+m-1):monthsAgo(m,12));const a=sum(months),b=sum(prev);
+ if(finite(a)&&finite(b)&&b>0){chosen={last,months,a,b};break;}}
+ if(chosen)break;}
+ const last=chosen?.last, stale=last?(annual?(+today.slice(0,4)-last>2?'Date vechi':''):''):'Nicio perioadă comparabilă disponibilă';
+ add(group,name,weight,src,last?chosen.months[0]+' – '+last+' față de anul anterior':'—',chosen?fmt(chosen.a):'—',chosen?pct(chosen.a,chosen.b):null,'scădere',25,issue||stale);
  }
+
  for(let i=0;i<2;i++){
    const reg=(onrc.monthly||[]).filter(r=>r.month<onrc.registration_snapshot?.slice(0,7)).map(r=>[r.month,i?r.developers:r.registrations]);
    const provisional=reg.filter(([m])=>m>='2026-07');
@@ -69,7 +72,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
    activity(i,'Înmatriculări',5,'ONRC',confirmed);
    const registration=metrics.at(-1);
    if(provisional.length){activity(i,'Înmatriculări – date recente provizorii',0,'ONRC',reg);
-     const preview=metrics.at(-1);preview.partial=true;preview.value+=' · provizoriu, exclus din indice';}
+     const preview=metrics.at(-1);preview.partial=true;preview.unconfirmed=true;preview.value+=' · provizoriu, exclus din indice';}
 
    for(let j=0;j<2;j++){
      const x=onrcStressComponents(onrc.intervals||[],i,j,today);
@@ -77,7 +80,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
        finite(x.a)?fmt(x.a)+' / 30 zile':'—',x.short,'creștere',40,x.last?age(x.last,90):'Date indisponibile');
      const m=metrics.at(-1);m.components=x.components;m.confidence=x.coverage;m.historicalWindows=x.historicalWindows;
      m.reason=(x.last?age(x.last,90):'Date indisponibile')|| (x.score===null?'Istoric sau componente insuficiente':'');
-     m.score=m.reason?null:x.score; m.partial=x.coverage<75||!finite(x.components[0][2]); if(m.partial&&m.score!==null)m.value+=' · scor parțial (neinclus în indicele general)';
+     m.score=m.reason?null:x.score; m.partial=x.coverage<75||!finite(x.components[0][2]); if(m.partial&&m.score!==null)m.value+=' · scor parțial (inclus experimental)';
      m.value+=' · acoperire componente '+x.coverage+'% · '+x.historicalWindows+' ferestre istorice';
      m.change+=' · '+x.components.map(([n,w,v])=>n+': '+(finite(v)?fmt(v):'—')+'/100 ('+w+'%)').join(' · ');
    }
@@ -105,7 +108,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
  const usable=failures.size&&end-730*day>=Date.parse('2024-01-01')&&[...failures.values()].every(finite);
  add(4,'Falimente bancare',10,'FDIC',through?'365 zile până la '+through+' față de cele 365 precedente':'—',
    usable?recent+' față de '+prior:'—',usable?recent-prior:null,'creștere',5,!usable?'Istoric insuficient':fdic.error?'Actualizare incompletă':age(through,7),' cazuri');
- const valid=metrics.filter(m=>m.score!==null&&!m.partial&&m.weight>0);
+ const valid=metrics.filter(m=>m.score!==null&&m.weight>0&&!m.unconfirmed);
  const weight=rows=>rows.reduce((s,m)=>s+m.weight,0);
  const mean=rows=>weight(rows)?rows.reduce((s,m)=>s+m.score*m.weight,0)/weight(rows):null;
  const coverage=weight(valid);
@@ -113,7 +116,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
    const all=metrics.filter(m=>m.group===i),used=valid.filter(m=>m.group===i);
    return {name,score:mean(used),weight:weight(all),used:weight(used)};
  });
- const score=coverage>=75&&parts.filter(g=>g.used).length>=3?mean(valid):null;
+ const score=coverage>0?mean(valid):null;
  return {score,coverage,parts,metrics,today};
 }
 
@@ -163,8 +166,8 @@ function setupStressTab(){
      const f=n=>!Number.isFinite(n)?'—':n.toLocaleString('ro-RO',{maximumFractionDigits:1});
      const color=n=>n===null?'var(--muted)':n<40?'var(--ok)':n<60?'var(--warn)':'var(--high)';
      const bar=n=>`<div class="es-track"><i style="width:${n??0}%;background:${color(n)}"></i></div>`;
-     const level=score===null?'Acoperire insuficientă':['Redus','Moderat','Atenție','Ridicat','Sever'][Math.min(4,Math.floor(score/20))];
-     const used=metrics.filter(m=>m.score!==null&&!m.partial&&m.weight>0);
+     const level=score===null?'Date indisponibile':coverage<75?'Scor parțial · acoperire redusă':['Redus','Moderat','Atenție','Ridicat','Sever'][Math.min(4,Math.floor(score/20))];
+     const used=metrics.filter(m=>m.score!==null&&m.weight>0&&!m.unconfirmed);
      const strongest=used.filter(m=>m.score>0).sort((a,b)=>b.weight*b.score-a.weight*a.score).slice(0,2);
      panel.innerHTML=`<section class="es-head"><div>
        <div class="es-meta">ROMÂNIA · INDICE EXPERIMENTAL · ${formatDate(today)}</div>
@@ -182,10 +185,10 @@ function setupStressTab(){
        <div class="es-cards"></div>
        <section><details><summary>Cum se calculează scorul</summary>
        <p>Fiecare indicator pornește de la zero. Schimbarea în direcția de stres indicată pe card crește scorul liniar până la 100 la pragul afișat. Amplitudinea măsoară variația absolută în ambele sensuri. O ameliorare la un indicator direcțional valorează zero.</p>
-       <p>Înmatriculările ONRC, vânzările, ipotecile și autorizațiile compară suma ultimelor trei luni complete disponibile cu aceleași luni din anul anterior. Pentru locuințele terminate comparăm doi ani succesivi. ONRC: ferestre de 90 zile, normalizate la 30 zile prin repartizare uniformă în intervalele raportate (estimare). Nivel istoric 40% (minimum 12 ferestre anterioare neintersectate), variație anuală 30%, tendință 20%, accelerare 10%. Componentele lipsă sunt excluse; scorurile parțiale sunt afișate pentru orice componentă disponibilă; includerea în indicele general necesită nivel istoric și minimum 75% acoperire a componentelor. Pragul de 40% deteriorare este experimental.</p>
+       <p>Înmatriculările ONRC, vânzările, ipotecile și autorizațiile compară suma ultimelor trei luni complete disponibile cu aceleași luni din anul anterior. Pentru locuințele terminate comparăm doi ani succesivi. ONRC: ferestre de 90 zile, normalizate la 30 zile prin repartizare uniformă în intervalele raportate (estimare). Nivel istoric 40% (minimum 12 ferestre anterioare neintersectate), variație anuală 30%, tendință 20%, accelerare 10%. Componentele lipsă sunt excluse; scorurile parțiale sunt afișate pentru orice componentă disponibilă; componentele disponibile contribuie experimental la indice; acoperirea este afișată. Pragul de 40% deteriorare este experimental.</p>
        <p>Piețele compară ultima cotație cu cea de acum 30 de zile sau cu ultima disponibilă cu cel mult cinci zile mai devreme. Pentru FDIC comparăm numărul de bănci din două perioade consecutive de 365 de zile.</p>
        <p>Scorul general este media ponderată a indicatorilor eligibili. Contribuția în puncte este scorul individual înmulțit cu ponderea sa și împărțit la acoperire. Pentru fiecare domeniu calculăm media cu ponderile disponibile în acel domeniu. Filtrul schimbă doar afișarea.</p>
-       <p>Excludem comparațiile incomplete, valorile provizorii și seriile cu erori. Vechimea maximă este de 7 zile pentru piețe și actualizarea FDIC, pentru ONRC și seriile lunare acceptăm observațiile din anul curent chiar dacă depășesc 90/120 de zile; perioada afișată indică vechimea, iar pentru anii anteriori păstrăm limitele de 90/120 de zile și doi ani calendaristici pentru seria anuală. Scorul general cere minimum 75% din ponderi și trei domenii.</p>
+       <p>Excludem comparațiile incomplete, valorile provizorii și seriile cu erori. Vechimea maximă este de 7 zile pentru piețe și actualizarea FDIC, pentru ONRC și seriile lunare acceptăm observațiile din anul curent chiar dacă depășesc 90/120 de zile; perioada afișată indică vechimea, iar pentru anii anteriori păstrăm limitele de 90/120 de zile și doi ani calendaristici pentru seria anuală. Scorul general experimental utilizează ponderile disponibile; acoperirea sub 75% indică reprezentativitate redusă.</p>
        <p>Pragurile și ponderile sunt ipoteze de lucru, fără validare istorică. Scara are cinci trepte delimitate la 20, 40, 60 și 80. Un scor mic poate coexista cu date lipsă. Indicatorii corelați pot reflecta același fenomen.</p>
        <p>Folosim seriile naționale din Radar Economic. Județele, componentele vânzărilor, stocurile de firme și concluziile editoriale nu se adună din nou. Dosarele neconfirmate nu intră în calcul. Datele SUA și cotațiile internaționale descriu contextul extern. Un scor de 100 arată atingerea pragului ales pentru indicator. Nu înseamnă că o criză este certă.</p>
        </details></section>`;
@@ -204,7 +207,7 @@ function setupStressTab(){
      function filter(){
        cards.replaceChildren();
        for(const m of metrics){
-         if(select.value!=='all'&&(select.value==='out'?m.score!==null&&!m.partial:+select.value!==m.group))continue;
+         if(select.value!=='all'&&(select.value==='out'?m.score!==null&&m.weight>0&&!m.unconfirmed:+select.value!==m.group))continue;
          const card=document.createElement('article');
          card.innerHTML=`<div class="es-meta">${parts[m.group].name} · ${m.source}</div><h3>${m.name}</h3>
          <div class="es-row"><span class="es-number"></span><b></b></div>
