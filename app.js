@@ -26,10 +26,10 @@ function translateSource(s){return typeof s==='string'?s.replace('gold futures, 
 function renderHistory(rows){
  const data=(Array.isArray(rows)?rows:[]).filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.snapshot_date)).sort((a,b)=>a.snapshot_date.localeCompare(b.snapshot_date));
  const host=el('historyCharts');host.style.display='block';
- const select=document.createElement('select');for(const n of [0,1,3,5,10]){let o=document.createElement('option');o.value=n;o.textContent=n?n+(n===1?' an':' ani'):'Tot istoricul';select.append(o)}host.before(select);
+ const select=periodSelect();host.before(select);
  const ns='http://www.w3.org/2000/svg';
  function draw(){host.replaceChildren();if(!data.length){el('historyStatus').textContent='Nu există încă ediții istorice';return;}
- const last=new Date(data.at(-1).snapshot_date);const cutoff=new Date(last);cutoff.setUTCFullYear(cutoff.getUTCFullYear()-Number(select.value));const subset=data.filter(r=>!Number(select.value)||Date.parse(r.snapshot_date)>=+cutoff);
+ const last=new Date(data.at(-1).snapshot_date);const cutoff=periodStart(last,+select.value);const subset=data.filter(r=>Date.parse(r.snapshot_date)>=cutoff);
  el('historyStatus').textContent=subset.length+' ediții publicate · Fără estimări pentru datele lipsă';
  const startYear=new Date(subset[0].snapshot_date).getUTCFullYear(),endYear=last.getUTCFullYear();const start=Date.UTC(startYear,0,1),end=Date.UTC(endYear+1,0,1);const W=Math.max(960,(endYear-startYear+1)*160+110),L=100,R=W-20,T=20,B=190;const x=t=>L+(R-L)*(t-start)/(end-start);
  for(const [key,label,color] of [['total_firme_romania','Total firme înregistrate','#3b82f6'],['total_dezvoltatori_identificati','Firme cu activitate de dezvoltare imobiliară autorizată','#22c55e'],['insolventa','Dezvoltatori cu stare de insolvență','#f59e0b'],['faliment','Dezvoltatori cu stare de faliment','#ef4444']]){
@@ -45,6 +45,37 @@ function renderHistory(rows){
  }select.addEventListener('change',draw);draw();
 }
 const legislativeEvents=[{"date":"2025-08-01","type":"fiscal","label":"TVA locuințe – Legea 141/2025","description":"Schimbarea regimului TVA; derogare tranzitorie de 9% pentru achiziții eligibile până la 31 iulie 2026.","url":"https://legis.medleg.ro/legislatie/2025-lege-141"},{"date":"2026-08-01","type":"fiscal","label":"Expirarea derogării TVA de 9%","description":"Termenul tranzitoriu prevăzut la art. III din Legea 141/2025 se încheie la 31 iulie 2026.","url":"https://legis.medleg.ro/legislatie/2025-lege-141"},{"date":"2026-08-25","type":"urbanism","label":"Intrarea în vigoare a CATUC","description":"Legea 169/2026, Monitorul Oficial 661 din 10 august 2026. Procedurile anterior inițiate au reguli tranzitorii.","url":"https://legislatie.just.ro/Public/DetaliiDocumentAfis/313329"},{"date":"2026-08-26","type":"urbanism","label":"Formulare noi de autorizare","description":"Ordinul MDLPA 975/2026, Monitorul Oficial 711. Formularele devin obligatorii; cererile anterioare păstrează formularele aplicabile la depunere.","url":"https://legislatie.just.ro/Public/DetaliiDocument/313678"}];
+function periodSelect(){
+ const select=document.createElement('select');
+ select.setAttribute('aria-label','Perioada graficului');
+ select.style.cssText='background:#263b50;color:#e5eaf0;padding:9px;border:1px solid #435063;border-radius:6px;margin:4px 8px 10px 0';
+ for(const months of [0,1,3,6,12,36,60,120]){
+   const label=!months?'Tot istoricul':months===1?'1 lună':months<12?months+' luni':months===12?'1 an':months/12+' ani';
+   select.add(new Option(label,months));
+ }
+ return select;
+}
+function periodStart(end,months,monthly=false){
+ if(!months||!end)return -Infinity;
+ const d=new Date(end),day=d.getUTCDate();
+ d.setUTCMonth(d.getUTCMonth()-months+(monthly?1:0),1);
+ if(!monthly){
+   const lastDay=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+   d.setUTCDate(Math.min(day,lastDay));
+ }
+ return +d;
+}
+function marketChart(rows,unit,id='chart',color){
+ const host=el(id),period=periodSelect();
+ host.before(period);
+ const end=Math.max(...rows.filter(r=>Number.isFinite(r.price)).map(r=>Date.parse(r.date)).filter(Number.isFinite));
+ function refresh(){
+   const start=periodStart(end,+period.value);
+   renderGold(rows.filter(r=>Date.parse(r.date)>=start),unit,id,color);
+ }
+ period.onchange=refresh;
+ refresh();
+}
 function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=false){
  const onrc=hostId==='onrc-all-chart'||hostId==='onrc-dev-chart';
  const intervalPoints=onrc&&!monthly;
@@ -60,7 +91,7 @@ function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=
  let cursor,dot;const legend=document.createElement('div');function draw(){svg.replaceChildren();legend.replaceChildren();
  add('text',{x:L,y:14,fill:'#a6b3c3','font-size':12},unit);
  for(let v=lo;v<=hi;v+=step){add('line',{x1:L,x2:R,y1:y(v),y2:y(v),stroke:'#435063','stroke-dasharray':'3 3'});add('text',{x:L-10,y:y(v)+4,fill:'#a6b3c3','text-anchor':'end','font-size':12},fmt(v))}
- for(let i=0;i<=6;i++){let t=first+(last-first)*i/6,xx=x(t);add('line',{x1:xx,x2:xx,y1:T,y2:B,stroke:'#435063',opacity:.6});add('text',{x:xx,y:B+20,fill:'#a6b3c3','text-anchor':'middle','font-size':12},date(t))}
+ if(monthly&&first!==last&&last-first<180*86400000){for(const r of g){const t=Date.parse(r.date);if(t>=first&&t<=last)add('text',{x:x(t),y:B+20,fill:'#a6b3c3','text-anchor':'middle','font-size':12},date(t))}}else for(let i=0;i<=(first===last?0:6);i++){let t=first+(last-first)*i/6,xx=x(t);add('line',{x1:xx,x2:xx,y1:T,y2:B,stroke:'#435063',opacity:.6});add('text',{x:xx,y:B+20,fill:'#a6b3c3','text-anchor':'middle','font-size':12},date(t))}
  const visible=g.filter(r=>Date.parse(r.date)>=first&&Date.parse(r.date)<=last);let segments=[],seg=[];for(const r of visible){if(monthly&&seg.length&&Date.parse(r.date)-Date.parse(seg.at(-1).date)>32*86400000){segments.push(seg);seg=[]}seg.push(r)}if(seg.length)segments.push(seg);for(const part of segments){if(!intervalPoints)add('polyline',{points:part.map(r=>x(Date.parse(r.date))+','+y(r.price)).join(' '),fill:'none',stroke:color,'stroke-width':2});if(monthly||intervalPoints)for(const r of part)add('circle',{cx:x(Date.parse(r.date)),cy:y(r.price),r:intervalPoints?4:2.5,fill:color});}
  if(annotate&&showLegislation){
  const visibleEvents=legislativeEvents.filter(e=>Date.parse(e.date)>=first&&Date.parse(e.date)<=last);
@@ -88,7 +119,7 @@ function renderGold(rows,unit='lei/gram',hostId='chart',color='#e5bd69',monthly=
  const scroll=document.createElement('div');scroll.className='scroll';scroll.append(svg);host.append(controls,scroll,range,readout);let summary=document.createElement('p');summary.textContent=date(fullFirst)+' – '+date(fullLast)+' · Minim: '+fmt(min)+' · Maxim: '+fmt(max)+' '+unit+' · '+g.length+(monthly?' luni disponibile':g[0].interval?' intervale observate':' cotații');host.append(summary);if(annotate)host.append(legend);
 }
 const marketSpecs=[["brent","Petrol Brent","USD/baril","#c084fc"],["diesel","Motorină · NY Harbor ULSD","USD/litru","#60a5fa"],["gasoline","Benzină · RBOB","USD/litru","#f97316"],["eur_ron","Curs EUR/RON","lei/euro","#22c55e"]];
-function renderMarkets(d){for(const [k,title,unit,color] of marketSpecs){const series=d[k];const rows=Array.isArray(series?.data)?series.data:[];el(k+'Status').textContent=series?status(series):'Colectarea datelor nu este încă disponibilă.';el(k+'Source').textContent=series?.source||'';if(rows.length){let last=rows.at(-1);el(k+'Value').textContent=last.price.toLocaleString('ro-RO',{maximumFractionDigits:k==='eur_ron'?4:2})+' '+unit;renderGold(rows,unit,k+'Chart',color)}}}
+function renderMarkets(d){for(const [k,title,unit,color] of marketSpecs){const series=d[k];const rows=Array.isArray(series?.data)?series.data:[];el(k+'Status').textContent=series?status(series):'Colectarea datelor nu este încă disponibilă.';el(k+'Source').textContent=series?.source||'';if(rows.length){let last=rows.at(-1);el(k+'Value').textContent=last.price.toLocaleString('ro-RO',{maximumFractionDigits:k==='eur_ron'?4:2})+' '+unit;marketChart(rows,unit,k+'Chart',color)}}}
 
 function renderProperty(d){
  const sales=d.property_sales?.data, mortgages=d.property_mortgages?.data;
@@ -144,7 +175,7 @@ function renderConclusions(d){
  select.addEventListener('change',draw);draw();
 }
 
-fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Datele nu au fost încă generate');return r.json()}).then(d=>{renderProperty(d);renderMarkets(d);renderConclusions(d);let converted=Array.isArray(d.gold_ron?.data)&&d.gold_ron.data.length>0;let goldSeries=converted?d.gold_ron:d.gold;let unit=converted?'lei/gram':'USD/uncie';let g=goldSeries?.data||[];if(!converted){el('gold').parentNode.firstChild.textContent='Aur · USD/uncie';el('chart').textContent='Conversia în lei este în așteptare.';};el('goldStatus').textContent=status(goldSeries)+(converted?'':' · Conversia în lei/gram este în așteptare'+(d.gold_ron?.error?' · '+d.gold_ron.error:''));el('goldSource').textContent=translateSource(goldSeries?.source)||"Sursă indisponibilă";if(g.length){let last=g.at(-1);el('gold').textContent=last.price.toLocaleString('ro-RO',{maximumFractionDigits:2});el('goldDate').textContent=formatDate(last.date);renderGold(g,unit);}el('bankStatus').textContent=status(d.banks);let b=d.banks?.data;if(Array.isArray(b)){el('bankCount').textContent=b.filter(x=>String(x.FAILDATE).includes(String(new Date().getFullYear()))).length;b.forEach(x=>{let r=el('banks').insertRow();[x.NAME,x.CITY,formatDate(x.FAILDATE)].forEach(v=>cell(r,v))})}let ro=d.insolvencies?.data||[];el('roStatus').textContent=(translateSource(d.insolvencies?.source)||'Listă de monitorizare')+' · '+status(d.insolvencies);let o=d.onrc?.data;let valid=o&&o.dataset_signature&&o.statistici_nationale&&o.statistici_judete;el('onrcStatus').textContent=valid?status(d.onrc)+' · Ediția din: '+formatDate(o.snapshot_date):'În așteptarea primei analize'+(d.onrc?.error?' · '+d.onrc.error:'');if(valid){let c=o.statistici_nationale;let fmt=v=>Number.isInteger(v)?v.toLocaleString('ro-RO'):'—';el('allFirms').textContent=fmt(o.total_firme_romania);el('total').textContent=el('roCount').textContent=fmt(o.total_dezvoltatori_identificati);let keys={ins:'insolventa',reorg:'reorganizare_judiciara',fail:'faliment',diss:'dizolvare',liq:'lichidare',rad:'radiere',active:'functionare',paused:'activitate_suspendata',law:'incidenta_legii_insolventei',missing:'fara_stare'};Object.entries(keys).forEach(([id,k])=>el(id).textContent=fmt(c[k]??0));Object.entries(o.statistici_judete).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([county,v])=>{let r=el('counties').insertRow();cell(r,county);['total','insolventa','reorganizare_judiciara','faliment','dizolvare','lichidare','radiere'].forEach(k=>cell(r,fmt(v[k]??0)))});if(typeof o.source_url==='string'&&o.source_url.startsWith('https://data.gov.ro/dataset/'))el('onrcSource').href=o.source_url;}ro.forEach(x=>{let r=el('ro').insertRow();[x.company,x.county,formatDate(x.date),(x.status==='Court case — legal status unverified'?'Dosar în instanță — stare juridică neconfirmată':x.status),x.case].forEach(v=>cell(r,v));let c=cell(r,'');if(/^https:\/\//.test(x.source||'')){let a=document.createElement('a');a.href=x.source;a.textContent='Înregistrare oficială';c.append(a)}})}).catch(e=>{el('goldStatus').textContent=el('bankStatus').textContent=e.message; if(!el('conclusions').querySelector('article'))el('conclusions').textContent='Analiza nu este disponibilă momentan.';});
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Datele nu au fost încă generate');return r.json()}).then(d=>{renderProperty(d);renderMarkets(d);renderConclusions(d);let converted=Array.isArray(d.gold_ron?.data)&&d.gold_ron.data.length>0;let goldSeries=converted?d.gold_ron:d.gold;let unit=converted?'lei/gram':'USD/uncie';let g=goldSeries?.data||[];if(!converted){el('gold').parentNode.firstChild.textContent='Aur · USD/uncie';el('chart').textContent='Conversia în lei este în așteptare.';};el('goldStatus').textContent=status(goldSeries)+(converted?'':' · Conversia în lei/gram este în așteptare'+(d.gold_ron?.error?' · '+d.gold_ron.error:''));el('goldSource').textContent=translateSource(goldSeries?.source)||"Sursă indisponibilă";if(g.length){let last=g.at(-1);el('gold').textContent=last.price.toLocaleString('ro-RO',{maximumFractionDigits:2});el('goldDate').textContent=formatDate(last.date);marketChart(g,unit);}el('bankStatus').textContent=status(d.banks);let b=d.banks?.data;if(Array.isArray(b)){el('bankCount').textContent=b.filter(x=>String(x.FAILDATE).includes(String(new Date().getFullYear()))).length;b.forEach(x=>{let r=el('banks').insertRow();[x.NAME,x.CITY,formatDate(x.FAILDATE)].forEach(v=>cell(r,v))})}let ro=d.insolvencies?.data||[];el('roStatus').textContent=(translateSource(d.insolvencies?.source)||'Listă de monitorizare')+' · '+status(d.insolvencies);let o=d.onrc?.data;let valid=o&&o.dataset_signature&&o.statistici_nationale&&o.statistici_judete;el('onrcStatus').textContent=valid?status(d.onrc)+' · Ediția din: '+formatDate(o.snapshot_date):'În așteptarea primei analize'+(d.onrc?.error?' · '+d.onrc.error:'');if(valid){let c=o.statistici_nationale;let fmt=v=>Number.isInteger(v)?v.toLocaleString('ro-RO'):'—';el('allFirms').textContent=fmt(o.total_firme_romania);el('total').textContent=el('roCount').textContent=fmt(o.total_dezvoltatori_identificati);let keys={ins:'insolventa',reorg:'reorganizare_judiciara',fail:'faliment',diss:'dizolvare',liq:'lichidare',rad:'radiere',active:'functionare',paused:'activitate_suspendata',law:'incidenta_legii_insolventei',missing:'fara_stare'};Object.entries(keys).forEach(([id,k])=>el(id).textContent=fmt(c[k]??0));Object.entries(o.statistici_judete).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([county,v])=>{let r=el('counties').insertRow();cell(r,county);['total','insolventa','reorganizare_judiciara','faliment','dizolvare','lichidare','radiere'].forEach(k=>cell(r,fmt(v[k]??0)))});if(typeof o.source_url==='string'&&o.source_url.startsWith('https://data.gov.ro/dataset/'))el('onrcSource').href=o.source_url;}ro.forEach(x=>{let r=el('ro').insertRow();[x.company,x.county,formatDate(x.date),(x.status==='Court case — legal status unverified'?'Dosar în instanță — stare juridică neconfirmată':x.status),x.case].forEach(v=>cell(r,v));let c=cell(r,'');if(/^https:\/\//.test(x.source||'')){let a=document.createElement('a');a.href=x.source;a.textContent='Înregistrare oficială';c.append(a)}})}).catch(e=>{el('goldStatus').textContent=el('bankStatus').textContent=e.message; if(!el('conclusions').querySelector('article'))el('conclusions').textContent='Analiza nu este disponibilă momentan.';});
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA:',e));
 window.addEventListener('offline',()=>{document.documentElement.dataset.offline='true';});
@@ -163,7 +194,7 @@ async function renderOnrcMonthly(){
  const title=document.createElement('h3');title.textContent=dev?'Dezvoltatori imobiliari (CAEN 6812)':'Toate firmele';
  const tabs=document.createElement('div');tabs.className='market-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label',title.textContent);
  const labels=[dev?'Înregistrări dezvoltatori imobiliari (CAEN 6812)':'Înregistrări firme noi','Insolvențe','Falimente'];
- const select=document.createElement('select');select.setAttribute('aria-label','Interval istoric');for(const n of [0,10,5,3,1]){const o=document.createElement('option');o.value=n;o.textContent=n?n+(n===1?' an':' ani'):'Tot istoricul';select.append(o)}
+ const select=periodSelect();
  const note=document.createElement('p'),chart=document.createElement('div');chart.id=dev?'onrc-dev-chart':'onrc-all-chart';
  let tab=0;const buttons=labels.map((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(i===0));b.onclick=()=>{tab=i;buttons.forEach((x,j)=>x.setAttribute('aria-selected',String(i===j)));draw()};tabs.append(b);return b});
  const mode=document.createElement('select');
@@ -174,7 +205,7 @@ async function renderOnrcMonthly(){
  mode.addEventListener('change',draw);
  box.append(title,tabs,select,mode,note,chart);root.append(box);
  function draw(){
- chart.replaceChildren();const cutoff=new Date(d.registration_snapshot);cutoff.setUTCFullYear(cutoff.getUTCFullYear()-Number(select.value));const filter=day=>!Number(select.value)||day>=cutoff.toISOString().slice(0,10);
+ chart.replaceChildren();const cutoff=periodStart(tab===0?d.monthly.at(-1)?.month+'-01':d.intervals.at(-1)?.[1],+select.value,tab===0);const filter=day=>Date.parse(day)>=cutoff;
  mode.hidden=tab===0;
  let rows,unit='firme';
  if(tab===0){
@@ -218,10 +249,12 @@ async function renderINS(){
  const labels=['Autorizații de construire','Suprafață utilă autorizată','Locuințe finalizate'],units=['autorizații','m²','locuințe'],colors=['#60a5fa','#22c55e','#e5bd69'];
  const select=document.createElement('select');select.setAttribute('aria-label','Județ INS');select.style.cssText='background:#263b50;color:#e5eaf0;padding:8px;margin-bottom:12px';
  for(const k of ['NATIONAL',...Object.keys(data.series).filter(k=>k!=='NATIONAL').sort((a,b)=>a.localeCompare(b,'ro'))]){const o=document.createElement('option');o.value=k;o.textContent=k==='NATIONAL'?'România':k;select.append(o)}
- const tabs=document.createElement('div');tabs.className='market-tabs';const period=document.createElement('div');period.className='market-tabs';const chart=document.createElement('div');chart.id='ins-history-chart';const title=document.createElement('h3');let tab=0,years=0;
- const draw=()=>{const rows=(data.series[select.value]?.[tab]||[]).map(([p,v])=>({date:p.length===4?p+'-01-01':p+'-01',price:v,interval:p}));const end=rows.at(-1)?.date;const cutoff=end?Number(end.slice(0,4))-years+1:0;const filtered=rows.filter(r=>!years||Number(r.date.slice(0,4))>=cutoff);title.textContent=labels[tab]+' · '+select.options[select.selectedIndex].textContent;chart.replaceChildren();if(filtered.length)renderGold(filtered,units[tab],chart.id,colors[tab],tab!==2);else chart.textContent='Date indisponibile.';note.textContent=(tab===2?'Serie anuală; fonduri publice și private.':'Serie lunară; clădiri rezidențiale, exclusiv colectivități; include extinderi.')+' Total național agregat din județe și medii; combinațiile absente nu sunt imputate. Date preliminare, neconfruntate integral cu INS. Generație: '+data.generation;};
+ const tabs=document.createElement('div');tabs.className='market-tabs';const period=periodSelect();const chart=document.createElement('div');chart.id='ins-history-chart';const title=document.createElement('h3');let tab=0;
+ const draw=()=>{const rows=(data.series[select.value]?.[tab]||[]).map(([p,v])=>({date:p.length===4?p+'-01-01':p+'-01',price:v,interval:p}));const end=rows.at(-1)?.date;for(const o of period.options)o.disabled=tab===2&&+o.value>0&&+o.value<12;
+ if(period.selectedOptions[0].disabled)period.value='12';
+ const cutoff=periodStart(end,+period.value,true);const filtered=rows.filter(r=>Date.parse(r.date)>=cutoff);title.textContent=labels[tab]+' · '+select.options[select.selectedIndex].textContent;chart.replaceChildren();if(filtered.length)renderGold(filtered,units[tab],chart.id,colors[tab],tab!==2);else chart.textContent='Date indisponibile.';note.textContent=(tab===2?'Serie anuală; fonduri publice și private.':'Serie lunară; clădiri rezidențiale, exclusiv colectivități; include extinderi.')+' Total național agregat din județe și medii; combinațiile absente nu sunt imputate. Date preliminare, neconfruntate integral cu INS. Generație: '+data.generation;};
  labels.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.type='button';b.setAttribute('aria-selected',String(i===0));b.onclick=()=>{tab=i;[...tabs.children].forEach((x,j)=>x.setAttribute('aria-selected',String(i===j)));draw()};tabs.append(b)});
- [0,10,5,3,1].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n?n+' ani':'Tot istoricul';b.setAttribute('aria-selected',String(n===0));b.onclick=()=>{years=n;[...period.children].forEach(x=>x.setAttribute('aria-selected',String(x===b)));draw()};period.append(b)});
+ period.onchange=draw;
  const source=document.createElement('p');source.append('Sursa: INS, TEMPO-Online, LOC108A / LOC104A, actualizat 2026. Prelucrare INS+ (ins.gov2.ro) și Radar economic. ');const a=document.createElement('a');a.href='https://data.gov.ro/base/images/logoinst/OGL-ROU-1.0.pdf';a.textContent='Licența pentru Guvernare Deschisă v1.0';source.append(a);
  section.append(select,tabs,period,title,chart,source);select.onchange=draw;draw();
  }catch(e){note.textContent='Date INS indisponibile momentan: '+e.message;}
@@ -229,4 +262,4 @@ async function renderINS(){
 renderINS();
 
 // Independent Bitcoin feed; other market data is unaffected by feed errors.
-(async()=>{const statusNode=document.getElementById('bitcoinStatus');if(!statusNode)return;try{const r=await fetch('bitcoin_history.json',{cache:'no-store'});if(!r.ok)throw Error('Istoricul Bitcoin este în curs de colectare.');const d=await r.json();const rows=d.data.filter(x=>Number.isFinite(x.price)&&x.price>0);if(!rows.length)throw Error('Istoric indisponibil.');const last=rows.at(-1);document.getElementById('bitcoinValue').textContent=last.price.toLocaleString('ro-RO',{maximumFractionDigits:2})+' USD';statusNode.textContent=status(d)+' · Ultima cotație: '+formatDate(last.date);renderGold(rows,'USD/BTC','bitcoinChart','#f97316');}catch(e){statusNode.textContent=e.message;}})();
+(async()=>{const statusNode=document.getElementById('bitcoinStatus');if(!statusNode)return;try{const r=await fetch('bitcoin_history.json',{cache:'no-store'});if(!r.ok)throw Error('Istoricul Bitcoin este în curs de colectare.');const d=await r.json();const rows=d.data.filter(x=>Number.isFinite(x.price)&&x.price>0);if(!rows.length)throw Error('Istoric indisponibil.');const last=rows.at(-1);document.getElementById('bitcoinValue').textContent=last.price.toLocaleString('ro-RO',{maximumFractionDigits:2})+' USD';statusNode.textContent=status(d)+' · Ultima cotație: '+formatDate(last.date);marketChart(rows,'USD/BTC','bitcoinChart','#f97316');}catch(e){statusNode.textContent=e.message;}})();
