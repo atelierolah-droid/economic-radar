@@ -29,16 +29,16 @@ jobs:
         run: python update.py
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      - if: github.event_name != 'push'
-        run: |
+      - run: python update_press.py
+      - run: |
           git config user.name 'economic-radar-bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data.json
+          git add data.json press.json
           git diff --cached --quiet || (git commit -m 'Update economic indicators' && git push)
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public
-          cp index.html data.json app.js manifest.webmanifest sw.js onrc_monthly_v90.json ins_history.json bitcoin_history.json public/
+          cp index.html stress-preview.html press.json data.json app.js manifest.webmanifest sw.js onrc_monthly_v90.json ins_history.json bitcoin_history.json public/
           python - <<'PY'
           import json, pathlib, re
           root = pathlib.Path('public')

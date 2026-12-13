@@ -228,6 +228,28 @@ function setupStressTab(){
  new MutationObserver(()=>{if(!panel.hidden)render()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
 }
 setupStressTab();
+function setupPressTab(){
+ const nav=document.getElementById('nav-property');if(!nav)return;
+ const b=nav.cloneNode(false);b.id='nav-press';b.textContent='Presa economică';b.setAttribute('aria-controls','radar-press');nav.before(b);
+ const panel=document.createElement('main');panel.id='radar-press';panel.hidden=true;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',b.id);document.getElementById('radar-property').before(panel);
+ panel.innerHTML='<section><h2>Presa economică · ultimele 14 zile</h2><p>Monitorizare automată a titlurilor din presa economică. Clasificarea este bazată pe cuvinte-cheie, nu pe analiza integrală a articolelor. Știrile nu intră în indicele de stres.</p><p id="press-status">În așteptarea datelor</p><label>Temă <select id="press-topic"><option value="">Toate</option></select></label><div id="press-items"></div><details><summary>Starea surselor</summary><div id="press-sources"></div></details><p>Colectare prin Google News RSS; linkurile conduc la articolele originale prin agregator. Nu reprezintă confirmare independentă a afirmațiilor din presă.</p></section>';
+ let loaded=false,pending=false;
+ async function render(){if(loaded||pending)return;pending=true;try{
+ const r=await fetch('press.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();
+ const status=panel.querySelector('#press-status'),items=panel.querySelector('#press-items'),select=panel.querySelector('#press-topic'),sources=panel.querySelector('#press-sources');
+ status.textContent=d.updated?'Ultima colectare: '+new Date(d.updated).toLocaleString('ro-RO'):'Prima colectare în așteptare';
+ const rows=(d.items||[]).filter(x=>Date.parse(x.published)>=Date.now()-14*86400000);
+ for(const topic of new Set(rows.flatMap(x=>x.topics||[]))){const o=document.createElement('option');o.value=topic;o.textContent=topic;select.append(o)}
+ for(const [name,v] of Object.entries(d.sources||{})){const p=document.createElement('p');p.textContent=name+' · '+(v.ok?v.count+' articole recuperate':'Colectare nereușită; eventuale date anterioare păstrate');sources.append(p)}
+ function draw(){items.replaceChildren();for(const x of rows){if(select.value&&!x.topics.includes(select.value))continue;let url;try{url=new URL(x.url)}catch{continue}if(url.protocol!=='https:'||url.hostname!=='news.google.com')continue;
+ const a=document.createElement('article'),h=document.createElement('h3'),link=document.createElement('a'),p=document.createElement('p');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=x.title;h.append(link);p.textContent=x.source+' · '+new Date(x.published).toLocaleDateString('ro-RO')+' · '+x.topics.join(' / ');a.append(h,p);items.append(a)}
+ if(!items.children.length)items.textContent='Nu există articole disponibile pentru această selecție.'}
+ select.onchange=draw;draw();loaded=true;
+ }catch(e){panel.querySelector('#press-status').textContent='Presa indisponibilă momentan: '+e.message}finally{pending=false}}
+ new MutationObserver(()=>{if(!panel.hidden)render()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+}
+setupPressTab();
+
 const radarTabs=[...document.querySelectorAll('.radar-nav [role=tab]')];
 function activateRadar(i,focus=false){radarTabs.forEach((b,j)=>{b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j});if(focus)radarTabs[i].focus()}
 radarTabs.forEach((b,i)=>{b.addEventListener('click',()=>activateRadar(i));b.addEventListener('keydown',e=>{let j=e.key==='ArrowRight'?(i+1)%radarTabs.length:e.key==='ArrowLeft'?(i+radarTabs.length-1)%radarTabs.length:e.key==='Home'?0:e.key==='End'?radarTabs.length-1:-1;if(j>=0){e.preventDefault();activateRadar(j,true)}})});
