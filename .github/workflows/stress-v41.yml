@@ -21,6 +21,7 @@ jobs:
           node - <<'JS'
           const r=require('./stress_v41_report.json'),fs=require('fs');
           console.log(r.version,r.result.coverage,r.result.score,r.history.summary,r.history.windows);
+          console.log(JSON.stringify({publicationAudit:r.publicationAudit,diagnostics:r.diagnostics,comparison:r.history.comparison?.windows,restricted:r.excludingEcbAndNewMacroFlags?.coverage},null,2));
           fs.writeFileSync('economic-radar-v5.html',fs.readFileSync('stress_v5.html','utf8').replace('__DATA__',()=>JSON.stringify(r.history).replaceAll('<','\\u003c')));
           JS
       - uses: actions/upload-artifact@v4
