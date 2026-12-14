@@ -1,33 +1,29 @@
 {
-  "updated": "2026-12-14T00:26:03.940705+00:00",
+  "updated": "2026-12-14T00:29:30.871146+00:00",
   "sources": {
-    "Profit.ro": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    "Economedia": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
-    },
     "Money.ro": {
       "ok": true,
       "count": 17
     },
-    "Ziarul Financiar": {
-      "ok": true,
-      "count": 35
-    },
-    "Economica.net": {
+    "Economedia": {
       "ok": true,
       "count": 100
+    },
+    "Ziarul Financiar": {
+      "ok": true,
+      "count": 37
+    },
+    "Profit.ro": {
+      "ok": true,
+      "count": 39
     },
     "HotNews": {
       "ok": true,
       "count": 34
     },
-    "CNBC": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
+    "Economica.net": {
+      "ok": true,
+      "count": 100
     },
     "Reuters": {
       "ok": true,
@@ -37,13 +33,17 @@
       "ok": true,
       "count": 20
     },
-    "BBC": {
+    "CNBC": {
       "ok": true,
-      "count": 31
+      "count": 48
     },
     "IMF": {
       "ok": true,
       "count": 23
+    },
+    "BBC": {
+      "ok": true,
+      "count": 31
     },
     "Associated Press": {
       "ok": true,
@@ -795,6 +795,16 @@
       "region": "romania"
     },
     {
+      "title": "At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam - AP News",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQmtVYmdubzRUc0dudDM4bDNCRHZObmJQckxHeUV0SUhhWk1PUndmNWpYcDdlVzYxMkpTSW5rTC1MdGlEd2ZaM0kyQi1WQmE3bm5uN3k1MmloTTVaSHRQZWQydTRnQlI3NXRfdmxiZ1VvUzlwcnI3R2lmaEYwVVdkWFhaMnRxSEhVa1hjQXFMNUt3bl91MTctYU01cmR3RmRJTEh3?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-12T18:24:00+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
       "title": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb - CNBC",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZXpZRnJKbUZYMjRkM0JmT01pUTZEdVNOTTdpamV2VFBaUFJIRDhQb2tYZ2tXd18yckZtWlA2QVZteHE4R0lKZmNheXJ2S016WU1FQUNtMkptd0h4U2lpWFFrdjlWT1JYeXpFZ2s2UEF6MUtPVzVpZXRYNmhmWU5nazhqd3lTTlVKSG5NNU8yaml4NHphN3ZNcHRKRTZhOVh1M0pJSXpKS23SAa4BQVVfeXFMTlVxS3FjN3RfdG1oaU5seFdwYlQwUXh0X1dLWkhGYS1CUFFLWG1KWWRMNDN2c0tsNmo0c2pBWk9FMFZXXzZicGFERGpGOS1Xa1J4N1YySU1Kb2tZalFCTzc0UFQ4QUtGMG1BZGg0X2gtVXB0OWM3WGRYb2VnNExkc1plWFpTZ09KVWs5V1pCN1AxcU96V2I3TXNscFI5ZDIyQ215RUNCZHIzWm5ON1h3?oc=5",
       "source": "CNBC",
@@ -813,16 +823,6 @@
         "Macroeconomie"
       ],
       "region": "romania"
-    },
-    {
-      "title": "At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam - AP News",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQmtVYmdubzRUc0dudDM4bDNCRHZObmJQckxHeUV0SUhhWk1PUndmNWpYcDdlVzYxMkpTSW5rTC1MdGlEd2ZaM0kyQi1WQmE3bm5uN3k1MmloTTVaSHRQZWQydTRnQlI3NXRfdmxiZ1VvUzlwcnI3R2lmaEYwVVdkWFhaMnRxSEhVa1hjQXFMNUt3bl91MTctYU01cmR3RmRJTEh3?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-12T17:34:46+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
     },
     {
       "title": "Când scade factura la curent? 17.000 MW de noi capacități din regenerabil în România au… - Economica.net",
@@ -980,16 +980,6 @@
       "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPX05vRWJMNmo1NlJpc01tckNwX2doNmtPLV9XOUJORldFQmg1UHNxeFNheGlVZktYQy1sZTNPQlpBX3hDWE5hdUJyTmRLN2oxeGRfRUY0M0cwdmwzalQ1YU00VkpPT0YtOWpsLW5RUkU1X0NkdXd3RFp2MGplTUhneDkyOTNMYTdMYjRPV0RtNGd6aGZOM1lCUUZ4cnhnNnhmd2dXWDUwTjVSNmRiLUVjVE9IYUY3Mi1pT1BwOGRnZ09CZmFROEc0S0JpcG1RX0F6dTVRTTN4RnFwVmJrRVEyRllOTUVBSW_SAewBQVVfeXFMTmstelRlanAyZklLdXJXUDluUVZxQm9FekZkNzZXY2xUVGNZb0pLM2pYWTdkakNRd2tKbnByNXhHdDFaa3pWd1RHUHdvMVRyZTFUSC03NWZCOXNjZk9lelpuVk8xYVdZOXhrWlIwWFA1UEJUOHVFeFVXTXl0allwSFU2bi1UQXhVNlJTUGdtMFpGRkNkZFdXWXBveDVZZXJLV0Y0T2djcHExaHVHUVU2aDlLSDhmVnhUdURXeFRtQzAyUG92QXc4Z0NoelVwdkZVVzdLMmtlQUZpUnhTTXRUcmtKTXdXcmlVcEFkM0o?oc=5",
       "source": "Economica.net",
       "published": "2026-12-12T13:38:07+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "OUG adoptată de Guvern: Exceptări la impozite locale în 2027, investiții PNRR și taxare inversă la TVA - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNRldkUDh6bUpZa09ydElwcThZOS1BNWRYX2NMVXdjQ3BIVDhmNDRYLW1XbTIzT0JscVpfTHNaMG41SWpZeThNaDdzcVRGS2xWOGpxREZuSzQxS3VNNmd6YXliLUtGaDdlTXUwSXl3THQtQkJxVlFOaURJMGRRYlJEeDFsc0l2U2RNdlFBX0Z4RW83eWxib3VVcGVybG1JVEV6YXo3a0JCY2VVRnpLRFpDdDFBTDRkaXIxdmo2RDVRcHl2V1NuUUoxdTJzYkxfWmE3Q29DaFp3VDh1UjRxWW1MeU5jX1J6R3lUWndld3dLd0N6YlBuMk83UGRUcGIzZw?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-12T13:27:55+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -1523,6 +1513,16 @@
       "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOb3hDaWJ4ZUNIV3ZfUWZUby1BTk9Qdmo4VmNfU3JtMERrT3o2WjYyVXBPMFkta3drcGw5Mm9zZUxEYTRTNU9pSHIyUWtRak5PZWtVQmVMZmFqdTdscFRiODlMbWhkSG5yVkc3WXV2by0zajFBanZTdmxiX1QyS3JnbmZKZENuS25ycmMzU0hRbUNFLWxRdkQwUUkzdkRNQ0llRFF4RzRBcXFYVUN2OTgtQkJLcGZTWGUwcGEwcTBhRW12UzQyeFlYUFZNLVI2ekJrYUZ2dWNrRWdpSU5GQ2lxbnBHWmdnMFVlWERvX2VDZTJQTE4wZXBuVG8yQUlFbEVSS3VGdVlEQ1R4Z0ZnLS1EZ0pwVdIBmAJBVV95cUxQYS1GU3BfTUpUaUZqOVdIN3hpdnJES292enBnd3MxRFBIQmNIOHRsdDI0RlBtRHVNNzhlcVlCY3R2eDIzSWFUdVhJbkxMd1dIU3pPVnhKbEFJODVXbzluMF9VRWJXajRnck5welBNUzNiM3hPNDFsVGU0M2Vhb3ZEakxkZ3Q2UzhuUG1veFlyY1FUVjFDeWVEV0VHRjd2X2JacTlNSjBhbS01cEZfNlVYS1FiNjM5Mld3VGltSWhkMldsRVpVODhFWU9CTlNrSmRtVHYxcUdraTY3Z1BFMjlYSXc2eUNNY3ZfajZhNGR0NGNVOHpKN0ItX0NOdy1Bek1GbnNzRXlpdExkOFRpakdlekNtQmY2V0xy?oc=5",
       "source": "Economica.net",
       "published": "2026-12-11T19:18:46+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Reședința de vară a fostului guvernator al Transilvaniei va fi reabilitată. Când va putea fi vizitată - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxON1gxLVVvWlNZM294Z0lON1lUaVYxMTNyTi1XWS1BZEt3anpybExoNndaaDd1NXlZUF9MM0VEVnpFZWdJUzRIQU9NUktxYmVTTG1vNklhclJ1OVpCdlpzeFhfLVZMMU5fWmZvcDRZUzc4U1NiTlhpYjhvbHU2SlFIWWhmMmZLNW1IYWZBcktPS2pEelNoLWxqLVdXLTlidHNxbUZqREpra1RCVnpJQnF1R3ZNcXI4S1pjQTU2SThmYk5CR2FwMlE?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-11T19:18:40+00:00",
       "topics": [
         "Macroeconomie"
       ],
