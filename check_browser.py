@@ -30,6 +30,13 @@ with sync_playwright() as pw:
         page.select_option('#home-history-mode','general')
         assert 'intern' in legend.inner_text()
         page.select_option('#home-history-mode','fixed')
+        assert 'Radar Economic' not in page.inner_text('.history-key')
+        assert page.locator('#history-events li').count()==7
+        assert page.locator('#home-history-chart line title').count()==7
+        assert page.locator('.history-event').evaluate('e=>getComputedStyle(e).color')==page.locator('#home-history-chart line[stroke-dasharray]').first.evaluate('e=>getComputedStyle(e).stroke')
+        zoom=page.locator('#home-history-in').bounding_box()
+        assert zoom['height']<=36 and zoom['y']>page.locator('.history-zoom small').bounding_box()['y']>page.locator('#home-history-scale').bounding_box()['y']
+        assert zoom['y']<page.locator('#home-history-chart').bounding_box()['y']
         for months in ('1','3','6'):
             page.select_option('#home-history-range', months)
             assert 'NaN' not in page.locator('#home-history-chart').inner_html()

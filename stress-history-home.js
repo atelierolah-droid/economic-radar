@@ -70,10 +70,18 @@ function draw(i){
   add('text',{x:40,y:y(v)+4,'text-anchor':'end',fill:'currentColor','font-size':12},v);
   add('text',{x:735,y:y(v)+4,fill:'#60a5fa','font-size':12},ranked?v:fmt(limit*v/100,3));
  }
+ const descriptions=document.querySelectorAll('#history-events li');
+ let lastLabel=-100;
  for(const e of events){
   const j=rows.findIndex(r=>r.date.startsWith(e));if(j<0)continue;
-  add('line',{x1:x(j),x2:x(j),y1:50,y2:240,stroke:'currentColor',opacity:.45,'stroke-dasharray':'4 4'});
-  add('text',{x:x(j),y:35,'text-anchor':'middle',fill:'currentColor','font-size':12},e.slice(0,4));
+  const year=e.slice(0,4),name=Array.from(descriptions).find(li=>li.textContent.startsWith(year))?.textContent||year;
+  const marker=add('line',{x1:x(j),x2:x(j),y1:50,y2:240,stroke:'var(--event)','stroke-width':1.4,'stroke-dasharray':'4 4'});
+  const label=add('text',{x:x(j),y:x(j)-lastLabel<35?18:35,'text-anchor':'middle',fill:'var(--event)','font-size':12,'font-weight':600},year);
+  lastLabel=x(j);
+  for(const node of [marker,label]){
+   const title=document.createElementNS('http://www.w3.org/2000/svg','title');
+   title.textContent=name;node.append(title);
+  }
  }
  for(const [key,color] of [['coverage','#8495aa'],['a','#49caa2'],['b','#60a5fa']]){
   let d='',prev=false;
@@ -101,7 +109,7 @@ function refresh(){
  ranked=el('scale').value==='rank';
  const fixed=el('mode').value==='fixed',v=el('range').value;
  const series=fixed?'Indice de stres economic calculat din 11 indicatori ficși':'Indice istoric de stres economic intern (V5.1)';
- el('radar').textContent='● Radar Economic · '+series+(ranked?' · percentilă istorică':'');
+ el('radar').textContent='● '+series+(ranked?' · percentilă istorică':'');
  history=h.rows.map(r=>({date:r.date,score:fixed?r.fixed:r.score,coverage:100*(fixed?r.fixedCount/11:r.coverage),clifs:c[r.date.slice(0,7)]}));
  full=ranked?percentiles(history):history.map(r=>({...r,a:r.score,b:valid(r.clifs)?100*r.clifs/limit:null}));
  if(v==='2007')full=full.filter(r=>r.date>='2007-01-01');
