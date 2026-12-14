@@ -1,4 +1,4 @@
-const CACHE='radar-economic-clifs-zoom1';
+const CACHE='radar-economic-clifs-zoom2';
 const ROOT=new URL('./',self.location.href);
 const SHELL=['./','index.html','app.js','stress-preview.html','stress-history-data.js','stress-history-home.js','stress-clifs-data.js','stress-v6.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
