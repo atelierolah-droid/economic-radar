@@ -51,6 +51,7 @@ jobs:
       - name: Refresh official ECB CLIFS history
         run: |
           if ! python update_clifs.py; then
+            grep -q 'globalThis.clifsFailed=true;' stress-clifs-data.js || echo 'globalThis.clifsFailed=true;' >> stress-clifs-data.js
             echo '::warning::ECB CLIFS refresh failed; previous history retained.'
           fi
       - uses: actions/setup-node@v4

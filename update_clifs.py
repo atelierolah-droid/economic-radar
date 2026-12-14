@@ -25,10 +25,13 @@ def parse(raw):
         rows[month] = v
     if len(rows) < 296 or min(rows) != "2002-03":
         raise ValueError("Incomplete history")
+    serial = [12*int(m[:4])+int(m[5:]) for m in rows]
+    if max(serial)-min(serial)+1 != len(rows):
+        raise ValueError("Missing ECB month")
     return dict(sorted(rows.items()))
 
 def main():
-    old = json.loads(TARGET.read_text().split("=",1)[1].strip().rstrip(";"))
+    old = json.loads(TARGET.read_text().split("=",1)[1].split(";",1)[0])
     req = urllib.request.Request(URL, headers={"Accept":"text/csv", "User-Agent":"EconomicRadar/1.0"})
     with urllib.request.urlopen(req, timeout=45) as response:
         rows = parse(response.read(5_000_000).decode("utf-8-sig"))

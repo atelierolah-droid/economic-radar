@@ -32,6 +32,13 @@ function point(r){
 function stage(){
  const r=read('stress_v6_report.json'),old=previous();
  validate(r,old);
+ const ins=read('ins_history.json').series.NATIONAL;
+ for(const [i,id] of ['permits','floor_area'].entries()){
+  const months=new Set(ins[i].filter(x=>Number.isFinite(x[1])&&x[1]>0).map(x=>x[0]));
+  const recent=[...months].filter(m=>m<r.asOf.slice(0,7)&&months.has((+m.slice(0,4)-1)+m.slice(4))).sort().at(-1);
+  const metric=r.domesticSnapshot.domains.property.details.find(x=>x.id===id);
+  assert.ok(recent&&metric?.period?.slice(0,7)===recent,'INS lag: '+id);
+ }
  const a=read('stress-archive.json'),last=a.at(-1);
  const p=point(r);
  if(JSON.stringify(last)!==JSON.stringify(p))a.push(p);

@@ -26,6 +26,32 @@ with sync_playwright() as pw:
         for months in ('1','3','6'):
             page.select_option('#home-history-range', months)
             assert 'NaN' not in page.locator('#home-history-chart').inner_html()
+        chart=page.locator('#home-history-chart')
+        for period in ('2007','all'):
+            page.select_option('#home-history-range',period)
+            chart.scroll_into_view_if_needed()
+            box=chart.bounding_box()
+            page.mouse.click(box['x']+box['width']*728/800,box['y']+box['height']*.5)
+            assert page.input_value('#home-history-month')==page.get_attribute('#home-history-month','max')
+            assert page.locator('#home-history-value').inner_text().startswith(page.evaluate("radarHistory.rows.at(-1).date.slice(0,7)"))
+            page.click('#home-history-in')
+            assert int(page.input_value('#home-history-month'))<int(len(page.evaluate("radarHistory.rows.map(x=>x.date)"))*.75)
+            page.click('#home-history-reset')
+        page.select_option('#home-history-scale','rank')
+        assert page.locator('#home-history-stats tr').count()==7
+        assert 'NaN' not in chart.inner_html()
+        assert 'Percentile' in page.inner_text('#home-history-legend')
+        if width==390:
+            chart.scroll_into_view_if_needed()
+            box=chart.bounding_box()
+            cdp=page.context.new_cdp_session(page)
+            def touch(kind,positions):
+                cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[{'x':box['x']+box['width']*k,'y':box['y']+box['height']*.5,'id':i} for i,k in enumerate(positions)]})
+            before=int(page.get_attribute('#home-history-month','max'))
+            touch('touchStart',[.4,.6])
+            touch('touchMove',[.2,.8])
+            touch('touchEnd',[])
+            page.wait_for_function("before=>Number(document.getElementById('home-history-month').max)<before",arg=before)
         for tab in ('stress','firms','property','markets','banks','analysis'):
             page.click('#nav-'+tab)
             assert page.locator('#radar-'+tab).is_visible(),tab
