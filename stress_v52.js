@@ -39,6 +39,8 @@ function audit(series,history,result,intervals=[]){
  const blockers=[];
  if(result.coverage<.75-1e-10)blockers.push('current coverage below 75%');
  if(Object.values(windows).some(w=>w.eligible<w.months))blockers.push('historical fixed basket incomplete');
+ if(Object.values(generalCoverage).some(w=>w.months===0||w.eligibleGeneralMonths<w.months))blockers.push('general index historical coverage below required threshold');
+ if(Object.values(generalCoverage).some(w=>!w.replayMatches))blockers.push('historical engine replay mismatch');
  blockers.push('original vintage archive and point-in-time validation not established','historical thresholds not calibrated','public integration not validated');
  return {publicationReady:false,blockers,windows,provenance,generalCoverage:{method:'Exact retrospective engine replay including legal intervals and domain gates; not PIT.',episodes:generalCoverage},sensitivity:{method:'Retrospective fixed basket, unchanged weights, equal calendar horizons; no PIT claim',scenarios:sensitivity}};
 }
