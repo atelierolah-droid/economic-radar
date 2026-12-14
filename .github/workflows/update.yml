@@ -11,6 +11,8 @@ on:
       - stress-v6.html
       - stress-preview.html
       - sw.js
+      - stress-history-data.js
+      - stress-history-home.js
   schedule:
     - cron: '17 * * * *'
 permissions:
@@ -44,7 +46,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public
-          cp index.html stress-v6.html stress-preview.html press.json data.json app.js manifest.webmanifest sw.js onrc_monthly_v90.json ins_history.json bitcoin_history.json public/
+          cp index.html stress-history-data.js stress-history-home.js stress-v6.html stress-preview.html press.json data.json app.js manifest.webmanifest sw.js onrc_monthly_v90.json ins_history.json bitcoin_history.json public/
           python - <<'PY'
           import json, pathlib, re
           root = pathlib.Path('public')
