@@ -1,0 +1,44 @@
+"""Render actual branch assets at desktop and mobile widths. No external requests."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import shutil
+import json
+
+root = Path(__file__).resolve().parent
+def assets(route):
+    path = root / (route.request.url.split('?')[0].split('/')[-1] or 'index.html')
+    if path.is_file() and path.resolve().parent == root:
+        route.fulfill(path=path)
+    else:
+        route.abort()
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which('google-chrome'))
+    for width in (390, 1440):
+        page = browser.new_page(viewport={'width': width, 'height': 850})
+        page.route('**/*', assets)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto('http://localhost/', wait_until='networkidle')
+        page.set_default_timeout(4000)
+        expected = page.evaluate("radarCurrent.general.score.toLocaleString('ro-RO',{maximumFractionDigits:1})")
+        assert expected in page.locator('a[href="#stres-economic"] .value').inner_text()
+        for months in ('1','3','6'):
+            page.select_option('#home-history-range', months)
+            assert 'NaN' not in page.locator('#home-history-chart').inner_html()
+        for tab in ('stress','firms','property','markets','banks','analysis'):
+            page.click('#nav-'+tab)
+            assert page.locator('#radar-'+tab).is_visible(),tab
+            if tab=='stress':
+                assert page.locator('#scor-v6 .si-grid article').count()==8
+                assert page.locator('#scor-v6 .es-total').inner_text()==expected
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width
+                assert page.evaluate("Array.from(document.querySelectorAll('.si-grid article')).every(a=>a.scrollWidth<=a.clientWidth+1)"),width
+            if tab=='firms':
+                assert '03.12.2026' in page.inner_text('#onrcStatus')
+                assert '83.414' in page.inner_text('#total')
+                assert 'nu a putut fi încărcat' not in page.inner_text('#radar-firms')
+        assert not errors,errors
+        print('OK',width)
+        page.close()
+    browser.close()
