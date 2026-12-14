@@ -107,10 +107,10 @@ function view(a,span){
 }
 function refresh(){
  ranked=el('scale').value==='rank';
- const fixed=el('mode').value==='fixed',v=el('range').value;
- const series=fixed?'Indice de stres economic calculat din 11 indicatori ficși':'Indice istoric de stres economic intern (V5.1)';
+ const v=el('range').value;
+ const series='Indice de stres economic calculat din 11 indicatori ficși';
  el('radar').textContent='● '+series+(ranked?' · percentilă istorică':'');
- history=h.rows.map(r=>({date:r.date,score:fixed?r.fixed:r.score,coverage:100*(fixed?r.fixedCount/11:r.coverage),clifs:c[r.date.slice(0,7)]}));
+ history=h.rows.map(r=>({date:r.date,score:r.fixed,coverage:Number.isFinite(r.fixedCount)?100*r.fixedCount/11:null,clifs:c[r.date.slice(0,7)]}));
  full=ranked?percentiles(history):history.map(r=>({...r,a:r.score,b:valid(r.clifs)?100*r.clifs/limit:null}));
  if(v==='2007')full=full.filter(r=>r.date>='2007-01-01');
  else if(['2008','2020','2022'].includes(v))full=full.filter(r=>r.date.startsWith(v)||v==='2008'&&r.date.startsWith('2009'));
@@ -119,7 +119,7 @@ function refresh(){
  el('legend').textContent=ranked?'BCE CLIFS România · percentilă istorică (0–100)':'BCE CLIFS România · axa dreaptă 0–'+fmt(limit);
  view(0,full.length-1);
 }
-for(const k of ['mode','range','scale'])el(k).onchange=refresh;
+for(const k of ['range','scale'])el(k).onchange=refresh;
 slider.oninput=()=>select(+slider.value);
 el('reset').onclick=()=>view(0,full.length-1);
 function zoom(k,f){const span=end-start,n=Math.max(2,Math.min(full.length-1,Math.round(span*f)));view(start+k*(span-n),n)}

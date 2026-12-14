@@ -27,9 +27,10 @@ with sync_playwright() as pw:
         assert '11 indicatori ficși' in legend.inner_text()
         assert legend.evaluate('e=>getComputedStyle(e).color')==page.locator('#home-history-chart path').nth(1).evaluate('e=>getComputedStyle(e).stroke')
         assert not page.locator('a[href="stress-preview.html"]').count()
-        page.select_option('#home-history-mode','general')
-        assert 'intern' in legend.inner_text()
-        page.select_option('#home-history-mode','fixed')
+        assert not page.locator('#home-history-mode').count()
+        assert page.locator('#stress-history-overview .history-row').first.locator('select').evaluate_all('nodes=>nodes.map(n=>n.id)')==['home-history-scale','home-history-range']
+        assert page.input_value('#home-history-scale')=='raw'
+        assert page.inner_text('.history-event')=='Principalele evenimente globale'
         assert 'Radar Economic' not in page.inner_text('.history-key')
         assert page.locator('#history-events li').count()==7
         assert page.locator('#home-history-chart line title').count()==7
