@@ -1,6 +1,6 @@
-const CACHE='radar-economic-v4';
+const CACHE='radar-economic-v6';
 const ROOT=new URL('./',self.location.href);
-const SHELL=['./','index.html','app.js','stress-preview.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
+const SHELL=['./','index.html','app.js','stress-preview.html','stress-v6.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('radar-economic-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{
