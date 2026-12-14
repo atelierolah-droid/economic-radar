@@ -1,0 +1,20 @@
+name: Radar 6.2 checks
+on:
+  push:
+    branches: [radar-v62]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m unittest test_sales_history
+      - run: node --check app.js && node --test stress_v6.test.js stress_release.test.js
+      - run: python3 -m py_compile update.py onrc_snapshot.py
+      - run: python3 -m pip install playwright==1.51.0
+      - run: python3 check_browser.py
