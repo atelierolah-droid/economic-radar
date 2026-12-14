@@ -1,49 +1,49 @@
 {
-  "updated": "2026-12-14T00:24:25.312399+00:00",
+  "updated": "2026-12-14T00:26:03.940705+00:00",
   "sources": {
+    "Profit.ro": {
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
     "Economedia": {
-      "ok": true,
-      "count": 100
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     "Money.ro": {
       "ok": true,
       "count": 17
     },
-    "Profit.ro": {
-      "ok": true,
-      "count": 38
-    },
     "Ziarul Financiar": {
       "ok": true,
-      "count": 37
-    },
-    "HotNews": {
-      "ok": true,
-      "count": 34
+      "count": 35
     },
     "Economica.net": {
       "ok": true,
       "count": 100
     },
+    "HotNews": {
+      "ok": true,
+      "count": 34
+    },
+    "CNBC": {
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
     "Reuters": {
       "ok": true,
       "count": 67
     },
-    "CNBC": {
+    "Financial Times": {
       "ok": true,
-      "count": 48
-    },
-    "IMF": {
-      "ok": true,
-      "count": 23
+      "count": 20
     },
     "BBC": {
       "ok": true,
       "count": 31
     },
-    "Financial Times": {
+    "IMF": {
       "ok": true,
-      "count": 20
+      "count": 23
     },
     "Associated Press": {
       "ok": true,
@@ -795,16 +795,6 @@
       "region": "romania"
     },
     {
-      "title": "At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam - AP News",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQmtVYmdubzRUc0dudDM4bDNCRHZObmJQckxHeUV0SUhhWk1PUndmNWpYcDdlVzYxMkpTSW5rTC1MdGlEd2ZaM0kyQi1WQmE3bm5uN3k1MmloTTVaSHRQZWQydTRnQlI3NXRfdmxiZ1VvUzlwcnI3R2lmaEYwVVdkWFhaMnRxSEhVa1hjQXFMNUt3bl91MTctYU01cmR3RmRJTEh3?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-12T18:24:00+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
       "title": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb - CNBC",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZXpZRnJKbUZYMjRkM0JmT01pUTZEdVNOTTdpamV2VFBaUFJIRDhQb2tYZ2tXd18yckZtWlA2QVZteHE4R0lKZmNheXJ2S016WU1FQUNtMkptd0h4U2lpWFFrdjlWT1JYeXpFZ2s2UEF6MUtPVzVpZXRYNmhmWU5nazhqd3lTTlVKSG5NNU8yaml4NHphN3ZNcHRKRTZhOVh1M0pJSXpKS23SAa4BQVVfeXFMTlVxS3FjN3RfdG1oaU5seFdwYlQwUXh0X1dLWkhGYS1CUFFLWG1KWWRMNDN2c0tsNmo0c2pBWk9FMFZXXzZicGFERGpGOS1Xa1J4N1YySU1Kb2tZalFCTzc0UFQ4QUtGMG1BZGg0X2gtVXB0OWM3WGRYb2VnNExkc1plWFpTZ09KVWs5V1pCN1AxcU96V2I3TXNscFI5ZDIyQ215RUNCZHIzWm5ON1h3?oc=5",
       "source": "CNBC",
@@ -823,6 +813,16 @@
         "Macroeconomie"
       ],
       "region": "romania"
+    },
+    {
+      "title": "At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam - AP News",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQmtVYmdubzRUc0dudDM4bDNCRHZObmJQckxHeUV0SUhhWk1PUndmNWpYcDdlVzYxMkpTSW5rTC1MdGlEd2ZaM0kyQi1WQmE3bm5uN3k1MmloTTVaSHRQZWQydTRnQlI3NXRfdmxiZ1VvUzlwcnI3R2lmaEYwVVdkWFhaMnRxSEhVa1hjQXFMNUt3bl91MTctYU01cmR3RmRJTEh3?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-12T17:34:46+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
     },
     {
       "title": "Când scade factura la curent? 17.000 MW de noi capacități din regenerabil în România au… - Economica.net",
