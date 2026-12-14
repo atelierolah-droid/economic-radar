@@ -21,18 +21,21 @@ function anchor(series){
  const total=selected.reduce((sum,s)=>sum+s.weight,0);
  return selected.map(s=>({...s,weight:s.weight/total}));
 }
-function scoreAt(panel,date,delay=0){
+function scoreAt(panel,date,delay=0,referenceYears=null){
  const now=Date.parse(date);
  let score=0;
  const missing=[];
  for(const s of panel){
+   const step=quarterly.has(s.id)?3:1;
+   const n=referenceYears===null?36:referenceYears*12/step;
+   if(!Number.isInteger(n)||n<12)throw Error('Invalid reference horizon');
    const rows=s.observations.filter(o=>Number.isFinite(o.value)&&o.period<=date&&
-     (o.published?o.published>=o.period&&o.published<=date:Date.parse(o.period)+delay*86400000<=now)).slice(-37);
-   const latest=rows.at(-1),step=quarterly.has(s.id)?3:1;
-   if(rows.length!==37||now-Date.parse(latest.period)>s.maxAgeDays*86400000||
+     (o.published?o.published>=o.period&&o.published<=date:Date.parse(o.period)+delay*86400000<=now)).slice(-(n+1));
+   const latest=rows.at(-1);
+   if(rows.length!==n+1||now-Date.parse(latest.period)>s.maxAgeDays*86400000||
     !rows.every((o,i)=>{
       const t=new Date(latest.period);
-      return o.period===new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1-(36-i)*step,0)).toISOString().slice(0,10);
+      return o.period===new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1-(n-i)*step,0)).toISOString().slice(0,10);
     })){missing.push(s.id);continue;}
    score+=s.weight*percentile(latest.value,rows.slice(0,-1).map(o=>o.value),s.direction);
  }
