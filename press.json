@@ -1,60 +1,70 @@
 {
-  "updated": "2026-12-14T07:51:50.471984+00:00",
+  "updated": "2026-12-14T08:02:31.582148+00:00",
   "sources": {
+    "Money.ro": {
+      "ok": true,
+      "count": 17
+    },
     "Ziarul Financiar": {
       "ok": true,
-      "count": 36
+      "count": 35
+    },
+    "HotNews": {
+      "ok": true,
+      "count": 35
+    },
+    "Economica.net": {
+      "ok": true,
+      "count": 89
     },
     "Economedia": {
       "ok": true,
       "count": 100
     },
-    "Money.ro": {
-      "ok": true,
-      "count": 17
-    },
-    "Economica.net": {
-      "ok": true,
-      "count": 100
-    },
-    "HotNews": {
-      "ok": true,
-      "count": 34
-    },
     "Profit.ro": {
       "ok": true,
-      "count": 38
+      "count": 41
     },
     "Reuters": {
       "ok": true,
       "count": 68
     },
-    "Financial Times": {
-      "ok": true,
-      "count": 27
-    },
     "CNBC": {
       "ok": true,
       "count": 49
+    },
+    "BBC": {
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "Financial Times": {
+      "ok": true,
+      "count": 27
     },
     "IMF": {
       "ok": true,
       "count": 22
     },
-    "BBC": {
-      "ok": true,
-      "count": 30
+    "ECB": {
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     "Associated Press": {
       "ok": true,
-      "count": 32
-    },
-    "ECB": {
-      "ok": true,
-      "count": 42
+      "count": 33
     }
   },
   "items": [
+    {
+      "title": "Rata anuală a inflației a coborât la 6,74% - Profit.ro",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPQk03OEFQaWNaamJLeHZqWTJxQVhWVndCeDdNbDQxLU16WmxRV042YXRsbmNKSU5jRXZVUkhLNkl6SEthN3lNdF9SN2F4SUZsNmwxeU82SnprMDc5LUpVN1YyQ2Q0elZZaVlfazViSDdJUDZvcUZjeU5xU2FMRVZubTZCNnlXMGJWbFR4ZmZ2akk?oc=5",
+      "source": "Profit.ro",
+      "published": "2026-12-14T07:50:35+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
     {
       "title": "Inflația încetinește, dar nu peste tot. Noile cifre ale costului vieții și limitele politicii BNR - HotNews.ro",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVVpxNVc5VktaZHo1OElNQ2FUd1hoZGdHZ25fVDM4WFVZQUtpZlVucEVGLXA4ZWp4SVYzcmNhQUxOaXUwRzNQT0UwZTU2X2NLWGc2aFM2UHR3bDVSVFdhX1pEekNOUE5pSndJdllBb3VnRGdWdmdkMnBWYXJIT3UwemNhTVcwc0tMb0wxbXEzbXlsZ2xjTG9UazY0UFJxbkZtQ3MtV3AyOERGNm9MV2NJQ0drR043NUtQZ0IwVVZHMA?oc=5",
@@ -66,6 +76,27 @@
         "Energie și piețe"
       ],
       "region": "romania"
+    },
+    {
+      "title": "Oil rebounds from 4-month lows on fear of more Houthi attacks - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcFlmTG1pZkViOENRS1BubGd1S1d2RkRFNm5sbFdYRTdhSVI1Q0RwbHJ1SkZVUGJ4T1luZnFVbkdoWUMtdXdIR3kxbndIM1dPMjd3MjFQOFR2LXpBUFRMekFqckxGNUNydGZtRkFrVW1DNHplbHJvOHZGU2VWREtwZDBzY2ZQT2pSdnBmY3JUTWcwQThIZTE4Z0l1WXAyWnBDMkRlZzlrZ3A?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-14T07:39:47+00:00",
+      "topics": [
+        "Energie și piețe"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Bank of Japan finds in ‘tankan’ report that businesses are optimistic about the economy - AP News",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLVNESXVlWkw1S2tpZmRxTmhHSmJWSWxteVVDV3JmN01qMEdjZ1lnZ3V4Z0o2amVBcFBmclVzUl93VUpjUVRpV0h3ZW9LR2M1TUlLeWQ2M1hULTNFLTNEUVMzVHVTNXRyV055T2cwbEhqZWtBNXZvcVJSYzdObi0xRF8wR29rNzBMUGhmd3I5VWdRWUFVdVZsdldWRE5qZ3BhUFM0?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-14T07:34:00+00:00",
+      "topics": [
+        "Bănci și creditare",
+        "Macroeconomie"
+      ],
+      "region": "international"
     },
     {
       "title": "Investiţiile în economie au crescut în primele 9 luni din 2026 cu 16%, la 179... - Ziarul Financiar",
@@ -91,7 +122,7 @@
       "title": "Russian spies attacked UK energy sector this summer, says Burnham - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcUE4MzI1NFAyd1NQMDh6eDFSSzZfLU5UbzV4RjNLZW1XUlZ5MUY5NHl3cmxRTk1OVlJSZHNOVmhHeFVRX3pKOXIyNWo3eU1IeExZdEhyWV9XYzNsaVpQOFZRdWJWcGZRSEluam80Q193YUU2bkZtMjEwMTRQZ0s1eTc4cmM?oc=5",
       "source": "Financial Times",
-      "published": "2026-12-14T07:00:40+00:00",
+      "published": "2026-12-14T07:01:17+00:00",
       "topics": [
         "Energie și piețe"
       ],
@@ -209,8 +240,8 @@
       "region": "international"
     },
     {
-      "title": "Weaker oil prices and pay outlook reduce prospect of BoE rate rise - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOMGg5Zkp2UTVCRm42ZTY3Mzk4WXN1cWZZRndDWEtfaVJON3NOUUUwel85VXNfVDdMTElNYmVxZzdGMVdyX3hEeGZfd3R2di1PWXNmZE5ZNHpDYUtXVE5mcHJacHZieXlzYllGTG5nSEFlU0lRNk5rNUxNOEpMZ203eElJdkQ?oc=5",
+      "title": "Pipeline politics weigh on Mark Carney’s plans for Canada’s oil sands - Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdFg4LVRnRzh3SWNaeGNvV3FRNVZURFVMRjBZdVctSUpVOVU5UXBTR0ZaZ251bzVtd2c1V3dSVVQ2WTh3ZUdYTks1VzJ5ZzMzWGpJYzBiTW1LWG5FVy1DNUY2UnVqbkFwNFRWUnlJVjUtRllDTXVYSmpMUDdjcUM3RkpQQzc?oc=5",
       "source": "Financial Times",
       "published": "2026-12-14T05:02:43+00:00",
       "topics": [
@@ -219,8 +250,8 @@
       "region": "international"
     },
     {
-      "title": "Pipeline politics weigh on Mark Carney’s plans for Canada’s oil sands - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdFg4LVRnRzh3SWNaeGNvV3FRNVZURFVMRjBZdVctSUpVOVU5UXBTR0ZaZ251bzVtd2c1V3dSVVQ2WTh3ZUdYTks1VzJ5ZzMzWGpJYzBiTW1LWG5FVy1DNUY2UnVqbkFwNFRWUnlJVjUtRllDTXVYSmpMUDdjcUM3RkpQQzc?oc=5",
+      "title": "Weaker oil prices and pay outlook reduce prospect of BoE rate rise - Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOMGg5Zkp2UTVCRm42ZTY3Mzk4WXN1cWZZRndDWEtfaVJON3NOUUUwel85VXNfVDdMTElNYmVxZzdGMVdyX3hEeGZfd3R2di1PWXNmZE5ZNHpDYUtXVE5mcHJacHZieXlzYllGTG5nSEFlU0lRNk5rNUxNOEpMZ203eElJdkQ?oc=5",
       "source": "Financial Times",
       "published": "2026-12-14T05:02:43+00:00",
       "topics": [
@@ -250,16 +281,6 @@
       "region": "international"
     },
     {
-      "title": "Oil rebounds from four-month lows on fear of more Houthi attacks - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcFlmTG1pZkViOENRS1BubGd1S1d2RkRFNm5sbFdYRTdhSVI1Q0RwbHJ1SkZVUGJ4T1luZnFVbkdoWUMtdXdIR3kxbndIM1dPMjd3MjFQOFR2LXpBUFRMekFqckxGNUNydGZtRkFrVW1DNHplbHJvOHZGU2VWREtwZDBzY2ZQT2pSdnBmY3JUTWcwQThIZTE4Z0l1WXAyWnBDMkRlZzlrZ3A?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-14T04:27:40+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
       "title": "BP sells North Sea business to Serica Energy in deal worth up to $3.6 billion - Reuters",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZTF2MUI4cmFDR01hWDJNVHJUcU9VejA0ZVpIMmM5cDZfSjVCX1JobzV0ZDVwcXBoTzU2X2FVUjRLRGg4Mkw4OGJsWjV0YW56bERXQkVhT1I0ZGRTM3JZYnhLVnN6ekNydG1mckpKdDBpUzlFU2xOYmtXS045TlVSeE9uTDR3bUV2U2tDTDgtT0lBM2lwWWJ4S2l6RVd2Sk5LWkd6WURRVVB0MkdVeXJRcDU1TWMzUEp1M0x3ZFJzLVRjM3BoN09CclNlMm0?oc=5",
       "source": "Reuters",
@@ -284,19 +305,8 @@
       "title": "China’s Xi Jinping warns EU against ‘de-Sinicising’ trade as G20 opens - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOa3h3V1ExUHBhel82REt2R0t6M0JMZ0pWNERTUTdxelJKS19BUTFHazVvcjF0S21LVnZMLWdFQ1dhQ2pfMnVXNk8wWUFsdV8yV2V1QmdlZmlwQU16eEs4NjFhQ0ViZy16YTBOcHJnRDVUWXpYSEprYjh6WFZIbUZKZ0tMRnQ?oc=5",
       "source": "Financial Times",
-      "published": "2026-12-14T03:57:25+00:00",
+      "published": "2026-12-14T03:59:07+00:00",
       "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Bank of Japan finds in ‘tankan’ report that businesses are optimistic about the economy - AP News",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLVNESXVlWkw1S2tpZmRxTmhHSmJWSWxteVVDV3JmN01qMEdjZ1lnZ3V4Z0o2amVBcFBmclVzUl93VUpjUVRpV0h3ZW9LR2M1TUlLeWQ2M1hULTNFLTNEUVMzVHVTNXRyV055T2cwbEhqZWtBNXZvcVJSYzdObi0xRF8wR29rNzBMUGhmd3I5VWdRWUFVdVZsdldWRE5qZ3BhUFM0?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-14T01:53:00+00:00",
-      "topics": [
-        "Bănci și creditare",
         "Macroeconomie"
       ],
       "region": "international"
@@ -416,16 +426,6 @@
       "region": "international"
     },
     {
-      "title": "Stiri - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9Rd2NZcFZGZWxmU294d2FYc2xhMV9GS1dTQjZWaDZqd2k0QUVUTDhIREZMY2t5T2VORVI5OEcwTHdhaXExVl9IN3pKVGJOV0s4VWJN?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-13T20:09:03+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "News - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1acjdVUjBDRC1sZndqYXlIZU9RM1pUWUFaZDk2dm5nd2lZWE02YndpUnh0cVNDLUNzRmNfa29HRTNHcFY0ZS03ZEh6d015V1h4ZGc?oc=5",
       "source": "Economica.net",
@@ -464,6 +464,16 @@
       "topics": [
         "Macroeconomie",
         "Energie și piețe"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "O companie aeriană națională din Africa și-a reluat zborurile după 35 de ani de pauză - HotNews.ro",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVzM1RTV3TGhJaHhGRlJCcEdrQzlHQWtJdVVQNVU4Q0lZTUdCR0NhVC1HRjNUU2FhcjhIcmVNU1VDZU1TOUlyeWEyd2FkNS1DdENwSmR3NThUV01yTm52MHZkMGVvOWQ4MnFqazZTamc3dTI5UWo0akMwcWhreTVSeF9YcFZBT1ZrUmlkMGFJdnlnM2VES3QwRkxzeVNkTmpCQzJCdWx6cWJaSGxIcVJIN1FR?oc=5",
+      "source": "HotNews",
+      "published": "2026-12-13T19:53:26+00:00",
+      "topics": [
+        "Companii și insolvențe"
       ],
       "region": "romania"
     },
@@ -580,30 +590,10 @@
       "region": "romania"
     },
     {
-      "title": "Prognoza ANM: temperaturile urcă până la 16 grade Celsius - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOcjgzbEhNRUZnX0QxYXVpVk9QeUJybGxqNVRPNWw5S013M0NVdlI5Rm1WaXRnX3A1QlplWHZMM0t0MDVRZnJpVEp5TGhmX19xaVI5MVlYR25TNjl4OU5iTjBMSmNVR29iVi1BWkUxcTdIRjBPSVo3YVpSVE91VHA3dFRkb2lqcG10X3JRaHhlS1XSAZYBQVVfeXFMT200c2RxeVlVUVdYMFhMd2JLa2JSTzNfeUNFZFdEeU45cGRYU0hITFdZM2I4RC1OTFJULWoyZ1BXVFY3ZUZncnF4SEJ2REhEWktld1VnaTZFZU5yT05vNXRDc0k2ZzhkeW5TaW51V1IxdmE4WUpsQ1Z0RnNUTU92a2VKY0k1QUQ0YkpxZjdHY1MtbG1xaEJ3?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-13T16:07:45+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Top Forbes | Cele mai puternice 100 de femei în 2026: De la Ursula, la Meloni și Amodei - Economedia",
       "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQTloxSW1RM3AyU2w3TkRxbzNsZHFQcjVNeXVkYnhCalpGUWlfcUZ0R1NpQUdpaVRNcWRMQnBMYjIzSTd6a3lrYzYyYURUeERZUlB5dUFzaGFyQkFGbk5pZ2k3RzBRdDluaFFqMml5S1YtdjV1ZDF1ZHhmSFJ6bkx1VlBuV1VwUGdab19BTFJfOGFQcXU2ZkMwcUg3VktzbVBScXIyem1vRHNGQUZmWE9IZUw3S1FDd2F3ZGdBUEtXbDdYZzcwVm1IM2lNMjZ1RG80bGs3V1NlRld1REhQWks1VVNrNk9BRjlSMHpaV2c2WjY0RGxZX3VFOGM0RWdpdTUtMXZuRzZJM0ctekw2aURQRkpNRkg4WklDbzB2LWdMMVJ4dw?oc=5",
       "source": "Economedia",
       "published": "2026-12-13T15:55:35+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Reserved și Sinsay, peste Prada, Levi și Moncler. Grupul polonez care a crescut puternic în… - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA1MnVDUzE3RW12ZnJPN3Z4SkNqVEFVQ1Mta0lIMnpyRmNDQTl2Q2RUVlBsWE5DU2Rjdl9YSFd1MG9IOWstd2ZGdHdVMHBGS1ZFMWxBNHU1OG5aaHR5S2VZQnRoQ21aZ2gwY2NnUmtzRFZCQdIBd0FVX3lxTE1nbXRoRGF3VTlyMV84M1k5N1Z2V2tuY3RRYlZSdzBGUC1QZmhtRUQtbF9OYk5qRUFlS1phcE1uSTYtcUt0WWhrZkJ2X3h5SGVHSWtfb0NNTGdvTEZKaEhQTDVZV2tGQ1ZxdGhURjl0U2JZZ3RaSjFR?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-13T15:29:14+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -620,30 +610,10 @@
       "region": "romania"
     },
     {
-      "title": "Reguli noi privind utilizarea modulelor cookie pentru site-urile din România - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQS2ZTYzB2MUV2SDNxLUxfUENLcFNsc0JNNTBILTl4LTA3YWlsT1Q3NmRiOElWRnI4Um0waXRtSFNZWTgzYnBPS1pSUTlndVhlTnhLeVdxSTdOUG96czYyVERLMW1ZVWFNc2lHWjQ0Y1dIMWFDQVNRY2VqcDFlYTZEWVBxeDBEc0V6YXJJbm1QeXZZTFBJRktuQm1uU2szTktUell0RlRoalYzblRfMzZibXhrbjJXd9IBuwFBVV95cUxPa0YwRzRMRHItY2o1M1BybFBZRVRsTEJhVVJnRlhDZmVNeHNpQ1FNdkZTTUlaSXlsRWcwOGxBeEREQUN3bUR6aGpYRVdaQnhoUkJlLURDQW9wUG0tQTkyZFdDeW1hQnFDNGhOdmZHeG9KQTViQlZkTVF5bFJickNXazd2a0M1YVJnUHZVNHJQYVRYWFRORTRrYnlFZmdiTEp1d3VrckdfYkEyM0hZT21VeGdiQXBlM2hyWlow?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-13T14:57:43+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Homepage - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5vcWZDSFp0RnNhMnJ4dW0zNDdGTnRLSjdWN21HVjhNeDRCNlQ1Y2FvY1YxRlVWM3V6QkxlNVM0VnNQcnRwS3BuRGdiWFNycFZKVHltcFZCcw?oc=5",
       "source": "Economica.net",
       "published": "2026-12-13T14:46:43+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "„Arată-mi ce ai construit”. CEO-ul LinkedIn vede o schimbare majoră în interviurile de angajare din 2027 - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQcHF0V3J1UEkyV0t3eGh5OVczVlFmbkFMVWVHb0g0NnNuNmVZT2RjOXQ0SnBXU3prZTc0RHpLdk5NVmZKUHF4NzZmZTExUUNGdmlkZHp2aVlTZHJpR3hTbkRwdTFyNFgwSnBnOWZETDV2QXhPcXN1MldEVlhIeVVQdGVkVkY1Qmo4WHJZMXNYaWRmTGNqaTdnWXVMcTE4Ui0wLVBrNExnSFNlRzM2TzVWWEdFV1luekdPUVF6TWNVcGhCNmNoNTRR?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-13T14:22:13+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -678,16 +648,6 @@
         "Energie și piețe"
       ],
       "region": "international"
-    },
-    {
-      "title": "Coreea de Nord ameninţă să includă amplasamentele japoneze de rachete printre ţintele sale militare - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOSWJ6NUxFSlN2NWhEWDVSRUZla25EUWZTVm5rZWNxZjBOOEpTeUdaODBYc2I2d2xZTVRISEpueEVjR2tpMjBXbWE2d09YS3JNdVpfaVNRaEpsT2ZCRDdfS04tT3VFNkNERFhqaUh1Sk5NVGxabEpYWnhyam91d0FQeHg1TWlKUkdKZGdxbG1NaXFyRWw5VVZIcEpZaWRraWI2TTFUblVLdXpiUXJwZFROc1U3YlNVVFRubmRuTkxITE5JWm9ISEN0T3pYX3NYNzBCcjN2adIB2gFBVV95cUxON010UXQwcURKLXh2cnZRb1A4Y0l0aVNHWk1xQ1A5SUJrSG9FbmxIV0ZLQVVfcXFJZGI0dktoTGRKcE1IVXA0Y3VuU1lYWkdDU3NvRUdIU3RuM1lObHVrU1F0NWJOZWNfbUtKbkhaSl9jTHhYNW5ESUNaelpQdUt1MXF4ekxIZEhBUFhVdTZJc01yZTNaX09xbUlfZFRVSVFDbm9hTl8zZEI0MTBjODRUckVYMG96UXlwa2djeEVmUnZDRHc1OHZZQXNlN3RZZmJNX0ZEZGtUTVFsQQ?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-13T13:07:33+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
     },
     {
       "title": "România, în Topul lumii la randamentele investițiilor imobiliare din ultimii 10 ani - Profit.ro",
@@ -725,16 +685,6 @@
       "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOTDdHSVFuU3VubUhnNXN2SnIwV1BrS1ZNSkVaYklEbU9Md0xaMXBXSXJVSlgxaXJLU2wyX3RaLXh6ZldoZUM2SXp5OEZCRTgzZGZkLW1fVnhQWDV4ZXk4ZXR3VVkzM2VjdnQwQmxxSDExMEhBOFNFTVozRWljcWZETnZudkdMLWozWHJNZ0xKalphU3ZKVnVjb2xETHdyb2Rsak9VUW45NXp1OGU4MENOeXh4QzFlNmNKMGdGeFVFNkV6aS1nUVY2N09Ed0ZyX3FQc0hrY0dBR2NHaTFIUWRuWHRvSFExWjFrSTk5WEdR?oc=5",
       "source": "Economedia",
       "published": "2026-12-13T12:23:19+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "O celebră fabrică românească se extinde. Farmec dezvoltă un nou „complex industrial” - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOQjRFYXdrNXhQLVAyV0xzcU00Uk9vM3psZENGcDM5endBek1YRnlRaFY1MUdzaDJaUzJyMlVqRm9HdkpqODBOWU92eTZPdk5Xd05HV2E4R0hzVTBNYlJNdUk3S0ZhcmctcC0teDBacE1aczlWLVJuUVk5QnpmaS1xMElXOEJhZXFoLVHSAY8BQVVfeXFMTkJIVVVkN05oTTdCVzdwbEZEd1FPZnlVSzNMTTVDTnBLaVpxLWllZnVYLU1sai1lblRJVWxCMkNrQmY5YTdvZnU2WG9PREItUXVRdXBDOGJWLXhPa2VIVkJ6XzVPc0wxTWF6V0xvMVdmSHd6dzhuX2U5UUVhcEdiVXdpZWlMcEdZcmFsLWdzc2M?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-13T12:11:52+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -841,20 +791,10 @@
       "region": "romania"
     },
     {
-      "title": "Calitatea aerului şi a apei Dunării, monitorizată după exploziile din Serbia - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSzFMdHJ6bnVtMV9EaHVQSmdndkZ5TVI4Y3hBUUlTaElqR1YyWUhtbS1xa2UzODZ3V29nYWoya1VJdUg4d3BibERzNkhNdWRQT0k3Ri1kYmRUUlYyUDJXVV9GVUw0LVhKOFpFVUI3QmlYS0tlQzBFN01aUVMwczJ5RzZIMExjSGhUQXV3QzBuUDJfdVhCdHR3dVNLaWjSAaIBQVVfeXFMT0VJRDM5TUdYLUZxR1h1Ri1XVTVZZUFQa2hkWGctTkJLOWlCem1FQVNEM1RQbEI4NkVLV0NwQ3lIdVVVSkR1Z3JFLWZnVUQzWTRtcHQyQ1l3QjlFSVNCMmdZbTFQemFZOGlRZ2JNQmdOV3VYUVdRVTFkV0RMTHpfaWpyZ1lxODRHZWZZalhJY1B5aDZZU1hJU2lDaGhDRmVXWjV3?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-13T10:46:53+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Test Ford Bronco și Ranger – Pe terenul de joacă al mașinilor 4×4 - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVWh3V0lxbVNPYXpkamx5b2JMVkVWTUdEY2t2cnNnWlIzRDBRWThqYTZIbHp2Ti1UejFFS3VHMjgzN0lRUDNCX0RzRVloNjdjQ0F6VTgwOHlJUkh1ejdtWjZscEZBc01TYUo1SXJVXzRLcnNMZHdXOW90SUpLSGtiT3d0THZ1VU5P0gGOAUFVX3lxTFBlUTBJZ05nOGVoSktGNTBJVXVaWWl5ZUFZbkxTdE5BRW84TnZqSkRXM3hmQnpYRjVLZHJaSVE4SVhOaDVGcjNKX3V5eUJLV0pCN0pSQ2JNWmFrMU10YWtmN0xYd3BfWURMN09GY2pIZzJCTVJxemE3ZWJGSHlZdU84anhTdzRiZmdORXBQTnc?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-13T10:33:02+00:00",
+      "title": "Reformele și jaloanele care țin blocate 2,17 miliarde de euro din PNRR - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxNcmg2TUFCcDdpbkVDNmlkalFxbUhqNVBqWktSOF9mM0wtdTNUbHRaZFhkSGh4ZVhIdTF5bzE3UFJVQ0RMZndzMFItVDFONnR0TGxRRUt6VFViWUlBcnJHNHFYcWszeTlZLXZUSmdJUkI4MmpqeG1pZV9laWZOU1JhWHFKcFRVVkNadU9EWmR2ODNuNWdPNGZTdmllaFd3aVZ5NFNRUHdDajRNVTR2NlloelBldWtHbVBGaW9qWDhTR05QeWx6QTJMNUoxN0NWams4QkdiSW9fWTlqMnZlV1RZOG9FT3h3UTRqT091MVVGQ0hmYmpwU0tmTUYzQ3k4R1NFOFJVWG56WkNvRkFIZUhJdXdRZm8zR1ZRdlpicE5Va3RxSTBDcGZFQXU2YlM1R2lINnVtdHJrbzR1TENXQnRr?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-13T10:33:28+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -878,16 +818,6 @@
       "published": "2026-12-13T10:19:55+00:00",
       "topics": [
         "Energie și piețe"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Cum au ajuns fabricile de bere din România să funcționeze la doar jumătate din capacitate - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNQ25CLW9jZUhQSDdnX2s4U2twSkFmYy1ESHlpUzUtZjg3UXB4VzBTSi0zQkh0T1ItZnRvWS1MOHNZS2lVZG5GYlZpWUl0LW1vLTZmRTlTbkxMNG42dWlyU05rODZ0SjRKN0JvTDdjVl91Um5qd19CakNfdUxfYWJYVElkcThrb1Rqc28zMjN6SXBJZUI0N3NYWHh30gGfAUFVX3lxTE1fWW5hWHBmU0ZVUHk4RXQ5TWFqbURiWnVJM19ZQlNhNTFHRHdnZEJBdjV0OXVyZFhXUVhzdWF6S1IwY0JBd3ZNeGxMeTk0dE1uMU1PeXpOckNJM2lxYm82RF9JcjNxWk4yOWhRT3U0Q1BCemVVYjBreDJwZEo1ek0tN1h0SGtLcXRVYlJHY0lKb3piN2hQT2xZcG1HX3Ezdw?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-13T10:04:29+00:00",
-      "topics": [
-        "Macroeconomie"
       ],
       "region": "romania"
     },
@@ -976,16 +906,6 @@
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA1WTJnNlRPNDFNcmxiS2JSWl9NWncxNklHeHV6WW82OUlnb3J2ek1zdmFCLTd3bUtjZ2ppVWZiMDdldWJNSGNvWmNDSWFlZURERWZZQ3hDS2lHOGM0bHNJ?oc=5",
       "source": "Economica.net",
       "published": "2026-12-13T05:19:00+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Ciocniri violente între protestatari și poliție la Roma, lângă Colosseum - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMDB2akZKMF9vVC0weld0bDVZME5DUllMT0ZUenV4U0N3UEhOQjk4VGR1eHVNaXFLWTJWNzk1bmNCVWREVUl3dzZNcVVrN3RTSm04WW8xa056b3ZKelBIZk93WGlzRVNBcDVVNDB6Nm5QYXVWRjVmNXBSbXE3Q3ozLTlNYkMxcGpNSWNIeWZR0gGTAUFVX3lxTE5YSnQ5U19vdlNxaDc2eFl3MGluLUNDN0wzdkdBck12TjJBRDdWQ3k2cVNGY3RVZEpielBpQURGYVN6dWswMUJZdXlxQmdLWmRRdDJmejRTWElRb2wxRklObUpFc0pMdHFncEtXUHc3WWlrZGFIVk4yMHh4Uk5vTl9RaWxfVHV0RXRZWkFxMjNQSVQ0OA?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-13T04:57:35+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -1293,16 +1213,6 @@
       "region": "romania"
     },
     {
-      "title": "Corina Martin (RESTO Constanța): Valoarea voucherelor de vacanță ar trebui să revină la 1.600 de… - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUG94YVdMNkZBbnBzWXFJNm93N1dOOXdtZzhMelo1NmZJcGtRbDgtTHZELWRKc2ZTLXM2U0JoemFDdnhvS0w3WGR3MEVFckk4SGpVZHBJelhUSnV1TF9JOW1UMG95UGphZ1F2Qkt0Rl9DR0FoemNSbFFnZjI4SG1samRSZ2QzM0FFZ3pZOTZGb1UwbkQ5WTlmX1NwWW5qejBHMTBnTlppRUVPd2RIXzNvQ1k2QS1rUnJNampDczc4aHl6bFRmVmlYZGI4a3R4Z3BQV2fSAdcBQVVfeXFMTUwyM21MZmJoOHJpOGhJTk1XeHIzU01tNmdTcTNqRFUwclc1MmVXWEl5SlZFUk9WcWlMeFplN2czaXRZZGhQMlE0cHhTRXlBeWVaX1M4S3ZMOXRUdDhGVURjbjZsTWR1YURVWjU1TTAyOXZaeG1IZnREdWMzOGZlY1QtNGY2LUFXSWRsUjdGSmQyUGJiTzhOTlVsWkZsS2Z5ZUgxa0daSmFTM3Z5T2twY3V5UFNpSm1YS3ppMk96ZTJjeUFTa29jdjJpMUdxQ2lJakk1cDdoZms?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-12T13:18:04+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Trump's approval rating on inflation just hit a new all-time low, CNBC survey shows - CNBC",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE93UzJreHhXb1ZIdXNFaXlxUV8wMjdlQmVDWktKYjBlSHJEQjMwWlZ0MEJXRkJWWURJZ2EwUk9zWGVFLTUzaHk1UWI2bU1NTU45Rm5ld1ctaVBJcFI3VnRza0RncjdpeGxEVTBTQk41X3FpcktvdzBnYWhhU0hMZ9IBgwFBVV95cUxNMGw1YmZGMk95bmw5WjRqMVFVMURkT2ZtUTdmQnBOS1dIRmVKcUxkaGUzNkxsejNBUXhhOXZWUThUeHp0bW1fMFdTTFAyYVFTZEZhdjVPZUNwZ2pNN09HRWdpRkhheTZkY0dLaXZEdEFkOFFuOXpGTGtxdEtYVi1ab1hRdw?oc=5",
       "source": "CNBC",
@@ -1343,16 +1253,6 @@
       "region": "international"
     },
     {
-      "title": "INS: Transportul aerian de călători a crescut cu 4,4% în trimestrul III din 2026 - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWUpaclRTN1FmUHYtSm9VWkItbHM0NEZSRGJGS3JRRE55NUpWV0xEMVBIZHhISi1RcDhDa0xhRTVVa241V1JJSlpsOXl5OEhjRks4NkMyMXlpRVJQOFVGZ1FsOVMyUDRmcWVERnV1czItRkExelBNTzZMM2hhRVRuU0ZlTnplZlVjQlE2cmNDcVZTajBHQjhvWjFlMFZuSktmOWhkeFFsaXA4bHRUQzdyS2JvSENFYTjSAbwBQVVfeXFMUGVkY0VlR0pNNU5ydlJEaXdmX0dXdlRNaF9zQngtWU50YWV6QmJZLW1GWE8ycXU3dTZnQ3NpQzhObVBkUVlfaldleTdaWE1IdEdJel9GblRGRGNXSFdtcWEyWnpUaWJ2NXdvUGRVTDV6bGJZdzhhSVR4TDdDbzZFSDFYN1JEQlExa2U3bk5tOE9xZkVHNGpvaHJ0VmRNWXB5SzBRQlp2QVNyM1dDUHNPQ0g3Y1czckNkWG9SdVU?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-12T12:29:47+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Economie - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBmQXpZMGl3ck90VUxieHdnMmNMcGExMFNDYmc1UlJfZTFRMVB0Zm9WUEFraXdEcUE1NE1JSVpwd2pZazZCTUEyWTRST09SbzB4ZFFWUDQ1VQ?oc=5",
       "source": "Economica.net",
@@ -1383,26 +1283,6 @@
       "region": "romania"
     },
     {
-      "title": "Atacuri cibernetice la Ryanair, Wizz Air și Jet2: peste 575.000 de pasageri, afectați - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPRTg2VFo5YVU4dUVENFRvMEZTRUFjQWNxcENKUXl3ckU3dXEzY3U3d3FPRlNlR20xdjAtMmI3OE9YT1BBM2VFWmViUlBjcy1qYklKbDRzU3ptUm82SVJYN181YlByLWpNbzJkQ1l2NDFBcl9JeWxXR3FLSlgwd0o2QjNub1R1Umh5Yk9DZEYxcUFRSWJ2dUczM3hEWEtsNVI5NVN4Rmtld2dFdEZBM1MyemtHcTFGc185czdoU3ZWTmVGT0ZOSURPLUg0WnBXaWtyQ1NHUU5MWHExTXJfNy1vTW5pMUEwcno2NFkxbUdQQ2Q?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-12T11:04:19+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Alexandru-Mihai Ghigiu (MIPE): Nu este obligatoriu să se facă regionalizarea, însă cu siguranţă proiectele cu… - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMizgJBVV95cUxQQ1ctZk0tdWFhSXFkd0FKbzNwdWZBeFNHU3NGdWMxTno3eU1IOUU0S2JST3FtcFZrVVNPUTJSSk14ZmlfRm5BYnVXUzBoOUpqdElrR0s4S1N5emVwTmctS2wzVG81SUV6N3FxbWhwdkVELVFDU3J3ZjNCMHVsY2lObm1ERnU0MzBLZWN4R1BYd2NRTm9jMVo5MDZrTV9LYkRBakp0QU9iQjdyNHE4Y2xobkl6Sm5QTTRramRZT0ZvOUVabmVhZnE0ekE2Z2lQekh6SlFNcExXdWFGUlR2cXQxeFUzRUYxOGZLaGpqcUN3Ynk5SThTV2UzSHNnaVpDN2RBVTFndi1VaW5VLUlTU2RnQk9KYXdFQ2tmWmQ5QnRFSmFtUkVwRU1UU1pvQldyZzFnTkxBS3hyODFVS3FnYnJhcUc3eHNmakx5SUJCOHdB0gHTAkFVX3lxTFBybHVSRTZHTGNUR2FieVdjMFVabzZiSzVxNHpmRHlWemVTVGk5VW9yUDNTMkU4MFU2SzRhUUR1aEJKZU5Kei04NlBaUmJBbFJHR3dQanhTa05nLWQwU3lLMmpfUlVZZmtsZlMydEU4UFQyVGxzcEp4bm9YTWx3QkktVlNGU05sY0EtOXVGQnNGdnk4aTA3bGtIWnJtU09YMXBtYnhFRnNIZ2xBTEJuWC1WclVDeWQ2RWdnTWN4aVNUOGVZUWJoU0lxUE9rdWRvWkpiVTJyTndqb3I4S3JTVnpPY05SaGhLcmlSRmxkR3ZjcGFjSkJqTWNEcFRIUzFncTl6UkZ5ZWdmNFpKRXZDZW1GQjlWVXM3dzlZVVRsSEVxNDhScDYwekN3THZOX2FuTGV5RUtGQ2J2OE1ScGoxWjZ1bDJIN3hFOUtQRlUxRHJOUzJxcw?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-12T11:03:31+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "US consumers stockpile goods and cancel flights in response to tech mayhem - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbllJeG9YYk9JbmNGa0hYTUREdHBvcktMc1VoaWRlV2pJYUhCT2p1TlVWVUFScnlQajYyQ3R2Q085UFlKUkxiVC02SlBPZ2ljWkpoZnByYTd5U3Z2a2NmaE02U3RyQVJWMmpUUVp2WEVYRHd0S2F4Z0NxZlRKcEVNNXA1TDA?oc=5",
       "source": "Financial Times",
@@ -1427,16 +1307,6 @@
       "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOdHNOM1BqVU5NV05oX0g2SU5JRks0WEFVX3NRdzFObG4zdHlvZWhNZlFQcDVaTmVYYXhsRlExUTJ4TmlpdEQ5MktZYklfSHBuUXZKcjY1S0hVWWxicTlCNTl3bnh4UEc0Rk9Gb1ZQSXBja09GRnRKNzNRZmZUcks4aWpETVlDcVFRUm00MVZtZ2JCWDBwQnl6U0c2WFFXTzc5SW5nYjBtU0lnQ3Z2SUdmNE9ULTRicm1ObGJ2Q3FFQXV1RTEzRkJxNWYxRjJMazk0Q3l2VjBRNmc2Vjl6NHcya1NuMGQ?oc=5",
       "source": "Economedia",
       "published": "2026-12-12T10:12:55+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Celebra gravură „Marele Val de la Kanagawa” a artistului japonez Hokusai a fost vândută la… - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPRU1yQzJ2T0lzcV9RZnpDMWI5YzRldDRhSnFoem8zVTh0ZmhXUGpCM0Z4VldEZU0tSVJfS0RJd3AzOUtJem9qZjlYdFc5ZUQ3cldaUUZiaUdBNG84NXNFaFJUZ0VrZXB1REJFSlA4bWh5Y1l4aU9rMEs1QjVmcmo3ZnNYVjNxdGVMQVVUR2xzUUlRWndaSTVnd0xMejFqSjRFNF9ibi1tcDNrOFBiVTVXUTV4TnZKeklTLVJpQ3BNeFljQmpDbGZVNnhEbXVNdXBnLXFucXpmUFgzbXZFb3lNeV9iUk1SdnpjM2lSM3Vfa05jMGN0MmdOUnZNb3pEQUJJc3lCVmdOemtDYVNh0gGSAkFVX3lxTE85bVpoWnpIREVxeUF1REZoWkUxUllrRFJNUlpyWUNSQklkUlI4M1ZBbFVzZ0JRdjBxMEw2T2tXd1ZxVkZZZzVVb283VzR4RkNieHZOMHRVTkpOaDdsNWR5alZ2UkFpY0gyU1N5THBUQ1RjdU1aQXE0bV93ZUp2UjlPY09kSHFXbHJlakd5NnUxWnFmWDUtQXF3NVJzdTh0OUtlMzVLUnlONmhtTnZBX1FlQVpzR3JYa1NLY0F1bzV1SHFmMWFlaXZEOUFPbTloMlZrM09URTNyRE9laW1PWGM2QkxSZDFTcTlfMUwzdkh3Z0xIczhEaHgxMnRsVFExNEp2dVY3X2tjcmJvOURVRTdOZ2c?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-12T09:47:42+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -1503,6 +1373,37 @@
       "region": "international"
     },
     {
+      "title": "Bucureștenii stau în frig. Soluțiile imediate pentru a avea apă caldă și căldură în apartamente - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQNFNBd01QQzNHeFJZLXVQeE5nZ1VoXzQ2enZudFpQQm1HQVpWTTNnQnRWRmlXOWlpYkx5bFVYNkpfclFSYjhMTTFRQVVWRlJXbzFKZjFQaWRVanNFbVRUN3IxZXoweERFVThkT3RienVCSFdLb0t4ZHdNX1dwMThqZmtpUWg2TldQR2o1dEo2eDI1UE1NMkZmV1BvWXhBenBSTXVBYmRTSEM3NTQyZm91aEJFMjhEOGRRRVV2UlpB?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-12T07:00:21+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "AIE își înrăutățește prognoza pentru piața mondială a motorinei. Deficit de ofertă anticipat și la finalul lui 2027 - Profit.ro",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNN092QkZPY2NaWVRYMVJwNERfM0tZdlgtaFhSUUg4cXJUdVdyalU5VXNIMUtGc3dvVEF6RjJqbGJlR2g5cFlfcFR3bENxRG45dXB4dXlUMUNNV1FhaDdYQXdFT19wNDRmd0pEaFJCeVJBUTVyOHJjdUtmclpfV2NzRjZINUNMSm0tRkwzbzBPSngtUFJIWUJGMDhPWTl4aXQ1bzNkZVJQaDA1VVl5VzdBQVRqQ0FQMmtERXpYZEJ4LTZhbFVGSE15dWxJdVdzV3FoSUZDekdudnRFX1F2anJEZnYxR2N5WjdlSDNvOHhrTUNIYjVheGtIbndmVEZDOXQy?oc=5",
+      "source": "Profit.ro",
+      "published": "2026-12-12T06:31:00+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "4.000 MW noi de producție și stocare de energie electrică puși în funcțiune în 2026… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9sZ1c3azljSFFNVWlrUi1aTW5nQ0dEbF9aOFdiT0FHWGRocWdmQ2otR2NLRUtpTkJWSHJnbEc5RlF3X243SXJFV05WZWtqU0FGYzM1ZU95VDFobzFLakVnLXJBYnZ5MzYwZ3U0VjFPVG9YVjZwSWo1T0d2Zm9hSWvSAYQBQVVfeXFMT0YxSFJKMzVPcElIa1JKdmRydklSUzMwNDNXdDBBWEFVR0tZWXkwUjFZSXhjaFJqWF9hNFJkSGlYYlJaUFBVRGphbW9JWEJ6bHhOTWxlZHg5aU8xMTFjSWd5YXZuUU1peWVRdGgzOHE0NFRDa2I2ejJEMWlZODY0aVk3ZFZ3?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-12T06:25:51+00:00",
+      "topics": [
+        "Macroeconomie",
+        "Energie și piețe"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "New supported housing scheme opens for homeless - BBC",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE13UWF5T0tWc0YxaC1NbmpCYm01OUhReVc0Mlo2TUhDMEdtcmdNelZFWFktQS1mVVZJWmFjLXphZElBUlptX0JxWkY3THZya0duVzlSRHdIeFRPTFE?oc=5",
       "source": "BBC",
@@ -1521,6 +1422,16 @@
         "Imobiliare și construcții"
       ],
       "region": "international"
+    },
+    {
+      "title": "Ce este euro digital, cum va funcționa și ce se va schimba pentru cetățeni. Diferența față de bancnote și monede - Money.ro",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVnZPa1lJaXpFY25zN3pUT0lULTdsaUJwSUtvZTZZTnlTcHdFZXJCbEtlSXdnb0VSX2pEVjYtQ0pDUHZSdkRkYUd6NzFoTjZweUxibU1kWTE1SU1Ld0xHcHVTNDlKV1E4NUNaN0pBYjI5VjN1TXZNYlhpVzByRm9CSlpFRzN5V2ZVSXkzRHFYQXR3eFRmanBCMmg3TU9USF9QMFMtT1RhN0VwM3ZaV3RheFQzWHF0WHM?oc=5",
+      "source": "Money.ro",
+      "published": "2026-12-12T04:01:00+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "romania"
     },
     {
       "title": "Narendra Modi hosts rally in Toronto as India and Canada seek trade deal - Financial Times",
@@ -1581,6 +1492,27 @@
         "Macroeconomie"
       ],
       "region": "international"
+    },
+    {
+      "title": "Între căutări de noi surse de finanţare şi tranzacţii, companiile din construcţii şi-au consolidat pr - Ziarul Financiar",
+      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNY0xpd0ZHUlNrblYwN2pjREY1cFY2dFU1UjNneWQxYU53QkFqeFpXTEIwb1ByRkIwV3p4dGpzRUxjX1RucjVSRWctWHZ6TXlnVkZpRm1Lb1hzSHYxbDl0ajlTZTlDXzJpVnJ6X284dVFCbzB3N2xwY0J6M2dnUkpQOGZtY243VjBiVHBzZ2FBRmt2UTY0UHk3RUpWZnoyMDRMVEw3S1JleVhxTXpIdXJrdW9OQi1fa1ZYRzlPdHZPbDduUmdkUWZZaVk2cjFlME1YNXlPbGdEeVYtaXltTFJmZnZKOGZodkg5LThYQ1Y1enFfZHNmYzZnelZNQ0Z4MEhrWkxfWXlKLVdKU3ZTYmRWVUJ2V2tZd9IBmAJBVV95cUxNcTBEZk5iSzVpeXU2clFsTXdXdGtWajlHZXFTRUtoLVFOamdMWm10NXhsclgtT21zRHpoN3JudkZ1VjJxUmhDalpIQkRwakpvRXlNSzFKeWJldkhkQnE0aWtSSmpHOUV2TFJlMlZocTFvNFhPZ3h5Y3hhcEtmaTdRcURPOTIxMUNSRl84dFlYZ29yWkVTQUc4elFRcVl1bm1PWEpjWnVJc0VmT1hDcUNZbkFSdDRIZDdBaXJzendPLWRSWkloX01ISWk2OXl3akVJQkVMVURRakFHajdnWl9jcm1PcVpWNDVvcHBsM24yY1NURlg1RG5WenN2eDNScXlIR190d0I5X0xCaTlLQ3JKVnhEWnlVMDJm?oc=5",
+      "source": "Ziarul Financiar",
+      "published": "2026-12-11T22:07:20+00:00",
+      "topics": [
+        "Imobiliare și construcții",
+        "Companii și insolvențe"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Peste 40% din factura la energie de anul viitor se decide săptămâna viitoare: Noile valori ale tarifelor de rețea, taxei de cogenerare și certificatelor verzi, pe agenda ANRE - Profit.ro",
+      "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxOenhSZ2twMGR4R2JNTmhZQ2VQSGxQVmlyWEF6c3F4bll2T3NoWm1FaUJVTkt4Ri04bDllR2swb19INmJQaklLaWNVMzNUcXlQbVVqUy1ONnpTQ2tfc0pZQXRkSXZOQW9ZNU5QNXN1RW41bHpRTHFBd3FGMEtEMC1DQkZBeV95TUpPTi1WR2dndXBBNHRwNzg0T01hd0JTSDN3TlhRRFNYUTZxdEQyemFyOTU2WWtIbmVtRnFhWEhYOTNLZ19vMkdtdFNPZm9ZR0VjLVQ4dlY0RWZUTldydVlEWEFpRkNLNVB5djljQ2JZTUJhWFJWSjd2bm1IRUlEc3VfNE00TlVfcEotQlZrU29aSGZFNlpjdkFkb0VxNzFnOE1RTkctSDdZLXJDV05qUVFsVHE0UVpESDdUNGZNMFlNazNETFpmcUIwZU9v?oc=5",
+      "source": "Profit.ro",
+      "published": "2026-12-11T22:06:00+00:00",
+      "topics": [
+        "Energie și piețe"
+      ],
+      "region": "romania"
     },
     {
       "title": "Supply glut is driving oil's slide, says Blue Line Futures Phillip Streible - CNBC",
@@ -1674,6 +1606,16 @@
       "region": "international"
     },
     {
+      "title": "Guvernul a adoptat ordonanța pentru susţinerea financiară a comunităţilor locale, protejarea investiţiilor publice şi asigurarea… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOeE1rMlJEb05KcnpGZ25hNHotXzVUc18ycUllV0lMejZNU29uYlg4WXFlWlNTRXJSR0l2b0FGYUtfZzF3d0Q3OW5tNjNJR0V2RVItYjJIQjl4aWpWUFp0WUt2UmpIMUtaajhPNnREREViN2F5X2JKZmpZSUxFUzRob3pvLWFwc3BIdGlfXzZoVWRNV2NSdWI3UVVTeXpCVnhyTFBVN0pLZ3Awb2IxT1dtTkdwXzZ3bXotbmNfUjR1WnI4UnFkTHNhRVdqTEd1VS0yRTY3OVVQS3ZaQzV6RHpPRE85V2M1QU1PV1hHdWlwWlkwY3FRZE1qWlZ1UFhPNGF6X1VkSDRINXBVVl91TTd1ZFJid29ubjJOV2VaeWVUQWZGYS1SOGNN0gGsAkFVX3lxTE1Lck93TUIwUmYwUDd2eDZwUG5kWlJ6dVprbTFnc2V5T0htRlMyY1QzMkFsWFAtcTF3OHVLQlFCQmR4ZmcyR0k5cVU1RHFuRm9mbXJPdUlrLU91cG5HTHdOU2xKWktxVUZpMjk4M1JXWkR6ZWV1NnRYY0VuMWFkWUVuaWY5aWhnSm8zTnFkT2lyTTdXX09hYlhCd0JQQi01TndmR01ucWxYY1EwWjBEUzcwcmI2UmRCVDhzQVRJWW5TTEZjZVRaZElTRDJsMmFOenBOSi1IUUJ2RXN4VDFWZEE5ajBrOHJDOVRSY0pmb0pybjVvSjlYcnhIVEJuVjdqVTdINlpZUVB6ZkZQVFJGLXRER01BQ0ZZRllyS2ZJWmpBYzRFY3BvSVpHM3lGTg?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-11T20:16:02+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "More inflation data, AI earnings next week as hopes of a year-end rally dim - CNBC",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMndtcmU4RlJWVXZMQXVyV1ZTLWtoZGVGUjhQTmFHVlpaNXloMng5NjRPd25jei1WVWJRRUpJNE5abmY5ZXB4MWxLczBCQmdxWVhoWDBRZGdhQkNvMEo1WDhDMFppS2YtMEpVNzZnYTZUX3BEWmVXYTdTRWNjMjR1NVVkY1U0dTBPbXpNVkEwZWg?oc=5",
       "source": "CNBC",
@@ -1694,6 +1636,56 @@
       "region": "international"
     },
     {
+      "title": "Final de PNRR: România a pierdut 2 miliarde de euro, dar a primit 17 miliarde,… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNckhrNERISTVSNUo3X2g3ZHNMZHBCQVJmRzE2NVVPUUtyQ2pTYWhrZlhDejlFOUxjQkYzcGl1elNacmhLYl9naUtPbVRNdWlpcG83OTNpOFhJbVlnTFhrSjF4S0FvSHBrb0xRbmY3ZzZPdmJ3RHRBeDlUcExpejZMVUY1Wmc2dG5wWmJhd2U1LVNBZGF5bVlvXzl6YUZiUjE3Y09uNC1BRTVTd3ZDN1BzcjlDS2s5Wnd3Y3lENU9FQTRLZm5ieVpwNncyYU9FbXlmSE9nem1tXzhHZDFlSnNJTWlSRVNXZ3pWeHRSVjl2WjQ4SmtQZDNpczFZNE1FWjJfOVctZG4tVGFLTWVQYmdXYtIBlgJBVV95cUxOd0FNVGdmaEUzazZWMXgwdXg0dHUtN0Z6YWpsUVd2TE5QS2FNaFlBOXRjd2stTXVUQXdhWnRoWDJDN29BZnBOdjZXWnFQRmJTU3NRLUZMVGJNWlg5UDBSTE04bFgtQWtRRDJCV2R3aXA5cTN0UGhyQ2RuSllTN2R4MkRXRlpWT01JekhadElUZGRmSEpuZ3dyVkxyT045Y2ZxTzdMdkJNOG9KOUdTZTEwemV1TEM3SUo1QmdkVDk2aEtLc0JwdDRDTkFGQVJzUVdCejItMDZqdXpiLTZHb0J6ZGtJMGVjdnZUaEw0Z2pXZE10ek8zVE9CUGdVZk80Zy1LSnlhbWpXel96OEFKQ3JCM2RLdVdxUQ?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-11T19:43:12+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Acord în UE pentru al 22-lea pachet de sancțiuni împotriva Rusiei / Regulile existente sunt prelungite cu 36 de luni - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPWHpuWnl6RnlEdDNtSVdnRWFrRnh3WG44TTZjLTN6a3BnZjFLR2hGcm5sS2tILW9VcTBkVldYTEt6TmY5enBHUTdrbUx0S3pyd1NMX3g5cUNFemgxUmR1dkY5STd6TUIxRGtYNlJXVzlmVFdKOGlEdHg1OEo3bEJWRjZtYzFYeTlPMnBmSHJ4X1B1bHBqZ25yVWFrY3F6RlVWcnpTVXg3OUFFU0JXV0psTkpuV3dBbzlCaXJaZ0ZDalhYTGxrM0FzdENuem1JYzNyd0xLRWY5STI?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-11T19:23:13+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Instanța a anulat amenda de 15.000 de lei primită de ministrul Radu Miruță de la AMEPIP în cazul Avioane Craiova - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxObGpzeE0wSmUzNnNidGw2Z3RkMjJ6RXh0RjcwbjFaOW9jVnItVmE1QzdfcDVSME5yZDJPc2hwWDNNVHM4dkVvMW1NeHo0ODJtTWNjVDJadnE5SDJiajZ6Y3BzRE5wTXZENU1EZEp0VHJBY2JXNWx4UnpHeldrcDU5NXVsQUNvSkJ6U1FpTFA3dEg4SlR3VmxLWkZNY2s5djJ2VEFfbEdXa3NfZzJYaEY1anZHOG5XSHhndjQ2Yi03SWFLZkk1WkdqVHBxR1dRRG9MTFc2Y01kVWFmUlYzMUxqWG1TTGdtZVhtTE9pT1lDa21CUldEUkhsX1NiTll0Zm4w?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-11T19:22:58+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Polonia plafonează salariile medicilor, după un scandal cu un doctor din Varșovia care a încasat… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOb3hDaWJ4ZUNIV3ZfUWZUby1BTk9Qdmo4VmNfU3JtMERrT3o2WjYyVXBPMFkta3drcGw5Mm9zZUxEYTRTNU9pSHIyUWtRak5PZWtVQmVMZmFqdTdscFRiODlMbWhkSG5yVkc3WXV2by0zajFBanZTdmxiX1QyS3JnbmZKZENuS25ycmMzU0hRbUNFLWxRdkQwUUkzdkRNQ0llRFF4RzRBcXFYVUN2OTgtQkJLcGZTWGUwcGEwcTBhRW12UzQyeFlYUFZNLVI2ekJrYUZ2dWNrRWdpSU5GQ2lxbnBHWmdnMFVlWERvX2VDZTJQTE4wZXBuVG8yQUlFbEVSS3VGdVlEQ1R4Z0ZnLS1EZ0pwVdIBmAJBVV95cUxQYS1GU3BfTUpUaUZqOVdIN3hpdnJES292enBnd3MxRFBIQmNIOHRsdDI0RlBtRHVNNzhlcVlCY3R2eDIzSWFUdVhJbkxMd1dIU3pPVnhKbEFJODVXbzluMF9VRWJXajRnck5welBNUzNiM3hPNDFsVGU0M2Vhb3ZEakxkZ3Q2UzhuUG1veFlyY1FUVjFDeWVEV0VHRjd2X2JacTlNSjBhbS01cEZfNlVYS1FiNjM5Mld3VGltSWhkMldsRVpVODhFWU9CTlNrSmRtVHYxcUdraTY3Z1BFMjlYSXc2eUNNY3ZfajZhNGR0NGNVOHpKN0ItX0NOdy1Bek1GbnNzRXlpdExkOFRpakdlekNtQmY2V0xy?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-11T19:18:46+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Reședința de vară a fostului guvernator al Transilvaniei va fi reabilitată. Când va putea fi vizitată - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxON1gxLVVvWlNZM294Z0lON1lUaVYxMTNyTi1XWS1BZEt3anpybExoNndaaDd1NXlZUF9MM0VEVnpFZWdJUzRIQU9NUktxYmVTTG1vNklhclJ1OVpCdlpzeFhfLVZMMU5fWmZvcDRZUzc4U1NiTlhpYjhvbHU2SlFIWWhmMmZLNW1IYWZBcktPS2pEelNoLWxqLVdXLTlidHNxbUZqREpra1RCVnpJQnF1R3ZNcXI4S1pjQTU2SThmYk5CR2FwMlE?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-11T19:18:40+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue - CNBC",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5RN1BIOUNLUDBEY3R1bEdmZXhvcFF1YXhFZTFOTVhDbS1zREl0MmZsTkRaWTVmdDYwRG1COU1kTFM1bHNUSFhxeVU4SnFRRzVndnZIallrSl8tUVNCWnFLeDBmaG5Ec3hRQ3g2by1hUDYtVWpna3ZhT05yNVdtczDSAYQBQVVfeXFMT0lHTTVLalJFVlozbGNsd1ZyVndNMl91RmpkMFFGd1cySXRCSlFQZW9URGRjdlNDbGVRUTZsUkVTQ1VkZmlzdV9BV0g1T1ZWTFYxd3NJTXB3UUlZcTFaSloyWlVaQ3EzUmdrU3lIS3ZrZ0VQYWpKbEJaX0xWYkhtd1g3NHgx?oc=5",
       "source": "CNBC",
@@ -1702,6 +1694,17 @@
         "Energie și piețe"
       ],
       "region": "international"
+    },
+    {
+      "title": "Trei mari companii din India, interesate de investiții și extindere în România - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQQlBXMTVqSzhpZklfT255WEtlZmY0WDJCSFFQcWdpN3JRaHl6NzBmS0hsSzFuejZqR3ZSUnE0MmN4YjZYc09BcnpVM296dmw3N0VmZmpIMVFvNnJyenBIV0FYSDRneVpVZXI0cldjYUd0aUNzTjVYUFl1djBYYjU2MTQ0RDZkZ0VwbWlfYUJjLTNSSWhWTHMyYXVyYTI5MHNQdlRobml2aWM2MUZ2TU1Wa1pCeG5ONGZhWVRtcV9ydGNuYXpSOU9pdWUxV1psWE1lYmdUamZ6djBia3ozMXNPbWtod0VxbTd0RHgzZnc2X1VHUQ?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-11T18:46:47+00:00",
+      "topics": [
+        "Companii și insolvențe",
+        "Macroeconomie"
+      ],
+      "region": "romania"
     },
     {
       "title": "Blackheath housing plan approved despite 3,200 objections - BBC",
