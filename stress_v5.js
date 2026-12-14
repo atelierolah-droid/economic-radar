@@ -12,7 +12,7 @@ function monthEnds(asOf){
  return dates;
 }
 // Availability is a scenario cutoff only. Never write it into source observations.
-function replay(series,intervals,asOf,delay=0){
+function replay(series,intervals,asOf,delay=0,includeDetails=false){
  const cutoff=new Date(Date.parse(asOf)-delay*day).toISOString().slice(0,10);
  const inputs=series.map(s=>{
    let rows=s.observations;
@@ -31,7 +31,7 @@ function replay(series,intervals,asOf,delay=0){
  const r=calculate({asOf,series:inputs},o=>o.scenarioDate);
  const p=provisional(r);
  return {date:asOf,score:r.score,coverage:r.coverage,partial:p.score,raw:p.coverage,
-   count:p.included.length,domains:Object.fromEntries(Object.entries(r.domains).map(([k,v])=>[k,v.score]))};
+   count:p.included.length,...(includeDetails?{details:r.domains}:{}),domains:Object.fromEntries(Object.entries(r.domains).map(([k,v])=>[k,v.score]))};
 }
 function summarize(rows){
  const valid=rows.filter(x=>x.score!==null);

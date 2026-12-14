@@ -1,7 +1,8 @@
 'use strict';
 const {anchor,scoreAt}=require('./stress_v51');
 const {domains}=require('./stress_v4');
-function audit(series,history,result){
+const {replay}=require('./stress_v5');
+function audit(series,history,result,intervals=[]){
  const panel=anchor(series),windows={};
  for(const [a,b] of [[2008,2009],[2020,2020],[2022,2022]]){
   const dates=history.rows.filter(r=>+r.date.slice(0,4)>=a&&+r.date.slice(0,4)<=b).map(r=>r.date);
@@ -25,21 +26,20 @@ function audit(series,history,result){
  const generalCoverage={};
  for(const [a,b] of [[2008,2009],[2020,2020],[2022,2022]]){
   const dates=history.rows.filter(r=>+r.date.slice(0,4)>=a&&+r.date.slice(0,4)<=b);
+  const exact=dates.map(({date})=>replay(series,intervals,date,0,true));
   const indicators=series.map(s=>{
    const weight=domains[s.domain]/series.filter(x=>x.domain===s.domain).length;
-   const eligible=dates.filter(({date})=>{
-    const rows=s.observations.filter(o=>Number.isFinite(o.value)&&o.period<=date&&(!o.published||o.published<=date));
-    const unique=[...new Map(rows.map(o=>[o.period,o])).values()].sort((x,y)=>x.period.localeCompare(y.period));
-    return unique.length>=37&&Date.parse(date)-Date.parse(unique.at(-1).period)<=s.maxAgeDays*86400000;
-   }).length;
-   return {id:s.id,domain:s.domain,nominalWeight:weight,eligibleMonths:eligible,missingMonths:dates.length-eligible,missingWeightMonths:weight*(dates.length-eligible)};
+   const eligible=exact.filter(r=>r.details[s.domain].details.find(d=>d.id===s.id)?.score!=null).length;
+   const gated=exact.filter(r=>r.details[s.domain].score===null&&r.details[s.domain].details.find(d=>d.id===s.id)?.score!=null).length;
+   return {id:s.id,domain:s.domain,nominalWeight:weight,eligibleMonths:eligible,missingMonths:dates.length-eligible,missingWeightMonths:weight*(dates.length-eligible),domainGatedMonths:gated};
   }).sort((x,y)=>y.missingWeightMonths-x.missingWeightMonths);
-  generalCoverage[a]={months:dates.length,indicators,eligibleGeneralMonths:dates.filter(r=>r.score!==null).length};
+  generalCoverage[a]={months:dates.length,indicators,eligibleGeneralMonths:exact.filter(r=>r.score!==null).length,maxCoverage:Math.max(0,...exact.map(r=>r.coverage)),replayMatches:exact.every((r,i)=>dates[i].coverage===undefined||Math.abs(r.coverage-dates[i].coverage)<1e-10)};
+
  }
  const blockers=[];
  if(result.coverage<.75-1e-10)blockers.push('current coverage below 75%');
  if(Object.values(windows).some(w=>w.eligible<w.months))blockers.push('historical fixed basket incomplete');
  blockers.push('original vintage archive and point-in-time validation not established','historical thresholds not calibrated','public integration not validated');
- return {publicationReady:false,blockers,windows,provenance,generalCoverage:{method:'Diagnostic upper bound on individual availability using snapshot observations; legal interval reconstruction and domain gates not reproduced. Not a score or PIT test.',episodes:generalCoverage},sensitivity:{method:'Retrospective fixed basket, unchanged weights, equal calendar horizons; no PIT claim',scenarios:sensitivity}};
+ return {publicationReady:false,blockers,windows,provenance,generalCoverage:{method:'Exact retrospective engine replay including legal intervals and domain gates; not PIT.',episodes:generalCoverage},sensitivity:{method:'Retrospective fixed basket, unchanged weights, equal calendar horizons; no PIT claim',scenarios:sensitivity}};
 }
 module.exports={audit};
