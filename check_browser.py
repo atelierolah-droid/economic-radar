@@ -23,6 +23,13 @@ with sync_playwright() as pw:
         page.set_default_timeout(4000)
         expected = page.evaluate("radarCurrent.general.score.toLocaleString('ro-RO',{maximumFractionDigits:1})")
         assert expected in page.locator('a[href="#stres-economic"] .value').inner_text()
+        legend=page.locator('#home-history-radar')
+        assert '11 indicatori ficși' in legend.inner_text()
+        assert legend.evaluate('e=>getComputedStyle(e).color')==page.locator('#home-history-chart path').nth(1).evaluate('e=>getComputedStyle(e).stroke')
+        assert not page.locator('a[href="stress-preview.html"]').count()
+        page.select_option('#home-history-mode','general')
+        assert 'intern' in legend.inner_text()
+        page.select_option('#home-history-mode','fixed')
         for months in ('1','3','6'):
             page.select_option('#home-history-range', months)
             assert 'NaN' not in page.locator('#home-history-chart').inner_html()
@@ -40,7 +47,7 @@ with sync_playwright() as pw:
         page.select_option('#home-history-scale','rank')
         assert page.locator('#home-history-stats tr').count()==7
         assert 'NaN' not in chart.inner_html()
-        assert 'Percentile' in page.inner_text('#home-history-legend')
+        assert 'percentilă' in legend.inner_text() and 'BCE CLIFS' in page.inner_text('#home-history-legend')
         if width==390:
             chart.scroll_into_view_if_needed()
             box=chart.bounding_box()

@@ -100,12 +100,15 @@ function view(a,span){
 function refresh(){
  ranked=el('scale').value==='rank';
  const fixed=el('mode').value==='fixed',v=el('range').value;
+ const series=fixed?'Indice de stres economic calculat din 11 indicatori ficși':'Indice istoric de stres economic intern (V5.1)';
+ el('radar').textContent='● Radar Economic · '+series+(ranked?' · percentilă istorică':'');
  history=h.rows.map(r=>({date:r.date,score:fixed?r.fixed:r.score,coverage:100*(fixed?r.fixedCount/11:r.coverage),clifs:c[r.date.slice(0,7)]}));
  full=ranked?percentiles(history):history.map(r=>({...r,a:r.score,b:valid(r.clifs)?100*r.clifs/limit:null}));
  if(v==='2007')full=full.filter(r=>r.date>='2007-01-01');
  else if(['2008','2020','2022'].includes(v))full=full.filter(r=>r.date.startsWith(v)||v==='2008'&&r.date.startsWith('2009'));
  else if(v!=='all')full=full.slice(-Number(v));
- el('legend').textContent=ranked?'Percentile 0–100 în lunile comune din întregul istoric. Acoperirea rămâne în %.':'BCE CLIFS România · axa dreaptă 0–'+fmt(limit);
+ el('rank-note').hidden=!ranked;
+ el('legend').textContent=ranked?'BCE CLIFS România · percentilă istorică (0–100)':'BCE CLIFS România · axa dreaptă 0–'+fmt(limit);
  view(0,full.length-1);
 }
 for(const k of ['mode','range','scale'])el(k).onchange=refresh;
