@@ -1,60 +1,70 @@
 {
-  "updated": "2026-12-14T00:21:16.535612+00:00",
+  "updated": "2026-12-14T00:24:25.312399+00:00",
   "sources": {
-    "Profit.ro": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    "HotNews": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    "Ziarul Financiar": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
-    },
     "Economedia": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
+      "ok": true,
+      "count": 100
     },
     "Money.ro": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
+      "ok": true,
+      "count": 17
+    },
+    "Profit.ro": {
+      "ok": true,
+      "count": 38
+    },
+    "Ziarul Financiar": {
+      "ok": true,
+      "count": 37
+    },
+    "HotNews": {
+      "ok": true,
+      "count": 34
     },
     "Economica.net": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
+      "ok": true,
+      "count": 100
     },
     "Reuters": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    "Financial Times": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
+      "ok": true,
+      "count": 67
     },
     "CNBC": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    "BBC": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
+      "ok": true,
+      "count": 48
     },
     "IMF": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
+      "ok": true,
+      "count": 23
+    },
+    "BBC": {
+      "ok": true,
+      "count": 31
+    },
+    "Financial Times": {
+      "ok": true,
+      "count": 20
     },
     "Associated Press": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
+      "ok": true,
+      "count": 30
     },
     "ECB": {
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
+      "ok": true,
+      "count": 42
     }
   },
   "items": [
+    {
+      "title": "India’s banks battle cyber attacks and online scams - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9mNzFFOVRvLXB1X1ZSeDBjYndOcmZ2cXM5cmdqemxzaG9zR21CNmFfazZuRkFKeVhZeU9RX3N2N2lPalBLMngzaUJXMnBDaS1jcmt4cFdMWjdDR1U?oc=5",
+      "source": "BBC",
+      "published": "2026-12-13T23:34:11+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
     {
       "title": "Cel mai mare câştig macroeconomic al anului 2026, dacă s-ar putea spune aşa, este faptul că firmele nu a - Ziarul Financiar",
       "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxOTWpNeXgySm8xMW0zZU9SYWU0bjBRaTVfaUdiZUlzQzcwYkRfYXl4ckdHTy1HSi1BOEpMU1oyX2lZRDU2dGstZjUtcDRKRzRmTEZkMHJXU2NGaTBJZk9KcHpGUUgyOWFSenlnZjk0cldxNE1icnhqZjJzczZOZVdYcHJWWlUyRlpiQkVZM0xnNS1pQXlqSFR0SXRGLUVrZFRLYS0yNkM0bExGVlFtYmxCbXFlb3FyVl9WMWZDWmZwaTFldDhkeTJmbEhOVTctZS1rSVBBdHNiYkdhaTcyaDg3N2xxYko2UHNVUUpVNlU1MTF2dVFMZXNyZHNrVHBjVkhTSHl3ZmM2Z21pWU5xSDhiWGFEZUZ1T2dCaVphS21Pd0JFUjMtMHdHWndkZWhOelHSAbICQVVfeXFMTkEyMzRLRVR1OGFMcG1rbklaTzVOZ09ORFhKMTh4TnJnRlg2NW1tWjFXa3RvcHhrUzNqczlrZDFxS3ZhY3N5ZmFENXVVVmpBY0pfdG9RYU5Uejc5UDJmdDQ3eHNqX0QtQnpIeVJGVk9La3dHNUdTMjg2VGNxR2FkaklWNTduazllX0ZEOWZpT3Y3T2xielpjT1dmVkJia3E0bHoxMzY3MFg5d0gteFg4VmQ3NVczeEJWLUFKTXh2VkdEeFd1ZW80eXc5YlRGVlNiWFQ3eGxTUEdneDFHMFgzOFBUOHE1S1kzcTNqckNEY3lvUmJsVGc0d3k4MjdVS2loc2F4RzQzekJScHI3TUhVdVo5cEZhUlZydS1aWUFjdEEwUWRvVTMtSDdLNHd0UDJMQkxR?oc=5",
@@ -976,6 +986,16 @@
       "region": "romania"
     },
     {
+      "title": "OUG adoptată de Guvern: Exceptări la impozite locale în 2027, investiții PNRR și taxare inversă la TVA - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNRldkUDh6bUpZa09ydElwcThZOS1BNWRYX2NMVXdjQ3BIVDhmNDRYLW1XbTIzT0JscVpfTHNaMG41SWpZeThNaDdzcVRGS2xWOGpxREZuSzQxS3VNNmd6YXliLUtGaDdlTXUwSXl3THQtQkJxVlFOaURJMGRRYlJEeDFsc0l2U2RNdlFBX0Z4RW83eWxib3VVcGVybG1JVEV6YXo3a0JCY2VVRnpLRFpDdDFBTDRkaXIxdmo2RDVRcHl2V1NuUUoxdTJzYkxfWmE3Q29DaFp3VDh1UjRxWW1MeU5jX1J6R3lUWndld3dLd0N6YlBuMk83UGRUcGIzZw?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-12T13:27:55+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "20 de ani în UE. România a recuperat o mare parte din decalajul economic față de Europa - Money.ro",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWEJ4eVZUb0xNYUQxOG84VEtTajJBWjAyZDFfSkltN1pUZkg0amNFWGh2QnE4ZTBaMk5HRTE2dmc5VmlxVFhNOHF0Tm54bG9najBqZXFIdW1YSzVRMnJOMkR2TUZ6SXZMTG9Bek9fVDNVaUVrS0pfbnVaR0JZWHNWdzlPeWZiZEZWNDVjU29oSmVtUGh4UzRSYmVfZUl3QlY5Tzc1NFFrNk42Y1RTbV9nVDdrTzliQkE?oc=5",
       "source": "Money.ro",
@@ -1257,6 +1277,16 @@
       "region": "romania"
     },
     {
+      "title": "US judge blocks Trump rule ending housing aid for mixed immigration status families - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOX1JLemhVanpSb1dnZ1pIdHVPbDV4QWVLS3JlcC1fVWV5N3J5VVdaSWV3Q0ZZX0JtTHVrbjk3eU8yZUstcnRtV0RmZFh6RVhuNWlHOF9oSDU1a2oyN0c5QmU1cnlWb1BWMUYwUnNjWG1nQXRhbjgzRFU0bTZxdlNvbWhMUHhvSXRYRzBzcjVvLUpybjFNaHJYemJueTRTRWJuRHA0SDZtbldKMnpRaGdrR0N4RmZWUEw2RVgzV3lR?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-12T02:36:32+00:00",
+      "topics": [
+        "Imobiliare și construcții"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Narendra Modi hosts rally in Toronto as India and Canada seek trade deal - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZVkycWZaY1NHeGFZQlB1dTZxRGVvdThPaHBCdUtBbmVvNGtQb1lfT2ZGMlNEanZFYWtUS2ZkWTAtQklDYzB4Vm5ZeWtQaWI1QXM1d2RRWHdHQnJHVHZXUU1zcG9aeGZNbHBCU0o4MFVNelJSbWI4SUt0VDZqUkRLcXoyUlk?oc=5",
       "source": "Financial Times",
@@ -1273,16 +1303,6 @@
       "published": "2026-12-12T01:45:49+00:00",
       "topics": [
         "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "US judge blocks Trump rule ending housing aid for mixed immigration status families - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOX1JLemhVanpSb1dnZ1pIdHVPbDV4QWVLS3JlcC1fVWV5N3J5VVdaSWV3Q0ZZX0JtTHVrbjk3eU8yZUstcnRtV0RmZFh6RVhuNWlHOF9oSDU1a2oyN0c5QmU1cnlWb1BWMUYwUnNjWG1nQXRhbjgzRFU0bTZxdlNvbWhMUHhvSXRYRzBzcjVvLUpybjFNaHJYemJueTRTRWJuRHA0SDZtbldKMnpRaGdrR0N4RmZWUEw2RVgzV3lR?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-12T00:49:00+00:00",
-      "topics": [
-        "Imobiliare și construcții"
       ],
       "region": "international"
     },
@@ -1503,16 +1523,6 @@
       "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOb3hDaWJ4ZUNIV3ZfUWZUby1BTk9Qdmo4VmNfU3JtMERrT3o2WjYyVXBPMFkta3drcGw5Mm9zZUxEYTRTNU9pSHIyUWtRak5PZWtVQmVMZmFqdTdscFRiODlMbWhkSG5yVkc3WXV2by0zajFBanZTdmxiX1QyS3JnbmZKZENuS25ycmMzU0hRbUNFLWxRdkQwUUkzdkRNQ0llRFF4RzRBcXFYVUN2OTgtQkJLcGZTWGUwcGEwcTBhRW12UzQyeFlYUFZNLVI2ekJrYUZ2dWNrRWdpSU5GQ2lxbnBHWmdnMFVlWERvX2VDZTJQTE4wZXBuVG8yQUlFbEVSS3VGdVlEQ1R4Z0ZnLS1EZ0pwVdIBmAJBVV95cUxQYS1GU3BfTUpUaUZqOVdIN3hpdnJES292enBnd3MxRFBIQmNIOHRsdDI0RlBtRHVNNzhlcVlCY3R2eDIzSWFUdVhJbkxMd1dIU3pPVnhKbEFJODVXbzluMF9VRWJXajRnck5welBNUzNiM3hPNDFsVGU0M2Vhb3ZEakxkZ3Q2UzhuUG1veFlyY1FUVjFDeWVEV0VHRjd2X2JacTlNSjBhbS01cEZfNlVYS1FiNjM5Mld3VGltSWhkMldsRVpVODhFWU9CTlNrSmRtVHYxcUdraTY3Z1BFMjlYSXc2eUNNY3ZfajZhNGR0NGNVOHpKN0ItX0NOdy1Bek1GbnNzRXlpdExkOFRpakdlekNtQmY2V0xy?oc=5",
       "source": "Economica.net",
       "published": "2026-12-11T19:18:46+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Reședința de vară a fostului guvernator al Transilvaniei va fi reabilitată. Când va putea fi vizitată - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxON1gxLVVvWlNZM294Z0lON1lUaVYxMTNyTi1XWS1BZEt3anpybExoNndaaDd1NXlZUF9MM0VEVnpFZWdJUzRIQU9NUktxYmVTTG1vNklhclJ1OVpCdlpzeFhfLVZMMU5fWmZvcDRZUzc4U1NiTlhpYjhvbHU2SlFIWWhmMmZLNW1IYWZBcktPS2pEelNoLWxqLVdXLTlidHNxbUZqREpra1RCVnpJQnF1R3ZNcXI4S1pjQTU2SThmYk5CR2FwMlE?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-11T19:18:40+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -2060,16 +2070,6 @@
       "published": "2026-12-10T18:13:00+00:00",
       "topics": [
         "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Wall Street banks secure contentious capital win as Fed finalizes overhaul - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZ1FjM0RNUHI3ZS1MbDRVWWp2T2RIZ2x0anY2cFY1bjd6Rkk4VlluZkltdUE1cko0RDlhRDVZUWNhTFF1SXE5WVplT1hMNU1VOEc1M2Q1d3Q0aXRYV0VaN0Z0eTUwSGNKWW1KREExQTM1M25HOVN2Sm9wRkdDSjFoVXdzZFFRb1I2QzJaMjMtak91QkZxem5URXdLWGNkU2FrbTgzVG1WWVNQU25Ob2JuOdIBtgFBVV95cUxOSUtHNTQ1Z3ZqMjdRaE9OQmZ2UFVNdnNEMnZ4SmxtWGtlT1ZjcjlfU0lSY1U4R1pKU1laVXpaSjZrSGs4QnVnMnN2UFdXa2hyU3Z4WlpPWDlaNTVPcmNva0U4eThIVDVSQnJrRGhqQXRmUWNEX0JITE02eDBoWGlCRHk1U0gwZERkY1BoZkNYZzcxcnVDcHI2SzhnLV9pNi1VN2pHRFpCZW1SRXdYcko3Mk5xckt4dw?oc=5",
-      "source": "CNBC",
-      "published": "2026-12-10T18:07:14+00:00",
-      "topics": [
-        "Bănci și creditare"
       ],
       "region": "international"
     }
