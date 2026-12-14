@@ -6036,10 +6036,14 @@
       {
         "date": "2026-12-11",
         "price": 3743.699951171875
+      },
+      {
+        "date": "2026-12-13",
+        "price": 3759.89990234375
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-13T22:21:12.291289+00:00",
+    "updated": "2026-12-14T00:09:28.834375+00:00",
     "error": null
   },
   "banks": {
@@ -6134,7 +6138,7 @@
       }
     ],
     "source": "FDIC BankFind API · din 2024 · verificare incompletă: Lista oficială: HTTP Error 403: Forbidden",
-    "updated": "2026-12-13T22:21:14.339408+00:00",
+    "updated": "2026-12-14T00:09:48.903690+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6629,8 +6633,8 @@
       "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-13T22:21:17.330540+00:00",
-    "attempted": "2026-12-13T22:21:17.330548+00:00",
+    "updated": "2026-12-14T00:10:06.064339+00:00",
+    "attempted": "2026-12-14T00:10:06.064346+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17327,10 +17331,17 @@
         "usd_price": 3743.699951171875,
         "fx_rate": 4.9437,
         "fx_date": "2026-12-11"
+      },
+      {
+        "date": "2026-12-13",
+        "price": 597.6121983641648,
+        "usd_price": 3759.89990234375,
+        "fx_rate": 4.9437,
+        "fx_date": "2026-12-11"
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-13T22:21:13.642261+00:00",
+    "updated": "2026-12-14T00:09:48.176327+00:00",
     "error": null
   },
   "brent": {
@@ -23369,11 +23380,15 @@
       },
       {
         "date": "2026-12-11",
-        "price": 83.04000091552734
+        "price": 84.7699966430664
+      },
+      {
+        "date": "2026-12-13",
+        "price": 83.22000122070312
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-13T22:21:14.472059+00:00",
+    "updated": "2026-12-14T00:09:49.083763+00:00",
     "error": null
   },
   "eur_ron": {
@@ -29528,7 +29543,7 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-13T22:21:16.937517+00:00",
+    "updated": "2026-12-14T00:10:05.648930+00:00",
     "error": null
   },
   "gasoline": {
@@ -35567,11 +35582,15 @@
       },
       {
         "date": "2026-12-11",
-        "price": 0.6227591805084112
+        "price": 0.6224686375059182
+      },
+      {
+        "date": "2026-12-13",
+        "price": 0.6227327904112847
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-13T22:21:17.073364+00:00",
+    "updated": "2026-12-14T00:10:05.842484+00:00",
     "error": null
   },
   "diesel": {
@@ -41611,10 +41630,14 @@
       {
         "date": "2026-12-11",
         "price": 0.8504490965207994
+      },
+      {
+        "date": "2026-12-13",
+        "price": 0.8524568223587503
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-13T22:21:17.305029+00:00",
+    "updated": "2026-12-14T00:10:06.046023+00:00",
     "error": null
   },
   "property_sales": {
@@ -73929,7 +73952,7 @@
       }
     },
     "source": "ANCPI · Anuntat.ro · Champions Radar (CC BY 4.0)",
-    "updated": "2026-12-13T18:13:14.060094+00:00",
+    "updated": "2026-12-14T00:10:07.753896+00:00",
     "error": null
   },
   "property_mortgages": {
@@ -93630,7 +93653,7 @@
       ]
     },
     "source": "ANCPI, prelucrare Champions Radar · CC BY 4.0",
-    "updated": "2026-12-13T00:16:44.904339+00:00",
+    "updated": "2026-12-14T00:10:07.810318+00:00",
     "error": null
   },
   "editorial": {
@@ -93777,7 +93800,7 @@
         42336
       ]
     ],
-    "checked": "2026-12-13T18:18:38.576010+00:00",
+    "checked": "2026-12-14T00:10:10.886619+00:00",
     "error": null
   }
 }
