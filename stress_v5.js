@@ -31,7 +31,7 @@ function replay(series,intervals,asOf,delay=0){
  const r=calculate({asOf,series:inputs},o=>o.scenarioDate);
  const p=provisional(r);
  return {date:asOf,score:r.score,coverage:r.coverage,partial:p.score,raw:p.coverage,
-   count:p.included.length,domains:Object.fromEntries(Object.entries(r.domains).map(([k,v])=>[k,v.score]))};
+   count:p.included.length,domainDetails:Object.fromEntries(Object.entries(r.domains).map(([k,v])=>[k,{coverage:v.coverage,score:v.score}])),domains:Object.fromEntries(Object.entries(r.domains).map(([k,v])=>[k,v.score]))};
 }
 function summarize(rows){
  const valid=rows.filter(x=>x.score!==null);

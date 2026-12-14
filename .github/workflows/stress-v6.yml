@@ -1,0 +1,37 @@
+name: Economic Radar V6 validation
+on:
+  push:
+    branches: [stress-v6-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test stress_v*.test.js
+      - run: python3 -m unittest test_sales_history
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: published
+          sparse-checkout: |
+            data.json
+            bitcoin_history.json
+          sparse-checkout-cone-mode: false
+      - run: node stress_v6_report.js
+        env:
+          MARKET_DIR: published
+      - uses: actions/upload-artifact@v4
+        with:
+          name: economic-radar-v6
+          path: |
+            stress_v6_report.json
+            economic-radar-v6.html
+          if-no-files-found: error
+      - run: node -e "const r=require('./stress_v6_report.json');if(!Number.isFinite(r.general.score)||Object.keys(r.errors).length)throw Error('Incomplete validation')"
