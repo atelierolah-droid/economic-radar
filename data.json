@@ -6137,9 +6137,9 @@
         "ID": "4110"
       }
     ],
-    "source": "FDIC BankFind API · din 2024 · verificare incompletă: Lista oficială: HTTP Error 403: Forbidden",
-    "updated": "2026-12-14T06:00:30.127126+00:00",
-    "error": null
+    "source": "FDIC BankFind API · ediție 2026-12-07 · din 2024 · verificare incompletă: Lista oficială: HTTP Error 403: Forbidden",
+    "error": null,
+    "updated": "2026-12-14T07:34:33.962592+00:00"
   },
   "insolvencies": {
     "data": [],
@@ -6148,180 +6148,180 @@
   },
   "onrc": {
     "data": {
-      "generated_at": "2026-12-01T11:55:43.565218+00:00",
+      "generated_at": "2026-12-14T07:34:24.055272+00:00",
       "source": "ONRC / data.gov.ro",
       "license": "CC BY 4.0",
-      "total_firme_romania": 4228296,
-      "total_identificatori_caen": 82656,
-      "total_dezvoltatori_identificati": 82656,
+      "total_firme_romania": 4241176,
+      "total_identificatori_caen": 83414,
+      "total_dezvoltatori_identificati": 83414,
       "identificatori_necorelati": 0,
       "statistici_nationale": {
-        "total": 82656,
-        "radiere": 16527,
-        "functionare": 63014,
-        "faliment": 742,
-        "incidenta_legii_insolventei": 1160,
-        "dizolvare": 1506,
-        "lichidare": 234,
-        "insolventa": 336,
+        "total": 83414,
+        "radiere": 16599,
+        "functionare": 63685,
+        "faliment": 751,
+        "incidenta_legii_insolventei": 1174,
+        "dizolvare": 1509,
+        "lichidare": 233,
+        "insolventa": 340,
         "activitate_suspendata": 74,
-        "reorganizare_judiciara": 71
+        "reorganizare_judiciara": 72
       },
       "statistici_judete": {
         "ALBA": {
-          "total": 751,
+          "total": 749,
           "faliment": 11,
           "incidenta_legii_insolventei": 16,
-          "functionare": 515,
+          "functionare": 513,
           "radiere": 207,
           "insolventa": 3,
           "dizolvare": 13,
           "reorganizare_judiciara": 2
         },
         "ARAD": {
-          "total": 1335,
-          "functionare": 1017,
+          "total": 1350,
+          "functionare": 1032,
           "dizolvare": 11,
-          "radiere": 285,
-          "faliment": 12,
-          "incidenta_legii_insolventei": 14,
+          "radiere": 287,
+          "faliment": 11,
+          "incidenta_legii_insolventei": 13,
           "lichidare": 4,
           "insolventa": 1,
           "activitate_suspendata": 1
         },
         "ARGEŞ": {
-          "total": 1449,
-          "functionare": 1174,
+          "total": 1461,
+          "functionare": 1184,
           "radiere": 230,
-          "dizolvare": 20,
+          "dizolvare": 22,
           "faliment": 18,
           "incidenta_legii_insolventei": 14,
           "reorganizare_judiciara": 2,
           "insolventa": 4
         },
         "BACĂU": {
-          "total": 935,
-          "functionare": 711,
+          "total": 941,
+          "functionare": 715,
           "radiere": 191,
           "activitate_suspendata": 4,
-          "dizolvare": 17,
+          "dizolvare": 18,
           "faliment": 8,
-          "incidenta_legii_insolventei": 10,
+          "incidenta_legii_insolventei": 11,
           "lichidare": 3,
-          "insolventa": 2
+          "insolventa": 3
         },
         "BIHOR": {
-          "total": 2173,
-          "functionare": 1716,
-          "radiere": 379,
-          "dizolvare": 34,
-          "insolventa": 11,
-          "incidenta_legii_insolventei": 38,
-          "faliment": 25,
+          "total": 2193,
+          "functionare": 1734,
+          "radiere": 383,
+          "dizolvare": 35,
+          "incidenta_legii_insolventei": 35,
+          "insolventa": 10,
+          "faliment": 23,
           "lichidare": 5,
           "reorganizare_judiciara": 2,
           "activitate_suspendata": 1
         },
         "BISTRIŢA-NĂSĂUD": {
-          "total": 667,
-          "functionare": 493,
-          "radiere": 137,
+          "total": 670,
+          "functionare": 496,
+          "radiere": 138,
           "incidenta_legii_insolventei": 16,
-          "dizolvare": 18,
-          "faliment": 5,
-          "insolventa": 3,
+          "dizolvare": 17,
+          "faliment": 6,
           "lichidare": 2,
-          "activitate_suspendata": 1
+          "activitate_suspendata": 1,
+          "insolventa": 2
         },
         "BOTOŞANI": {
           "total": 243,
           "functionare": 180,
           "radiere": 54,
-          "reorganizare_judiciara": 2,
           "incidenta_legii_insolventei": 5,
+          "reorganizare_judiciara": 2,
           "dizolvare": 4,
           "insolventa": 2,
           "faliment": 1
         },
         "BRAŞOV": {
-          "total": 4487,
-          "radiere": 938,
-          "functionare": 3342,
-          "dizolvare": 78,
-          "faliment": 49,
-          "incidenta_legii_insolventei": 83,
+          "total": 4521,
+          "radiere": 941,
+          "functionare": 3373,
+          "dizolvare": 76,
+          "faliment": 50,
+          "incidenta_legii_insolventei": 85,
           "lichidare": 18,
           "insolventa": 26,
           "activitate_suspendata": 2,
-          "reorganizare_judiciara": 6
+          "reorganizare_judiciara": 7
         },
         "BRĂILA": {
-          "total": 262,
+          "total": 261,
           "functionare": 172,
           "radiere": 79,
           "faliment": 2,
-          "incidenta_legii_insolventei": 5,
-          "insolventa": 3,
+          "incidenta_legii_insolventei": 4,
+          "insolventa": 2,
           "dizolvare": 5,
           "activitate_suspendata": 1
         },
         "BUCUREŞTI": {
-          "total": 27173,
-          "radiere": 5823,
-          "functionare": 20383,
-          "insolventa": 66,
-          "incidenta_legii_insolventei": 292,
-          "dizolvare": 496,
-          "faliment": 210,
+          "total": 27441,
+          "radiere": 5846,
+          "functionare": 20612,
+          "incidenta_legii_insolventei": 299,
+          "insolventa": 71,
+          "dizolvare": 506,
+          "faliment": 213,
           "activitate_suspendata": 31,
-          "reorganizare_judiciara": 16,
-          "lichidare": 86
+          "reorganizare_judiciara": 15,
+          "lichidare": 85
         },
         "BUZĂU": {
-          "total": 421,
-          "functionare": 319,
+          "total": 425,
+          "functionare": 323,
           "radiere": 85,
-          "insolventa": 5,
           "incidenta_legii_insolventei": 6,
+          "insolventa": 5,
           "dizolvare": 10,
           "lichidare": 1,
           "reorganizare_judiciara": 1
         },
         "CARAŞ-SEVERIN": {
-          "total": 419,
+          "total": 423,
           "radiere": 125,
-          "functionare": 270,
+          "functionare": 273,
           "incidenta_legii_insolventei": 12,
           "insolventa": 1,
           "faliment": 6,
-          "dizolvare": 9,
+          "dizolvare": 10,
           "lichidare": 4
         },
         "CLUJ": {
-          "total": 5630,
-          "radiere": 1043,
-          "functionare": 4366,
-          "dizolvare": 112,
-          "faliment": 63,
-          "incidenta_legii_insolventei": 78,
-          "lichidare": 25,
-          "insolventa": 11,
+          "total": 5662,
+          "radiere": 1049,
+          "functionare": 4392,
+          "dizolvare": 111,
+          "faliment": 64,
+          "incidenta_legii_insolventei": 80,
+          "lichidare": 24,
+          "insolventa": 12,
           "reorganizare_judiciara": 4,
           "activitate_suspendata": 2
         },
         "CONSTANŢA": {
-          "total": 2763,
-          "functionare": 2178,
-          "radiere": 478,
+          "total": 2789,
+          "functionare": 2201,
+          "radiere": 480,
           "lichidare": 6,
           "dizolvare": 51,
           "faliment": 28,
-          "incidenta_legii_insolventei": 46,
-          "insolventa": 17
+          "incidenta_legii_insolventei": 47,
+          "insolventa": 18
         },
         "COVASNA": {
-          "total": 214,
-          "functionare": 165,
+          "total": 217,
+          "functionare": 168,
           "radiere": 45,
           "dizolvare": 1,
           "faliment": 2,
@@ -6329,8 +6329,8 @@
           "reorganizare_judiciara": 1
         },
         "CĂLĂRAŞI": {
-          "total": 211,
-          "functionare": 166,
+          "total": 216,
+          "functionare": 171,
           "radiere": 38,
           "lichidare": 3,
           "faliment": 2,
@@ -6338,157 +6338,157 @@
           "dizolvare": 2
         },
         "DOLJ": {
-          "total": 903,
-          "functionare": 731,
+          "total": 907,
+          "functionare": 735,
           "radiere": 140,
           "dizolvare": 15,
-          "insolventa": 6,
           "incidenta_legii_insolventei": 12,
+          "insolventa": 6,
           "reorganizare_judiciara": 3,
           "faliment": 3,
           "lichidare": 3,
           "activitate_suspendata": 2
         },
         "DÂMBOVIŢA": {
-          "total": 1036,
-          "radiere": 191,
-          "functionare": 799,
+          "total": 1056,
+          "radiere": 195,
+          "functionare": 818,
           "faliment": 15,
-          "incidenta_legii_insolventei": 18,
-          "dizolvare": 25,
+          "incidenta_legii_insolventei": 19,
+          "dizolvare": 21,
           "reorganizare_judiciara": 1,
-          "insolventa": 2,
+          "insolventa": 3,
           "activitate_suspendata": 2,
           "lichidare": 1
         },
         "GALAŢI": {
-          "total": 486,
+          "total": 493,
           "radiere": 117,
-          "functionare": 344,
-          "insolventa": 5,
+          "functionare": 350,
           "incidenta_legii_insolventei": 12,
-          "dizolvare": 6,
-          "faliment": 5,
+          "insolventa": 4,
+          "dizolvare": 7,
+          "faliment": 6,
           "lichidare": 4,
           "reorganizare_judiciara": 2
         },
         "GIURGIU": {
-          "total": 746,
-          "functionare": 603,
+          "total": 753,
+          "functionare": 609,
           "radiere": 125,
+          "incidenta_legii_insolventei": 10,
+          "insolventa": 3,
           "dizolvare": 6,
-          "faliment": 5,
-          "incidenta_legii_insolventei": 9,
+          "faliment": 6,
           "reorganizare_judiciara": 1,
-          "lichidare": 1,
-          "insolventa": 3
+          "lichidare": 1
         },
         "GORJ": {
-          "total": 313,
-          "functionare": 266,
-          "radiere": 40,
+          "total": 317,
+          "functionare": 269,
+          "radiere": 42,
           "faliment": 4,
           "incidenta_legii_insolventei": 5,
-          "dizolvare": 2,
+          "dizolvare": 1,
           "reorganizare_judiciara": 1
         },
         "HARGHITA": {
-          "total": 415,
-          "functionare": 293,
+          "total": 419,
+          "functionare": 296,
           "radiere": 115,
-          "insolventa": 3,
-          "incidenta_legii_insolventei": 4,
+          "incidenta_legii_insolventei": 5,
+          "insolventa": 4,
           "dizolvare": 2,
           "lichidare": 1,
           "reorganizare_judiciara": 1
         },
         "HUNEDOARA": {
-          "total": 617,
-          "radiere": 176,
-          "insolventa": 9,
-          "incidenta_legii_insolventei": 15,
+          "total": 620,
+          "radiere": 177,
+          "incidenta_legii_insolventei": 16,
+          "insolventa": 10,
           "functionare": 401,
-          "lichidare": 6,
-          "dizolvare": 15,
+          "lichidare": 8,
+          "dizolvare": 14,
           "faliment": 6,
           "activitate_suspendata": 3
         },
         "IALOMIŢA": {
-          "total": 258,
+          "total": 261,
           "radiere": 63,
-          "functionare": 179,
+          "functionare": 182,
           "dizolvare": 11,
-          "insolventa": 2,
           "incidenta_legii_insolventei": 4,
+          "insolventa": 2,
           "faliment": 2,
           "lichidare": 1
         },
         "IAŞI": {
-          "total": 4164,
-          "functionare": 3205,
-          "radiere": 806,
+          "total": 4197,
+          "functionare": 3234,
+          "radiere": 809,
           "lichidare": 6,
-          "dizolvare": 76,
-          "faliment": 41,
-          "incidenta_legii_insolventei": 63,
-          "insolventa": 19,
-          "reorganizare_judiciara": 4,
+          "dizolvare": 75,
+          "faliment": 44,
+          "incidenta_legii_insolventei": 65,
+          "insolventa": 17,
+          "reorganizare_judiciara": 5,
           "activitate_suspendata": 8
         },
         "ILFOV": {
-          "total": 7935,
-          "functionare": 6209,
-          "radiere": 1457,
-          "dizolvare": 149,
-          "reorganizare_judiciara": 6,
+          "total": 8029,
+          "functionare": 6295,
+          "radiere": 1463,
+          "dizolvare": 151,
           "incidenta_legii_insolventei": 103,
+          "reorganizare_judiciara": 6,
           "faliment": 67,
           "insolventa": 30,
           "activitate_suspendata": 3,
           "lichidare": 8
         },
         "MARAMUREŞ": {
-          "total": 1003,
+          "total": 1012,
           "lichidare": 4,
-          "functionare": 733,
+          "functionare": 742,
           "radiere": 219,
           "incidenta_legii_insolventei": 23,
           "dizolvare": 19,
           "activitate_suspendata": 4,
           "faliment": 11,
-          "insolventa": 6,
-          "reorganizare_judiciara": 3
+          "insolventa": 5,
+          "reorganizare_judiciara": 4
         },
         "MEHEDINŢI": {
-          "total": 293,
+          "total": 295,
           "radiere": 93,
-          "functionare": 188,
+          "functionare": 190,
           "faliment": 4,
           "incidenta_legii_insolventei": 4,
           "lichidare": 2,
           "dizolvare": 4
         },
         "MUREŞ": {
-          "total": 972,
-          "functionare": 812,
+          "total": 984,
+          "functionare": 823,
+          "dizolvare": 11,
           "radiere": 142,
           "faliment": 4,
           "incidenta_legii_insolventei": 7,
-          "dizolvare": 10,
           "reorganizare_judiciara": 1,
           "lichidare": 1,
           "activitate_suspendata": 1,
           "insolventa": 2
         },
         "NEAMŢ": {
-          "total": 487,
-          "functionare": 370,
+          "total": 490,
+          "functionare": 372,
           "radiere": 94,
           "faliment": 6,
-          "incidenta_legii_insolventei": 12,
+          "incidenta_legii_insolventei": 13,
           "insolventa": 4,
           "dizolvare": 5,
-          "reorganizare_judiciara": 2,
+          "reorganizare_judiciara": 3,
           "lichidare": 3,
           "activitate_suspendata": 1
         },
@@ -6497,64 +6497,63 @@
           "radiere": 2
         },
         "OLT": {
-          "total": 355,
+          "total": 364,
           "dizolvare": 12,
-          "functionare": 289,
+          "functionare": 298,
           "radiere": 48,
-          "insolventa": 1,
           "incidenta_legii_insolventei": 3,
+          "insolventa": 1,
           "lichidare": 2,
           "faliment": 2
         },
         "PRAHOVA": {
-          "total": 1935,
-          "radiere": 426,
-          "functionare": 1408,
+          "total": 1960,
+          "radiere": 428,
+          "functionare": 1431,
           "lichidare": 9,
-          "insolventa": 16,
-          "incidenta_legii_insolventei": 46,
-          "dizolvare": 44,
-          "faliment": 27,
+          "faliment": 30,
+          "incidenta_legii_insolventei": 48,
+          "insolventa": 15,
+          "dizolvare": 42,
           "reorganizare_judiciara": 3,
           "activitate_suspendata": 1
         },
         "SATU MARE": {
-          "total": 734,
-          "functionare": 552,
-          "radiere": 150,
-          "faliment": 12,
-          "incidenta_legii_insolventei": 14,
+          "total": 745,
+          "functionare": 564,
+          "radiere": 153,
           "dizolvare": 15,
-          "reorganizare_judiciara": 1,
+          "faliment": 9,
+          "incidenta_legii_insolventei": 10,
           "insolventa": 1,
           "lichidare": 1
         },
         "SIBIU": {
-          "total": 2112,
-          "radiere": 419,
-          "functionare": 1606,
+          "total": 2131,
+          "radiere": 421,
+          "functionare": 1623,
           "dizolvare": 36,
-          "insolventa": 27,
-          "incidenta_legii_insolventei": 35,
-          "lichidare": 11,
+          "incidenta_legii_insolventei": 36,
+          "insolventa": 29,
+          "lichidare": 10,
           "activitate_suspendata": 3,
-          "reorganizare_judiciara": 4,
+          "reorganizare_judiciara": 3,
           "faliment": 7
         },
         "SUCEAVA": {
-          "total": 1192,
-          "functionare": 989,
-          "radiere": 158,
-          "dizolvare": 27,
-          "faliment": 12,
-          "incidenta_legii_insolventei": 15,
-          "insolventa": 1,
+          "total": 1200,
+          "functionare": 995,
+          "radiere": 159,
+          "dizolvare": 26,
+          "faliment": 13,
+          "incidenta_legii_insolventei": 17,
+          "insolventa": 2,
           "lichidare": 1,
           "activitate_suspendata": 1
         },
         "SĂLAJ": {
-          "total": 358,
-          "functionare": 265,
+          "total": 361,
+          "functionare": 268,
           "faliment": 5,
           "incidenta_legii_insolventei": 5,
           "radiere": 83,
@@ -6571,50 +6570,50 @@
           "insolventa": 1
         },
         "TIMIŞ": {
-          "total": 5466,
-          "functionare": 4275,
-          "radiere": 1003,
-          "insolventa": 30,
-          "incidenta_legii_insolventei": 69,
-          "dizolvare": 101,
-          "faliment": 37,
+          "total": 5502,
+          "functionare": 4310,
+          "radiere": 1008,
+          "incidenta_legii_insolventei": 67,
+          "insolventa": 27,
+          "dizolvare": 99,
+          "faliment": 38,
           "lichidare": 12,
           "reorganizare_judiciara": 1,
           "activitate_suspendata": 1
         },
         "TULCEA": {
           "total": 285,
-          "functionare": 204,
+          "functionare": 203,
           "radiere": 63,
           "faliment": 8,
-          "incidenta_legii_insolventei": 13,
-          "insolventa": 5,
+          "incidenta_legii_insolventei": 14,
+          "insolventa": 6,
           "dizolvare": 5
         },
         "VASLUI": {
-          "total": 343,
-          "functionare": 268,
-          "radiere": 57,
-          "insolventa": 2,
+          "total": 345,
+          "functionare": 269,
+          "radiere": 58,
           "incidenta_legii_insolventei": 6,
+          "insolventa": 2,
           "faliment": 4,
           "dizolvare": 11
         },
         "VRANCEA": {
-          "total": 380,
+          "total": 389,
           "dizolvare": 3,
-          "functionare": 318,
+          "functionare": 327,
           "radiere": 51,
           "faliment": 2,
           "incidenta_legii_insolventei": 8,
           "insolventa": 4
         },
         "VÂLCEA": {
-          "total": 457,
-          "functionare": 335,
-          "radiere": 96,
-          "faliment": 8,
-          "incidenta_legii_insolventei": 11,
+          "total": 459,
+          "functionare": 337,
+          "radiere": 97,
+          "faliment": 7,
+          "incidenta_legii_insolventei": 10,
           "insolventa": 2,
           "dizolvare": 11,
           "reorganizare_judiciara": 1
@@ -6627,14 +6626,14 @@
         "status_categories_can_overlap": true,
         "active_insolvency_confirmed": false
       },
-      "snapshot_date": "2026-11-04",
-      "dataset_id": "c2c88c9d-4824-45f1-90ec-656f1c0d8785",
-      "dataset_signature": "46982c08e74a1608106d108d59080b4a45018afb423ca8feaa0ad8c1ca1d0f24",
-      "source_url": "https://data.gov.ro/dataset/c2c88c9d-4824-45f1-90ec-656f1c0d8785"
+      "snapshot_date": "2026-12-03",
+      "dataset_id": "23742402-21db-4b9d-a535-07edf8a4a63c",
+      "dataset_signature": "5b9640f99e6186e38c162d1cb6be59119470a82f8e5e79934ea212f09e0e50c6",
+      "source_url": "https://data.gov.ro/dataset/23742402-21db-4b9d-a535-07edf8a4a63c"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-14T06:01:11.602817+00:00",
-    "attempted": "2026-12-14T06:01:11.602823+00:00",
+    "updated": "2026-12-14T07:36:06.716608+00:00",
+    "attempted": "2026-12-14T07:36:06.716620+00:00",
     "error": null
   },
   "onrc_history": [
@@ -6765,6 +6764,14 @@
       "total_dezvoltatori_identificati": 82656,
       "insolventa": 336,
       "faliment": 742
+    },
+    {
+      "snapshot_date": "2026-12-03",
+      "dataset_signature": "5b9640f99e6186e38c162d1cb6be59119470a82f8e5e79934ea212f09e0e50c6",
+      "total_firme_romania": 4241176,
+      "total_dezvoltatori_identificati": 83414,
+      "insolventa": 340,
+      "faliment": 751
     }
   ],
   "gold_ron": {
@@ -29543,8 +29550,8 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-14T03:49:18.231279+00:00",
-    "error": "The read operation timed out"
+    "updated": "2026-12-14T07:32:55.919906+00:00",
+    "error": null
   },
   "gasoline": {
     "data": [
@@ -48021,6 +48028,10 @@
             14662
           ],
           [
+            "2022-01",
+            39510
+          ],
+          [
             "2022-02",
             58663,
             14645,
@@ -48125,6 +48136,10 @@
             12035
           ],
           [
+            "2023-03",
+            57499
+          ],
+          [
             "2023-04",
             41921,
             10130,
@@ -48139,6 +48154,10 @@
             15282,
             14283,
             14539
+          ],
+          [
+            "2023-06",
+            44419
           ],
           [
             "2023-07",
@@ -48211,6 +48230,10 @@
             14306,
             13562,
             12092
+          ],
+          [
+            "2024-04",
+            61718
           ],
           [
             "2024-05",
@@ -48293,6 +48316,10 @@
             10586
           ],
           [
+            "2025-03",
+            56236
+          ],
+          [
             "2025-04",
             49911,
             12462,
@@ -48339,6 +48366,14 @@
             15372,
             13966,
             12500
+          ],
+          [
+            "2025-10",
+            58502
+          ],
+          [
+            "2025-11",
+            50059
           ],
           [
             "2025-12",
@@ -73953,7 +73988,44 @@
     },
     "source": "ANCPI · Anuntat.ro · Champions Radar (CC BY 4.0)",
     "updated": "2026-12-14T00:10:07.753896+00:00",
-    "error": null
+    "error": null,
+    "recovery_v31": [
+      {
+        "month": "2022-01",
+        "value": 39510,
+        "source": "https://remaxchampions.ro/piata/tranzactii/"
+      },
+      {
+        "month": "2023-03",
+        "value": 57499,
+        "source": "https://remaxchampions.ro/piata/tranzactii/"
+      },
+      {
+        "month": "2023-06",
+        "value": 44419,
+        "source": "https://remaxchampions.ro/piata/tranzactii/"
+      },
+      {
+        "month": "2024-04",
+        "value": 61718,
+        "source": "https://remaxchampions.ro/piata/tranzactii/"
+      },
+      {
+        "month": "2025-03",
+        "value": 56236,
+        "source": "https://remaxchampions.ro/piata/tranzactii/"
+      },
+      {
+        "month": "2025-10",
+        "value": 58502,
+        "source": "https://agerpres.ro/social/2025/11/10/ancpi-58-502-imobile---vandute-in-octombrie-cele-mai-multe-in-bucuresti-si-in-judetele-ilfov-si-cluj--1501452"
+      },
+      {
+        "month": "2025-11",
+        "value": 50059,
+        "source": "https://agerpres.ro/2025/12/11/comunicat-de-presa---agentia-nationala-de-cadastru-si-publicitate-imobiliara--1511031"
+      }
+    ]
   },
   "property_mortgages": {
     "data": {

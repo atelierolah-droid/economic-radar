@@ -53,12 +53,26 @@ def banks():
         add(row)
     sources=[]
     try:
-        q=urllib.parse.urlencode({'fields':'NAME,CITY,STATE,FAILDATE,CERT,RESTYPE','sort_by':'FAILDATE','sort_order':'DESC','limit':1000,'format':'json'})
+        q=urllib.parse.urlencode({'fields':'NAME,CITY,STATE,FAILDATE,CERT,RESTYPE','sort_by':'FAILDATE','sort_order':'DESC','limit':10000,'format':'json'})
         obj=json.loads(get('https://api.fdic.gov/banks/failures?'+q))
+        meta=obj['meta']
+        if not obj['data'] or meta['total']!=len(obj['data']) or meta.get('parameters',{}).get('filters'):
+            raise ValueError('Răspuns FDIC incomplet')
+        stamp=datetime.date.fromisoformat(meta['index']['createTimestamp'][:10])
+        if not 0 <= (datetime.date.fromisoformat(now()[:10])-stamp).days <= 14:
+            raise ValueError('Ediție FDIC veche sau invalidă: '+str(stamp))
+        api={}
         for x in obj['data']:
             row=x['data']
-            if row.get('RESTYPE')=='FAILURE': add(row)
-        sources.append('FDIC BankFind API')
+            if row.get('RESTYPE')!='FAILURE':continue
+            dt=parsedate(row['FAILDATE'])
+            if dt.year<2024:continue
+            key=(int(row['CERT']),dt)
+            if key in api or not row.get('NAME'):raise ValueError('Înregistrare FDIC invalidă')
+            api[key]=row
+        if not api or not records.keys()<=api.keys():raise ValueError('Istoric FDIC incomplet')
+        for row in api.values():add(row)
+        sources.append('FDIC BankFind API · ediție '+str(stamp))
     except Exception as e: errors.append('API: '+str(e))
     class Tables(HTMLParser):
         def __init__(self):
@@ -88,6 +102,9 @@ def banks():
             dt=parsedate(closed)
             if dt.year>=2024: found.append({'NAME':name,'CITY':city,'CERT':int(cert),'FAILDATE':dt.isoformat(),'RESTYPE':'FAILURE'})
         if not found: raise ValueError('No recent rows parsed from official FDIC table')
+        keys={(row['CERT'],parsedate(row['FAILDATE'])) for row in found}
+        if sources and keys!=records.keys():raise ValueError('Diferență între lista FDIC și API')
+        if not sources and not records.keys()<=keys:raise ValueError('Lista FDIC este incompletă')
         for row in found: add(row)
         sources.append('lista oficială FDIC')
     except Exception as e: errors.append('Lista oficială: '+str(e))
@@ -314,6 +331,8 @@ def refresh_sales():
 
 if (d.get('property_sales',{}).get('updated') or '')[:10]!=now()[:10] or d.get('property_sales',{}).get('error'):
     d['property_sales']=refresh_sales()
+from sales_history import preserve_sales
+preserve_sales(d['property_sales'])
 if d.get('property_mortgages',{}).get('updated','')[:10]!=now()[:10] or d.get('property_mortgages',{}).get('error'):
     update('property_mortgages',mortgages)
 

@@ -1,0 +1,38 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Economic Radar · V6.0</title>
+<style>
+body{background:#f0f4f3;color:#193142;font:16px/1.5 system-ui;margin:auto;max-width:1080px;padding:3vw;font-variant-numeric:tabular-nums}h1{font-size:clamp(25px,4vw,40px);margin:14px 0}h2{font-size:19px;margin:0 0 12px}section,article{background:white;border:1px solid #d5e0df;padding:clamp(12px,2vw,24px);border-radius:15px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}article:first-child{background:#123d47;color:white}article b{display:block;font-size:40px}small{display:block;font-size:13px;opacity:.8}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:10px 3px;border-bottom:1px solid #dee5e5}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:650}summary{cursor:pointer}a{color:#006959}meter{width:100%;height:13px}header{font-weight:700;letter-spacing:.07em;color:#026c67}@media(max-width:500px){table{font-size:12px}.grid{gap:0}article b{font-size:32px}}
+</style>
+<header>ECONOMIC RADAR · V6.0</header>
+<h1>Stres economic și financiar</h1>
+<p id="stamp"></p><div class="grid" id="scores"></div>
+<section><h2>Contribuția domeniilor</h2><div id="domains"></div><p id="delta"></p></section>
+<section><h2>Piețe financiare</h2><div id="markets"></div>
+<p>Scorul urmărește scăderea S&amp;P 500 de la maximul ultimelor 90 de zile, nivelurile VIX, STLFSI și ale spreadurilor, inversarea curbei și variațiile la 30 de zile. Pentru energie contează amplitudinea, pentru aur și EUR/RON creșterea, iar pentru Bitcoin scăderea.</p></section>
+<section><h2>Falimente bancare · SUA</h2><p id="bank"></p><div id="bankrows"></div>
+<small>Activele înaintea falimentului sunt valori nominale, diferite de pierderile suportate. Datele FDIC acoperă doar SUA.</small></section>
+<section><h2>Semnale înaintea lunilor de referință</h2>
+<p>Comparație retrospectivă pe date revizuite. Fiecare celulă arată scorul celor 11 serii fixe și scorul după adăugarea componentei externe restrânse (15%). V6 complet nu poate fi reconstruit pentru toate crizele.</p><div id="events"></div>
+<p>Componenta restrânsă include VIX, curba randamentelor, STLFSI și FDIC. Prag experimental de 60/100. Intervalele se suprapun. Trei episoade sunt insuficiente pentru validare predictivă.</p>
+<div id="signals"></div><small>Luni cu semnal în afara ferestrelor analizate, raportate la totalul lunilor cu semnal. Alte șocuri pot explica unele alerte.</small></section>
+<section><details><summary>Metodologie și limite</summary><p>Scoruri percentile. Piețele folosesc cel mult 120 de luni anterioare, minimum 36, cu nouă grupe egale. Cele două curbe împart o pondere, iar petrolul și combustibilii împart alta. Seriile pot fi corelate. FDIC folosește până la 360 de luni. Domeniile cu acoperire sub 75% sunt excluse. Componentele internă, externă și totalul trebuie să atingă fiecare 75%. Ponderile disponibile sunt renormalizate.</p><p id="errors"></p></details></section>
+<script type="application/json" id="data">__REPORT__</script>
+<script>
+const r=JSON.parse(document.getElementById('data').textContent),el=id=>document.getElementById(id);
+const fmt=(x,n=1)=>Number.isFinite(x)?x.toLocaleString('ro-RO',{maximumFractionDigits:n}):'—';
+function table(id,head,rows){el(id).innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+el('stamp').textContent=r.asOf+' · Versiune experimentală · Scorul nu reprezintă probabilitatea unei crize.';
+el('scores').innerHTML=[['general','General'],['domestic','România'],['international','Internațional']].map(([k,l])=>'<article>'+l+'<b>'+fmt(r[k].score)+'</b><small>Acoperire '+fmt(r[k].coverage*100)+'%</small></article>').join('');
+const labels=['Sistem financiar RO','Companii','Imobiliare','Economie reală','Populație','Fiscal și extern','Piețe internaționale','Bănci SUA'];
+table('domains',['Domeniu','Pondere','Utilizat','Stres'],Object.values(r.parts).map((v,i)=>[labels[i],v.weight+'%',fmt(v.used)+'%',fmt(v.score)]));
+el('delta').textContent='V5.1 · '+fmt(r.previous)+' puncte. Efectul schimbării ponderilor interne · '+fmt(r.attributions.weightChange,2)+' puncte. Efectul componentei externe · '+fmt(r.attributions.externalChange,2)+' puncte.';
+const titles=['S&P 500','VIX','10 ani – 2 ani','10 ani – 3 luni','High Yield SUA','STLFSI','Aur','Brent','Benzină SUA','Motorină SUA','EUR/RON','Bitcoin'];
+table('markets',['Indicator','Semnal','Istoric (luni)','Stres'],Object.entries(r.market.indicators).map(([k,v],i)=>[titles[i]+'<small>'+(v.period||'indisponibil')+'</small>',fmt(v.value,2)+(v.value==null?'':['%','',' pp',' pp',' pp','','%','%','%','%','%','%'][i]),v.history,fmt(v.score)]));
+const b=r.bank;
+el('bank').textContent=b.score===null?'Date indisponibile':b.count+' falimente în 365 de zile, față de '+b.previous+' anterior. Active de '+fmt(b.assetsUSD/1e9,3)+' miliarde USD. Actualizare FDIC · '+b.indexDate+'.';
+if(b.scores)table('bankrows',['Indicator','Valoare','Stres'],[['count','365 zile'],['assetsUSD','Active (USD)'],['acceleration','Diferență anuală'],['days90','90 zile'],['days180','180 zile']].map(([k,l])=>[l,fmt(b[k]),fmt(b.scores[k])]));
+table('events',['Reper','3 luni','6 luni','12 luni'],r.comparison.events.map(e=>[e.event,...e.observations.map(x=>fmt(x.baseline)+' / '+fmt(x.combined))]));
+table('signals',['Orizont','11 serii','Cu extern'],r.comparison.tests.map(t=>[t.horizon+' luni',...[t.baseline,t.combined].map(x=>x.signalMonthsOutsideWindows+' / '+x.signalMonths)]));
+el('errors').textContent='Surse indisponibile la colectare · '+(Object.keys(r.errors).join(', ')||'niciuna');
+</script></html>
