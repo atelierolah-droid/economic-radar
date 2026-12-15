@@ -2,7 +2,7 @@ name: Stress ANCPI recovered workbook inspection
 on:
   push:
     branches: [stress-v4-validation]
-    paths: [scripts/inspect_ancpi_recovered.py, .github/workflows/stress-ancpi-inspect.yml]
+    paths: [scripts/aggregate_ancpi_history.py, scripts/inspect_ancpi_recovered.py, .github/workflows/stress-ancpi-inspect.yml]
 jobs:
   inspect:
     runs-on: ubuntu-24.04
@@ -17,7 +17,10 @@ jobs:
           run-id: 49601302157
           github-token: ${{ github.token }}
       - run: python3 scripts/inspect_ancpi_recovered.py
+      - run: python3 scripts/aggregate_ancpi_history.py
       - uses: actions/upload-artifact@v4
         with:
           name: ancpi-inspection
-          path: ancpi-originals/inspection.json
+          path: |
+            ancpi-originals/inspection.json
+            ancpi-originals/national-history.json
