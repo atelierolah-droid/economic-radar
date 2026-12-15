@@ -24,6 +24,21 @@ jobs:
           console.log(JSON.stringify({publicationAudit:r.publicationAudit,diagnostics:r.diagnostics,comparison:r.history.comparison?.windows,restricted:r.excludingEcbAndNewMacroFlags?.coverage},null,2));
           fs.writeFileSync('economic-radar-v5.html',fs.readFileSync('stress_v5.html','utf8').replace('__DATA__',()=>JSON.stringify(r.history).replaceAll('<','\\u003c')));
           JS
+      - run: |
+          node - <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+          const r=require('./stress_v41_report.json');
+          assert.equal(r.reliability.softwareIntegrity,true);
+          assert.equal(r.reliability.publicationReady,false);
+          assert.deepEqual(r.clifsSensitivity.map(x=>x.block),[3,6,12]);
+          assert.equal(r.history.dashboard.clifsComparison.windows.all.fixed.levels.length,25);
+          const html=fs.readFileSync('economic-radar-v5.html','utf8');
+          assert.ok(!html.includes('__DATA__'));
+          const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+          assert.ok(scripts.length);
+          for(const s of scripts)new vm.Script(s[1]);
+          console.log('Dashboard integrity',JSON.stringify(r.reliability));
+          JS
       - uses: actions/upload-artifact@v4
         with:
           name: stress-v41-report
