@@ -1,0 +1,2 @@
+const test=require('node:test');const assert=require('node:assert/strict');const a=require('./stress_v515_onrc_archive.json');
+test('official cumulative observations remain separate',()=>{assert.equal(a.observations.length,2);assert.deepEqual(a.observations.map(x=>x.value),[11229,11068]);assert.ok(a.observations.every(x=>x.start.endsWith('01-01')&&x.end.endsWith('08-31')));assert.equal(a.engineEligible,false);assert.equal(a.published,null);});
