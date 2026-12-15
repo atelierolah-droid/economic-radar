@@ -1,0 +1,45 @@
+{
+  "engineEligible": false,
+  "observations": [
+    {
+      "period": "2017-10",
+      "indicator": "sales",
+      "value": 61863,
+      "components": [
+        12441,
+        441,
+        16377,
+        18321,
+        14283
+      ],
+      "source": "http://www.ancpi.ro:80/files/Presa/statistici/Vanzari_octombrie_2017.xlsx",
+      "sha256": "19ecd3c5711e07fe685bdf6bb87cfe11fb7184d3f3c9350a0b952b7e949f9aae",
+      "cell": "H48",
+      "published": null
+    },
+    {
+      "period": "2017-06",
+      "indicator": "mortgage_operations",
+      "value": 23694,
+      "components": [
+        3336,
+        158,
+        31,
+        3,
+        6788,
+        3780,
+        94,
+        75,
+        9325,
+        104
+      ],
+      "source": "http://www.ancpi.ro:80/files/Presa/statistici/20170701_dinamica_ipoteci_site_e3.xlsx",
+      "sha256": "ceeffec3d304bfdc5950046b8a30e622932e6c757336dd8e3e8e1871023db977",
+      "cell": "M49",
+      "published": null,
+      "definition": "active and discharged mortgages combined"
+    }
+  ],
+  "historicalDefinition": "intabulare drepturi reale principale; not sales-only",
+  "historicalHeaderConflict": "title ends September 2016, columns extend December 2016"
+}
