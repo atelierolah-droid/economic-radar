@@ -39,9 +39,13 @@ jobs:
           for(const s of scripts)new vm.Script(s[1]);
           console.log('Dashboard integrity',JSON.stringify(r.reliability));
           JS
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/stress_dashboard_browser.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: stress-v41-report
           path: |
             stress_v41_report.json
             economic-radar-v5.html
+            dashboard-*.png
