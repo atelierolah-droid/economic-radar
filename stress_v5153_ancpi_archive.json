@@ -1,0 +1,44 @@
+{
+  "engineEligible": false,
+  "sourceType": "secondary contemporaneous quotation",
+  "source": "https://www.bursa.ro/in-primul-trimestru-din-2015-fata-de-cel-din-2014-au-fost-inregistrate-cu-peste-7000-mai-putine-tranzactii-imobiliare-03568620",
+  "reportedAt": "2015-05-08",
+  "published": null,
+  "definition": "property transactions, not confirmed sales-only",
+  "quarter": {
+    "period": "2015-Q1",
+    "transactions": 199122,
+    "mortgagesAndPrivileges": 37503
+  },
+  "monthly": [
+    {
+      "period": "2015-03",
+      "value": 78962,
+      "derived": false
+    },
+    {
+      "period": "2015-02",
+      "value": 65262,
+      "derived": true,
+      "formula": "78962-13700"
+    },
+    {
+      "period": "2015-01",
+      "value": 54898,
+      "derived": true,
+      "formula": "199122-78962-65262"
+    },
+    {
+      "period": "2014-03",
+      "value": 78372,
+      "derived": true,
+      "formula": "78962-590"
+    }
+  ],
+  "conflictingQuarter": {
+    "value": 199115,
+    "source": "https://hub.imobiliare.ro/piata-imobiliara/tranzactiile-imobiliare-semnale-de-scadere/",
+    "reportedAt": "2015-06-08"
+  },
+  "blocker": "Original release and definition not confirmed; quarter discrepancy of 7; derived counts quarantined"
+}
