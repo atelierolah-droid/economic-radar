@@ -1,5 +1,5 @@
 <!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Economic Radar · Istoric V5.1</title>
+<title>Economic Radar · Istoric V5.13</title>
 <style>
 *{box-sizing:border-box}body{background:#f3f5f4;color:#142f38;font:16px/1.5 system-ui;margin:0}main{max-width:1100px;margin:auto;padding:4vw 3vw}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 header{border-bottom:1px solid #bacac8;padding-bottom:16px}strong{letter-spacing:.1em;font-size:13px}h1{font-size:clamp(25px,4vw,40px);letter-spacing:-.04em;margin:28px 0 8px}p,small{color:#486570}section{border:1px solid #d5dfdf;background:white;padding:clamp(12px,2vw,26px);border-radius:16px;margin-top:22px}select,button{padding:10px;border:1px solid #bccfce;border-radius:8px;background:white;color:inherit;font:inherit}canvas{display:block;width:100%;height:315px;margin:12px 0;touch-action:pan-y}input{width:100%;accent-color:#08796f}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(137px,1fr));gap:10px;margin-top:18px}.stats div{padding:12px;background:#f3f7f6;border-radius:9px}b{display:block;font-size:24px;font-variant-numeric:tabular-nums}button{cursor:pointer}button:disabled{opacity:.5}#legend{color:#08796f}#legend span{color:#af580e;margin-left:12px}#legend em{color:#727c92;font-style:normal;margin-left:12px}small{display:block;margin-top:12px}
@@ -20,7 +20,7 @@ header{border-bottom:1px solid #bacac8;padding-bottom:16px}strong{letter-spacing
 <section><strong>COMPARAȚIA CU 11 SERII</strong>
 <p>În comparația istorică, fiecare indicator este raportat la cele 36 de observații consecutive precedente (3 ani pentru seriile lunare și 9 ani pentru cele trimestriale). Ponderile relative sunt păstrate. Toate cele 11 serii sunt obligatorii. Scorurile se compară doar în cadrul aceleiași serii.</p>
 <details><summary>Indicatori și ponderi</summary><ul id="weights"></ul></details>
-<p id="registration"></p><p id="quarter"></p></section></main>
+<p id="registration"></p><p id="quarter"></p></section><section id="bce"><strong>COMPARAȚIE BCE · CLIFS ROMÂNIA</strong><p>CLIFS este un indicator de stres financiar, nu un indice general al economiei. Scara BCE este înmulțită cu 100 doar pentru afișare.</p><canvas id="bceChart" aria-label="Comparație istorică Radar și BCE"></canvas><div class="row"><label>Interval <select id="lagWindow"><option value="all">2008–prezent</option><option value="pre2020">2008–2019</option><option value="2020_24">2020–2024</option><option value="recent">2025–prezent</option></select></label><label>Serie <select id="lagField"><option value="fixed">11 indicatori</option><option value="score">Indice general</option><option value="partial">Parțial experimental</option></select></label><label>Metodă <select id="lagMode"><option value="levels">Niveluri</option><option value="differences">Variații lunare</option></select></label></div><canvas id="lagChart" aria-label="Corelație decalată minus 12 până la plus 12 luni"></canvas><p id="lagInfo"></p><p id="inference"></p><p id="calibration"></p><div id="episodeCoverage"></div><small>Decalaj pozitiv: Radar precedă BCE. Corelația nu demonstrează cauzalitate. Date revizuite, nu backtest în timp real. Publicarea finală rămâne blocată.</small></section></main>
 <script type="application/json" id="payload">__DATA__</script>
 <script>
 const el=s=>document.querySelector(s),h=JSON.parse(el('#payload').textContent),c=el('canvas'),g=c.getContext('2d'),slider=el('input'),range=el('#range');
@@ -38,7 +38,7 @@ if(q?.sales.valid&&q.mortgages.valid){
  const link=document.createElement('a');link.textContent='Comunicat ANCPI';link.href=q.source;p.append(link);
 }
 
-el('#date').textContent='V5.1 · '+h.asOf;
+el('#date').textContent='V5.13 · '+h.asOf;
 function draw(){
  const w=c.clientWidth,b=c.clientHeight,k=devicePixelRatio||1;c.width=w*k;c.height=b*k;g.scale(k,k);
  const x=i=>a.length===1?w/2:34+i*(w-58)/(a.length-1),y=v=>b-32-(b-50)*v/100;
@@ -82,4 +82,12 @@ c.onpointermove=c.onclick=e=>pick(Math.round((e.offsetX-34)*(a.length-1)/(c.clie
 for(const [year,v] of Object.entries(h.windows)){const btn=document.createElement('button');btn.textContent=(year==='2008'?'2008–2009':year)+' · '+v.eligible+'/'+v.months+' luni';range.add(new Option(year==='2008'?'2008–2009':year,'year'+year));
 btn.dataset.year=year;btn.onclick=()=>{range.value='year'+year;range.onchange();range.scrollIntoView({block:'start'})};el('#windows').append(btn)}
 mode.onchange=refresh;refresh();
+const d=h.dashboard;
+if(d){
+ function plot(id,series,min,max,labels){const cv=el(id),w=cv.clientWidth,b=cv.clientHeight,k=devicePixelRatio||1;cv.width=w*k;cv.height=b*k;const ctx=cv.getContext('2d');ctx.scale(k,k);const n=labels.length,x=i=>32+i*(w-48)/Math.max(1,n-1),y=v=>b-28-(v-min)/(max-min)*(b-48);ctx.font='11px system-ui';ctx.fillStyle='#486570';for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;ctx.fillText(v.toFixed(max===1?2:0),0,y(v));ctx.strokeStyle='#d5dfdf';ctx.beginPath();ctx.moveTo(32,y(v));ctx.lineTo(w-16,y(v));ctx.stroke();}for(let i=0;i<n;i+=Math.max(1,Math.ceil(n/6)))ctx.fillText(labels[i],x(i),b-7);for(const [values,color] of series){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();let prev=false;values.forEach((v,i)=>{if(!Number.isFinite(v)){prev=false;return;}if(prev)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));prev=true;});ctx.stroke();}}
+ function renderBce(){const field=el('#lagField').value,win=el('#lagWindow').value,method=el('#lagMode').value;const bounds={all:['2008','9999'],pre2020:['2008','2019'],2020_24:['2020','2024'],recent:['2025','9999']}[win];const r=h.rows.filter(r=>r.date.slice(0,4)>=bounds[0]&&r.date.slice(0,4)<=bounds[1]);plot('#bceChart',[[r.map(x=>x[field]),'#08796f'],[r.map(x=>Number.isFinite(d.clifs[x.date.slice(0,7)])?100*d.clifs[x.date.slice(0,7)]:null),'#3979ba']],0,100,r.map(x=>x.date.slice(0,7)));const l=d.clifsComparison.windows[win][field][method];plot('#lagChart',[[l.map(x=>x.r),'#08796f']],-1,1,l.map(x=>String(x.lag)));const z=l.find(x=>x.lag===0);el('#lagInfo').textContent='Verde: Radar · Albastru: BCE. Corelație simultană: '+fmt(z.r)+' · '+z.n+' perechi. Minimum 12 perechi.';el('#inference').textContent='Permutări pe blocuri: '+d.clifsSensitivity.map(s=>s.block+' luni: '+s.tests.filter(t=>t.p!==null).length+' teste, '+s.tests.filter(t=>t.adjustedP!==null&&t.adjustedP<.05).length+' semnificative exploratoriu').join(' · ');}
+ el('#calibration').textContent='Calibrare: '+d.calibration.eligibleTrainingMonths+'/'+d.calibration.trainingMonths+' luni eligibile. '+(d.calibration.thresholds?'Praguri experimentale calculate.':'Praguri indisponibile.');
+ for(const e of d.historicalValidation.episodes){const p=document.createElement('p');p.textContent=e.id+' · '+e.eligible+'/'+e.expected+' luni eligibile · acoperire maximă '+fmt(e.maxCoverage*100)+'%';el('#episodeCoverage').append(p);}
+ for(const id of ['#lagField','#lagWindow','#lagMode'])el(id).onchange=renderBce;window.addEventListener('resize',renderBce);renderBce();
+}else el('#bce').hidden=true;
 </script></html>
