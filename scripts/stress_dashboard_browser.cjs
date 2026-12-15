@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 (async()=>{const browser=await chromium.launch({headless:true});try{
 for(const width of [390,1280]){
- const page=await browser.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ const page=await browser.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.stack||String(e)));
  await page.goto(pathToFileURL(process.cwd()+'/economic-radar-v5.html').href);
  await page.locator('#bceChart').waitFor({state:'visible'});
  for(const window of ['all','pre2020','2020_24','recent'])for(const field of ['fixed','score','partial'])for(const method of ['levels','differences']){
