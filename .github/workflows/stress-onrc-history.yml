@@ -1,0 +1,17 @@
+name: Stress ONRC historical archive
+on:
+  push:
+    branches: [stress-v4-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node -e "const a=require('./stress_v56_onrc_history');const assert=require('node:assert/strict');assert.deepEqual(a.validate(),{months:12,annualTotal:21692});assert.equal(a.importHistory({asOf:'2010-06-30'}).length,6);assert.equal(a.importHistory({pointInTime:true}).length,0);assert.equal(a.engineEligible,false);console.log(a.validate())"
