@@ -1,0 +1,17 @@
+name: Stress ANCPI historical archive
+on:
+  push:
+    branches: [stress-v4-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node -e "const a=require('./stress_v57_ancpi_history');const t=require('node:assert/strict');t.deepEqual(a.validate(),{observations:18,years:9});t.equal(a.importHistory({frequency:'monthly'}).length,0);t.equal(a.importHistory({pointInTime:true}).length,0);t.equal(a.importHistory({asOf:'2012-12-31'}).length,6);t.equal(a.engineEligible,false);console.log(a.validate())"
