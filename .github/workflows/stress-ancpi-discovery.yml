@@ -1,0 +1,21 @@
+name: ANCPI official resource discovery
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths:
+      - scripts/discover_ancpi_history.py
+      - .github/workflows/stress-ancpi-discovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/discover_ancpi_history.py > ancpi-resources.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ancpi-resource-manifest
+          path: ancpi-resources.json
