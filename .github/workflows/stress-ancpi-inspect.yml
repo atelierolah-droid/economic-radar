@@ -1,0 +1,23 @@
+name: Stress ANCPI recovered workbook inspection
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: [scripts/inspect_ancpi_recovered.py, .github/workflows/stress-ancpi-inspect.yml]
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ancpi-wayback-manifest
+          run-id: 49601302157
+          github-token: ${{ github.token }}
+      - run: python3 scripts/inspect_ancpi_recovered.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ancpi-inspection
+          path: ancpi-originals/inspection.json
