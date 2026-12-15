@@ -1,0 +1,40 @@
+{
+  "source": "https://nocash.ro/wp-content/uploads/2014/10/RSF2014_BNR.pdf#page=48",
+  "document": "BNR Financial Stability Report 2014, p.48",
+  "published": null,
+  "engineEligible": false,
+  "precision": "one decimal",
+  "series": [
+    {
+      "method": "standard approach",
+      "rows": [
+        [
+          "2013-06-30",
+          20.3
+        ],
+        [
+          "2013-12-31",
+          21.9
+        ],
+        [
+          "2014-03-31",
+          22.3
+        ]
+      ]
+    },
+    {
+      "method": "standard and internal ratings",
+      "rows": [
+        [
+          "2014-03-31",
+          20.4
+        ],
+        [
+          "2014-07-31",
+          17.7
+        ]
+      ]
+    }
+  ],
+  "notes": "March 2014 overlap is a definition change, not a revision. December 2013 21.9 agrees with 21.87 at reported precision."
+}
