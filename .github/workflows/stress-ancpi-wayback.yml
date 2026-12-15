@@ -2,19 +2,23 @@ name: Stress ANCPI Wayback discovery
 on:
   push:
     branches: [stress-v4-validation]
-    paths: [scripts/discover_ancpi_wayback.py, .github/workflows/stress-ancpi-wayback.yml]
+    paths: [scripts/recover_ancpi_originals.py, scripts/discover_ancpi_wayback.py, .github/workflows/stress-ancpi-wayback.yml]
   workflow_dispatch:
 jobs:
   discover:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/discover_ancpi_wayback.py
       - run: cat ancpi-wayback-manifest.json
         if: always()
+      - run: pip install openpyxl==3.1.5
+      - run: python3 scripts/recover_ancpi_originals.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ancpi-wayback-manifest
-          path: ancpi-wayback-manifest.json
+          path: |
+            ancpi-wayback-manifest.json
+            ancpi-originals/
