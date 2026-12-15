@@ -1,5 +1,6 @@
 'use strict';
-const {calculate}=require('./stress_v4');
+const {recover}=require('./stress_v58');
+function calculate({asOf,series},availability){return recover(registry,series,asOf,availability).result;}
 const {snapshotReport}=require('./stress_v43_quality');
 const {confirmedRegistration,legalRates,provisional}=require('./stress_v46');
 const bis=require('./stress_v48');
@@ -46,6 +47,7 @@ const excludingEcbAndNewMacroFlags={coverage:restricted.coverage,provisional:pro
 const reconstruction=require('./stress_v5').history(series,onrc,result);
 require('./stress_v51').enrich(reconstruction,series,data);
 const publicationAudit=require('./stress_v52').audit(series,reconstruction,result,onrc.intervals);
-return {version:'5.4',publicationAudit,history:reconstruction,result,excludingEcbAndNewMacroFlags,provisional:provisional(result),excludingEcbProvisionalAndEstimated,diagnostics,probes,limitations:['Real wages are a national accounts gross per employee measure, not INS net pay. Current account uses rolling receipts as denominator. Flags p/e on new Eurostat components indicate provisional/estimated data. ANCPI additions national only.','ROBOR 3M secondary daily quotes, monthly coverage screened but not certified. ECB P provisional and E estimated values included with flags. EUR loan stock growth includes currency effects.','Current snapshots only; observedAt is retrieval or inspection date; providerUpdatedAt describes dataset update not original monthly release; original release dates unknown','No historical point-in-time backtest','Unimplemented sources remain in coverage denominator']};}
+const coverageRecovery=recover(registry,series,asOf,o=>o.published??o.period);
+return {version:'5.8.1',coverageRecovery,publicationAudit,history:reconstruction,result,excludingEcbAndNewMacroFlags,provisional:provisional(result),excludingEcbProvisionalAndEstimated,diagnostics,probes,limitations:['Real wages are a national accounts gross per employee measure, not INS net pay. Current account uses rolling receipts as denominator. Flags p/e on new Eurostat components indicate provisional/estimated data. ANCPI additions national only.','ROBOR 3M secondary daily quotes, monthly coverage screened but not certified. ECB P provisional and E estimated values included with flags. EUR loan stock growth includes currency effects.','Current snapshots only; observedAt is retrieval or inspection date; providerUpdatedAt describes dataset update not original monthly release; original release dates unknown','No historical point-in-time backtest','Unimplemented sources remain in coverage denominator']};}
 module.exports={registry,parseEurostat,periodEnd,collect,indexGrowth};
 if(require.main===module)collect(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'})).then(r=>require('node:fs').writeFileSync('stress_v41_report.json',JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1;});
