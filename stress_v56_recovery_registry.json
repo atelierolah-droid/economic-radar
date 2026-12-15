@@ -1,0 +1,24 @@
+{
+  "version": "5.6.2",
+  "monthlyArchiveCount": 23,
+  "engineEligible": false,
+  "attempts": [
+    {
+      "url": "https://www.onrc.ro/documente/raport_2008.pdf",
+      "result": "BPI procedural acts not insolvency entries"
+    },
+    {
+      "url": "https://www.onrc.ro/statistici/is_octombrie_2009.pdf",
+      "result": "access rejected"
+    },
+    {
+      "url": "https://www.onrc.ro/statistici/is_mai_2012.pdf",
+      "result": "access rejected"
+    },
+    {
+      "url": "https://www.onrc.ro/statistici/is_martie_2012.pdf",
+      "result": "indexed excerpt concerns registrations; insolvency table not verified"
+    }
+  ],
+  "next": "Locate official annual insolvency tables or request archived monthly tables; then proceed to ANCPI if blocked. No interpolation."
+}
