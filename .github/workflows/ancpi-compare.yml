@@ -1,0 +1,26 @@
+name: ANCPI mortgage comparability
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['stress_ancpi_mortgage*.js', 'research/ancpi/mortgage-baseline.json', 'stress_v57_ancpi_history.js', '.github/workflows/ancpi-compare.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test stress_ancpi_mortgage.test.js
+      - run: node stress_ancpi_mortgage.js > comparison.json && cat comparison.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mortgage-comparison
+          path: comparison.json
+      - name: Inspect original PCC page 17 separately
+        continue-on-error: true
+        run: |
+          curl -fsSL --retry 2 --max-time 30 'https://eurogeographics.org/app/uploads/2019/03/Romania-ANCPI-PCC-Bucharest.pdf' -o /tmp/pcc.pdf
+          sha256sum /tmp/pcc.pdf
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          pdftotext -layout -f 17 -l 17 /tmp/pcc.pdf -
