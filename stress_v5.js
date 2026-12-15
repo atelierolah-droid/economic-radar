@@ -1,5 +1,6 @@
 'use strict';
 const {calculate}=require('./stress_v4');
+const {recover}=require('./stress_v58');
 const {legalRates,confirmedRegistration,provisional}=require('./stress_v46');
 const day=86400000;
 function monthEnds(asOf){
@@ -12,7 +13,7 @@ function monthEnds(asOf){
  return dates;
 }
 // Availability is a scenario cutoff only. Never write it into source observations.
-function replay(series,intervals,asOf,delay=0,includeDetails=false){
+function replay(series,intervals,asOf,delay=0,includeDetails=false,basket=null){
  const cutoff=new Date(Date.parse(asOf)-delay*day).toISOString().slice(0,10);
  const inputs=series.map(s=>{
    let rows=s.observations;
@@ -28,7 +29,7 @@ function replay(series,intervals,asOf,delay=0,includeDetails=false){
    }
    return {...s,observations};
  });
- const r=calculate({asOf,series:inputs},o=>o.scenarioDate);
+ const r=basket?recover(basket,inputs,asOf,o=>o.scenarioDate).result:calculate({asOf,series:inputs},o=>o.scenarioDate);
  const p=provisional(r);
  return {date:asOf,score:r.score,coverage:r.coverage,partial:p.score,raw:p.coverage,
    count:p.included.length,...(includeDetails?{details:r.domains}:{}),domains:Object.fromEntries(Object.entries(r.domains).map(([k,v])=>[k,v.score]))};
@@ -61,10 +62,10 @@ function registrationAudit(onrc,asOf,maxAgeDays){
    pending:rows.filter(x=>!confirmedRegistration(x,onrc.registration_snapshot)).map(x=>x.month),
    requiresExplicitConfirmation:true,reason:'Four-month fallback exceeds 90-day limit. Use a finality flag or independent monthly validation.'};
 }
-function history(series,onrc,current){
+function history(series,onrc,current,basket=null){
  const rows=monthEnds(current.asOf).map(date=>{
-   const base=replay(series,onrc.intervals,date);
-   const delayed=replay(series,onrc.intervals,date,30);
+   const base=replay(series,onrc.intervals,date,0,false,basket);
+   const delayed=replay(series,onrc.intervals,date,30,false,basket);
    return {...base,delayed:delayed.score,delayedCoverage:delayed.coverage};
  });
  const windows={};
