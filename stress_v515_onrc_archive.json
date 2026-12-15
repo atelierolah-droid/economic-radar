@@ -1,0 +1,19 @@
+{
+  "source": "https://www.onrc.ro/documente/presa/comunicat_17_09_2012/5-L85-1.pdf",
+  "definition": "Firms entering scope of Law 85/2006, national cumulative January-August",
+  "published": null,
+  "engineEligible": false,
+  "observations": [
+    {
+      "start": "2011-01-01",
+      "end": "2011-08-31",
+      "value": 11229
+    },
+    {
+      "start": "2012-01-01",
+      "end": "2012-08-31",
+      "value": 11068
+    }
+  ],
+  "blocker": "Cumulative counts, not monthly observations or bankruptcy entries; reconcile publication vintage and definition before use"
+}
