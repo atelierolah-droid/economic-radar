@@ -1,0 +1,83 @@
+{
+  "engineEligible": false,
+  "definitionBreak": "2017-01: sales only; earlier transactions include other ownership transfers",
+  "rows": [
+    {
+      "indicator": "sales",
+      "start": "2017-01",
+      "end": "2017-12",
+      "value": 627802,
+      "reportedAt": "2018-01-10",
+      "source": "https://agerpres.ro/economic/2018/01/10/ancpi-numarul-vanzarilor-de-imobile-a-ajuns-la-627-802-unitati-la-finele-anului-2017--33815",
+      "published": null,
+      "sourceType": "secondary reproduction",
+      "scope": "national"
+    },
+    {
+      "indicator": "sales",
+      "start": "2017-12",
+      "end": "2017-12",
+      "value": 55974,
+      "reportedAt": "2018-01-10",
+      "source": "https://agerpres.ro/economic/2018/01/10/ancpi-numarul-vanzarilor-de-imobile-a-ajuns-la-627-802-unitati-la-finele-anului-2017--33815",
+      "published": null,
+      "sourceType": "secondary reproduction",
+      "scope": "national"
+    },
+    {
+      "indicator": "mortgages",
+      "start": "2017-01",
+      "end": "2017-12",
+      "value": 254405,
+      "reportedAt": "2018-01-10",
+      "source": "https://agerpres.ro/economic/2018/01/10/ancpi-numarul-vanzarilor-de-imobile-a-ajuns-la-627-802-unitati-la-finele-anului-2017--33815",
+      "published": null,
+      "sourceType": "secondary reproduction",
+      "scope": "national"
+    },
+    {
+      "indicator": "sales",
+      "start": "2017-01",
+      "end": "2017-11",
+      "value": 571828,
+      "source": "https://www.anevar.ro/images/documente/analizeimobiliare_raport_t4_2017.pdf#page=26",
+      "published": null,
+      "sourceType": "secondary reproduction",
+      "scope": "national"
+    },
+    {
+      "indicator": "sales",
+      "start": "2017-01",
+      "end": "2017-06",
+      "value": 282810,
+      "source": "https://www.anevar.ro/images/documente/analizeimobiliare_raport_t2_2017.pdf#page=26",
+      "published": null,
+      "sourceType": "secondary reproduction",
+      "scope": "national"
+    },
+    {
+      "indicator": "sales",
+      "start": "2017-01",
+      "end": "2017-06",
+      "value": 283010,
+      "reportedAt": "2017-07-10",
+      "source": "https://www.agendaconstructiilor.ro/en/stiri/oportunitati-comunicate/ancpi-peste-280000-de-locuinte-au-fost-vandute-in-primul-semestru",
+      "published": null,
+      "sourceType": "secondary reproduction",
+      "scope": "national"
+    },
+    {
+      "indicator": "sales",
+      "start": "2017-06",
+      "end": "2017-06",
+      "value": 48485,
+      "reportedAt": "2017-07-10",
+      "source": "https://www.agendaconstructiilor.ro/en/stiri/oportunitati-comunicate/ancpi-peste-280000-de-locuinte-au-fost-vandute-in-primul-semestru",
+      "published": null,
+      "sourceType": "secondary reproduction",
+      "scope": "national"
+    }
+  ],
+  "officialDataset": "https://data.europa.eu/data/datasets/2cd9fd3d-bc11-4dc1-aa86-6fa50b07971d?locale=ro",
+  "blocker": "Original monthly files not retrieved; half-year discrepancy 200; no pre-2017 splice"
+}
