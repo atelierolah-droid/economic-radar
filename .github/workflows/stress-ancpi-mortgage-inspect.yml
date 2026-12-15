@@ -1,0 +1,42 @@
+name: Stress ANCPI mortgage edition inspection
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: [.github/workflows/stress-ancpi-mortgage-inspect.yml]
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ancpi-priority
+          run-id: 49645781369
+          github-token: ${{ github.token }}
+      - run: pip install openpyxl==3.1.5
+      - run: |
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from openpyxl import load_workbook
+          expected={'ipoteci_pe_fiecare_judet_2009-2016.xlsx':'de0096b24aa96eaea74939438e0f8572bc33285dfaef74d673d6341cb9ba257e','ipoteci_pe_fiecare_judet_2009-2016_2.xlsx':'607ed67a60ccd429c76039a75974ba6176956976e64712817a486a534f5aa3b3','DINAMICA_IPOTECI_2017.xlsx':'375c731f2d17e1a304620dc675b088f241adc83e3f7a893a78184d563ddbe05f'}
+          out=[]
+          for name,digest in expected.items():
+              p=Path(name)
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==digest
+              for s in load_workbook(p,read_only=True,data_only=True):
+                  rows=list(s.values)
+                  item={'file':name,'sha256':digest,'sheet':s.title,'rows':rows,'published':None,'engineEligible':False}
+                  out.append(item)
+                  print(name,s.title,len(rows))
+                  for i,r in enumerate(rows,1):
+                      if i<=4 or any(str(v).strip().lower() in ('total','total general','romania','românia') for v in r):
+                          print(i,json.dumps(r,default=str,ensure_ascii=False))
+          Path('mortgage-cells.json').write_text(json.dumps(out,default=str,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mortgage-cells
+          path: mortgage-cells.json
