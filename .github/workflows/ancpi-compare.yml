@@ -18,9 +18,12 @@ jobs:
           name: mortgage-comparison
           path: comparison.json
       - name: Inspect original PCC page 17 separately
-        continue-on-error: true
         run: |
-          curl -fsSL --retry 2 --max-time 30 'https://eurogeographics.org/app/uploads/2019/03/Romania-ANCPI-PCC-Bucharest.pdf' -o /tmp/pcc.pdf
+          if ! curl -fsSL --retry 2 --max-time 30 'https://eurogeographics.org/app/uploads/2019/03/Romania-ANCPI-PCC-Bucharest.pdf' -o /tmp/pcc.pdf; then
+            echo "::warning::PCC original unavailable. Comparison uses archived transcription only."
+            echo "PCC download failed. No live verification. Engine blocked." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           sha256sum /tmp/pcc.pdf
           command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
           pdftotext -layout -f 17 -l 17 /tmp/pcc.pdf -
