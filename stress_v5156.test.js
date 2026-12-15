@@ -1,0 +1,1 @@
+const test=require('node:test');const assert=require('node:assert/strict');const a=require('./stress_v5156_ancpi.json');test('original cells reconcile',()=>{for(const r of a.observations){assert.equal(r.components.reduce((s,v)=>s+v,0),r.value);assert.equal(r.published,null);}assert.equal(a.engineEligible,false);assert.equal(a.observations[1].indicator,'mortgage_operations');});
