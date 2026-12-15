@@ -2,7 +2,7 @@ name: Stress ANCPI mortgage reconciliation
 on:
   push:
     branches: [stress-v4-validation]
-    paths: [scripts/reconcile_ancpi_mortgages.py, .github/workflows/stress-ancpi-mortgage-reconcile.yml]
+    paths: [scripts/audit_ancpi_mortgages.py, research/ancpi/mortgage-baseline.json, scripts/reconcile_ancpi_mortgages.py, .github/workflows/stress-ancpi-mortgage-reconcile.yml]
 jobs:
   reconcile:
     runs-on: ubuntu-24.04
@@ -16,6 +16,7 @@ jobs:
           name: mortgage-cells
           run-id: 49657644919
           github-token: ${{ github.token }}
+      - run: python3 scripts/audit_ancpi_mortgages.py
       - run: python3 scripts/reconcile_ancpi_mortgages.py
       - uses: actions/upload-artifact@v4
         with:
