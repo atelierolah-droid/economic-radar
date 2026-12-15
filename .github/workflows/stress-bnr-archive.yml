@@ -1,0 +1,16 @@
+name: Stress BNR archive integrity
+on:
+  push:
+    branches: [stress-v4-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test stress_v55_bnr_history.test.js
