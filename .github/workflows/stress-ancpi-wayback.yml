@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/discover_ancpi_wayback.py
+      - run: cat ancpi-wayback-manifest.json
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
