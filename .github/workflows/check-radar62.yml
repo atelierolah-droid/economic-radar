@@ -1,7 +1,7 @@
 name: Radar 6.3 checks
 on:
   push:
-    branches: [radar-v62, radar-v63]
+    branches: [radar-v62, radar-v63, radar-rc-eligibility-b2b7886]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
         with:
           node-version: '22'
       - run: python3 -m unittest test_sales_history
-      - run: node --check app.js && node --test stress_v6.test.js stress_release.test.js comparison.test.js
+      - run: node --check app.js && node --test stress_v6.test.js stress_release.test.js comparison.test.js stress_ancpi_mortgage.test.js
       - run: python3 -m py_compile update.py onrc_snapshot.py
       - run: python3 -m pip install playwright==1.51.0
       - run: python3 check_browser.py

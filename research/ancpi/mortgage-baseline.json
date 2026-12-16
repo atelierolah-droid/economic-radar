@@ -1,0 +1,718 @@
+{
+  "definition": "registrations of mortgages/privileges; 2017 annual definition not yet reconciled",
+  "published": null,
+  "engineEligible": false,
+  "sources": [
+    {
+      "file": "ipoteci_pe_fiecare_judet_2009-2016.xlsx",
+      "sha256": "de0096b24aa96eaea74939438e0f8572bc33285dfaef74d673d6341cb9ba257e",
+      "sheet": "Sheet1"
+    },
+    {
+      "file": "ipoteci_pe_fiecare_judet_2009-2016_2.xlsx",
+      "sha256": "607ed67a60ccd429c76039a75974ba6176956976e64712817a486a534f5aa3b3",
+      "sheet": "Sheet1"
+    },
+    {
+      "file": "DINAMICA_IPOTECI_2017.xlsx",
+      "sha256": "375c731f2d17e1a304620dc675b088f241adc83e3f7a893a78184d563ddbe05f",
+      "sheet": "Sheet1"
+    }
+  ],
+  "monthly": [
+    {
+      "period": "2009-01",
+      "value": 7392,
+      "firstEdition": 7392,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-02",
+      "value": 6335,
+      "firstEdition": 6335,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-03",
+      "value": 8673,
+      "firstEdition": 8673,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-04",
+      "value": 8297,
+      "firstEdition": 8297,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-05",
+      "value": 8847,
+      "firstEdition": 8847,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-06",
+      "value": 10069,
+      "firstEdition": 10069,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-07",
+      "value": 10431,
+      "firstEdition": 10431,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-08",
+      "value": 8633,
+      "firstEdition": 8633,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-09",
+      "value": 10996,
+      "firstEdition": 10996,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-10",
+      "value": 14609,
+      "firstEdition": 14609,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-11",
+      "value": 11989,
+      "firstEdition": 11989,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2009-12",
+      "value": 12995,
+      "firstEdition": 12995,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-01",
+      "value": 8264,
+      "firstEdition": 8264,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-02",
+      "value": 9939,
+      "firstEdition": 9939,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-03",
+      "value": 14180,
+      "firstEdition": 14180,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-04",
+      "value": 10208,
+      "firstEdition": 10208,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-05",
+      "value": 10286,
+      "firstEdition": 10286,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-06",
+      "value": 12667,
+      "firstEdition": 12667,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-07",
+      "value": 12047,
+      "firstEdition": 12047,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-08",
+      "value": 10813,
+      "firstEdition": 10813,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-09",
+      "value": 10457,
+      "firstEdition": 10457,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-10",
+      "value": 10612,
+      "firstEdition": 10612,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-11",
+      "value": 11668,
+      "firstEdition": 11668,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2010-12",
+      "value": 13733,
+      "firstEdition": 13733,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-01",
+      "value": 9341,
+      "firstEdition": 9341,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-02",
+      "value": 8861,
+      "firstEdition": 8861,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-03",
+      "value": 13471,
+      "firstEdition": 13471,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-04",
+      "value": 13184,
+      "firstEdition": 13184,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-05",
+      "value": 14435,
+      "firstEdition": 14435,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-06",
+      "value": 14540,
+      "firstEdition": 14540,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-07",
+      "value": 13296,
+      "firstEdition": 13296,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-08",
+      "value": 14620,
+      "firstEdition": 14620,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-09",
+      "value": 20459,
+      "firstEdition": 20459,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-10",
+      "value": 12068,
+      "firstEdition": 12068,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-11",
+      "value": 18617,
+      "firstEdition": 18617,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2011-12",
+      "value": 17780,
+      "firstEdition": 17780,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-01",
+      "value": 9945,
+      "firstEdition": 9945,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-02",
+      "value": 11774,
+      "firstEdition": 11774,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-03",
+      "value": 11281,
+      "firstEdition": 11281,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-04",
+      "value": 9611,
+      "firstEdition": 9611,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-05",
+      "value": 12557,
+      "firstEdition": 12557,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-06",
+      "value": 11576,
+      "firstEdition": 11576,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-07",
+      "value": 11162,
+      "firstEdition": 11162,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-08",
+      "value": 9925,
+      "firstEdition": 9925,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-09",
+      "value": 9602,
+      "firstEdition": 9602,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-10",
+      "value": 11225,
+      "firstEdition": 11225,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-11",
+      "value": 12485,
+      "firstEdition": 12485,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2012-12",
+      "value": 11206,
+      "firstEdition": 11206,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-01",
+      "value": 8555,
+      "firstEdition": 8555,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-02",
+      "value": 10512,
+      "firstEdition": 10512,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-03",
+      "value": 10999,
+      "firstEdition": 10999,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-04",
+      "value": 13750,
+      "firstEdition": 13750,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-05",
+      "value": 10656,
+      "firstEdition": 10656,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-06",
+      "value": 10629,
+      "firstEdition": 10629,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-07",
+      "value": 12823,
+      "firstEdition": 12823,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-08",
+      "value": 10478,
+      "firstEdition": 10478,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-09",
+      "value": 11428,
+      "firstEdition": 11428,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-10",
+      "value": 12153,
+      "firstEdition": 12153,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-11",
+      "value": 11101,
+      "firstEdition": 11101,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2013-12",
+      "value": 14033,
+      "firstEdition": 14033,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-01",
+      "value": 7906,
+      "firstEdition": 7906,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-02",
+      "value": 10326,
+      "firstEdition": 10326,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-03",
+      "value": 12192,
+      "firstEdition": 12192,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-04",
+      "value": 13172,
+      "firstEdition": 13172,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-05",
+      "value": 12242,
+      "firstEdition": 12242,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-06",
+      "value": 13026,
+      "firstEdition": 13026,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-07",
+      "value": 13744,
+      "firstEdition": 13744,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-08",
+      "value": 13356,
+      "firstEdition": 13356,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-09",
+      "value": 12364,
+      "firstEdition": 12364,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-10",
+      "value": 15168,
+      "firstEdition": 15168,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-11",
+      "value": 12965,
+      "firstEdition": 12965,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2014-12",
+      "value": 14589,
+      "firstEdition": 14589,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-01",
+      "value": 9741,
+      "firstEdition": 9741,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-02",
+      "value": 11415,
+      "firstEdition": 11415,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-03",
+      "value": 16347,
+      "firstEdition": 16347,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-04",
+      "value": 13750,
+      "firstEdition": 13750,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-05",
+      "value": 15879,
+      "firstEdition": 15879,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-06",
+      "value": 18708,
+      "firstEdition": 18708,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-07",
+      "value": 16851,
+      "firstEdition": 16851,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-08",
+      "value": 14827,
+      "firstEdition": 14827,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-09",
+      "value": 15775,
+      "firstEdition": 15775,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-10",
+      "value": 16592,
+      "firstEdition": 16592,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-11",
+      "value": 17918,
+      "firstEdition": 17918,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2015-12",
+      "value": 17578,
+      "firstEdition": 17578,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-01",
+      "value": 9863,
+      "firstEdition": 9863,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-02",
+      "value": 14227,
+      "firstEdition": 14227,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-03",
+      "value": 17693,
+      "firstEdition": 17693,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-04",
+      "value": 16975,
+      "firstEdition": 16975,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-05",
+      "value": 18314,
+      "firstEdition": 18314,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-06",
+      "value": 19874,
+      "firstEdition": 19874,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-07",
+      "value": 18331,
+      "firstEdition": 18331,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-08",
+      "value": 17061,
+      "firstEdition": 17061,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-09",
+      "value": 15929,
+      "firstEdition": 15929,
+      "outsideTitle": false,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-10",
+      "value": 15834,
+      "firstEdition": null,
+      "outsideTitle": true,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-11",
+      "value": 19308,
+      "firstEdition": null,
+      "outsideTitle": true,
+      "engineEligible": false
+    },
+    {
+      "period": "2016-12",
+      "value": 20399,
+      "firstEdition": null,
+      "outsideTitle": true,
+      "engineEligible": false
+    }
+  ],
+  "countyDifferences": [],
+  "annual2017": 254405,
+  "annual2017ExpectedSecondary": 254405,
+  "sourceRun": 49657644919,
+  "baselineRun": 49668835917,
+  "sharedCountyMonths": 3906,
+  "annualFromMonthly": {
+    "2009": 119266,
+    "2010": 134874,
+    "2011": 170672,
+    "2012": 132349,
+    "2013": 137117,
+    "2014": 151050,
+    "2015": 185381,
+    "2016": 203808
+  },
+  "status": "audit_only",
+  "annual2017Frequency": "annual",
+  "limitations": [
+    "Both titles end in September 2016. October–December appear only in the extended worksheet.",
+    "Annual 2017 is not a monthly data source. Definition continuity and original release dates unresolved."
+  ]
+}
