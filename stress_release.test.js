@@ -27,3 +27,37 @@ test('render 8 cards, missing data and actual zero distinctly',()=>{
  a.match(panel.innerHTML,/0<span class="si-track"/);a.doesNotMatch(panel.innerHTML,/NaN|undefined/);
  if(!model.parts.companies.used)a.match(panel.innerHTML,/Exclus din calcul/);
 });
+
+test('each archived snapshot reconciles independently of combine()',()=>{
+ require('./stress-current.js');
+ const rows=globalThis.radarCurrent.archive;
+ a.ok(rows.length>0);
+ for(const row of rows){
+  let used=0,total=0,sum=0;
+  for(const part of Object.values(row.parts)){
+   a.ok(part.used>=0&&part.used<=part.weight);
+   if(part.used>0){
+    a.ok(Number.isFinite(part.score)&&part.score>=0&&part.score<=100);
+    sum+=part.used*part.score;
+   }else a.equal(part.score,null);
+   total+=part.weight; used+=part.used;
+  }
+  a.equal(total,100);
+  a.ok(Math.abs(row.coverage-used/total)<1e-9);
+  a.ok(row.coverage>=.75-1e-10&&Number.isFinite(row.score));
+  a.ok(Math.abs(row.score-sum/used)<1e-9,row.asOf);
+ }
+});
+test('historical comparison cannot substitute for insufficient general coverage',()=>{
+ require('./stress-history-data.js');
+ const h=globalThis.radarHistory;
+ for(const [year,n] of [['2008',24],['2020',12],['2022',12]]){
+  const rows=h.rows.filter(r=>r.date.slice(0,4)>=year&&+r.date.slice(0,4)<+year+n/12);
+  a.equal(rows.length,n);
+  const fixed=rows.filter(r=>Number.isFinite(r.fixed));
+  a.equal(fixed.length,h.comparison.windows[year].eligible);
+  if(fixed.length)a.equal(Math.max(...fixed.map(r=>r.fixed)),h.comparison.windows[year].peak.score);
+  a.equal(rows.filter(r=>Number.isFinite(r.score)).length,h.windows[year].eligible);
+  for(const r of rows)if(r.coverage<.75-1e-10)a.equal(r.score,null);
+ }
+});
