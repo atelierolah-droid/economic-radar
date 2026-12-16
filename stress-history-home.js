@@ -27,7 +27,25 @@ function percentiles(rows){
  const rank=(k,x)=>100*common.reduce((s,r)=>s+(r[k]<x?1:r[k]===x?.5:0),0)/common.length;
  return rows.map(r=>valid(r.score)&&valid(r.clifs)?{...r,a:rank('score',r.score),b:rank('clifs',r.clifs)}:{...r,a:null,b:null});
 }
-if(typeof module!=='undefined'){module.exports={compare,percentiles};return}
+function timeline(rows,current,clifs){
+ const byMonth=new Map(rows.map(r=>[r.date.slice(0,7),{date:r.date,score:r.fixed,coverage:valid(r.fixedCount)?100*r.fixedCount/11:null,clifs:clifs[r.date.slice(0,7)]}]));
+ const put=(date,general,origin)=>{
+  if(!valid(general)||general<0||general>100||date>current.asOf)return;
+  const k=date.slice(0,7),r=byMonth.get(k)||{date,score:null,coverage:null,clifs:clifs[k]};
+  if(r.stamp&&origin==='publicat'&&r.origin===origin&&date<r.stamp)return;
+  byMonth.set(k,{...r,general,origin,stamp:date});
+ };
+ if(current){
+  for(const [d,v] of current.generalHistory||[])put(d,v,'reconstruit');
+  for(const p of current.archive||[])if(p.version===current.version)put(p.asOf,p.score,'publicat');
+  put(current.asOf,current.general.score,'publicat');
+ }
+ const ordered=[...byMonth.values()].sort((a,b)=>a.date.localeCompare(b.date));
+ const values=ordered.map(r=>r.general).filter(valid);
+ for(const r of ordered)if(valid(r.general))r.grank=100*values.reduce((n,x)=>n+(x<r.general?1:x===r.general?.5:0),0)/values.length;
+ return ordered;
+}
+if(typeof module!=='undefined'){module.exports={compare,percentiles,timeline};return}
 const el=id=>document.getElementById('home-history-'+id),svg=el('chart'),slider=el('month');
 const h=globalThis.radarHistory,c=globalThis.radarClifs||{},dates=Object.keys(c).sort();
 if(!h||!svg)return;
@@ -57,8 +75,8 @@ function select(i){
  const r=rows[i],label=r.date.slice(0,7);
  const cursor=svg.querySelector('#history-cursor');
  cursor.setAttribute('x1',x(i));cursor.setAttribute('x2',x(i));
- el('value').textContent=label+' · Radar '+fmt(r.score)+' / 100 · BCE CLIFS '+fmt(r.clifs,4)+' · Acoperire Radar '+fmt(r.coverage)+'%'+(ranked?' · Percentile Radar / BCE '+fmt(r.a)+' / '+fmt(r.b):'');
- el('rolling').textContent='Corelație până în '+label+' · '+[12,24,36].map(n=>{
+ el('value').textContent=label+' · General '+(valid(r.general)?fmt(r.general,2)+' / 100 ('+r.origin+' · '+r.stamp.split('-').reverse().join('.')+')'+(ranked?' · percentila '+fmt(r.grank):''):'—')+' · Istoric '+(valid(r.score)?fmt(r.score)+' / 100':'—')+' · BCE CLIFS '+fmt(r.clifs,4)+(valid(r.coverage)?' · Acoperire istoric '+fmt(r.coverage)+'%':'')+(ranked&&valid(r.a)?' · Percentile istoric / BCE '+fmt(r.a)+' / '+fmt(r.b):'');
+ el('rolling').textContent='Corelație istoric / BCE până în '+label+' · '+[12,24,36].map(n=>{
   const p=compare(history.filter(t=>month(t.date)<=month(r.date)&&month(t.date)>month(r.date)-n));
   return n+' luni '+(p.n===n?fmt(p.r,3):'—');
  }).join(' · ');
@@ -83,19 +101,20 @@ function draw(i){
    title.textContent=name;node.append(title);
   }
  }
- for(const [key,color] of [['coverage','#8495aa'],['a','#49caa2'],['b','#60a5fa']]){
-  let d='',prev=false;
+ for(const [key,color] of [['coverage','#8495aa'],['a','#49caa2'],['b','#60a5fa'],[ranked?'grank':'general','#a855f7']]){
+  const purple=color==='#a855f7';let d='',prev=false;
   rows.forEach((r,j)=>{
    const v=r[key];if(!valid(v)){prev=false;return}
+   if(j&&month(r.date)-month(rows[j-1].date)!==1)prev=false;
    d+=(prev?' L':' M')+x(j)+' '+y(v);
-   if(!prev||j===rows.length-1||!valid(rows[j+1][key]))add('circle',{cx:x(j),cy:y(v),r:2,fill:color});
+   if((purple&&r.origin==='publicat')||!prev||j===rows.length-1||!valid(rows[j+1][key]))add('circle',{cx:x(j),cy:y(v),r:purple&&r.origin==='publicat'?4.5:2,fill:color});
    prev=true;
   });
-  add('path',{d,fill:'none',stroke:color,'stroke-width':key==='coverage'?1.3:2.4,'stroke-dasharray':key==='coverage'?'4 4':''});
+  add('path',{d,fill:'none',stroke:color,'stroke-width':key==='coverage'?1.3:2.4,'stroke-dasharray':key==='coverage'?'4 4':purple?'6 3':''});
  }
  const step=Math.max(1,Math.ceil(rows.length/7));
  rows.forEach((r,j)=>{if(j%step===0)add('text',{x:x(j),y:262,'text-anchor':'middle',fill:'currentColor','font-size':12},r.date.slice(0,7))});
- add('line',{id:'history-cursor',y1:50,y2:240,stroke:'currentColor',opacity:.6});
+ add('line',{id:'history-cursor',y1:50,y2:240,stroke:'currentColor',opacity:.32});
  select(i);
  el('period').textContent=rows[0].date.slice(0,7)+' – '+rows.at(-1).date.slice(0,7);
  el('stats').innerHTML=[0,1,3,6,9,12,18].map(n=>'<tr><th>'+n+' luni</th>'+[false,true].flatMap(diff=>[n,-n].map(l=>'<td>'+pair(compare(rows,l,diff))+'</td>')).join('')+'</tr>').join('');
@@ -108,9 +127,10 @@ function view(a,span){
 function refresh(){
  ranked=el('scale').value==='rank';
  const v=el('range').value;
- const series='Indice de stres economic calculat din 11 indicatori ficși';
+ const series='Stres economic istoric · 11 indicatori ficși';
+ el('general').textContent='● Stres economic general'+(ranked?' · percentilă istorică':'');
  el('radar').textContent='● '+series+(ranked?' · percentilă istorică':'');
- history=h.rows.map(r=>({date:r.date,score:r.fixed,coverage:Number.isFinite(r.fixedCount)?100*r.fixedCount/11:null,clifs:c[r.date.slice(0,7)]}));
+ history=timeline(h.rows,globalThis.radarCurrent,c);
  full=ranked?percentiles(history):history.map(r=>({...r,a:r.score,b:valid(r.clifs)?100*r.clifs/limit:null}));
  if(v==='2007')full=full.filter(r=>r.date>='2007-01-01');
  else if(['2008','2020','2022'].includes(v))full=full.filter(r=>r.date.startsWith(v)||v==='2008'&&r.date.startsWith('2009'));

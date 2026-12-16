@@ -23,6 +23,8 @@ with sync_playwright() as pw:
         page.set_default_timeout(4000)
         expected = page.evaluate("radarCurrent.general.score.toLocaleString('ro-RO',{maximumFractionDigits:1})")
         assert expected in page.locator('a[href="#stres-economic"] .value').inner_text()
+        assert 'General '+page.evaluate("radarCurrent.general.score.toLocaleString('ro-RO',{maximumFractionDigits:2})") in page.inner_text('#home-history-value')
+        assert page.locator('#home-history-chart path').count()==4
         legend=page.locator('#home-history-radar')
         assert '11 indicatori ficși' in legend.inner_text()
         assert legend.evaluate('e=>getComputedStyle(e).color')==page.locator('#home-history-chart path').nth(1).evaluate('e=>getComputedStyle(e).stroke')
@@ -48,7 +50,7 @@ with sync_playwright() as pw:
             box=chart.bounding_box()
             page.mouse.click(box['x']+box['width']*728/800,box['y']+box['height']*.5)
             assert page.input_value('#home-history-month')==page.get_attribute('#home-history-month','max')
-            assert page.locator('#home-history-value').inner_text().startswith(page.evaluate("radarHistory.rows.at(-1).date.slice(0,7)"))
+            assert page.locator('#home-history-value').inner_text().startswith(page.evaluate("radarCurrent.asOf.slice(0,7)"))
             page.click('#home-history-in')
             assert int(page.input_value('#home-history-month'))<int(len(page.evaluate("radarHistory.rows.map(x=>x.date)"))*.75)
             page.click('#home-history-reset')

@@ -46,7 +46,8 @@ function stage(){
  const previousRows=JSON.parse(fs.readFileSync('stress-history-data.js','utf8').split('globalThis.radarHistory=')[1].trim().replace(/;$/,'')).rows;
  const rows=new Map(h.rows.map(x=>[x.date,x]));
  for(const old of previousRows)for(const k of ['fixed','score'])if(Number.isFinite(old[k]))assert.ok(Number.isFinite(rows.get(old.date)?.[k]),'incomplete history');
- const compact={...r,comparison:undefined,archive:a};
+ const generalHistory=r.comparison.rows.filter(x=>Number.isFinite(x.full)).map(x=>[x.date,x.full]);
+ const compact={...r,comparison:undefined,archive:a,generalHistory};
  const output={
  'stress-current.js':'globalThis.radarCurrent='+JSON.stringify(compact)+';\n',
  'stress-archive.json':JSON.stringify(a)+'\n',

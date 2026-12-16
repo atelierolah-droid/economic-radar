@@ -17,3 +17,17 @@ for(const [s,e] of [['2006','2019'],['2020','2026'],['2006','2026']]){
  const b=rows.filter(x=>x.date>=s&&x.date.slice(0,4)<=e);
  console.log(s,e,[0,1,3,6,9,12,18].map(n=>[n,...[false,true].flatMap(d=>[n,-n].map(k=>compare(b,k,d).r?.toFixed(3)))].join(' ')).join('\n'));
 }
+
+require('node:test')('general history preserves gaps, monthly archive and current override',()=>{
+ const assert=require('node:assert/strict');
+ const {timeline}=require('./stress-history-home');
+ const h=timeline(['01','02','03'].map(m=>({date:'2025-'+m+'-01',fixed:20,fixedCount:11})),{
+  generalHistory:[['2025-01-31',0],['2025-03-31',40]],version:'6.0',
+  archive:[{version:'6.0',asOf:'2025-03-31',score:50},{version:'6.0',asOf:'2025-04-04',score:65}],
+  asOf:'2025-04-04',general:{score:70}
+ },{});
+ assert.deepEqual(h.map(r=>r.general),[0,undefined,50,70]);
+ assert.equal(h[0].origin,'reconstruit');
+ assert.equal(h[3].origin,'publicat');
+ assert.equal(h[3].score,null);
+});
