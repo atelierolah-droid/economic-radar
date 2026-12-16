@@ -32,3 +32,19 @@ test('invalid chronology, edition inconsistency and synthetic release are reject
  }
  assert.throws(()=>compare({...base,published:'2016-12-31'}));
 });
+
+test('research exclusion survives assigned publication dates and custom availability',()=>{
+ const rows=importHistory({mode:'research'});
+ const run=(observations,availability)=>calculate({asOf:'2016-09-30',series:[{
+   id:'audit',domain:'property',source:'ANCPI',direction:'low',maxAgeDays:90,observations
+ }]},availability).domains.property.details[0];
+ const dated=rows.map(o=>({...o,published:o.period}));
+ assert.deepEqual(run(dated),run([]));
+ assert.deepEqual(run(rows,o=>o.period),run([]));
+ const legacy=dated.slice(-37).map(({period,value,published})=>({period,value,published}));
+ const expected=run(legacy);
+ assert.equal(expected.historyCount,36);
+ assert.ok(Number.isFinite(expected.score));
+ assert.deepEqual(run([...legacy,...dated.map(o=>({...o,value:0}))]),expected);
+ assert.deepEqual(run([...dated.slice(0,-37),...legacy]),expected);
+});
