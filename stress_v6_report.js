@@ -44,10 +44,10 @@ async function run(){
  const dir=process.env.MARKET_DIR||'.';
  const get=k=>JSON.parse(fs.readFileSync(dir+'/'+k+'.json','utf8'));
  const [v5,{inputs,errors,provenance}]=await Promise.all([collect(asOf),load(get('data'),get('bitcoin_history'))]);
- const t=time(asOf),market=markets(inputs,t),bank=banking(inputs.FDIC,t),base=v5.result;
+ const t=time(asOf),market=markets(inputs,t),bank=banking(inputs.FDIC,t),base=v5.currentWithLag;
  const scores=combine(base.domains,market,bank);
  const rows=historical(v5.history.rows,inputs);
- const sensitivity={};
+ const sensitivity={strictPeriodAge:combine(v5.result.domains,market,bank).general};
  for(const k of ['BAMLH0A0HYM2','bitcoin','STLFSI4','FDIC']){
    const change=combine(base.domains,k==='FDIC'?market:markets({...inputs,[k]:[]},t),k==='FDIC'?null:bank);
    sensitivity[k]=change.general;

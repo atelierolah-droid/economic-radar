@@ -20,7 +20,7 @@ function drawRadar(panel,r){
    const unit=['VIXCLS','STLFSI4'].includes(id)?'':/^(T10|BAML)/.test(id)?' pp':'%';
    return [id,unit==='%'&&id!=='SP500'?'Variație la 30 zile':'FRED',x.period,x.value,unit,x.score];
   });
-  return r.domesticSnapshot.domains[k].details.map(x=>[x.id,x.source+(!Number.isFinite(x.score)?' · neeligibil':'')+(x.flags?.includes('p')?' · provizoriu':x.flags?.includes('e')?' · estimat':''),x.period,x.value,['insolvencies','bankruptcies'].includes(x.id)?' / 30 zile':'%',x.score]);
+  return r.domesticSnapshot.domains[k].details.map(x=>[x.id,x.source+(x.registrationLag?' · decalaj 4 luni · extras '+x.registrationLag.snapshot:'')+(!Number.isFinite(x.score)?' · neeligibil':'')+(x.flags?.includes('p')?' · provizoriu':x.flags?.includes('e')?' · estimat':''),x.period,x.value,['insolvencies','bankruptcies'].includes(x.id)?' / 30 zile':'%',x.score]);
  }
  const details=parts.map(([k,v])=>'<article><div class="es-row"><h3>'+labels[k]+'</h3><b>'+fmt(v.score)+'</b></div><table><thead><tr><th>Indicator</th><th>Valoare</th><th>Stres</th></tr></thead><tbody>'+
  rows(k).map(([id,src,t,val,unit,s])=>'<tr><th scope="row">'+esc(names[id]||id)+'<small>'+esc(src)+' · '+esc(date(t))+'</small></th><td>'+fmt(val,2)+(Number.isFinite(val)?unit:'')+'</td><td style="color:'+color(s)+'">'+fmt(s)+bar(s)+'</td></tr>').join('')+

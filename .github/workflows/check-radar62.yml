@@ -14,7 +14,7 @@ jobs:
         with:
           node-version: '22'
       - run: python3 -m unittest test_sales_history
-      - run: node --check app.js && node --test stress_v6.test.js stress_release.test.js comparison.test.js stress_ancpi_mortgage.test.js
+      - run: node --check app.js && node --test stress_v6.test.js stress_release.test.js comparison.test.js stress_ancpi_mortgage.test.js stress_registration_lag.test.js
       - run: python3 -m py_compile update.py onrc_snapshot.py
       - run: python3 -m pip install playwright==1.51.0
       - run: python3 check_browser.py
