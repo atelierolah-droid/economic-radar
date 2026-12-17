@@ -70,3 +70,16 @@ test('common subset cannot bypass gates or include the unfinished month',()=>{
  assert.equal(r.reference.common.change,null);
  assert.equal(r.reference.commonIds.length,4);
 });
+
+test('attribution separates changing coverage from matched changes and preserves zeros',()=>{
+ const {attribution}=require('./stress_v5');
+ const fixed=seven([0,0,0,0,1,2,3]).map(r=>({...r,details:{x:{weight:1,score:r.score,details:[{id:'a',score:2*r.score},{id:'b',score:0}]}}}));
+ const all=seven([1,1,1,1,2,4,6]);
+ const a=attribution(all,fixed);
+ assert.deepEqual(a.contributions.map(x=>x.points),[3,0]);
+ assert.equal(a.mix,2);
+ assert.equal(a.change,5);
+ assert.equal(attribution(all.map(r=>({...r,coverage:.5})),fixed),null);
+ fixed[1].details.x.details[0].id='other';
+ assert.throws(()=>attribution(all,fixed),/Changed basket/);
+});
