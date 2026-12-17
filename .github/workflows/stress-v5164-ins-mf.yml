@@ -1,4 +1,4 @@
-name: Stress V5.16.4 INS MF archives
+name: Stress V5.16.5 INS MF archives
 on:
   push:
     branches: [stress-v4-validation]
@@ -12,61 +12,84 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Discover and archive official documents
-        shell: bash
+      - name: Recover and validate source PDFs
         run: |
+          set -eu
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           python - <<'PY'
-          import urllib.request as u, urllib.parse as p, re, json, hashlib, pathlib, datetime, html
-          from html.parser import HTMLParser
-          root=pathlib.Path('ins-mf-archive'); root.mkdir(exist_ok=True)
-          seeds=[
-            ('INS','https://insse.ro/cms/ro/tags/autorizatii-de-construire'),
-            ('INS','https://insse.ro/cms/ro/content/comunicate-de-presa'),
-            ('MF','https://mfinante.gov.ro/domenii/bugetul-de-stat/executie-bugetara'),
-            ('MF','https://mfinante.gov.ro/ro/web/site/domenii/bugetul-de-stat/executie-bugetara')]
-          def official(url, agency):
-            q=p.urlsplit(url)
-            hosts=('insse.ro',) if agency=='INS' else ('mfinante.gov.ro','mfinante.ro')
-            return q.scheme=='https' and any(q.hostname==h or (q.hostname or '').endswith('.'+h) for h in hosts)
-          assert official('https://insse.ro/cms/a.pdf','INS')
-          assert not official('https://insse.ro.example.org/a.pdf','INS')
-          class Links(HTMLParser):
-            def __init__(self): super().__init__(); self.links=[]
-            def handle_starttag(self,tag,attrs):
-              if tag=='a':
-                href=dict(attrs).get('href')
-                if href:self.links.append(href)
-          def fetch(url,agency):
-            if not official(url,agency):raise ValueError('unofficial URL')
-            with u.urlopen(u.Request(url,headers={'User-Agent':'EconomicRadar research archive/1.0'}),timeout=15) as r:
-              if not official(r.url,agency):raise ValueError('unofficial redirect')
-              b=r.read(20000001)
-              if len(b)>20000000:raise ValueError('size limit')
-              return b,r.url,r.headers.get('Content-Type','')
-          queue=[(a,v,0,None) for a,v in seeds]; seen=set(); manifest=[]
-          while queue and len(seen)<65:
-            agency,url,depth,parent=queue.pop(0)
-            if url in seen or not official(url,agency):continue
-            seen.add(url)
-            row={'agency':agency,'requestedUrl':url,'discoveredFrom':parent,'retrievedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'publishedAt':None,'engineEligible':False,'compatibility':'unverified; MF cash execution is not ESA accrual deficit'}
-            try:
-              b,final,typ=fetch(url,agency)
-              row.update(finalUrl=final,contentType=typ,sha256=hashlib.sha256(b).hexdigest(),bytes=len(b))
-              ext='.pdf' if b.startswith(b'%PDF-') else '.xlsx' if b.startswith(b'PK') and '.xlsx' in final.lower() else '.xls' if b.startswith(bytes.fromhex('d0cf11e0')) else '.html' if 'html' in typ else '.bin'
-              path=root/(row['sha256']+ext);path.write_bytes(b);row['file']=path.name
-              if ext=='.html' and depth<2:
-                parser=Links();parser.feed(b.decode('utf-8','replace'))
-                for link in parser.links:
-                  v=p.urljoin(final,html.unescape(link));v=p.urldefrag(v)[0]
-                  if official(v,agency) and re.search(r'autoriz|construct|execu|buget|20(0[5-9]|1[0-9]|2[0-6])',p.unquote(v),re.I):
-                    queue.append((agency,v,depth+1,final))
-            except Exception as e:row['error']=str(e)
-            manifest.append(row)
-          (root/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
-          print(json.dumps({'attempts':len(manifest),'downloaded':sum('file' in x for x in manifest),'documents':sum(x.get('file','').endswith(('.pdf','.xls','.xlsx')) for x in manifest),'eligible':0,'errors':[x for x in manifest if 'error' in x]},ensure_ascii=False))
+          import datetime as dt, json, hashlib, re, subprocess, pathlib, unicodedata
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.parse import urlsplit
+          root=pathlib.Path('ins-mf-archive')
+          root.mkdir(exist_ok=True)
+          months='ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie'.split()
+          def clean(t):
+              return ' '.join(''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)).split())
+          def extract(a,y,m,t):
+              t=clean(t)
+              period=f'{months[m-1]} {y}'
+              if a=='MF':
+                  if not re.search('executia bugetului general consolidat 31 decembrie '+str(y),t[:400]):return {}
+                  match=re.search(r'deficit de ([\d.,]+) mld\.? lei,? respectiv ([\d,]+)\s*% din pib',t[:700])
+                  if not match:return {}
+                  return dict(metric='cash_deficit_pct_gdp_ytd',value=float(match[2].replace(',','.')),compatibility='cash, excluded from ESA')
+              match=re.search(r'\bnr\.?\s*\d+\s*(?:din|/)\s*(\d{1,2})\s+([a-z]+)\s+(\d{4})',t[:350])
+              if not match or match[2] not in months:return {}
+              pub=dt.date(int(match[3]),months.index(match[2])+1,int(match[1]))
+              lag=(pub.year-y)*12+pub.month-m
+              if lag not in (1,2):return {}
+              v=re.findall(r'in luna '+period+r',?\s+s-au eliberat\s+(\d{1,3}(?:[. ]\d{3})|\d+)\s+(?:de )?autorizatii de construire pentru cladiri rezidentiale\b',t)
+              if len(set(v))!=1:return {}
+              return dict(metric='residential_building_permits_monthly_count',value=int(re.sub('[. ]','',v[0])),publishedAt=pub.isoformat(),compatibility='national count, pending engine series check')
+          test='Nr. 8 din 31 ianuarie 2025 În luna decembrie 2024, s-au eliberat 2.015 autorizații de construire pentru clădiri rezidențiale'
+          assert extract('INS',2024,12,test)['value']==2015
+          assert not extract('INS',2023,12,test)
+          assert not extract('INS',2024,12,test[27:])
+          assert not extract('INS',2024,12,test.replace('rezidențiale','nerezidențiale'))
+          assert not extract('MF',2024,12,test)
+          assert extract('MF',2024,12,'Execuția bugetului general consolidat 31 decembrie 2024 deficit de 152,72 mld lei, respectiv 8,65% din PIB')['value']==8.65
+          def get(job):
+              a,y,m,url=job
+              row=dict(agency=a,period=f'{y}-{m:02}',requestedUrl=url,engineEligible=False,publishedAt=None,retrievedAt=dt.datetime.now(dt.timezone.utc).isoformat())
+              dest=root/f'{a}-{y}-{m:02}.tmp'
+              try:
+                  # Only fixed first-party URLs, never follow unverified redirects.
+                  assert urlsplit(url).hostname in ('insse.ro','mfinante.gov.ro')
+                  p=subprocess.run(['curl','-4','--proto','=https','--connect-timeout','6','--max-time','20','--max-filesize','20000000','-fsS','-w','%{http_code}',url,'-o',str(dest)],capture_output=True,text=True)
+                  if p.returncode or p.stdout!='200':raise ValueError(p.stdout+' '+p.stderr[:140])
+                  b=dest.read_bytes()
+                  if not b.startswith(b'%PDF-'):raise ValueError('Not PDF')
+                  t=subprocess.check_output(['pdftotext','-f','1','-l','1',str(dest),'-'],timeout=12).decode()
+                  if not t.strip():raise ValueError('No readable first page')
+                  sha=hashlib.sha256(b).hexdigest()
+                  dest.replace(root/(sha+'.pdf'))
+                  row.update(sha256=sha,file=sha+'.pdf',page=1,bytes=len(b))
+                  row.update(extract(a,y,m,t))
+                  print(a,y,m,clean(t)[:390],flush=True)
+              except Exception as e:row['error']=str(e)
+              finally:dest.unlink(missing_ok=True)
+              return row
+          jobs=[('MF',y,12,f'https://mfinante.gov.ro/static/10/Mfp/buletin/executii/nota_bgc3112{y}.pdf') for y in range(2025,2004,-1)]
+          jobs += [('INS',y,m,f'https://insse.ro/cms/sites/default/files/com_presa/com_pdf/autoriz{m:02}r{y%100:02}.pdf') for y in range(2025,2004,-1) for m in (12,)]
+          with ThreadPoolExecutor(3) as pool: rows=list(pool.map(get,jobs))
+          def save(name,data):
+              (root/name).write_text(json.dumps(data,ensure_ascii=False,indent=2))
+          save('manifest.json',rows)
+          samples=[r for r in rows if 'value' in r]
+          save('candidates.json',samples)
+          stats={}
+          for a in ('INS','MF'):
+              group=[r for r in rows if r['agency']==a]
+              stats[a]=dict(attempts=len(group),documents=sum('file' in r for r in group),extracted=sum('value' in r for r in group),dated=sum(bool(r['publishedAt']) for r in group),eligible=0)
+              print('sample errors',a,[r['error'] for r in group if 'error' in r][:2])
+              if not stats[a]['documents']:print(f'::warning::No usable PDFs from {a}')
+          save('coverage.json',stats)
+          print('COVERAGE',json.dumps(stats))
+          if not samples:raise SystemExit('No extracted observations')
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: stress-v5164-ins-mf-originals
+          name: stress-v5165-ins-mf-originals
           path: ins-mf-archive/
           if-no-files-found: error
