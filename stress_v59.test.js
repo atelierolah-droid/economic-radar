@@ -43,3 +43,30 @@ test('30 day scenario is calibrated independently and accepts zero scores',()=>{
  assert.equal(r.delayed.next.thresholds[.9],0);
  assert.equal(r.delayed.checks.length,12);
 });
+
+const {momentum,trend}=require('./stress_v5');
+const seven=scores=>scores.map((score,i)=>({...rows[i],score}));
+test('acceleration needs two positive gains, not a rebound or slower fall',()=>{
+ const m=momentum(seven([0,1,2,3,5,7,9]));
+ assert.equal(m.acceleratingRise,true);
+ assert.equal(m.monthlyPaceChange,1);
+ for(const values of [[8,7,6,5,5,6,9],[9,8,7,6,6,5,4],[80,80,80,80,80,80,80],[0,2,4,6,7,8,9]])
+  assert.equal(momentum(seven(values)).acceleratingRise,false);
+});
+test('missing interior data blocks the comparison, duplicate months rejected',()=>{
+ const data=seven([0,1,2,3,5,7,9]);
+ data[2].coverage=.74;
+ assert.equal(momentum(data).change,null);
+ data[2]=data[1];
+ assert.throws(()=>momentum(data),/Nonconsecutive/);
+});
+test('common subset cannot bypass gates or include the unfinished month',()=>{
+ const {domains}=require('./stress_v4');
+ const basket=Object.keys(domains).map(id=>({id,domain:id,maxAgeDays:10,source:'test',direction:'high'}));
+ const data=basket.map(b=>({...b,observations:rows.filter((r,i)=>!(b.id==='financial'&&i===42)&&!(b.id==='property'&&i===43)).map(r=>({value:r.score,period:r.date,published:r.date}))}));
+ const r=trend(data,[],'2003-12-14',basket);
+ assert.equal(r.dates.at(-1),'2003-11-30');
+ assert.equal(r.reference.all.change,0);
+ assert.equal(r.reference.common.change,null);
+ assert.equal(r.reference.commonIds.length,4);
+});
