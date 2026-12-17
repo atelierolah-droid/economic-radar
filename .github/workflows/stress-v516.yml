@@ -1,0 +1,37 @@
+name: Stress V5.16 macro recovery
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['stress_v516.js', '.github/workflows/stress-v516.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regression tests
+        run: |
+          node - <<'JS'
+          const assert=require('node:assert/strict');
+          const {parse}=require('./stress_v516');
+          const s={dataset:'test',filters:{geo:'RO'}};
+          const j={extension:{id:'test'},id:['geo','time'],size:[1,2],dimension:{geo:{category:{index:{RO:0}}},time:{category:{index:{'2009-01':0,'2009-02':1}}}},value:{0:0,1:12},status:{1:'p'}};
+          const rows=parse(j,s,'2026-12-17');
+          assert.equal(rows.length,2);
+          assert.equal(rows[0].value,0);
+          assert.equal(rows[1].published,null);
+          assert.deepEqual(rows[1].flags,['p']);
+          assert.throws(()=>parse(j,{...s,filters:{geo:'BG'}},'2026-12-17'));
+          JS
+      - run: node stress_v516.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stress-v516-report
+          path: stress_v516_report.json
+          if-no-files-found: error
