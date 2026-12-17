@@ -1,4 +1,4 @@
-name: Stress V5.16.7 INS MF archives
+name: Stress V5.16.8 INS MF archives
 on:
   push:
     branches: [stress-v4-validation]
@@ -76,7 +76,7 @@ jobs:
           def catalog(q):
               url='https://data.gov.ro/api/3/action/package_search?rows=60&q='+quote(q)
               try:
-                  response=subprocess.check_output(['curl','-fsS','--max-time','14','--max-filesize','5000000',url])
+                  response=subprocess.check_output(['curl','-fsS','-4','--retry','2','--retry-delay','2','--max-time','22','--max-filesize','5000000',url])
                   datasets=json.loads(response)['result']['results']
                   return dict(query=url,results=[dict(title=d['title'],publisher=(d.get('organization') or {}).get('title'),resources=[r.get('url') for r in d['resources']]) for d in datasets])
               except Exception as e:return dict(query=url,error=str(e))
@@ -111,7 +111,7 @@ jobs:
               row=dict(agency='MF',requestedUrl=url,engineEligible=False,publishedAt=None,compatibility='CKAN cash execution, pending validation',retrievedAt=dt.datetime.now(dt.timezone.utc).isoformat())
               tmp=root/'resource.tmp'
               try:
-                  subprocess.run(['curl','-fsS','--max-time','15','--max-filesize','12000000',url,'-o',str(tmp)],check=True)
+                  subprocess.run(['curl','-fsS','-4','--retry','1','--max-time','18','--max-filesize','12000000',url,'-o',str(tmp)],check=True)
                   data=tmp.read_bytes()
                   ext='xls' if data.startswith(bytes.fromhex('d0cf11e0')) else 'xlsx' if data.startswith(b'PK') else 'pdf' if data.startswith(b'%PDF') else None
                   if not ext:raise ValueError('unsupported file')
@@ -143,7 +143,8 @@ jobs:
               rows.append(row)
               print('RESOURCE',str(row)[:1700])
           links=list(dict.fromkeys(u for d in sources[1].get('results',[]) if d['publisher']=='Ministerul Finanțelor Publice' and 'executi' in clean(d['title']) for u in d['resources'] if u))
-          print('MF LINKS',len(links),links[:3],links[-2:])
+          if 'error' in sources[1]:print('::warning::MF catalog unavailable, resource count unknown')
+          print('MF LINKS',len(links) if 'results' in sources[1] else None,links[:3],links[-2:])
           for url in links[:12]:archive_resource(url)
           save('manifest.json',rows)
           samples=[r for r in rows if 'value' in r]
@@ -162,6 +163,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stress-v5167-ins-mf-originals
+          name: stress-v5168-ins-mf-originals
           path: ins-mf-archive/
           if-no-files-found: error
