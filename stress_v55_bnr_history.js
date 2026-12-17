@@ -1,6 +1,8 @@
 'use strict';
 const source='https://bnr.ro/files/d/Pubs_ro/Lunare/2017bl/2017bl02.pdf#page=59';
 const observations=Object.freeze([
+ // BNR Annual Report 2011, printed p.80: national banking sector, classified gross loans and interest; exact publication day unverified.
+ Object.freeze({period:'2010-12-31',value:11.9,method:'BNR-standard',unit:'percent',published:null,engineEligible:false,source:'https://www.bnr.ro/uploads/2011-6-annualreport_documentpdf_545_1733482882.pdf#page=81'}),
  // BNR Annual Report 2011, printed p.52, footnote 7. IFRS transition in 2012.
  ...[['2011-12-31',14.3,'BNR-standard'],['2012-03-31',15.9,'BNR-IFRS-transition']].map(([period,value,method])=>Object.freeze({period,value,method,unit:'percent',published:null,engineEligible:false,source:'https://www.bnr.ro/uploads/2011-6-annualreport_documentpdf_545_1733482882.pdf#page=53'})),
  ...[["2013-12-31",21.87,"BNR-standard"],["2014-12-31",13.94,"BNR-national"],["2014-12-31",20.71,"EBA-FINREP-pre-2015-06"]].map(([period,value,method])=>Object.freeze({period,value,method,unit:'percent',published:null,source})),
