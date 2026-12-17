@@ -14,4 +14,26 @@ function recover(basket,series,asOf,availability=o=>o.published){
  }).sort((a,b)=>b.weight-a.weight);
  return {result,missing,nominalCoverage:1-missing.reduce((a,b)=>a+b.weight,0),eligibleCoverage:result.coverage,publicationReady:false};
 }
-module.exports={recover};
+// Stress test only. Keep the original basket and reapply both coverage gates.
+function sensitivity(basket,series,asOf,availability){
+ const baseline=recover(basket,series,asOf,availability);
+ const active=Object.entries(baseline.result.domains).filter(([,d])=>d.score!==null);
+ const scored=active.flatMap(([domain,d])=>d.details.filter(x=>x.score!==null).map(x=>({domain,id:x.id})));
+ const trials=scored.map(({domain,id})=>{
+  const reduced=recover(basket,series.filter(s=>s.id!==id),asOf,availability);
+  const domainLost=reduced.result.domains[domain].score===null;
+  const score=reduced.result.score;
+  const delta=score===null||baseline.result.score===null?null:score-baseline.result.score;
+  return {domain,id,domainLost,coverage:reduced.eligibleCoverage,score,delta};
+ });
+ const comparable=trials.filter(t=>t.delta!==null);
+ const drops=trials.filter(t=>t.score===null).map(t=>t.id);
+ return {
+  baselineScore:baseline.result.score,baselineCoverage:baseline.eligibleCoverage,
+  status:baseline.result.score===null?'insufficient_data':drops.length?'coverage_sensitive':'coverage_stable',
+  criticalIds:baseline.result.score===null?[]:drops,
+  maxAbsoluteDelta:comparable.length?Math.max(...comparable.map(t=>Math.abs(t.delta))):null,
+  trials,publicationReady:false
+ };
+}
+module.exports={recover,sensitivity};
