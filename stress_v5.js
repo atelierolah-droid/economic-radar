@@ -87,7 +87,7 @@ function momentum(rows){
   if(!Number.isFinite(+d)||new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).toISOString().slice(0,10)!==r.date||
     (i&&new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),0)).toISOString().slice(0,10)!==rows[i-1].date))
     throw Error('Nonconsecutive month ends');
-  return Number.isFinite(r.score)&&r.score>=0&&r.score<=100&&Number.isFinite(r.coverage)&&r.coverage>=.75-1e-10&&r.coverage<=1+1e-10?r.score:null;
+  return Number.isFinite(r.score)&&r.score>=-1e-10&&r.score<=100+1e-10&&Number.isFinite(r.coverage)&&r.coverage>=.75-1e-10&&r.coverage<=1+1e-10?Math.max(0,Math.min(100,r.score)):null;
  });
  const available=!scores.includes(null);
  const previous=available?scores[3]-scores[0]:null;
