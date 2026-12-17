@@ -78,4 +78,41 @@ function history(series,onrc,current,basket=null){
    firstEligible:rows.find(x=>x.score!==null)?.date??null,
    sensitivity:sensitivity(current),registrations:registrationAudit(onrc,current.asOf,series.find(x=>x.id==='registrations').maxAgeDays),rows};
 }
-module.exports={history,replay,monthEnds,summarize,sensitivity,registrationAudit};
+// Compare adjacent three-month changes, using seven completed month ends.
+// Never splice a mid-month live snapshot onto reconstructed history.
+function momentum(rows){
+ if(rows.length!==7)throw Error('Expected seven month ends');
+ const scores=rows.map((r,i)=>{
+  const d=new Date(r.date+'T00:00:00Z');
+  if(!Number.isFinite(+d)||new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).toISOString().slice(0,10)!==r.date||
+    (i&&new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),0)).toISOString().slice(0,10)!==rows[i-1].date))
+    throw Error('Nonconsecutive month ends');
+  return Number.isFinite(r.score)&&r.score>=0&&r.score<=100&&Number.isFinite(r.coverage)&&r.coverage>=.75-1e-10&&r.coverage<=1+1e-10?r.score:null;
+ });
+ const available=!scores.includes(null);
+ const previous=available?scores[3]-scores[0]:null;
+ const recent=available?scores[6]-scores[3]:null;
+ const change=available?recent-previous:null;
+ const sign=x=>Math.abs(x)<1e-9?0:Math.sign(x);
+ return {scores,previous,recent,change,monthlyPaceChange:available?change/3:null,
+  direction:available?sign(recent):null,paceChangeSign:available?sign(change):null,
+  acceleratingRise:available?sign(recent)>0&&sign(previous)>0&&sign(change)>0:null};
+}
+function trend(series,intervals,asOf,basket){
+ const dates=monthEnds(asOf).slice(-7);
+ function scenario(delay){
+  const read=(data,date)=>replay(data,intervals,date,delay,true,basket);
+  const all=dates.map(date=>read(series,date));
+  const contributors=row=>Object.values(row.details).filter(d=>Number.isFinite(d.score))
+    .flatMap(d=>d.details.filter(x=>Number.isFinite(x.score)).map(x=>x.id));
+  const sets=all.map(row=>new Set(contributors(row)));
+  const common=series.filter(s=>sets.every(ids=>ids.has(s.id)));
+  // Retain full denominator and domain minima even for the common subset.
+  const fixed=dates.map(date=>read(common,date));
+  return {all:momentum(all),common:momentum(fixed),commonIds:contributors(fixed[0]),
+    coverage:all.map(r=>r.coverage),commonCoverage:fixed.map(r=>r.coverage)};
+ }
+ return {dates,reference:scenario(0),delayed:scenario(30),publicationReady:false,
+   method:'Revised monthly scores. Change in three-month point gains. No prediction.'};
+}
+module.exports={momentum,trend,history,replay,monthEnds,summarize,sensitivity,registrationAudit};
