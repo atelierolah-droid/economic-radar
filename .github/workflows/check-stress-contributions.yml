@@ -1,0 +1,53 @@
+name: Verify published Romania contribution table
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['.github/workflows/check-stress-contributions.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Check published desktop and mobile views
+        run: |
+          node - <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              for(const width of [1440,390]){
+                const p=await browser.newPage({viewport:{width,height:900}});
+                p.on('pageerror',e=>console.log('Page error',e.message));
+                const base='https://atelierolah-droid.github.io/economic-radar/';
+                for(let attempt=0;attempt<5;attempt++){
+                  const response=await p.goto(base+'?check='+Date.now()+'#stres-economic',{waitUntil:'domcontentloaded'});
+                  console.log('HTTP',response.status(),await p.title());
+                  if(await p.locator('#contributii-ro-2026').count())break;
+                  await p.waitForTimeout(8000);
+                }
+                const section=p.locator('#contributii-ro-2026');
+                if(!await section.isVisible())await p.locator('#nav-stress').click({timeout:5000});
+                await section.waitFor({state:'visible',timeout:8000});
+                await section.locator('summary').click();
+                const rows=section.locator('tbody tr');
+                assert.equal(await rows.count(),16);
+                assert.ok(await rows.first().isVisible());
+                assert.match(await rows.first().innerText(),/\+2,63/);
+                assert.match(await section.innerText(),/\+5,22/);
+                const box=await section.boundingBox();
+                console.log('Verified',width,box,await rows.first().innerText(),await p.locator('#scor-v6 .es-total').first().innerText());
+                assert.ok(box.x>=-1 && box.x+box.width<=width+1);
+                await p.close();
+              }
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
