@@ -1,13 +1,21 @@
 {
-  "updated": "2026-12-17T02:54:02.051427+00:00",
+  "updated": "2026-12-17T03:50:40.127541+00:00",
   "sources": {
     "Money.ro": {
       "ok": true,
-      "count": 18
+      "count": 19
+    },
+    "Ziarul Financiar": {
+      "ok": true,
+      "count": 39
     },
     "Economedia": {
       "ok": true,
       "count": 100
+    },
+    "Profit.ro": {
+      "ok": true,
+      "count": 32
     },
     "Economica.net": {
       "ok": true,
@@ -17,44 +25,46 @@
       "ok": true,
       "count": 27
     },
-    "Ziarul Financiar": {
+    "CNBC": {
       "ok": true,
-      "count": 39
-    },
-    "Profit.ro": {
-      "ok": true,
-      "count": 32
-    },
-    "Financial Times": {
-      "ok": true,
-      "count": 24
+      "count": 57
     },
     "Reuters": {
       "ok": true,
-      "count": 64
+      "count": 63
+    },
+    "IMF": {
+      "ok": true,
+      "count": 22
+    },
+    "Financial Times": {
+      "ok": true,
+      "count": 23
     },
     "BBC": {
       "ok": true,
       "count": 34
     },
-    "CNBC": {
-      "ok": true,
-      "count": 57
-    },
     "Associated Press": {
-      "ok": true,
-      "count": 23
-    },
-    "IMF": {
       "ok": true,
       "count": 23
     },
     "ECB": {
       "ok": true,
-      "count": 47
+      "count": 44
     }
   },
   "items": [
+    {
+      "title": "Singapore export growth plunges sharply in November, missing expectations by a wide margin - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1JQjc4MnhOWlVSZ3Vxei0tRnhSX1R0R2hCTllsRDVpQUZqU0NSOXRMMmV5ZHBhYUk1cy1XdkRvOV9waVNaSEo1OTFWRzFreXRIbHVoSG1FM2dYZ3NrV3pOaXVDMEh4bXhfLTZmZnpVNlpMdDDSAXhBVV95cUxOODlaSnhRVjI0QzlVMWpaMklybDB0c09lS3duYTljSHdLLUhCNTE2ZG5FNEg5djBBaGlLYy1ndzZ2VV9xS1BJMHNIVF9wOHluazNTMm1sVWNaSW5GNklOZFlfR1ZrSVBnb0RjZUJxRnE1bmJnWS1OLVY?oc=5",
+      "source": "CNBC",
+      "published": "2026-12-17T03:15:00+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
+    },
     {
       "title": "Selected design of future euro banknotes - European Central Bank",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOckp5YS1xdmNVMTlYelBlUFZ2TXBsTmJucWsxX0JlQlBXRUhUYjVJRTNWSXlld0tMQV9uZEhRUDVKdUx4bnJpY3NJWHpfNi1HWkE1TVFGTlBwX3VYeThZR1VibVM1bWVvMS1BTlJubXZVMlNMbE14OXlCSy1tRjNqb1pqcHhLbmJaMW9tWHN1ZmRYQ1dzT0Nj?oc=5",
@@ -62,6 +72,16 @@
       "published": "2026-12-17T02:23:22+00:00",
       "topics": [
         "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Oil prices rise as Middle East tanker attacks revive supply concerns - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-17T01:28:18+00:00",
+      "topics": [
+        "Energie și piețe"
       ],
       "region": "international"
     },
@@ -84,6 +104,16 @@
         "Bănci și creditare"
       ],
       "region": "international"
+    },
+    {
+      "title": "EXCLUSIV CEC Bank pregătește CEC Asigurări. Proiectul unui nou jucător în asigurări, pregătit de 5 ani, va fi reluat - Profit.ro",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcExXeHNnNmRvMTlKNUN2Q2ZaRnpnVjRsWXFHN044R09mVmVwOGxJRW1VcEJGdTQ2Rkg3TExjNnZpYk5GbFRqZ1ZRQjFmOGM3Q2hZTDhsVXVjakVmNzIxWGRiekw1UWNXSG5TRVYtRUNkd3hwdU9rVXdVMFFlRy1UODQ1ZVdFZlhZVFNXeGpnWlZkOUI2REQ3WmF2QjdiVWo2UTF4elI5a05fN1EwQ1RVb2l3UDFJYWpBMU5lNnYyejQxOUhiWlB5dTBvVGE1Uk93VVhlU3hweV9aVWFnNWNnWHF3b2dYM1ZHQjJTQU5HYW1lSmx2U0pvNU9CSno0MkRjcHc?oc=5",
+      "source": "Profit.ro",
+      "published": "2026-12-16T22:16:00+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "romania"
     },
     {
       "title": "Sierra Leone: IMF Executive Board Completes the Fourth Review Under the Extended Credit Facility and First Review Under the Resilience and Sustainability Facility - International Monetary Fund | IMF",
@@ -174,6 +204,16 @@
         "Energie și piețe"
       ],
       "region": "international"
+    },
+    {
+      "title": "Cum arată și ce va vinde cel mai mare Lidl din București. Se deschide acum… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWWtMVUp4STA5RzdmblhSYjU3ajZUVEFSdXVfSjdDMHFQV2xtMGs1X1R3VElLbF9meG5uV1doZjNob2hQc19tdXAzUnBDOFlNVUd2Mm1hMXpZcU0yRWszUm9hTGZRY3FQWkNDYkVVRzl5d1J3T3VtUXVXamd4MWxyLU1GOWIweWRlU0Y3TXZtYXkzTUFtVmQxdkJ4RFlreGlkcmlMY08yZ2lITXNuVWM5WnBqbjI4WXJXWVRIdk1uWG5Cd3fSAcgBQVVfeXFMTmJiTWZPMDVkVk92UWVMOTN3Z2N5S04tekxSak1hZ1RMN3I5em54cWlxOE9odFYweWVqZFlZSTlBZ1E2czg3YlJVbzg3LU92SWVPSWpvRUExLVVpaTFiVmJPTXBkSXRTSmhEZjBMQkRldWo3ZmowalJEa1hGRHVDMXRpRkJBSzdndF9NaWFVUFRpRy1PUTNxSkRJRmJZMTllZ2pNeFJyTUtPNmtQNnlrdGJqNWVGSjN0WEpyS1Z4Q3VkcEdOYlFGT1I?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-16T20:29:33+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
     },
     {
       "title": "Lower gasoline prices curb US retail sales, but consumer spending remains resilient - Reuters",
@@ -1162,6 +1202,16 @@
       "region": "international"
     },
     {
+      "title": "Australian shares slide to 3-week low as Westpac warning rattles banks - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOc0JubUlEMTFyenl4Q2hPdjl4bVQ2NFZwbkZsSU5WTFMxTHpBTlZqdjhnLTNLZC1QZkQwR0RHSGxlS1E0bElaNUhTQ1U4ZHlKdVdtTzAwajQ0b3JjNlllVGNJT3A4MmlZRTNNTVFNSzZUbGtRQWVlU3ZkTWpnZ0EwWVd3V3U4RDdSX2ZucjA3elYzRWs4clpOaUlVcHoyUGthekpNU2x2OWlUaW55ekJyelVGNnRjclRq?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-16T00:01:27+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Japan exports growth in November sharply misses estimates, imports overshoot expectations - CNBC",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4wdE5zTXhMc3I0bERObkI5RE0zcVNwaU0xYWd0LUNBTVVNUlB5WGRTLUREaVRsckstUFVDb2NFTUJ3Rm5SRmtHT2NERWxSUnBSaFBjeHhvVWpMa2ZrV2ZMZFp6MXpmQXhvREF3M1FFQdIBdEFVX3lxTE9XT2lBM19YQlAwTk9qWW5CNHdDWDJfQ29neEFLcjQ1SEVLbFdHaWVaUjVYR1BjTDV1Z2VIbjBvSk1aYl9Qa3NURmhRbnliZFJjVlhYWTJseWZ3TFRnQVFIUTNmSThhc3ZoWjk0OHRJMmhscVE3?oc=5",
       "source": "CNBC",
@@ -1260,6 +1310,16 @@
         "Imobiliare și construcții"
       ],
       "region": "romania"
+    },
+    {
+      "title": "Stocks fall again on Wall Street as Big Tech remains unsteady - AP News",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQcUk4ZHhfOGFCcG5ncmd5Yl8wcVA3cmZoOFVfcVlGa2lVVWlfTFN5UHZ0U3NGNTVDMDJtMlpad0FfZXJ4WUVZTnQxZ3J6WWQyajc0LUY3QVhCaWVCVHlvU3VVZFl0b09UY3BRT21FV2RjTE8tdEdncFhlUmk0WHZPaVdTZndNNXd0WDR3SC01Mm9paGs?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-15T21:37:00+00:00",
+      "topics": [
+        "Energie și piețe"
+      ],
+      "region": "international"
     },
     {
       "title": "Finanțele, discuție cu Moody's, după discuții cu Fitch. Nazare avertizează: Fiecare decizie cu impact bugetar trebuie cântărită cu foarte multă responsabilitate - Economedia",
@@ -1678,16 +1738,6 @@
       "region": "romania"
     },
     {
-      "title": "Stocks fall again on Wall Street as Big Tech remains unsteady - AP News",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQcUk4ZHhfOGFCcG5ncmd5Yl8wcVA3cmZoOFVfcVlGa2lVVWlfTFN5UHZ0U3NGNTVDMDJtMlpad0FfZXJ4WUVZTnQxZ3J6WWQyajc0LUY3QVhCaWVCVHlvU3VVZFl0b09UY3BRT21FV2RjTE8tdEdncFhlUmk0WHZPaVdTZndNNXd0WDR3SC01Mm9paGs?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-15T12:31:19+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
       "title": "ANAP: Aproximativ 15% din PIB-ul României este cheltuit prin achiziții publice, dar concurența rămâne limitată - Economedia",
       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZ2JPUUpUbmstdlVWY0RxUFRJaFJIMDZlSG52RUJPbjMzdV9hZWdvRFBrcXI1czBQc2R0N1BqT2RlNWxjcnRBaGxjQzZ4TXZLSFhGZ2hhQlpHRmQ5WUM4Mi1URTFMdzNGS0RKaUVJZTR3RXpBYnlaYnJjZEhUaUdaTVNfanF4N05ncmoyc1lSblBYRFhYQldkNldqeV9RZU1tY2JkbmcwWGtJd2tVQ210SF9sYVhEeHROX1NJa0s5MThKV3gycXJCdXJpekdNeFU?oc=5",
       "source": "Economedia",
@@ -2025,62 +2075,12 @@
       "region": "international"
     },
     {
-      "title": "Australian central bank sells almost half its gold reserves - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOakxmUzJzQlgyUUNnekZZTGg5bEtXdXFncEpxLTJZR3dJUmpPcGRQX2VXUzhKWFZYN19fVkxSU3BhS2lvaU5yZmpkU2tocGUtLS1tUkc2S2k4UE5qQzlZQkwwaFRsRTFjVHRidlhzRGlzdTQ1N19hRnk4c2poYlZUUGg3cE0?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-15T05:40:26+00:00",
-      "topics": [
-        "Bănci și creditare"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "China's economy limps towards year-end as trade risks mount - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSDdwVFN3WnZXeTc2ajUtbFZ6RE95LVpCQzVLZDRiUUdJMEp3N2h2dnpiNGQxRVNjQ0w1dG5mNlkxSEw5dDRVY0tWeUFuUEp2U1NYdTIzeXdIclZmVWlTaXZiYVRocklScWNRSUdQajRVXzZob3lCaDd5aXUzTFA2YWp2UlVFRnhPei14SmR3bTRyTjRKTlRTNFRzaWVhS0tBaHM3YTFvcnByTk55?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-15T03:49:19+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Gold rises on bargain hunting; inflation fears keep Fed hike bets alive - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPWV9rTU1KOFV5Wk50SFZjb01DblJxT085OUZxZnN0dXItM1RBeExDZnp5MDUyd2NYMUxIQTlVNkZZYmFyLVJEUnNGTkpaLTZZdEZuQm5aOEJhR1lkZVB5UGhQOHc0Si0zM09tWkdRZGZmbXJScFhhWFhuel9MTEJpU1ZR0gGHAUFVX3lxTFA0M29xT1gtWkNzV1JDNjZ1V0dRZzhVdlRmZ0VOUDlxUXJFdXdhR0Itc3pwRlZUYXcxbGM2eGxPc2dTcnZJTHA4dzhzMEEwdE1yczNkcVBPMDYwWWlTNGV5dUMxYnE4WC1XMTc1aE9udER5ODcxX2VWdUF1ZkdjSDhncWpzM09OTQ?oc=5",
-      "source": "CNBC",
-      "published": "2026-12-15T03:06:00+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Asociația Analiștilor Financiar-Bancari din România are o nouă conducere: Răzvan Rusu este noul președinte - Economedia",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQTVF5XzlwQ283N3U3NUQwR3dwZHU4S3c2anVOYzgyMmFOc0loU2pNUnFNUjRETU9mMlY2THo1a2xSaVVLbzdHdXBFa0ZyRGt5aU8ta1ZicmR1amk4NC1xRUd2QmZlZkFOQl90dTdrQ014dGR1RTQ4OTFlVzZadFA1LTNZd0k2dFVVbjM2ZVZhWDNwWFRMYXkwT2JfXzVTN2NYam41cmpPMU44WEdMZW0yNUJzYVUyaEh0MTRzQ3c3UHZwWjdTZWNWeVBYMFE?oc=5",
       "source": "Economedia",
       "published": "2026-12-14T21:24:03+00:00",
       "topics": [
         "Bănci și creditare",
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Investiții - - Pagina 27 din 30 - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5rYXB2OTdXVTdfekJDekVhMXRYYWFaUTgxbGNYS0c1dG1INzJtdEpIUzVZVExHWkNDOVpkbjU5UXcxdVVtWU5hSkVMYkl0NzgxLUE?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-14T21:00:12+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Ministrul Finanțelor, noi discuții cu agenția de rating Fitch - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQZEJGcUNlTzhnTjJMUEF5SzlMZzdCWWJDYXNDaW5CcXhhVF9FODZMM3VxbjIzbm1BVlhoQk11aTJBNnI3ZEJ5SEs0bjBZYlhBdjk4aDR5UUJBZ2FSS1pmT09Ud1pRSjg2SUgzZDBTTlRBTTZZY1R2WGlDcm1VU05rNDdJaEZTQzZ4cjNrMElxRXJIZTlYTUwzd2xRdXBzU0VwaVBsOXN4aU1BZXc4SW94azhFb3EyaDBzSml2aElZSXZOR20wNXp1cXZ0THcyaHJqRjJLME1WOV9ROG9IaktmbVJzdnFKeU1pb1hEYVFDNE03SkVRMFE?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-14T21:00:02+00:00",
-      "topics": [
         "Macroeconomie"
       ],
       "region": "romania"
