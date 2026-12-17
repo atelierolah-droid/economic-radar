@@ -5,7 +5,7 @@ const macro=require('./stress_v49');
 const fs=require('node:fs');
 const ids=['industry','retail','gdp','unemployment','inflation','bond_yield','real_wages','deficit','external_balance','permits','floor_area'];
 function parse(j,s,observedAt){
- const expected=s.filters;
+ const expected=s.id==='bond_yield'?{...s.filters,int_rt:'MCBY'}:s.filters;
  if(j.extension?.id?.toLowerCase()!==s.dataset||j.id.length!==Object.keys(expected).length+1||!j.id.includes('time'))throw Error('dataset or dimensions mismatch '+JSON.stringify({id:j.id,size:j.size,dataset:j.extension?.id,categories:Object.fromEntries((j.id||[]).filter(k=>k!=='time').map(k=>[k,j.dimension?.[k]?.category?.index]))}));
  for(const [k,v] of Object.entries(expected))if(j.size[j.id.indexOf(k)]!==1||j.dimension[k]?.category?.index?.[v]!==0)throw Error('wrong dimension '+k);
  return Object.entries(j.dimension.time.category.index).sort(([a],[b])=>a.localeCompare(b)).flatMap(([p,i])=>Number.isFinite(j.value?.[i])?[{period:periodEnd(p),value:j.value[i],observedAt,published:null,flags:j.status?.[i]?[j.status[i]]:[]}]:[]);
@@ -16,10 +16,10 @@ async function run(){
  let observations=[],metadata={},error=null;
  try{
  if(s.dataset){
- const url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'+s.dataset+'?'+new URLSearchParams({lang:'EN',...s.filters});
+ const url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'+s.dataset+'?'+new URLSearchParams({lang:'EN',...s.filters,...(s.id==='bond_yield'?{int_rt:'MCBY'}:{})});
  const r=await fetch(url,{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status);
  const j=await r.json(); if(s.id==='bond_yield')console.log('BOND_SCHEMA '+JSON.stringify({id:j.id,size:j.size,dataset:j.extension?.id,dimensions:Object.fromEntries(j.id.filter(k=>k!=='time').map(k=>[k,j.dimension[k].category]))})); observations=parse(j,s,asOf);
- metadata={url,filters:s.filters,providerUpdatedAt:j.updated??null,originalReleaseAt:null};
+ metadata={url,filters:s.id==='bond_yield'?{...s.filters,int_rt:'MCBY'}:s.filters,providerUpdatedAt:j.updated??null,originalReleaseAt:null};
  if(['industry','retail'].includes(s.id))observations=indexGrowth(observations);
  }else if(macro.sources[s.id]){
  const r=await macro.loadMacro(s.id,asOf,periodEnd);observations=r.observations;metadata=r.metadata;if(r.error)throw Error(r.error);
