@@ -1,12 +1,14 @@
 'use strict';
 const source='https://bnr.ro/files/d/Pubs_ro/Lunare/2017bl/2017bl02.pdf#page=59';
 const observations=Object.freeze([
+ // BNR Annual Report 2011, printed p.52, footnote 7. IFRS transition in 2012.
+ ...[['2011-12-31',14.3,'BNR-standard'],['2012-03-31',15.9,'BNR-IFRS-transition']].map(([period,value,method])=>Object.freeze({period,value,method,unit:'percent',published:null,engineEligible:false,source:'https://www.bnr.ro/uploads/2011-6-annualreport_documentpdf_545_1733482882.pdf#page=53'})),
  ...[["2013-12-31",21.87,"BNR-standard"],["2014-12-31",13.94,"BNR-national"],["2014-12-31",20.71,"EBA-FINREP-pre-2015-06"]].map(([period,value,method])=>Object.freeze({period,value,method,unit:'percent',published:null,source})),
  ...[["2015-12-31",13.51],["2016-02-29",13.56],["2016-03-31",13.52],["2016-04-30",13.11],["2016-05-31",12.4],["2016-06-30",11.3],["2016-07-31",11.02],["2016-08-31",10.56],["2016-09-30",10],["2016-10-31",10.02],["2016-11-30",9.9],["2016-12-31",9.46],["2017-01-31",9.75],["2017-02-28",9.58]].map(([period,value])=>Object.freeze({period,value,method:'EBA-FINREP',unit:'percent',published:null,source})),
  ...[["2020-12-31",3.83],["2021-12-31",3.35],["2022-12-31",2.65],["2023-12-31",2.37],["2023-11-30",2.42],["2024-01-31",2.39],["2024-02-29",2.39],["2024-03-31",2.41],["2024-04-30",2.41],["2024-05-31",2.48],["2024-12-31",2.46]].map(([period,value])=>Object.freeze({period,value,method:'EBA-FINREP-2024-bulletin',unit:'percent',published:null,provisional:period==='2024-12-31',source:period<='2020-12-31'||period==='2023-11-30'?'https://www.bnr.ro/uploads/2024-11buletinlunar_documentpdf_545_1736513112.pdf#page=46':'https://www.bnr.ro/uploads/2025-03-07buletinlunarnr.012025_documentpdf_545_1741348451.pdf#page=46'}))
 ]);
 function importHistory(method,{pointInTime=false,asOf=null}={}){
- if(!['BNR-standard','BNR-national','EBA-FINREP-pre-2015-06','EBA-FINREP','EBA-FINREP-2024-bulletin'].includes(method))throw new Error('Explicit NPL methodology required');
+ if(!['BNR-standard','BNR-IFRS-transition','BNR-national','EBA-FINREP-pre-2015-06','EBA-FINREP','EBA-FINREP-2024-bulletin'].includes(method))throw new Error('Explicit NPL methodology required');
  return observations.filter(o=>o.method===method&&(!asOf||o.period<=asOf)&&(!pointInTime||(o.published&&asOf&&o.published<=asOf))).map(o=>({...o})).sort((a,b)=>a.period.localeCompare(b.period));
 }
 // Table 11.1, footnotes 4–6: May 2014 standard approach series discontinued;
