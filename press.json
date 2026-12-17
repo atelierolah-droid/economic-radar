@@ -1,53 +1,53 @@
 {
-  "updated": "2026-12-17T22:40:37.400116+00:00",
+  "updated": "2026-12-17T22:43:17.467384+00:00",
   "sources": {
     "Money.ro": {
       "ok": true,
       "count": 25
     },
     "Economedia": {
-      "ok": true,
-      "count": 100
-    },
-    "Ziarul Financiar": {
-      "ok": true,
-      "count": 39
-    },
-    "HotNews": {
-      "ok": true,
-      "count": 24
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     "Economica.net": {
       "ok": true,
       "count": 92
     },
+    "HotNews": {
+      "ok": true,
+      "count": 24
+    },
+    "Ziarul Financiar": {
+      "ok": true,
+      "count": 39
+    },
     "Profit.ro": {
       "ok": true,
-      "count": 33
+      "count": 32
     },
     "IMF": {
       "ok": true,
       "count": 24
     },
-    "CNBC": {
-      "ok": true,
-      "count": 64
-    },
     "Reuters": {
       "ok": true,
-      "count": 74
+      "count": 73
     },
     "BBC": {
       "ok": true,
       "count": 28
     },
+    "CNBC": {
+      "ok": true,
+      "count": 64
+    },
     "Financial Times": {
       "ok": true,
-      "count": 21
+      "count": 22
     },
     "Associated Press": {
       "ok": true,
-      "count": 27
+      "count": 26
     },
     "ECB": {
       "ok": true,
@@ -386,16 +386,6 @@
       "topics": [
         "Bănci și creditare",
         "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "ULTIMA ORĂ Fabrică de tradiție, în faliment. VES Sighișoara își anunță intrarea în faliment - Profit.ro",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNRXN3ZFF0TDVVRFlDb2N6NG9iYkhWYl9kU1A5NWQxTE5ISDVtQzNKRnduWV9nMGtqWnNSZm1wN0FDY1VGdjZLOGV2M2RhMERBYlFqWXRPbVpVcW9fQUVVemtDZHJwQTB5VHlaMnpMUjNVRTZpMEhVcWJfZVNiWmdKdFBCNHNlN1lzUk9paFp6RHo5X3BsbW9kXzZKeWhtOHBCU25TSjUySzZDLTZlNVZYNnczUTdGblhwVXU4ZUhPdHhlblJpLWJaTmF2VVJtQQ?oc=5",
-      "source": "Profit.ro",
-      "published": "2026-12-17T15:12:00+00:00",
-      "topics": [
-        "Companii și insolvențe"
       ],
       "region": "romania"
     },
@@ -1003,16 +993,6 @@
       "published": "2026-12-17T07:11:11+00:00",
       "topics": [
         "Companii și insolvențe"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Ministerul de Finanţe construieşte bugetul pentru 2027 pe o prognoză de creştere economică de 1,9% - Ziarul Financiar",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOY0N6WExMWUMxTkQxQWVnMll2QllJdURWLXF2ZENhdXphcjlpemtnVnVEZ2szVG1tTDR0N2tUcDQteklFVi1rODEtLVk1S2NPTmRQVUZCT0FzYTZ6RUVHa1p0ZXkzUjNkbjhOdWhGaUI1bU84WVU3WVowSHRqa05zdThuaGNmcDVfUmM2bzd0X2V4NnFaTmZ6VWVlaWZwc0FRRHhWb1FxWXFCekRremdROW9TeTNmY2xFVzUtdFlxWThLQlBBWGhCblBLVTVNNTNiSzdUbTN2MnhFdzTSAd4BQVVfeXFMUHpuUEFSLV9YbnI4ZTU3WDlrUDFQYU5ZWTgyQzVQZy1EbWJEUVI0WXlvMEgxMUxOTHBtdW1LYzB0bEVvM3N0N3RLQXBMRTdvWTNrbjJkeXlPbGhtZmtyZHFWLWFET2tHemN2N0tzVkZsUGJzSDVMSEVDT01QVHJmbElVY0tHREgwdmgwR3dNWHBvbFdhMVBxRWd0RmdYb2xfQlk4VU13SGxHNmFUSHRJYTcxeXVDOEplUjBqa1Zlano0Wm9xLUEwbU1FMmotMmo5Tjc1WlplYVBYS2FnSkdn?oc=5",
-      "source": "Ziarul Financiar",
-      "published": "2026-12-17T07:01:27+00:00",
-      "topics": [
-        "Macroeconomie"
       ],
       "region": "romania"
     },
@@ -1804,16 +1784,6 @@
       "region": "romania"
     },
     {
-      "title": "Record de deschideri la Penny, anul acesta. România devine a doua țară unde grupul german… - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNT2llUjJuazlzcGJsSVMwaXAtRzF5enhuYmdlY1oxU2ZtXzAtRDNBWHN6bGZyaWh2NWFLRVpVbldOWXotbjc2cWcxMGo2UnRNUnpmdVpHVW5rOEJRb0ozWXFyVVAyeWt2YzJGdXIwS1NWMnNjWkVhT04wYzRJMFVZbGhpTHdNUThDQ2IybVRqRFVuaTNrekZJUUx4WDg2QTFPNVZXd1VDcXpZQlFIQ1AyOGVoc1U0bUJVZmdRbGhRR0ZYMFZrVV9DMG5sUWtXejJOUVRHamREV1ItVjhNNVQ40gHkAUFVX3lxTE1qcTJodEtQMkNtTmltaVJRZk0xcXdzMVA0eUY5SDUwMUhVTWNmNVJqUllQQVAyenFmYkw1NmpSSWgtV2ZMamJiR2lwdHpSTjVlQ3FaYXNnQ19WMXd3V1hTOEh6NkpxZUNlQ2NOYnVpU0tOeXA5WEktUlg1YkUxRWVQaW5VLVhoLUw5dG8tUFh5UkZfRWNnd0E4QzZSOFZDUnBoNmpsNWN0MHV4cmRQMzhjZnIyUkRVYVNYd1U1LUIzSHNDUW05UGUyZXhTR0p3MkdpOW0xNFpYSFh1SGNmXzI4b2dBYQ?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-16T14:05:24+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "India opens to free trade with developed world in historic policy pivot - Reuters",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTjJlaWpraW04UnRZTm1rSXIwR0ZYMUx2YldQem1FaFZORG9WTUlPbmFpN2RPSG5WLUNJRVNrREx5VU5ITDRReTdmVEN3VElyMFltWHZGOWRJVzlSaHI2ajhpU25SV3BDc0k1dTVKVU1Ja3F2NXZVVzgyOWwweVlJUTZwME5CLTBaMjBzQnpjSXZ2TEx0amVrb2poX1NsSVNkUmozcndTZnpqUFF0TVhOdVJsNA?oc=5",
       "source": "Reuters",
@@ -2081,6 +2051,37 @@
       "published": "2026-12-16T09:30:52+00:00",
       "topics": [
         "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Trei sferturi din firmele românești resimt puternic criza, iar mediul de afaceri pune speranța de revenire pe toamna lui 2027 - Money.ro",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPY1dUSEc3TFo1UHdFb0NOWV9JS0hVSW5jN2llRzV0Sm1tdk1FRm80MEV3TzRmMGswRTc0ZEl0T0s3ZWdIMmNiblFmUzVuZW55ajBINHpLWDNxc3Z1RldaeFlPX3hwa1pDWEdsYmVkeEJPMmtSWDNMaGNPTXl6cTNqOE9SMWlRN1lwWkQzWERYV0xxenZraFNvTmt6SEY3QWJ1M0xxMlQwT0xKeVNVcTd5bkZpZGFQZm8?oc=5",
+      "source": "Money.ro",
+      "published": "2026-12-16T08:57:38+00:00",
+      "topics": [
+        "Companii și insolvențe"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "UPDATED Atac informatic la Dedeman confirmat: Mesajul companiei. Magazinul online și aplicația mobilă nu funcționează - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaHJEWldESkliMHhPTF9ENF80aHpzdXhZZWNheHdkejhuNTA1UmZXUFNha1Bsc005UEZVYmN5Y3N5WS1Cd3pmNGFLeTNvYlI4TnpMdkx4ZTE1aVd6S09oVXkzWnVoOWwybnpKM0Y0WnJ1clZ0MlQ0VEhaM05PaVdhTEFnTGpBeXh1Y2tqbmF0WVlfdmhmZndxeE9aYjJRaW1mSUs5bkR1SXQ5Q2lPc2JCTWtNbm9ZSElaUTFxV3pIV0J4Y3RD0gHKAUFVX3lxTE5Mc0JaVW1SVG9Icm9tdE5fQUVOaGVEQklrRW9OTkRCQkZGLWpoVW96VzgzNEJ2T2hRNUtldFdGdkdMclRWZUhDTVFVOWt0SFdtRlNmdDNqRHdRbWU1UElmdWdhR2U2dXRfaWczLXVJVXFpQzNEWXRjX1JwMHVlVHpjOE96OUxCXzM3WGk4eVlEVExLUnowalNWZVY3N1FxZm1EMXZkX0dfdXRSWUlXbzBoZVNsVzBZb3RFMEF0cFc5eUZ4UEVoMjktRFE?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-16T08:51:26+00:00",
+      "topics": [
+        "Companii și insolvențe",
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Firma de avocatură PeliPartners a asistat 6 dintre cele mai mari 10 tranzacţii imobiliare din România din - Ziarul Financiar",
+      "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxNUTEwRkhfSGczcVQtSWxWeF9iYUItU3ZYTEZRR3NrSEkwVEgtcFM4X3ZRdTV3YktOS1ZHZXQ2ZjZLTXpBLUhNUGZfNU95UVhGOE9xNldLa1ZHREVxMlN3bl9kU3NVaUJHQlUzanE0MXlUeEhXdmRCU211WFNVdkVJRHFTM2RtemY0TndtWXg4ZXdCSlZQdmRxRVNpSm1zSENLdm9saFlWbkprUy1XT3h3WTFhV3lvMjR6cmtTVnpkT1BTbEMxX0JBMlhTSWEwaEJmTW5xc1NpTzNBLW52N0pVVTVIazR2VXFUTWhMdGRkeHNDUzFnTTZHaTgwQ3o2Vk45Q1pkTVhGX0RvVkxsT2dVRWRwaGxyUEZUdnRITWMtcXhEbzMtdFdGMjFPU1VMWlhkQndQdGNZUERFbkV60gG_AkFVX3lxTE9Fay1JMEdCblh5a09BQnl6ZUR2bDZYMFVTZlZaY2lrWmRKcTlRSjVhREQ0TUNWZlUwd0podzV4NVhTeTBTMXBXLUpWbWhEVk5uQ3VrM3NGMnZHUkFJZE1rVDQ0dFJISktydFRqcUZHU2E2aXMxOUxRVks0MWJUV3hCT1hscFZZNW5iSXpoV1RkOEwwNXhNeDdySXR4RXRORHMtbHFsWHpxYzJYb2k2Ukh0MHlnaS1WT243WkliVEZpVDVBZHdnQ1RubGZVblhQa2dudEFFZ0g2UmZPMFprV0tKLUc0bmZ6VG5rWFZuUjYyaE55V21DVmprdnlhRzluQzFqMUNBQTRmaDh0VTF3bGF2NnJrTUVxa2JmVWxaTUU2S3ZmZEI5WEVkZ0hFTGtsMm1seVBjNk53ZERoVzktM2s?oc=5",
+      "source": "Ziarul Financiar",
+      "published": "2026-12-16T08:41:45+00:00",
+      "topics": [
+        "Imobiliare și construcții"
       ],
       "region": "romania"
     }
