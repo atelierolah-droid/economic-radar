@@ -98,6 +98,34 @@ function momentum(rows){
   direction:available?sign(recent):null,paceChangeSign:available?sign(change):null,
   acceleratingRise:available?sign(recent)>0&&sign(previous)>0&&sign(change)>0:null};
 }
+function attribution(all,fixed){
+ const raw=momentum(all),matched=momentum(fixed);
+ if(raw.recent===null||matched.recent===null)return null;
+ function weights(row){
+  const map=new Map();
+  for(const [domain,d] of Object.entries(row.details)){
+   if(!Number.isFinite(d.score))continue;
+   for(const item of d.details){
+    if(!Number.isFinite(item.score))continue;
+    if(map.has(item.id))throw Error('Duplicate contributor');
+    map.set(item.id,{domain,weight:d.weight/d.details.length/row.coverage,score:item.score});
+   }
+  }
+  const total=[...map.values()].reduce((s,x)=>s+x.weight*x.score,0);
+  if(!map.size||Math.abs(total-row.score)>1e-8||!Number.isFinite(total))throw Error('Invalid weighted score');
+  return map;
+ }
+ const maps=fixed.map(weights),base=maps[3],end=maps[6];
+ for(const m of maps){
+  if(m.size!==base.size)throw Error('Changed basket');
+  for(const [id,x] of base)if(m.get(id)?.domain!==x.domain||Math.abs(m.get(id).weight-x.weight)>1e-10)throw Error('Changed basket');
+ }
+ const contributions=[...base].map(([id,x])=>({id,domain:x.domain,weight:x.weight,start:x.score,end:end.get(id).score,
+   points:x.weight*(end.get(id).score-x.score)})).sort((a,b)=>b.points-a.points);
+ const mix=raw.recent-matched.recent;
+ if(Math.abs(contributions.reduce((n,x)=>n+x.points,mix)-raw.recent)>1e-8)throw Error('Attribution mismatch');
+ return {from:all[3].date,to:all[6].date,change:raw.recent,matched:matched.recent,mix,contributions};
+}
 function trend(series,intervals,asOf,basket){
  const dates=monthEnds(asOf).slice(-7);
  function scenario(delay){
@@ -109,10 +137,10 @@ function trend(series,intervals,asOf,basket){
   const common=series.filter(s=>sets.every(ids=>ids.has(s.id)));
   // Retain full denominator and domain minima even for the common subset.
   const fixed=dates.map(date=>read(common,date));
-  return {all:momentum(all),common:momentum(fixed),commonIds:contributors(fixed[0]),
+  return {attribution:attribution(all,fixed),all:momentum(all),common:momentum(fixed),commonIds:contributors(fixed[0]),
     coverage:all.map(r=>r.coverage),commonCoverage:fixed.map(r=>r.coverage)};
  }
  return {dates,reference:scenario(0),delayed:scenario(30),publicationReady:false,
    method:'Revised monthly scores. Change in three-month point gains. No prediction.'};
 }
-module.exports={momentum,trend,history,replay,monthEnds,summarize,sensitivity,registrationAudit};
+module.exports={attribution,momentum,trend,history,replay,monthEnds,summarize,sensitivity,registrationAudit};
