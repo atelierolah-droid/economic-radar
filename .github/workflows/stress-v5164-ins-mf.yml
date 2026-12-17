@@ -1,4 +1,4 @@
-name: Stress V5.16.5 INS MF archives
+name: Stress V5.16.6 INS MF archives
 on:
   push:
     branches: [stress-v4-validation]
@@ -54,7 +54,7 @@ jobs:
               dest=root/f'{a}-{y}-{m:02}.tmp'
               try:
                   # Only fixed first-party URLs, never follow unverified redirects.
-                  assert urlsplit(url).hostname in ('insse.ro','mfinante.gov.ro')
+                  assert urlsplit(url).hostname in ('insse.ro','mfinante.gov.ro','www.insse.ro','www.mfinante.gov.ro')
                   p=subprocess.run(['curl','-4','--proto','=https','--connect-timeout','6','--max-time','20','--max-filesize','20000000','-fsS','-w','%{http_code}',url,'-o',str(dest)],capture_output=True,text=True)
                   if p.returncode or p.stdout!='200':raise ValueError(p.stdout+' '+p.stderr[:140])
                   b=dest.read_bytes()
@@ -71,7 +71,35 @@ jobs:
               return row
           jobs=[('MF',y,12,f'https://mfinante.gov.ro/static/10/Mfp/buletin/executii/nota_bgc3112{y}.pdf') for y in range(2025,2004,-1)]
           jobs += [('INS',y,m,f'https://insse.ro/cms/sites/default/files/com_presa/com_pdf/autoriz{m:02}r{y%100:02}.pdf') for y in range(2025,2004,-1) for m in (12,)]
-          with ThreadPoolExecutor(3) as pool: rows=list(pool.map(get,jobs))
+          from urllib.parse import quote
+          def catalog(q):
+              url='https://data.gov.ro/api/3/action/package_search?rows=60&q='+quote(q)
+              try:
+                  response=subprocess.check_output(['curl','-fsS','--max-time','14','--max-filesize','5000000',url])
+                  datasets=json.loads(response)['result']['results']
+                  return dict(query=url,results=[dict(title=d['title'],publisher=(d.get('organization') or {}).get('title'),resources=[r.get('url') for r in d['resources']]) for d in datasets])
+              except Exception as e:return dict(query=url,error=str(e))
+          def probe(agency):
+              attempts=[]
+              group=[j for j in jobs if j[0]==agency]
+              target=2024 if agency=='MF' else 2025
+              for prefix in ('www.',''):
+                  a,y,m,url=next(j for j in group if j[1]==target)
+                  def host(u):return u.replace('https://','https://'+prefix,1)
+                  row=get((a,y,m,host(url)))
+                  attempts.append(row)
+                  print('PROBE',row,flush=True)
+                  if 'file' in row:
+                      attempts.extend(get((a,b,c,host(d))) for a,b,c,d in group if b!=target)
+                      break
+              return attempts
+          with ThreadPoolExecutor(5) as pool:
+              tasks=[pool.submit(probe,a) for a in ('INS','MF')]
+              sources=list(pool.map(catalog,['autorizatii de construire','executie buget general consolidat','autorizații de construire']))
+              (root/'catalog.json').write_text(json.dumps(sources,ensure_ascii=False,indent=2))
+              for source in sources:
+                  print('CATALOG',source.get('error'),[(d['publisher'],d['title']) for d in source.get('results',[])][:12])
+              rows=[r for task in tasks for r in task.result()]
           def save(name,data):
               (root/name).write_text(json.dumps(data,ensure_ascii=False,indent=2))
           save('manifest.json',rows)
@@ -90,6 +118,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stress-v5165-ins-mf-originals
+          name: stress-v5166-ins-mf-originals
           path: ins-mf-archive/
           if-no-files-found: error
