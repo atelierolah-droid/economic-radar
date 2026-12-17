@@ -41,8 +41,7 @@ function rolling36(rows,asOf){
    if(window.length>36)window.shift();
    longest=Math.max(longest,window.length);
   }
-  const next=freeze();
-  if(next&&next.target<=asOf)window=[];
+  if(previous&&endAfter(previous)<=asOf)window=[];
   return {longestWindow:longest,trailingMonths:window.length,checks,next:freeze()};
  }
  return {asOf,method:'36 consecutive eligible completed months, revised data, retrospective diagnostic only',
