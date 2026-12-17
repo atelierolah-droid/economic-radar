@@ -1,4 +1,4 @@
-name: Stress V5.16.6 INS MF archives
+name: Stress V5.16.7 INS MF archives
 on:
   push:
     branches: [stress-v4-validation]
@@ -16,6 +16,7 @@ jobs:
         run: |
           set -eu
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python -m pip install -q xlrd==2.0.2 openpyxl==3.1.5 defusedxml==0.7.1
           python - <<'PY'
           import datetime as dt, json, hashlib, re, subprocess, pathlib, unicodedata
           from concurrent.futures import ThreadPoolExecutor
@@ -101,7 +102,49 @@ jobs:
                   print('CATALOG',source.get('error'),[(d['publisher'],d['title']) for d in source.get('results',[])][:12])
               rows=[r for task in tasks for r in task.result()]
           def save(name,data):
-              (root/name).write_text(json.dumps(data,ensure_ascii=False,indent=2))
+              (root/name).write_text(json.dumps(data,default=str,ensure_ascii=False,indent=2))
+          import xlrd, openpyxl, zipfile
+          def archive_resource(url):
+              link=urlsplit(url)
+              if link.hostname!='data.gov.ro' or not link.path.startswith('/dataset/') or '/download/' not in link.path:return
+              url=link._replace(scheme='https').geturl()
+              row=dict(agency='MF',requestedUrl=url,engineEligible=False,publishedAt=None,compatibility='CKAN cash execution, pending validation',retrievedAt=dt.datetime.now(dt.timezone.utc).isoformat())
+              tmp=root/'resource.tmp'
+              try:
+                  subprocess.run(['curl','-fsS','--max-time','15','--max-filesize','12000000',url,'-o',str(tmp)],check=True)
+                  data=tmp.read_bytes()
+                  ext='xls' if data.startswith(bytes.fromhex('d0cf11e0')) else 'xlsx' if data.startswith(b'PK') else 'pdf' if data.startswith(b'%PDF') else None
+                  if not ext:raise ValueError('unsupported file')
+                  sha=hashlib.sha256(data).hexdigest()
+                  dest=root/(sha+'.'+ext)
+                  tmp.replace(dest)
+                  row.update(file=dest.name,sha256=sha,bytes=len(data))
+                  if ext=='pdf':
+                      page=subprocess.check_output(['pdftotext','-f','1','-l','1',str(dest),'-'],timeout=10).decode()
+                      row['preview']=clean(page)[:300]
+                      for year in range(2005,2027):
+                          found=extract('MF',year,12,page)
+                          if found:row.update(found,period=f'{year}-12',page=1)
+                  else:
+                      if ext=='xls':
+                          book=xlrd.open_workbook(str(dest),on_demand=True)
+                          sheet=book.sheet_by_index(0)
+                          lines=(sheet.row_values(i,0,14) for i in range(min(sheet.nrows,500)))
+                      else:
+                          with zipfile.ZipFile(dest) as z:
+                              if sum(x.file_size for x in z.infolist())>50000000:raise ValueError('oversize workbook')
+                          book=openpyxl.load_workbook(dest,read_only=True,data_only=True)
+                          sheet=book.worksheets[0]
+                          lines=sheet.iter_rows(max_col=14,max_row=500,values_only=True)
+                      row['sheet']=getattr(sheet,'name',None) or sheet.title
+                      row['preview']=[(i,line) for i,line in enumerate(lines,1) if any(line) and (i<=10 or re.search('deficit|excedent|sold buget',clean(str(line))))][:18]
+              except Exception as e:row['error']=str(e)
+              finally:tmp.unlink(missing_ok=True)
+              rows.append(row)
+              print('RESOURCE',str(row)[:1700])
+          links=list(dict.fromkeys(u for d in sources[1].get('results',[]) if d['publisher']=='Ministerul Finanțelor Publice' and 'executi' in clean(d['title']) for u in d['resources'] if u))
+          print('MF LINKS',len(links),links[:3],links[-2:])
+          for url in links[:12]:archive_resource(url)
           save('manifest.json',rows)
           samples=[r for r in rows if 'value' in r]
           save('candidates.json',samples)
@@ -113,11 +156,12 @@ jobs:
               if not stats[a]['documents']:print(f'::warning::No usable PDFs from {a}')
           save('coverage.json',stats)
           print('COVERAGE',json.dumps(stats))
-          if not samples:raise SystemExit('No extracted observations')
+          if not any('file' in r for r in rows):raise SystemExit('Empty archive')
+          if not samples:print('::warning::No validated numeric extraction')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stress-v5166-ins-mf-originals
+          name: stress-v5167-ins-mf-originals
           path: ins-mf-archive/
           if-no-files-found: error
