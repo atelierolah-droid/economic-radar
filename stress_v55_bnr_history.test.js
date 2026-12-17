@@ -22,3 +22,9 @@ test('unknown vintage excluded and no methodology mixing',()=>{
  assert.throws(()=>importHistory('all'));
  assert.equal(monthlyCoverageEligible,false);
 });
+
+test('December 2010 official national NPL remains archival only',()=>{
+ const o=importHistory('BNR-standard').find(x=>x.period==='2010-12-31');
+ assert.equal(o.value,11.9); assert.equal(o.engineEligible,false); assert.equal(o.published,null); assert.match(o.source,/#page=81$/);
+ assert.equal(importHistory('BNR-standard',{pointInTime:true,asOf:'2026-12-17'}).some(x=>x.period===o.period),false);
+});
