@@ -1,4 +1,4 @@
-name: Stress V5.16.8 INS MF archives
+name: Stress V5.16.9 INS MF archives
 on:
   push:
     branches: [stress-v4-validation]
@@ -101,6 +101,16 @@ jobs:
               for source in sources:
                   print('CATALOG',source.get('error'),[(d['publisher'],d['title']) for d in source.get('results',[])][:12])
               rows=[r for task in tasks for r in task.result()]
+          # Exact official report URLs, independently located; no guessed filenames.
+          direct=[
+              ('MF',2010,12,'https://mfinante.gov.ro/documents/35673/170589/RaportBGCdec2010.pdf'),
+              ('MF',2012,12,'https://www.mfinante.gov.ro/documents/35673/170589/Raportexecutie2012.pdf'),
+              ('MF',2009,11,'https://www.mfinante.gov.ro/static/10/Mfp/buget2010/RAP_2010_24dec.pdf')]
+          for job in direct:
+              row=get(job)
+              row['compatibility']='annual report or budget estimate; archival only; ESA95 not ESA2010'
+              rows.append(row)
+              print('DIRECT REPORT',row,flush=True)
           def save(name,data):
               (root/name).write_text(json.dumps(data,default=str,ensure_ascii=False,indent=2))
           import xlrd, openpyxl, zipfile
@@ -163,6 +173,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stress-v5168-ins-mf-originals
+          name: stress-v5169-ins-mf-originals
           path: ins-mf-archive/
           if-no-files-found: error
