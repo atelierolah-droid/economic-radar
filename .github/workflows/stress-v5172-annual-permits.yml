@@ -1,0 +1,66 @@
+name: Stress V5.17.2 annual absolute permit benchmark
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['.github/workflows/stress-v5172-annual-permits.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50213500098
+          name: stress-v5171-eurostat-audit
+          path: prior
+      - run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, datetime, urllib.request, math
+          url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_a?lang=en&geo=RO'
+          raw=urllib.request.urlopen(url,timeout=90).read()
+          retrieved=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          d=json.loads(raw)
+          ids=d['id']; sizes=d['size']
+          keys=[]
+          for dim in ids:
+              idx=d['dimension'][dim]['category']['index']
+              keys.append(sorted(idx,key=idx.get) if isinstance(idx,dict) else idx)
+          assert [len(k) for k in keys]==sizes
+          assert keys[ids.index('geo')]==['RO']
+          assert keys[ids.index('freq')]==['A']
+          units=d['dimension']['unit']['category']['label']
+          print('Annual units:',units)
+          rows=[]
+          values=d['value']; flags=d.get('status',{})
+          for flat,v in (values.items() if isinstance(values,dict) else enumerate(values)):
+              if type(v) not in (int,float) or not math.isfinite(v): continue
+              n=int(flat); assert 0<=n<math.prod(sizes)
+              coords=[]
+              for size in reversed(sizes):
+                  n,i=divmod(n,size); coords.append(i)
+              row=dict(zip(ids,[k[i] for k,i in zip(keys,reversed(coords))]))
+              row.update(value=v,flag=flags.get(str(flat)) if isinstance(flags,dict) else (flags[int(flat)] if int(flat)<len(flags) else None))
+              rows.append(row)
+          assert rows
+          assert len({tuple((k,r[k]) for k in ids) for r in rows})==len(rows)
+          # Only annual absolute units are candidates for benchmarking, never monthly coverage.
+          absolute=[r for r in rows if r['unit'] not in ('I21','I15','PCH_PRE','PCH_SM') and not r['unit'].startswith('I')]
+          prior=json.loads(pathlib.Path('prior/audit.json').read_text())
+          assert all(not s['engineEligible'] for s in prior)
+          report={'source':url,'metadata':'https://ec.europa.eu/eurostat/cache/metadata/EN/sts_cons_per_esms_ro.htm','sha256':hashlib.sha256(raw).hexdigest(),'retrievedAt':retrieved,'datasetUpdated':d.get('updated'),'publishedAt':None,'frequency':'annual','unitLabels':units,'absoluteCandidates':absolute,'engineEligible':False,'monthlyCoverageAdded':0,'limitations':['Annual values cannot fill monthly gaps','Dwelling count is not permit count','Absolute unit and building scope require explicit confirmation','Latest revised data are not point-in-time vintages']}
+          print('Annual observations:',len(rows),'candidate observations:',len(absolute))
+          for unit in sorted({r['unit'] for r in absolute}):
+              subset=[r for r in absolute if r['unit']==unit]
+              print(unit,units.get(unit),len(subset),min(r['time'] for r in subset),max(r['time'] for r in subset))
+          pathlib.Path('annual-raw.json').write_bytes(raw)
+          pathlib.Path('annual-report.json').write_text(json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stress-v5172-annual-permits
+          path: |
+            annual-raw.json
+            annual-report.json
