@@ -1,0 +1,94 @@
+name: Stress V5.17.5 INS archive validation
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['.github/workflows/stress-v5175-ins-validate.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50310153878
+          name: stress-v5174-ins-numeric
+          path: numeric
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50281034443
+          name: stress-v5173-ins-metadata
+          path: metadata
+      - run: |
+          python - <<'PY'
+          import csv, json, hashlib, pathlib, re
+          from datetime import datetime, timezone
+          def digest(b): return hashlib.sha256(b).hexdigest()
+          def month(s):
+              names='ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie'.split()
+              m=re.fullmatch(r'Luna ([a-z]+) (\d{4})',s.strip())
+              if not m or m[1] not in names: raise ValueError(s)
+              return f'{m[2]}-{names.index(m[1])+1:02d}'
+          def parse(raw, unit):
+              rows=list(csv.reader(raw.decode('utf-8-sig').splitlines(),skipinitialspace=True))
+              assert len(rows[0])==6 and rows[0][-1].strip()=='Valoare'
+              out={}
+              for row in rows[1:]:
+                  assert len(row)==6, row
+                  category,area,geo,period,u,v=map(str.strip,row)
+                  assert (category,area,geo,u)==('Cladiri rezidentiale (exclusiv cele pentru colectivitati)','Total','TOTAL',unit), row
+                  key=month(period)
+                  assert key not in out, key
+                  if v in ('',':','-'): out[key]=None
+                  else:
+                      assert re.fullmatch(r'[0-9]+',v), row
+                      out[key]=int(v)
+              return out
+          # Negative controls: malformed period, duplicate, wrong unit and nonnumeric.
+          header='a,b,c,d,e,Valoare\n'
+          row='Cladiri rezidentiale (exclusiv cele pentru colectivitati), Total, TOTAL, Luna ianuarie 2002, Numar, 1254\n'
+          assert parse((header+row).encode(),'Numar')=={'2002-01':1254}
+          for bad in (row+row,row.replace('ianuarie','invalid'),row.replace('1254','abc'),row.replace('Numar','mp')):
+              try: parse((header+bad).encode(),'Numar')
+              except (AssertionError,ValueError): pass
+              else: raise AssertionError('negative control accepted')
+          p=pathlib.Path('numeric')
+          m=pathlib.Path('metadata')
+          raw=(m/'LOC108A.json').read_bytes()
+          meta=json.loads(raw)
+          prior=json.loads((m/'ins-metadata-report.json').read_text())
+          assert any(a.get('sha256')==digest(raw) and a['url'].endswith('LOC108A') for a in prior['attempts'])
+          dims=meta['dimensionsMap']
+          expected={month(o['label']) for o in dims[3]['options'] if o['label'].startswith('Luna ')}
+          report=json.loads((p/'numeric-report.json').read_text())
+          assert report['matrix']=='LOC108A'
+          result={'schema':'ins-loc108a-candidate-validation-v1','validatedAt':datetime.now(timezone.utc).isoformat(),'sourceRun':50310153878,'sourceUpdateLabel':report['sourceUpdateLabel'],'publishedAt':None,'vintageAvailable':False,'seasonalAdjustment':'not documented','publicationLag':'M+30 nominal, not actual release dates','revisionPolicy':'usually final at year end','engineEligible':False,'monthlyCoverageAdded':0,'scope':report['scope'],'methodology':['https://ec.europa.eu/eurostat/cache/metadata/EN/sts_cons_per_esms_ro.htm','https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02020R1197-20260305'],'exclusionReason':'Permit count is not dwelling count; scope of floor area and extensions not demonstrated equivalent to engine series. No vintage or verified publication dates.','series':{}}
+          for ident,unit in [(9669,'Numar'),(17749,'Metri patrati suprafata utila')]:
+              a,=[a for a in report['attempts'] if a['unit']['nomItemId']==ident and a['status']=='response_received_unvalidated']
+              assert a['file']==f'unit-{ident}.txt'
+              b=(p/a['file']).read_bytes()
+              assert digest(b)==a['sha256'] and len(b)==a['bytes']
+              assert a['payload']['encQuery'].split(':')[:3]==['17745','108','112']
+              assert a['payload']['encQuery'].split(':')[-1]==str(ident)
+              requested=set(map(int,a['payload']['encQuery'].split(':')[3].split(',')))
+              assert requested=={o['nomItemId'] for o in dims[3]['options'] if o['label'].startswith('Luna ')}
+              values=parse(b,unit)
+              assert set(values)<=expected
+              first,last=min(expected),max(expected)
+              y,mo=map(int,first.split('-')); end=tuple(map(int,last.split('-')))
+              calendar=set()
+              while (y,mo)<=end:
+                  calendar.add(f'{y:04d}-{mo:02d}')
+                  y,mo=(y+1,1) if mo==12 else (y,mo+1)
+              result['series'][str(ident)]={'unit':unit,'rows':len(values),'numeric':sum(v is not None for v in values.values()),'missingRows':sorted(calendar-set(values)),'missingValues':sorted(k for k,v in values.items() if v is None),'first':min(values),'last':max(values),'sha256':a['sha256'],'retrievedAt':a['retrievedAt'],'sourceUrl':a['url'],'values':values}
+          pathlib.Path('ins-validation-report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps({**result,'series':{k:{kk:vv for kk,vv in v.items() if kk!='values'} for k,v in result['series'].items()}},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stress-v5175-ins-validation
+          path: ins-validation-report.json
+          if-no-files-found: error
