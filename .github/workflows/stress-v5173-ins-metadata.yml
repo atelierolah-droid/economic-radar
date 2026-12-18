@@ -1,0 +1,55 @@
+name: Stress V5.17.3 INS permit metadata
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['.github/workflows/stress-v5173-ins-metadata.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50236262438
+          name: stress-v5172-annual-permits
+          path: prior
+      - run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, datetime, urllib.request
+          p=pathlib.Path('prior')
+          report=json.loads((p/'annual-report.json').read_text())
+          assert hashlib.sha256((p/'annual-raw.json').read_bytes()).hexdigest()==report['sha256']
+          assert report['engineEligible'] is False
+          out={'engineEligible':False,'monthlyCoverageAdded':0,'publishedAt':None,'attempts':[],'annualScopes':[]}
+          for row in report['absoluteCandidates']:
+              scope={k:v for k,v in row.items() if k not in ('time','value','flag')}
+              if scope not in out['annualScopes']: out['annualScopes'].append(scope)
+          for matrix in ('LOC108A','LOC108B'):
+              for base in ('https://statistici.insse.ro:8077/tempo-ins/matrix/','http://statistici.insse.ro:8077/tempo-ins/matrix/'):
+                  url=base+matrix
+                  attempt={'url':url,'retrievedAt':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers={'Accept':'application/json'}),timeout=25) as response:
+                          raw=response.read()
+                      data=json.loads(raw)
+                      assert isinstance(data,dict) and data
+                      pathlib.Path(matrix+'.json').write_bytes(raw)
+                      attempt.update(sha256=hashlib.sha256(raw).hexdigest(),keys=list(data),status='metadata_received')
+                      print(matrix,json.dumps(data,ensure_ascii=False)[:12000])
+                  except Exception as e:
+                      attempt.update(status='failed',error=str(e))
+                  out['attempts'].append(attempt)
+                  if attempt['status']=='metadata_received': break
+          out['limitations']=['Permit counts are not dwelling counts','Annual locality observations cannot fill monthly gaps','Area definition and construction scope must match before comparison','Metadata alone does not establish numeric coverage']
+          pathlib.Path('ins-metadata-report.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+          print(json.dumps(out,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stress-v5173-ins-metadata
+          path: |
+            ins-metadata-report.json
+            LOC108*.json
