@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T01:06:36.678987+00:00",
+  "updated": "2026-12-18T01:59:02.970189+00:00",
   "sources": {
     "Money.ro": {
       "ok": true,
@@ -9,13 +9,13 @@
       "ok": true,
       "count": 100
     },
-    "Profit.ro": {
-      "ok": true,
-      "count": 31
-    },
     "HotNews": {
       "ok": true,
       "count": 25
+    },
+    "Profit.ro": {
+      "ok": true,
+      "count": 32
     },
     "Economica.net": {
       "ok": true,
@@ -25,36 +25,56 @@
       "ok": true,
       "count": 39
     },
-    "IMF": {
-      "ok": true,
-      "count": 24
-    },
-    "CNBC": {
-      "ok": true,
-      "count": 64
-    },
     "Reuters": {
       "ok": true,
-      "count": 73
+      "count": 74
     },
-    "Financial Times": {
+    "IMF": {
       "ok": true,
-      "count": 18
+      "count": 23
     },
     "BBC": {
       "ok": true,
       "count": 28
     },
+    "Financial Times": {
+      "ok": true,
+      "count": 18
+    },
+    "CNBC": {
+      "ok": true,
+      "count": 63
+    },
     "Associated Press": {
       "ok": true,
-      "count": 26
+      "count": 27
     },
     "ECB": {
       "ok": true,
-      "count": 46
+      "count": 47
     }
   },
   "items": [
+    {
+      "title": "Bank of Japan to raise rates to 31-year high, signal more hikes - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcUZ2RDNfcXZPbkpRem55UzRlSEpneTh0T3JTem02dnRpcXJRMmllY2FlZGc4RG9yeWhzenFocERYdUc5X1h0ZnhaU0hsay1lUFV0UHcxYnhLWFdWMWZBUWd2ZjNTQ09vcXRITVVVYm9pWGMzZW5kNDQzZXpYcmpzM3Q5RlhJTS1FU2NhVU5uTmFmQjFDVjBTWW0yMk5fUzQ?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-18T00:22:44+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Japan's core consumer inflation jumps in November - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZUdHMDllZGxsZVpqcWd1bi1uZEs1YUlvRVZpNFh1bmp1cVQ5QXN5WG5nX3JIOUNkanVpS2RORXMzOWppckttenZaNm9oLVNrTHBTUUQ0UjlTT21HbGl4Y3dGdk9SZnBZNmxqYk1maFhza0VPU0R0OEZJMkMwOThvNHFwejVDWW82N1NQbU9YWVpleVlZ?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-18T00:19:59+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
+    },
     {
       "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision - CNBC",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5UYUJXT1l2bE9HMk1WbHNIaTA1cHJRUEVvMzJ5TlBfUTd5ckFaUkk2MkFjcDlDY3BVVnZtM0lVYVBKa3VzUFVSZWRjcGhfSDVXRWU3Q0swcU1fNF9uNHZudnJpRHFiTUVVclI5ZUV2eERvTWtjVGFqbk9Ta9IBgAFBVV95cUxPeEVrd3VTUmhscVJpYnkxVHdXYm5HVDlQWF9pMlpwSERJSi1hNFFsOXl0UVBMVDdUNWdpUnh1RTRxaXZTNlpNWnV0SVRWNmxvZnNQQ3RNTV9XS2ppNWJWRXhuTmJ3X0ZLMWQ3MjRJMFFBTkVRM2hPb3owREVXbXZ4Yg?oc=5",
@@ -85,6 +105,16 @@
         "Macroeconomie"
       ],
       "region": "romania"
+    },
+    {
+      "title": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying - AP News",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ3o0dlJNT3laN3dmUlZzcU5tQmtadE1qbHBwWFdWLU00RVljSE5zTENwSFFiV3JVR3A0U0J0dEF5NTNnV0FGWUdRWVcwaXFMSjBQUW1taEc0Y0FvZzFhNGIzcDlDWlFuMzVIRm1lX2lNenA1TXF6ZjhlX0dobWdPeGRnUzlQa0haMnhmYzJiT2g?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-17T21:46:00+00:00",
+      "topics": [
+        "Energie și piețe"
+      ],
+      "region": "international"
     },
     {
       "title": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally - Reuters",
@@ -604,16 +634,6 @@
       "region": "romania"
     },
     {
-      "title": "Bugetul pe 2027: Guvernul vrea să prioritizeze investițiile - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOZVFLejdoamdwQjY3ZEs5YWdYbzEwcXVnVWpxcFptaW00UXhOY0I5bnZPTTVSV1U5OU92YnE3M1k0VzBUcXFvTlZVeGdQZU9GQm9hUEJrbmROM09DT1VQaFFpTzJhTllKeE12YXlOeWxCRjBNdEphR1luX1lMRUFwMElycHlhOUxNOF9uTXBQZkdNal9GT3dVNmhwMXRJUk1DWG5ENDFBZmp0eDV3cVZDRUVLbjlUMkRFWlpaekFpRVVVVDVtcVZBYmh5Y3preWxEeFpOOVY4YVJHdHhJSVA5TmFvMmduTWZOSDR4d2RMVmkzRnk1YzhzRGc4VEc4Tk5HQXdqNVJDWUlsV0FhN01uT0FR?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-17T13:29:51+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "ECB raises key inflation projection - Reuters",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUGFlM3BlMFFsVWh2REFvVHhjdTFnRzA0WHY4SUVmekJDRDR0Y0hjMlFOMTRINlFpaUFidXpXTkFXcF9HeTV1U0Z2ZVdkcEwyTV9aRXVPQktOVWpabDZOZHB1SmpLZXoyV1Qybkl6ZnhySnlQMWJQQlRtMDJsaEpTVnZHQ0RvelRJXzFMbFZnRQ?oc=5",
       "source": "Reuters",
@@ -865,16 +885,6 @@
         "Macroeconomie"
       ],
       "region": "romania"
-    },
-    {
-      "title": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying - AP News",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ3o0dlJNT3laN3dmUlZzcU5tQmtadE1qbHBwWFdWLU00RVljSE5zTENwSFFiV3JVR3A0U0J0dEF5NTNnV0FGWUdRWVcwaXFMSjBQUW1taEc0Y0FvZzFhNGIzcDlDWlFuMzVIRm1lX2lNenA1TXF6ZjhlX0dobWdPeGRnUzlQa0haMnhmYzJiT2g?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-17T10:57:33+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
     },
     {
       "title": "VIDEO | Ultimele lucrări la nodul rutier Filipești de pe Autostrada A7 Bacău – Pașcani. Se montează parapetul metalic - Economedia",
@@ -1224,16 +1234,6 @@
       "region": "international"
     },
     {
-      "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-17T04:07:17+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Japan interest rates could climb above 2% next year, economists say - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVHdyclNfNzRGVjNyWVJ0QnBvM0JSanVUWENPSUN5dnpVblRTdGVfcDEwVmhHQVJyTmdRYUZDYk9DeXdsdXBfQzE2NDZvMHFBVG83LU9fUElFejdxUWpXODlrRkJYLWxSVlEzeTZDcTBoaGhYZ25FNUJnZFVsa3N6aXNCU1A?oc=5",
       "source": "Financial Times",
@@ -1497,16 +1497,6 @@
       "region": "romania"
     },
     {
-      "title": "OpenAI’s Skydive hailed as new breakthrough in consumer AI - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTGVYeGRQdElSenhKLTN6ZVFaU3Q0dDRhT09QdnZUZVZveDFhWHFaRFFGUmVkZl9wMHc5OFlwSTBVNWxGXzJnak0zU1h4dFpUU2d1SGdtdXFrZGwxTjN4SEoyb3JrMmowaWtHUlBBZTFjYkYzY1lwQXdCUHNWNVFyME56LTI?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-16T18:57:29+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Pirro slams JPMorgan Chase, Capital One for debanking Trump but says no laws were broken - CNBC",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPeUsxT2dRYzFMOG9SWTZZWXZUVFl5d0trOG1Xa2F3eU9SVUhOWld5cEdCNmpOVXlobXlNOFhPSFc1RVVvMzdfSFJVbDR2MndHNkowekh3VkpMRzNnNkpfSEowYU1CcWRkV2tLZ2s0eWNCekg1eFlybE5HQl91TnNXejlRNFpWY3dPb2VmeWhreXRUektqRVdHOdIBngFBVV95cUxPMV9YYVlwaC1nYWlrdFppVFdqWWVHc3lEdEIxblNJRERxTVVXRnJ1dENISDFSeTRlWmd4MUxDYXR0b0J5M0hEM2NNcWNaVHF5TUphMGp5WUtWdFk1SEpnTHdHckU5SHlKbDVnbm1aeVVjSEdlZ1ZMWUFWZ01pYU5aVzNHLTZQdWh1NmVZNVlIak1Wb3ZxczhLcEJDbGV0QQ?oc=5",
       "source": "CNBC",
@@ -1689,6 +1679,16 @@
         "Macroeconomie"
       ],
       "region": "romania"
+    },
+    {
+      "title": "Top Federal Reserve official warns of threat to financial stability from AI boom - Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNNDVFdEllVHljdS11YnZlb2lLSXg1RXhxRXZNV2RjeXFXWnJkeVFsemJWSUtfVGVvdDhjVXVkdm5pVzE1VmRsdkx3b3lpWl9WN1BMcG11VHY5NHF6NWQtT2ttdWNkMTNyQjVmRHQwbndnMURiZnBKN0FkY0ZEYmhyNl8yQVE?oc=5",
+      "source": "Financial Times",
+      "published": "2026-12-16T16:29:09+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
     },
     {
       "title": "Tranzacții imobiliare de 770 mil. euro asistate de PeliPartners - Economedia",
@@ -1926,6 +1926,16 @@
       "region": "romania"
     },
     {
+      "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-16T13:04:00+00:00",
+      "topics": [
+        "Energie și piețe"
+      ],
+      "region": "international"
+    },
+    {
       "title": "BREAKING | Finanțele propun două variante pentru plata restanțelor salariale ale magistraților: plata integrală în 15 ani sau plata accelerată în 4 ani a jumătate din sumele datorate - Economedia",
       "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQWWRta3Jkemd5MC1DWU9lOEVGTEFKN1hlay0tZDlaQUlvRXdkV3YtdFFNbmpnM0g3cTlULTVuOXJuOFRLSmZkZC1MWFBtRjhITEZ0STFZTkFRR0lPYVpGTjlGMjI1Z3dMZWtxbEtQNGNFX1lici00MWYyaFVVZzJfeGV6b0JrMUtieHZSNHloS0VpVlB0UGdubEpxeVppR3BMUjlUeXR3NmlrRVk3TTJhckVVRUJjY3MxdS10d3M3dXdYeHJOZkdQS0t3ZUZ6cTFLaFFZM2FabUgxZzdQNEhBNkltcjdBd2ktR3ZWWHNvSFlaa1pYcHpZQjB4cXpMcGNPUnJMeDdhRU5EQ3g3cl9ZVDBKbDVMc2oxZk1PNG1wYms5TG52XzBUZEFXOFhkOU0?oc=5",
       "source": "Economedia",
@@ -1962,26 +1972,6 @@
       "published": "2026-12-16T12:32:01+00:00",
       "topics": [
         "Bănci și creditare"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "'Our village needs services before new housing' - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhdFJDRE5OS1dIR0htUEZRT1puQUo5SEwyYzA1d0hMVmZ5MFU0UHM3X0tfelBWS1h2R2l1QzFhWXJCUGt3dy1lMUlYVWZBWmN5NDhEeEszdmtiQ2s?oc=5",
-      "source": "BBC",
-      "published": "2026-12-16T12:27:39+00:00",
-      "topics": [
-        "Imobiliare și construcții"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Germany launches new tender for gas storage - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdEVYWkNYYy1wWHRlaTE1MVBNR2pfazV3TFFWS1N6UzhLSVR3QV9FV3hDWXRqcmdMeC1HTG1tY2pfMWFrbThiVGUwbXhFS01PTkI5Q28wN21HQmh2YzhDRldaOHdMOUcwWGdSeEp6ZThCUDA3THRsdWZPdmt1MUdZR1FkVXlWV21McXRJTmtUajZFR2JZNHc?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-16T12:06:40+00:00",
-      "topics": [
-        "Energie și piețe"
       ],
       "region": "international"
     },
@@ -2082,6 +2072,16 @@
       "published": "2026-12-16T09:59:42+00:00",
       "topics": [
         "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Dreptul angajaților de a se deconecta: UE vrea să interzică șefilor din firme să oblige lucrătorii să le răspundă la mesaje în afara orelor de program – proiect de directivă europeană lansat oficial - HotNews.ro",
+      "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQWFUzYWZVdHp3OGtIMWlGSnNuMXVXYWhvZU5QbFdpOWdySVJONE1BclU2MGFvb2hPdVh6dXpxZUFpM2pBbFlmcDRRR3NjNUpXcnZEMVc2XzBhVEFSendWRHhZUHF6TUtkQzVmTFd6N0R1RWRmN2Nsd0lQUHc1LUYtZWZLQkhZdkdDQVR6anI0cVo3aU1LX1EwMlRDQ29GYVhrcU5uVVVOb3FzelByRElDcnR4ZDJ1dmgtT0F4OEhsYmE4Vk1NTnRyeGhSd3o5Qk1zaHdRM0FzT0s3MHNHMFM2SzdEZEdwaFU3cVdmVFZ1emVSaG92N2xlN3hwYXFuNVY1S2JPLTlTSDduVWxPRHZpVWxpYk9wT3hqSDB4ZDBxeTJMbFZOQ3pUbkJ2b0RQNXJHV0VzYlIxaGs4M0Zf?oc=5",
+      "source": "HotNews",
+      "published": "2026-12-16T09:58:17+00:00",
+      "topics": [
+        "Companii și insolvențe"
       ],
       "region": "romania"
     }
