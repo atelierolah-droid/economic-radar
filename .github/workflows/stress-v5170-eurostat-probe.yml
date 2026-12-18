@@ -1,0 +1,59 @@
+name: Stress V5.17.0 Eurostat inventory
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['.github/workflows/stress-v5170-eurostat-probe.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve and inventory official series
+        run: |
+          python - <<'PY'
+          import json, urllib.request, datetime, pathlib, hashlib, math
+          root=pathlib.Path('eurostat-inventory'); root.mkdir()
+          reports=[]
+          for dataset in ('sts_cobp_m','sts_cobp_q','gov_10q_ggnfa'):
+              url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'+dataset+'?lang=EN&geo=RO'
+              report={'dataset':dataset,'url':url,'engineEligible':False,'publishedAt':None}
+              try:
+                  with urllib.request.urlopen(url,timeout=60) as response:
+                      raw=response.read(25000001)
+                  if len(raw)>25000000: raise ValueError('response too large')
+                  d=json.loads(raw)
+                  ids=d['id']; sizes=d['size']; dims=d['dimension']
+                  assert 'geo' in ids and set(dims['geo']['category']['index'])=={'RO'}
+                  assert 'time' in ids and len(ids)==len(sizes)
+                  def ordered(dim):
+                      idx=dims[dim]['category']['index']
+                      return sorted(idx,key=idx.get) if isinstance(idx,dict) else idx
+                  keys=[ordered(x) for x in ids]
+                  values=d['value']; pairs=values.items() if isinstance(values,dict) else enumerate(values)
+                  groups={}
+                  for flat,v in pairs:
+                      if not isinstance(v,(float,int)) or not math.isfinite(v): continue
+                      n=int(flat); coords=[]
+                      assert 0<=n<math.prod(sizes)
+                      for size in reversed(sizes):
+                          n,i=divmod(n,size); coords.append(i)
+                      row=dict(zip(ids,[k[i] for k,i in zip(keys,reversed(coords))]))
+                      period=row.pop('time')
+                      key=tuple(row.items())
+                      groups.setdefault(key,[]).append(period)
+                  report.update(retrievedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),datasetUpdated=d.get('updated'),sha256=hashlib.sha256(raw).hexdigest(),dimensions=dims,series=[dict(selection=dict(k),count=len(p),first=min(p),last=max(p)) for k,p in groups.items()],compatibility='Inventory only: dwelling counts are not permit counts; quarterly ESA accrual is not monthly cash; no vintage implied by dataset update.')
+                  (root/(dataset+'.json')).write_bytes(raw)
+              except Exception as e:
+                  report['error']=str(e)
+              reports.append(report)
+              print(dataset, 'series',len(report.get('series',[])), 'error',report.get('error'),flush=True)
+          (root/'report.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2))
+          if not any(r.get('series') for r in reports): raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stress-v5170-eurostat-inventory
+          path: eurostat-inventory/
