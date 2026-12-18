@@ -1,4 +1,4 @@
-name: Stress V5.17.6 INS Eurostat comparison
+name: Stress V5.17.7 INS Eurostat comparison
 on:
   push:
     branches: [stress-v4-validation]
@@ -32,7 +32,7 @@ jobs:
           assert ins['schema']=='ins-loc108a-candidate-validation-v1' and not ins['engineEligible']
           report={'schema':'ins-eurostat-comparison-v1','sourceRun':50344025089,'engineEligible':False,'coverageAdded':0,'vintageAvailable':False,'publishedAt':None,'methodology':'Diagnostic only: INS permit counts versus dwellings; INS includes extensions; Eurostat new buildings. Raw absolute values only.','metadata':'https://ec.europa.eu/eurostat/cache/metadata/EN/sts_cons_per_esms_ro.htm','attempts':[]}
           for ident,indicator,unit in [('9669','BPRM_DW','NR'),('17749','BPRM_SQM','M2')]:
-              params={'lang':'EN','geo':'RO','freq':'M','s_adj':'NSA','indic_bt':indicator,'unit':unit,'cpa2_1':'CPA_F41001_X_F410014'}
+              params={'lang':'EN','geo':'RO','freq':'M','s_adj':'NSA','indic_bt':indicator,'cpa2_1':'CPA_F41001_X_410014'}
               url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_m?'+urllib.parse.urlencode(params)
               a={'url':url,'requested':params,'retrievedAt':None}
               report['attempts'].append(a)
@@ -43,6 +43,22 @@ jobs:
                   a['sha256']=hashlib.sha256(raw).hexdigest()
                   d=json.loads(raw)
                   a['sourceUpdated']=d.get('updated')
+                  a['dimensions']={k:d['dimension'][k]['category'] for k in d['id'] if k!='time'}
+                  # Only exact absolute units; never treat an index as a count.
+                  units=d['dimension']['unit']['category']
+                  labels=units.get('label',{})
+                  allowed={'NR','PNUM'} if indicator=='BPRM_DW' else {'M2','PSQM'}
+                  candidates=[k for k in units['index'] if k in allowed]
+                  if len(candidates)!=1:
+                      raise ValueError('No unique absolute unit in published dataset: '+str(labels))
+                  params['unit']=candidates[0]
+                  url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_m?'+urllib.parse.urlencode(params)
+                  a['selectedUrl']=url
+                  with urllib.request.urlopen(url,timeout=60) as response: raw=response.read()
+                  a['selectedRetrievedAt']=now()
+                  a['selectedSha256']=hashlib.sha256(raw).hexdigest()
+                  pathlib.Path('eurostat-selected-'+ident+'.json').write_bytes(raw)
+                  d=json.loads(raw)
                   ids=d['id']; sizes=d['size']
                   assert 'time' in ids
                   for key,value in params.items():
@@ -63,7 +79,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: stress-v5176-comparison
+          name: stress-v5177-comparison
           path: |
             comparison-report.json
             eurostat-*.json
