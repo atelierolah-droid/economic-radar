@@ -1,0 +1,63 @@
+name: Stress V5.17.4 INS numeric candidate
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['.github/workflows/stress-v5174-ins-numeric.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50281034443
+          name: stress-v5173-ins-metadata
+          path: prior
+      - run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, datetime, urllib.request, re
+          p=pathlib.Path('prior')
+          raw=(p/'LOC108A.json').read_bytes()
+          prior=json.loads((p/'ins-metadata-report.json').read_text())
+          assert any(a.get('sha256')==hashlib.sha256(raw).hexdigest() and a['url'].endswith('LOC108A') for a in prior['attempts'])
+          m=json.loads(raw)
+          dims=m['dimensionsMap']
+          assert len(dims)==5
+          for dim, ident in zip(dims[:3],[17745,108,112]):
+              assert any(o['nomItemId']==ident for o in dim['options'])
+          months=[o for o in dims[3]['options'] if o['label'].startswith('Luna ')]
+          assert months and len({o['nomItemId'] for o in months})==len(months)
+          out={'engineEligible':False,'monthlyCoverageAdded':0,'matrix':'LOC108A','sourceUpdateLabel':m.get('ultimaActualizare'),'publishedAt':None,'seasonalAdjustment':'not documented','vintageAvailable':False,'attempts':[],'scope':'residential buildings excluding collective residences; all residence areas; national; includes extensions','technicalReference':'https://github.com/ClaudiuBogdan/hack-for-facts-eb-server/issues/1'}
+          print('units',json.dumps(dims[4],ensure_ascii=False))
+          for unit in dims[4]['options']:
+              payload=dict(encQuery=':'.join(['17745','108','112',','.join(str(o['nomItemId']) for o in months),str(unit['nomItemId'])]),language='ro',matCode='LOC108A',**{k:m['details'][k] for k in ('matMaxDim','matRegJ','matUMSpec')})
+              for scheme in ('https','http'):
+                  url=scheme+'://statistici.insse.ro:8077/tempo-ins/pivot'
+                  attempt=dict(url=url,payload=payload,unit=unit,retrievedAt=datetime.datetime.now(datetime.timezone.utc).isoformat())
+                  try:
+                      req=urllib.request.Request(url,data=json.dumps(payload).encode(),headers={'Content-Type':'application/json','Accept':'text/csv, text/plain, */*'})
+                      with urllib.request.urlopen(req,timeout=60) as response:
+                          body=response.read()
+                          attempt['contentType']=response.headers.get('Content-Type')
+                      name='unit-'+str(unit['nomItemId'])+'.txt'
+                      pathlib.Path(name).write_bytes(body)
+                      lines=body.decode('utf-8-sig').splitlines()
+                      attempt.update(sha256=hashlib.sha256(body).hexdigest(),bytes=len(body),lines=len(lines),file=name,preview=lines[:4],status='response_received_unvalidated')
+                      out['attempts'].append(attempt)
+                      break
+                  except Exception as e:
+                      attempt.update(status='failed',error=str(e))
+                      out['attempts'].append(attempt)
+          pathlib.Path('numeric-report.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+          print(json.dumps(out,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stress-v5174-ins-numeric
+          path: |
+            numeric-report.json
+            unit-*.txt
