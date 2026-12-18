@@ -1,0 +1,64 @@
+name: Stress V5.17.1 Eurostat archived audit
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['.github/workflows/stress-v5171-eurostat-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50205523717
+          name: stress-v5170-eurostat-inventory
+          path: inventory
+      - run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, math
+          root=pathlib.Path('inventory')
+          reports=json.loads((root/'report.json').read_text())
+          output=[]
+          for r in reports:
+              raw=(root/(r['dataset']+'.json')).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==r['sha256']
+              d=json.loads(raw)
+              ids=d['id']; sizes=d['size']
+              keys=[]
+              for dim in ids:
+                  idx=d['dimension'][dim]['category']['index']
+                  keys.append(sorted(idx,key=idx.get) if isinstance(idx,dict) else idx)
+              assert [len(k) for k in keys]==sizes
+              assert keys[ids.index('geo')]==['RO']
+              groups={}
+              values=d['value']
+              for flat,v in (values.items() if isinstance(values,dict) else enumerate(values)):
+                  if type(v) not in (int,float) or not math.isfinite(v): continue
+                  n=int(flat); assert 0<=n<math.prod(sizes)
+                  coords=[]
+                  for size in reversed(sizes):
+                      n,i=divmod(n,size); coords.append(i)
+                  row=dict(zip(ids,[k[i] for k,i in zip(keys,reversed(coords))]))
+                  period=row.pop('time')
+                  status=d.get('status',{})
+                  flag=status.get(str(flat)) if isinstance(status,dict) else (status[int(flat)] if int(flat)<len(status) else None)
+                  groups.setdefault(tuple(row.items()),[]).append({'period':period,'value':v,'flag':flag})
+              assert len(groups)==len(r['series'])
+              for key,obs in groups.items():
+                  obs.sort(key=lambda x:x['period'])
+                  assert len({x['period'] for x in obs})==len(obs)
+                  output.append({'dataset':r['dataset'],'selection':dict(key),'observations':obs,'sourceSha256':r['sha256'],'retrievedAt':r['retrievedAt'],'datasetUpdated':r.get('datasetUpdated'),'publishedAt':None,'engineEligible':False})
+              print(r['dataset'],len(groups),'series',sum(map(len,groups.values())),'observations')
+              for dim in ids:
+                  if dim not in ('time','geo'):
+                      print(dim,json.dumps(d['dimension'][dim]['category'].get('label',{}),ensure_ascii=False))
+          pathlib.Path('audit.json').write_text(json.dumps(output,ensure_ascii=False))
+          print('No automatic eligibility; compare scope, units, seasonal adjustment and overlap before integration.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stress-v5171-eurostat-audit
+          path: audit.json
