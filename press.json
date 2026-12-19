@@ -1,14 +1,6 @@
 {
-  "updated": "2026-12-19T21:40:26.419978+00:00",
+  "updated": "2026-12-19T22:40:36.434088+00:00",
   "sources": {
-    "Economica.net": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    "Profit.ro": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
-    },
     "Economedia": {
       "ok": true,
       "count": 100
@@ -17,41 +9,49 @@
       "ok": true,
       "count": 25
     },
-    "Ziarul Financiar": {
-      "ok": true,
-      "count": 40
-    },
     "HotNews": {
       "ok": true,
       "count": 32
     },
-    "Reuters": {
+    "Economica.net": {
       "ok": true,
-      "count": 72
+      "count": 100
     },
-    "Financial Times": {
+    "Profit.ro": {
       "ok": true,
-      "count": 19
+      "count": 41
+    },
+    "Ziarul Financiar": {
+      "ok": true,
+      "count": 41
     },
     "IMF": {
       "ok": true,
-      "count": 21
+      "count": 22
+    },
+    "Reuters": {
+      "ok": true,
+      "count": 71
+    },
+    "CNBC": {
+      "ok": true,
+      "count": 57
     },
     "BBC": {
       "ok": true,
-      "count": 24
+      "count": 22
     },
     "Associated Press": {
       "ok": true,
       "count": 29
     },
-    "CNBC": {
+    "Financial Times": {
       "ok": true,
-      "count": 58
+      "count": 19
     },
     "ECB": {
       "ok": true,
-      "count": 44
+      "count": 42
     }
   },
   "items": [
@@ -379,6 +379,16 @@
       "region": "romania"
     },
     {
+      "title": "Iran's economy is under siege, but resisting collapse - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaHJCZkhaOTl3eGE0YVoyX0ZwLXhqd1UzaTcyblJnaFdiRFpuZVNkbEczRGtoWlNkaW1hS1JWMlk5aS1heDBpR3NtdHNPMEZSMllWZkt6MGg2UThrZkRWUk9zOGgxNDNncVJUVEFDUFk5YWoxXzZDcE5FdV9xaHlWdGU2YnQyMmt0a0lIT1VTMVlmMHRwRXBLU0UzRkRKY1NGRmpv?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-18T18:22:31+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade - CNBC",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTlhqTC1Mbk9rWnFMSTFpcFY5SnpYcmlzXzc3SWN2WHluWTNwbmxqWE51VTk5dGNZNkpTaENRR1dPdWdCZHlsQ2xrbjlXZ0x6TC02Y05lSmlSSkVBUDczVU8tOEl0YkRzdU5mOHVEYXg4NGp6Ym1yRGNhbmJtUGxjS2VpbUNsMTdxaXd0a1pGWHBFRkJtQ2pDalFBLVJyOTBXSnRBYmxZdTNYUEZtWm9DTm9PMzdGYTBJdC1TUEkwWmljUXPSAcgBQVVfeXFMT0NGMHF0Q2w2d3BJdHlPZ2RBV0lkMWNVb1E0WnVvWkE2Uk54dGFSVTNHVXQ4eUJuUGhkRE5IcHRKRm5vcHlFNkJaYmc4ZHVDYnJ1MnB3Y1htTEt5UnlqU1FFQTVVRzFjTF9xTFkySzFheDROUW5sTlhHcWdYSVJhbHV2TlMxWjE2bjR4ZVpuM2R5dlZZYTVMa1ZpMnRCVmYzNndyalR1cTF3QlgzbEd1TWFxbXN1WmVPNzU2UXJJMWtYOVduRTcwbVg?oc=5",
       "source": "CNBC",
@@ -553,6 +563,16 @@
       "region": "romania"
     },
     {
+      "title": "EXCLUSIVE: Dimon told bank CEOs JPMorgan is targeting July for post-quantum encryption - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPel9QUXA0TWhDMm5nb2NYR19iRHhIUGRTSUlqcjBnbmVrNXJFZnNzdk13QWFndEZUejFEUEFCbDlqRXlRemxTVVh5ckhNMWVscl9tNjhpdkVFSlNpTHd0LTZieEpXd2lKM2tvYWk3Rk5YWk44VjBlLXVGVldVNEozN2RzcmRWdzMxZVZEZEdpeG1RY2M5UkVDb0ZlcGdkM3JiWTRoUXloQkl3cC1yakl4MGs2QQ?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-18T14:51:50+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Lanțul McDonald’s a deschis restaurantul cu numărul 122 din România - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNblFtazQtbFVDY0ZuemlSVDJsdTRZbGZxa2lGVG1zUm1adUoydnFQUFZ0NGdqSmFwWG10THJYOXU2cXJwVWFGS3VVUjhoWHo0SWlPN096elh1Mm15ZEZ6c25pd21BY3g0RWtRbzRwTVpxRUplOWV6Zk9mWjc2SmpHdlhRMmhPaXBkclB2SEozVE5TZU5lcm9jT2ZlbF9XbDdONFNoU2FEZHXSAa4BQVVfeXFMTzJtSnhqcXhNVnFHbXMxdnRvT244Rm9hbzJLdFJaY3FDcGk2X1h3aVlQQkR0Z2UtazVsN2ZBaHZuMzFMTnR6SUNjZTBsVTg1Z2NhTmJkVVJhN3VQSTV1TmdUN0Z0NzAtWURGN0pkZnBBQTNsOUxxVWV1WHpCWjBnWVdackpKeC0zSVAxM1dQZ1ZRMUlJOGJXMzR0NFVYTGpMblRQeDFzR1k1cjdfU2tn?oc=5",
       "source": "Economica.net",
@@ -580,6 +600,26 @@
       "published": "2026-12-18T14:20:02+00:00",
       "topics": [
         "Companii și insolvențe",
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Consiliul Economic şi Social a dat aviz negativ pe Ordonanţa \"trenuleţ\" - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQzE4d0JBeGdTVy1PMVhxM3JTMFRUaXQ5UXlWV2FOcGVtdi1KYTk3VjFtZDh3NWxfUUFlT1U4NV9Yc0JOb3Z5dDdUbG4yRTdPb3phYnhIb2pvMGs1ZVNDTC1IRUtDenppLXhlVldIOEEyUWZqVjdOLTZQU0VpUVhfZTRnUXlmRk82Nm91eGtIRjJPbVVZRjZlaUFhRk8?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-18T14:06:59+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Russian central bank warns of rate hikes as drone attacks drive up prices - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPeU0xVGZWZkMtcUZEdklnMWdDbXh5dDJfSm1IeXVzVUYtYUZqX2xkTlN6M281cDAzdi1rQjY4WjNQTDFOQUZxV0NrcURGTFgweE1iYThxM24yR3NObXg0ZFhMRkY2MHpRYm1FXzZYX2ZKN1BqcE53RlVha2Q4VU5KSHd5SUk0WGZKTjZfM2UyVndCNmxDaW5sd3M0djAxZHItRWppZDlOd2Z0d1JiTmRkSU9QV1R3QjlWZlE?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-18T14:06:54+00:00",
+      "topics": [
         "Bănci și creditare"
       ],
       "region": "international"
@@ -1060,6 +1100,16 @@
       "region": "international"
     },
     {
+      "title": "Bank of Japan Governor Ueda's comments at news conference - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWlVINU9zZGNhTFZaQWVIUlVTSUQ5YWM5bU1VY0Y0YVhidXhwR2VvbkJjV1U5RzB1SDN6aENxckVOaGhVQXRzZEtIcTRCMFhZN0JtMkp2N09fMlVaYVljbFhOb2xZRjNLN2QtaFBmMHUxTnZzXy1laWRSSGFYeUVQQzNsNWp4bFR1QU1jNmxvNjBOX0E3X2dfamxxLWRsZUZz?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-18T07:37:40+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
       "title": "tbi bank acordă o finanţare de 9,8 milioane de euro dezvoltatorului Kristal Real Estate pentru ansamblul r - Ziarul Financiar",
       "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQdjJlZUdRaXNEclVnYUFzakZWdHAzR3pDbzQzdDBBeFJUSE1mMC1uZV9USndDZktNY2poR2hHZ3pSZXhvdVh1TVJieF9xRmd3cHZsN0xOSnlWT3p3X0JmZDE4anh0VFpKQW0tRFBPQ3ZNdk9mZ2gzZUc4WHBmUTBMQ2U1QXRGRWgwM0ctenFJMDZ0UVI0WURtdjNrYVl5bGg3VEJpRW5mWnRNRHp1ZHZzUjA0ejJuNTBUemlGNDBubGRIa2VIaElVYmdZb0xvSDd1R2thNFJxSVFMUE9UaHIzWW95Q0ZvQ2xmMkhsN1VtYXpMTWItN0pSOFFlb3VDTjBCQnlndDlKTmtiRlVLMWN3VEQ1N0NOcVFxNWowQTZ6TDdiYlh5M0g3T3BIZUxXU2R6RWtyMWlVVnfSAbsCQVVfeXFMTmZwVVhEaURlNzAydGdHdC12dFhHNzd6eURtQzIzZ0RoRWhBOTZNcjFkek9FT1llNENfcHl5bGZOZ0U0SExjSGpfS0txaDBTdGp2TXZYV3Y2VC1waXNZRFk5MFdPaFZHc2w4eXFvRkRVRURyTTBJdVQzZkZrSG5PbDBRbmp4QUphY0lQQWlUc3NnOG1oV3F5U1Y0UG83TXA1OU1Sd3V1MjA3Qk9XLWtqRGhkRExiNjctcUctUDFJM3dzZS1KQWNVQVlsSnRwWllqaXJGLUNGRXYycVVkSGhOVTZMR3NnbXFxT2FEUW5SdmZGRFFnaWZkMUpzdFlCUEM3cUFwSDB5b0FMVWFqcldGR01JLWRRY25VWWtGTDE0X3RLV0hteGtkMGFYY3MwaTd2ZnNrVmt1SlVxNlE0?oc=5",
       "source": "Ziarul Financiar",
@@ -1079,16 +1129,6 @@
         "Macroeconomie"
       ],
       "region": "romania"
-    },
-    {
-      "title": "Iran's economy is under siege, but resisting collapse - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaHJCZkhaOTl3eGE0YVoyX0ZwLXhqd1UzaTcyblJnaFdiRFpuZVNkbEczRGtoWlNkaW1hS1JWMlk5aS1heDBpR3NtdHNPMEZSMllWZkt6MGg2UThrZkRWUk9zOGgxNDNncVJUVEFDUFk5YWoxXzZDcE5FdV9xaHlWdGU2YnQyMmt0a0lIT1VTMVlmMHRwRXBLU0UzRkRKY1NGRmpv?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-18T06:03:00+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
     },
     {
       "title": "BCE a majorat dobânda-cheie la 2,75% - Profit.ro",
@@ -1241,16 +1281,6 @@
       "region": "international"
     },
     {
-      "title": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying - AP News",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ3o0dlJNT3laN3dmUlZzcU5tQmtadE1qbHBwWFdWLU00RVljSE5zTENwSFFiV3JVR3A0U0J0dEF5NTNnV0FGWUdRWVcwaXFMSjBQUW1taEc0Y0FvZzFhNGIzcDlDWlFuMzVIRm1lX2lNenA1TXF6ZjhlX0dobWdPeGRnUzlQa0haMnhmYzJiT2g?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-17T21:46:00+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
       "title": "US in early talks to send oil to China for refining, energy secretary says - Reuters",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ0hCM3FCR0VCbkdvWTBDbkNqUkVJMURLM1JSTU5peGt2ZjR0MXUtZWJyZHVaQW5VTE9uLWdNNGc0S1ZZQkVRel9pSnFQYkdnSkZUSjdYS3lfSUt1d1NObnIxQVU0X3dRMDAwa2tFMHJxVFctSjl4b1UyQkxwQ1dTbjM2NzNPVnZsZnN1Y3pBR3hhcy14aDhmcWtjb3hDY2hZLVlqbm1admJUNTFlRk1WbFF3?oc=5",
       "source": "Reuters",
@@ -1327,6 +1357,16 @@
       "published": "2026-12-17T19:23:27+00:00",
       "topics": [
         "Energie și piețe"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "In surprise decision, Bank of England opts to keep interest rates on hold - AP News",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUTF2eUMwcHF4ZFVqSllmQ2FjMzlwNDVGWDd3Sjc5dVkwUjFfOWU5b2xYejQzQnM5N0o5Yy1uN3JXcXdZT2NCR25CekZOS1A4enJKcnNmN3Y5dWY3dUJUNlJIa215bUE3a3JkblFVZkdrNHVDWTVqRDNvR1YyZmlHMkpDM1VKMHRmazRpbGJuYTNpNExEdG1kNU5fa1JqTVc4bGREcGlSbHROZGVn?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-17T19:04:17+00:00",
+      "topics": [
+        "Bănci și creditare"
       ],
       "region": "international"
     },
@@ -1942,16 +1982,6 @@
       "region": "romania"
     },
     {
-      "title": "In surprise decision, Bank of England opts to keep interest rates on hold - AP News",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUTF2eUMwcHF4ZFVqSllmQ2FjMzlwNDVGWDd3Sjc5dVkwUjFfOWU5b2xYejQzQnM5N0o5Yy1uN3JXcXdZT2NCR25CekZOS1A4enJKcnNmN3Y5dWY3dUJUNlJIa215bUE3a3JkblFVZkdrNHVDWTVqRDNvR1YyZmlHMkpDM1VKMHRmazRpbGJuYTNpNExEdG1kNU5fa1JqTVc4bGREcGlSbHROZGVn?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-17T12:54:00+00:00",
-      "topics": [
-        "Bănci și creditare"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
       "source": "Reuters",
@@ -2034,28 +2064,6 @@
       "region": "romania"
     },
     {
-      "title": "European Central Bank follows Fed with rate hike after surprise UK hold - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Vbi0xVEpaS216Yll6X3ZQbXVGUHhXNlpWZVlJMFBEY3ZtNmUxaENJWnNqR2c4UTBxRDhyRmRMYXFpbk9PeXFIcmtrWWFXbGQyYzBRTlJGRkhEazk0UDliRmx3WW5sazNWTjUtQ2JMVHo?oc=5",
-      "source": "CNBC",
-      "published": "2026-12-17T12:02:31+00:00",
-      "topics": [
-        "Bănci și creditare"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "eXp Realty CEO: Housing has actually been in a recession for the past two years - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPWVVpNEM0SFJDVEUyOEdHMU9aN2VMR1JrOFVmTlMzYWVhX3BWVHl0OUJnNTBLbDVWRW4xSVBXRVJ5MnNKeWJWQkhiWFJWYjlSZXBaRmcySFdHRndJeWpMY0tHZWhIZ2tseXRBR01YTXpja0FDOUdsUUJSd3FNbUIyYWtaUVE0Z2N4X1ZlZTdUS2tXQWlvOTNhZG15SGl4cENvczlhMjJaaTNmOG9IU1V2VzZvNkJTN2g2OXpWNGpR?oc=5",
-      "source": "CNBC",
-      "published": "2026-12-17T12:02:00+00:00",
-      "topics": [
-        "Avertismente de recesiune",
-        "Imobiliare și construcții",
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
       "title": "PwC, despre noua ordonanță „trenuleț”: Taxele temporare rămân, impredictibilitatea fiscală crește - Economedia",
       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQaU5mVTA5U2ZhQVhqcnUyeXMzNUdmMW9CZWNJQmlOZW9sVWU5TUpTb19oWGhJeXpKNVZzMUw2RUhvWHdiUUFFVjBuMmo0QkJaemJMUzVfOGxpUHVTWlNMWUFURGtHWnZFZFNDblJ6NmVHZVZKMnBqU2llOEptdTFYVUYwdjNuZFRvZWFfOWFOc1VmZVNQWDF0STZORktvamw5MEx4aEtXR3VkV0lrQW5PVXhHMVdoMWVxeUdMay1IZ1kyQ1ZTQkdVREZyWWVJQlh1UUJ6VDIxenlfSjgwcmozWEZR?oc=5",
       "source": "Economedia",
@@ -2070,16 +2078,6 @@
       "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQR0NoZVJrWTBhZUFYcmdTNlRuWnZkdDZkMTdBYzllRXEyallKbERXTWFBZXA0MzF3WWVROU5zWDZ2YU9mMHhxUXF4M2lLcTR4NnpPRnVQSVlNbFU0cnlzLUxpaThUNkxoSy10ZHdzaVZqZEZ2Zm9RemZISXhzZE9YdGJBRUV1bnBfaGxuQ1BadWhpMWFkRklzaUpLbC1HZWU4NVI1aEk0SEY0MmFVRkItNVJMMndBSU9JV1Z1TVNDZ3JveGYxczJycDNkUVNWR2JiMXdyWHplZ21iRWt1YmRNRDRPTXBWM2hpa2U5LWlxb09XTnFCY3BWa0hkUFc?oc=5",
       "source": "Economedia",
       "published": "2026-12-17T11:34:15+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "OMV Petrom și Romgaz au finalizat forajul celor zece sonde de producție din Neptun Deep - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxNVUxKVGxBNVBrREVqXzlfV2M0SHUtUTUwU1ZqT0dEOUJ6V2k5QmVLdVNoWW1fOGZZR3Qwak12akFkazRoTXVKbTRoUHFRQjFFVFl5OGhnLU9EVmFfakxqUzk3MURwcTVDRTdjTWFoUllVVGlMUi1vQVJkYzhtWlpNSDlmWWNuU2NMUkVKVkxGdTBmSzhiUjNfR0s0V0xWSXdVaFZ1Um1zbGJ0ZTQ4Ui1HV2pHOEJ5cHdOc0FNZ3hEcFh0Ny1VZXF2dlEybHNnanVET00yaU92ZVhvdTlIYmpCYXg2WDJiSWZaS3FSalREVjNjdWhiZ2JaS2MtWEtDTDhydUZLUXhWRnB5d1JzYzRHRFkwNmlzVVVoVXQtVm5B?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-17T11:07:24+00:00",
       "topics": [
         "Macroeconomie"
       ],
