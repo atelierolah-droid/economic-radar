@@ -2,10 +2,6 @@
   "gold": {
     "data": [
       {
-        "date": "2020-12-18",
-        "price": 1888.9000244140625
-      },
-      {
         "date": "2020-12-21",
         "price": 1882.800048828125
       },
@@ -6043,7 +6039,7 @@
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-18T23:40:06.448761+00:00",
+    "updated": "2026-12-19T01:05:35.177183+00:00",
     "error": null
   },
   "banks": {
@@ -6138,7 +6134,7 @@
       }
     ],
     "source": "FDIC BankFind API · ediție 2026-12-07 · din 2024 · verificare incompletă: Lista oficială: HTTP Error 403: Forbidden",
-    "updated": "2026-12-18T23:40:07.537995+00:00",
+    "updated": "2026-12-19T01:05:36.654582+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6632,8 +6628,8 @@
       "source_url": "https://data.gov.ro/dataset/23742402-21db-4b9d-a535-07edf8a4a63c"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-18T23:40:12.096815+00:00",
-    "attempted": "2026-12-18T23:40:12.096826+00:00",
+    "updated": "2026-12-19T01:05:52.619181+00:00",
+    "attempted": "2026-12-19T01:05:52.619189+00:00",
     "error": null
   },
   "onrc_history": [
@@ -6776,13 +6772,6 @@
   ],
   "gold_ron": {
     "data": [
-      {
-        "date": "2020-12-18",
-        "price": 241.19346480786,
-        "usd_price": 1888.9000244140625,
-        "fx_rate": 3.9716,
-        "fx_date": "2020-12-18"
-      },
       {
         "date": "2020-12-21",
         "price": 241.69181481846604,
@@ -17348,15 +17337,11 @@
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-18T23:40:06.562378+00:00",
+    "updated": "2026-12-19T01:05:35.512934+00:00",
     "error": null
   },
   "brent": {
     "data": [
-      {
-        "date": "2020-12-18",
-        "price": 52.2599983215332
-      },
       {
         "date": "2020-12-21",
         "price": 50.90999984741211
@@ -23395,15 +23380,11 @@
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-18T23:40:07.912159+00:00",
+    "updated": "2026-12-19T01:05:36.853171+00:00",
     "error": null
   },
   "eur_ron": {
     "data": [
-      {
-        "date": "2020-12-18",
-        "price": 4.8688
-      },
       {
         "date": "2020-12-21",
         "price": 4.8603
@@ -29554,15 +29535,11 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-18T23:40:11.391509+00:00",
+    "updated": "2026-12-19T01:05:52.147288+00:00",
     "error": null
   },
   "gasoline": {
     "data": [
-      {
-        "date": "2020-12-18",
-        "price": 0.3686785060425074
-      },
       {
         "date": "2020-12-21",
         "price": 0.3593796498498874
@@ -35601,15 +35578,11 @@
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-18T23:40:11.701714+00:00",
+    "updated": "2026-12-19T01:05:52.350967+00:00",
     "error": null
   },
   "diesel": {
     "data": [
-      {
-        "date": "2020-12-18",
-        "price": 0.3996923182410878
-      },
       {
         "date": "2020-12-21",
         "price": 0.39028777569291107
@@ -41648,7 +41621,7 @@
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-18T23:40:12.041489+00:00",
+    "updated": "2026-12-19T01:05:52.566178+00:00",
     "error": null
   },
   "property_sales": {
@@ -48430,6 +48403,14 @@
           [
             "2026-06",
             51808
+          ],
+          [
+            "2026-07",
+            11415
+          ],
+          [
+            "2026-08",
+            38669
           ],
           [
             "2026-09",
@@ -73991,7 +73972,7 @@
       }
     },
     "source": "ANCPI · Anuntat.ro · Champions Radar (CC BY 4.0)",
-    "updated": "2026-12-18T01:06:30.708037+00:00",
+    "updated": "2026-12-19T01:05:54.560295+00:00",
     "error": null,
     "recovery_v31": [
       {
@@ -93729,7 +93710,7 @@
       ]
     },
     "source": "ANCPI, prelucrare Champions Radar · CC BY 4.0",
-    "updated": "2026-12-18T01:06:31.450985+00:00",
+    "updated": "2026-12-19T01:05:55.180411+00:00",
     "error": null
   },
   "editorial": {
@@ -93767,7 +93748,7 @@
       ],
       "note": "Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real. Redactare asistată de AI (GPT-OSS 120B prin Groq); interpretarea poate conține erori.",
       "ai_ok": true,
-      "ai_fingerprint": "85b8d0759ad9495fdba1f4da6ffe7350aa97a12eed5dca0aac8d0430b820d234",
+      "ai_fingerprint": "d2fb69e2fabeadf91bbe0f71e8135f61ca7629171b8e46adcb9acf42a743b9ce",
       "ai_attempt_date": "2026-12-02"
     }
   },
@@ -93876,7 +93857,7 @@
         42336
       ]
     ],
-    "checked": "2026-12-18T01:06:35.136519+00:00",
+    "checked": "2026-12-19T01:05:57.927220+00:00",
     "error": null
   }
 }
