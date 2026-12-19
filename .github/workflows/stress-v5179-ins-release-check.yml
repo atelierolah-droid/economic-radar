@@ -1,0 +1,53 @@
+name: Stress V5.17.9 INS release check
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['.github/workflows/stress-v5179-ins-release-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50344025089
+          name: stress-v5175-ins-validation
+          path: ins
+      - run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, urllib.request
+          from datetime import datetime, timezone
+          source='https://www.luba.ro/static/images/files/1-februarie.pdf'
+          report={'schema':'ins-release-check-v1','engineEligible':False,'coverageAdded':0,'publishedAt':'2026-01-30','source':source,'sourceType':'mirror of INS release no. 26; not independently authenticated against official host','retrievedAt':None,'checks':[]}
+          data=json.loads(pathlib.Path('ins/ins-validation-report.json').read_text())
+          assert data['schema']=='ins-loc108a-candidate-validation-v1'
+          def annual(v,y):
+              keys=[f'{y}-{m:02d}' for m in range(1,13)]
+              return sum(v[k] for k in keys) if all(type(v.get(k)) is int and v[k]>=0 for k in keys) else None
+          assert annual({'2025-01':1},2025) is None
+          assert annual({f'2025-{m:02d}':1 for m in range(1,13)},2025)==12
+          counts=data['series']['9669']['values']
+          area=data['series']['17749']['values']
+          for label,actual,expected in [('2025 annual permits',annual(counts,2025),37252),('2025-12 permits',counts.get('2025-12'),2650),('2025-11 permits',counts.get('2025-11'),2924),('2025-12 useful area m2',area.get('2025-12'),894770)]:
+              report['checks'].append({'label':label,'candidate':actual,'release':expected,'match':actual==expected})
+          try:
+              with urllib.request.urlopen(source,timeout=45) as f: raw=f.read()
+              assert raw.startswith(b'%PDF')
+              pathlib.Path('release.pdf').write_bytes(raw)
+              report['retrievedAt']=datetime.now(timezone.utc).isoformat()
+              report['sha256']=hashlib.sha256(raw).hexdigest()
+          except Exception as e:
+              report['downloadError']=str(e)
+          pathlib.Path('release-check.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stress-v5179-release-check
+          path: |
+            release-check.json
+            release.pdf
