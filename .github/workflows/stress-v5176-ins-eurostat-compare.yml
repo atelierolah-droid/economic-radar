@@ -1,4 +1,4 @@
-name: Stress V5.17.7 INS Eurostat comparison
+name: Stress V5.17.8 INS Eurostat comparison
 on:
   push:
     branches: [stress-v4-validation]
@@ -21,6 +21,11 @@ jobs:
           import json, pathlib, urllib.request, urllib.parse, hashlib, math, statistics
           from datetime import datetime, timezone
           def now(): return datetime.now(timezone.utc).isoformat()
+          def annual(values):
+              years={k[:4] for k in values}
+              return {y:sum(values[y+'-'+str(m).zfill(2)] for m in range(1,13)) for y in years if all(isinstance(values.get(y+'-'+str(m).zfill(2)),(int,float)) and math.isfinite(values[y+'-'+str(m).zfill(2)]) and values[y+'-'+str(m).zfill(2)]>=0 for m in range(1,13))}
+          assert annual({'2020-01':1})=={}
+          assert annual({'2020-'+str(m).zfill(2):1 for m in range(1,13)})=={'2020':12}
           def compare(a,b):
               keys=sorted(k for k in a.keys() & b.keys() if a[k] is not None and b[k] is not None)
               if not keys: return {'overlap':0}
@@ -30,10 +35,10 @@ jobs:
           assert compare({'a':1},{'b':1})['overlap']==0
           ins=json.loads(pathlib.Path('ins/ins-validation-report.json').read_text())
           assert ins['schema']=='ins-loc108a-candidate-validation-v1' and not ins['engineEligible']
-          report={'schema':'ins-eurostat-comparison-v1','sourceRun':50344025089,'engineEligible':False,'coverageAdded':0,'vintageAvailable':False,'publishedAt':None,'methodology':'Diagnostic only: INS permit counts versus dwellings; INS includes extensions; Eurostat new buildings. Raw absolute values only.','metadata':'https://ec.europa.eu/eurostat/cache/metadata/EN/sts_cons_per_esms_ro.htm','attempts':[]}
+          report={'schema':'ins-eurostat-comparison-v1','sourceRun':50344025089,'engineEligible':False,'coverageAdded':0,'vintageAvailable':False,'publishedAt':None,'methodology':'Diagnostic only: INS permit counts versus dwellings; INS includes extensions; Eurostat new buildings. Annual absolute values only; no monthly interpolation; rounded published units.','metadata':'https://ec.europa.eu/eurostat/cache/metadata/EN/sts_cons_per_esms_ro.htm','attempts':[]}
           for ident,indicator,unit in [('9669','BPRM_DW','NR'),('17749','BPRM_SQM','M2')]:
-              params={'lang':'EN','geo':'RO','freq':'M','s_adj':'NSA','indic_bt':indicator,'cpa2_1':'CPA_F41001_X_410014'}
-              url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_m?'+urllib.parse.urlencode(params)
+              params={'lang':'EN','geo':'RO','freq':'A','s_adj':'NSA','indic_bt':indicator,'cpa2_1':'CPA_F41001_X_410014'}
+              url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_a?'+urllib.parse.urlencode(params)
               a={'url':url,'requested':params,'retrievedAt':None}
               report['attempts'].append(a)
               try:
@@ -47,12 +52,13 @@ jobs:
                   # Only exact absolute units; never treat an index as a count.
                   units=d['dimension']['unit']['category']
                   labels=units.get('label',{})
-                  allowed={'NR','PNUM'} if indicator=='BPRM_DW' else {'M2','PSQM'}
+                  allowed={'THS':1000,'NR':1,'PNUM':1} if indicator=='BPRM_DW' else {'MIO_M2':1000000,'M2':1,'PSQM':1}
                   candidates=[k for k in units['index'] if k in allowed]
                   if len(candidates)!=1:
                       raise ValueError('No unique absolute unit in published dataset: '+str(labels))
                   params['unit']=candidates[0]
-                  url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_m?'+urllib.parse.urlencode(params)
+                  a['scaleToAbsolute']=allowed[params['unit']]
+                  url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_cobp_a?'+urllib.parse.urlencode(params)
                   a['selectedUrl']=url
                   with urllib.request.urlopen(url,timeout=60) as response: raw=response.read()
                   a['selectedRetrievedAt']=now()
@@ -69,7 +75,12 @@ jobs:
                   values=d['value']
                   b={k:values.get(str(i)) for k,i in idx.items()}
                   assert all(v is None or (isinstance(v,(int,float)) and math.isfinite(v) and v>=0) for v in b.values())
-                  a['comparison']=compare(ins['series'][ident]['values'],b)
+                  b={k:v*a['scaleToAbsolute'] for k,v in b.items() if v is not None}
+                  annual_ins=annual(ins['series'][ident]['values'])
+                  a['annualINS']=annual_ins
+                  a['annualEurostat']=b
+                  a['observationStatus']=d.get('status',{})
+                  a['comparison']=compare(annual_ins,b)
                   a['status']='compared' if a['comparison']['overlap'] else 'no_overlap'
               except Exception as e:
                   a['status']='blocked'
@@ -79,7 +90,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: stress-v5177-comparison
+          name: stress-v5178-annual-comparison
           path: |
             comparison-report.json
             eurostat-*.json
