@@ -1,53 +1,53 @@
 {
-  "updated": "2026-12-19T16:45:46.236770+00:00",
+  "updated": "2026-12-19T17:38:36.440877+00:00",
   "sources": {
     "Money.ro": {
       "ok": true,
-      "count": 25
+      "count": 24
     },
     "Economedia": {
       "ok": true,
       "count": 100
     },
-    "Profit.ro": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
+    "HotNews": {
+      "ok": true,
+      "count": 33
     },
     "Economica.net": {
       "ok": true,
       "count": 100
     },
-    "HotNews": {
-      "ok": true,
-      "count": 32
-    },
-    "Ziarul Financiar": {
+    "Profit.ro": {
       "ok": true,
       "count": 40
     },
+    "Ziarul Financiar": {
+      "ok": true,
+      "count": 39
+    },
     "Reuters": {
       "ok": true,
-      "count": 74
+      "count": 73
     },
     "IMF": {
       "ok": true,
       "count": 23
     },
+    "BBC": {
+      "ok": true,
+      "count": 24
+    },
     "CNBC": {
       "ok": true,
-      "count": 58
+      "count": 60
     },
     "Financial Times": {
       "ok": true,
       "count": 19
     },
-    "BBC": {
-      "ok": true,
-      "count": 25
-    },
     "Associated Press": {
       "ok": true,
-      "count": 33
+      "count": 32
     },
     "ECB": {
       "ok": true,
@@ -215,16 +215,6 @@
         "Macroeconomie"
       ],
       "region": "romania"
-    },
-    {
-      "title": "Wall St Week: Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0RiNWJzV0d5OTNlMF9sUGdnb0ppcEhNS2Jad0FOS2VTbUM4WjJUOWNzSWh5bmRkRW5vWFBnbjNzc1hsUTVKeEFieXVTalAwOHg5MkJvVUZXNmJtUERRMWh5R21KaWpMOFJfckp6TXVoeld5RklER1U1eExNTWtmN2FvZFFPblE0TWlqdnJrS2hDcGl4TVFUek5td0tKUWxCYUY5a1NQS0JWUF9mcURKNHo2SXE3dG9KSWVVazVR?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-19T02:21:46+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
     },
     {
       "title": "A Critical Matter: Geoeconomic Fragmentation, Minerals and the Energy Transition - International Monetary Fund | IMF",
@@ -918,6 +908,16 @@
       "region": "international"
     },
     {
+      "title": "Wall St Week Ahead: Inflation data headlines holiday-shortened week as investors hope for Santa rally - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0RiNWJzV0d5OTNlMF9sUGdnb0ppcEhNS2Jad0FOS2VTbUM4WjJUOWNzSWh5bmRkRW5vWFBnbjNzc1hsUTVKeEFieXVTalAwOHg5MkJvVUZXNmJtUERRMWh5R21KaWpMOFJfckp6TXVoeld5RklER1U1eExNTWtmN2FvZFFPblE0TWlqdnJrS2hDcGl4TVFUek5td0tKUWxCYUY5a1NQS0JWUF9mcURKNHo2SXE3dG9KSWVVazVR?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-18T10:04:00+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Germany is emerging from a multiyear slump, says Bundesbank - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSUpBSFBZT0V1eGVqRUgtbUdnbS1WaS1ab2JRM2pEbkJRYk5JdW9NamhNT1ZRaDllbjBuZlduUjBfQXRENEM2U3gtVFhiNk5IT0lBOU45aVh5UWdxMkVydzBMMHBGdUdaNXhlTHNQeWRWei1IWmNBQXVpZmZCZTc0TkUydzA?oc=5",
       "source": "Financial Times",
@@ -1271,16 +1271,6 @@
       "region": "international"
     },
     {
-      "title": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying - AP News",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ3o0dlJNT3laN3dmUlZzcU5tQmtadE1qbHBwWFdWLU00RVljSE5zTENwSFFiV3JVR3A0U0J0dEF5NTNnV0FGWUdRWVcwaXFMSjBQUW1taEc0Y0FvZzFhNGIzcDlDWlFuMzVIRm1lX2lNenA1TXF6ZjhlX0dobWdPeGRnUzlQa0haMnhmYzJiT2g?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-17T21:46:00+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
       "title": "US in early talks to send oil to China for refining, energy secretary says - Reuters",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ0hCM3FCR0VCbkdvWTBDbkNqUkVJMURLM1JSTU5peGt2ZjR0MXUtZWJyZHVaQW5VTE9uLWdNNGc0S1ZZQkVRel9pSnFQYkdnSkZUSjdYS3lfSUt1d1NObnIxQVU0X3dRMDAwa2tFMHJxVFctSjl4b1UyQkxwQ1dTbjM2NzNPVnZsZnN1Y3pBR3hhcy14aDhmcWtjb3hDY2hZLVlqbm1admJUNTFlRk1WbFF3?oc=5",
       "source": "Reuters",
@@ -1357,16 +1347,6 @@
       "published": "2026-12-17T19:23:27+00:00",
       "topics": [
         "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "In surprise decision, Bank of England opts to keep interest rates on hold - AP News",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUTF2eUMwcHF4ZFVqSllmQ2FjMzlwNDVGWDd3Sjc5dVkwUjFfOWU5b2xYejQzQnM5N0o5Yy1uN3JXcXdZT2NCR25CekZOS1A4enJKcnNmN3Y5dWY3dUJUNlJIa215bUE3a3JkblFVZkdrNHVDWTVqRDNvR1YyZmlHMkpDM1VKMHRmazRpbGJuYTNpNExEdG1kNU5fa1JqTVc4bGREcGlSbHROZGVn?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-17T19:04:17+00:00",
-      "topics": [
-        "Bănci și creditare"
       ],
       "region": "international"
     },
@@ -1708,16 +1688,6 @@
       "region": "romania"
     },
     {
-      "title": "Economy, Tech, AI, Work, Personal Finance, Market news - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBSemU2Q2g3a2hhblNxOWtsSEREV3BGek8zYmd3ckxYQ0dsY3JxaUJqdU9jTlhsbUVIdm9WaFF2STlkQQ?oc=5",
-      "source": "BBC",
-      "published": "2026-12-17T14:48:14+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Eurosystem staff macroeconomic projections for the euro area, December 2026 - European Central Bank",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOLWo3MXJSaWxSOTdyYXg1LUxwSGxQdWZvTHh3MFJObnFxWlNZR0xBMmxnQkl6RHNGeWJIQUZRQkFPS2ZmTVdNRUFXQkxZNVZLc3dHN1ZJNlZiX1l2dHJsN1d3Umg1c0tMUGVnTmV2V2Y3V2lMRlktZU81YV9WY3BiZ2NsMjJxRGw5emR4QnpXODN1aFBmWS1VTzBPYy1saXlNVjRmdDJNVE4?oc=5",
       "source": "ECB",
@@ -1828,16 +1798,6 @@
         "Energie și piețe"
       ],
       "region": "international"
-    },
-    {
-      "title": "20 de ani în UE. Companiile românești au câștigat acces la cea mai mare piață unică din Europa. Peste 70% din exporturile României ajung în UE - Money.ro",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU3lsTlJPc25velZaOWZybm10M3lfWktfNm83eE9zdGY5WkM4d3pSRkNOdDY0bXd1YUFIYnlDcnFLUFJLcG1WaWU5WVh3b2JfVV9leG1jQUpVX3VmTHpIYW5BSGVqSmE4NTBCbHhMNUctUmtrT3VrSHJvQm5OdzloWHktT241MU9qdDA0Z3Q2VVd6cnJZN2JUcWc3a0pQczlib1RYUC1WeXV0djA5dzM2OGg2TmlCMTg?oc=5",
-      "source": "Money.ro",
-      "published": "2026-12-17T14:11:00+00:00",
-      "topics": [
-        "Companii și insolvențe"
-      ],
-      "region": "romania"
     },
     {
       "title": "Anunț important al Wizz Air. A deschis a zecea bază din România, la Brașov. Pe… - Economica.net",
@@ -1972,6 +1932,16 @@
       "region": "romania"
     },
     {
+      "title": "In surprise decision, Bank of England opts to keep interest rates on hold - AP News",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUTF2eUMwcHF4ZFVqSllmQ2FjMzlwNDVGWDd3Sjc5dVkwUjFfOWU5b2xYejQzQnM5N0o5Yy1uN3JXcXdZT2NCR25CekZOS1A4enJKcnNmN3Y5dWY3dUJUNlJIa215bUE3a3JkblFVZkdrNHVDWTVqRDNvR1YyZmlHMkpDM1VKMHRmazRpbGJuYTNpNExEdG1kNU5fa1JqTVc4bGREcGlSbHROZGVn?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-17T12:54:00+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
       "source": "Reuters",
@@ -2054,6 +2024,28 @@
       "region": "romania"
     },
     {
+      "title": "European Central Bank follows Fed with rate hike after surprise UK hold - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Vbi0xVEpaS216Yll6X3ZQbXVGUHhXNlpWZVlJMFBEY3ZtNmUxaENJWnNqR2c4UTBxRDhyRmRMYXFpbk9PeXFIcmtrWWFXbGQyYzBRTlJGRkhEazk0UDliRmx3WW5sazNWTjUtQ2JMVHo?oc=5",
+      "source": "CNBC",
+      "published": "2026-12-17T12:02:31+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "eXp Realty CEO: Housing has actually been in a recession for the past two years - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPWVVpNEM0SFJDVEUyOEdHMU9aN2VMR1JrOFVmTlMzYWVhX3BWVHl0OUJnNTBLbDVWRW4xSVBXRVJ5MnNKeWJWQkhiWFJWYjlSZXBaRmcySFdHRndJeWpMY0tHZWhIZ2tseXRBR01YTXpja0FDOUdsUUJSd3FNbUIyYWtaUVE0Z2N4X1ZlZTdUS2tXQWlvOTNhZG15SGl4cENvczlhMjJaaTNmOG9IU1V2VzZvNkJTN2g2OXpWNGpR?oc=5",
+      "source": "CNBC",
+      "published": "2026-12-17T12:02:00+00:00",
+      "topics": [
+        "Avertismente de recesiune",
+        "Imobiliare și construcții",
+        "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
       "title": "PwC, despre noua ordonanță „trenuleț”: Taxele temporare rămân, impredictibilitatea fiscală crește - Economedia",
       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQaU5mVTA5U2ZhQVhqcnUyeXMzNUdmMW9CZWNJQmlOZW9sVWU5TUpTb19oWGhJeXpKNVZzMUw2RUhvWHdiUUFFVjBuMmo0QkJaemJMUzVfOGxpUHVTWlNMWUFURGtHWnZFZFNDblJ6NmVHZVZKMnBqU2llOEptdTFYVUYwdjNuZFRvZWFfOWFOc1VmZVNQWDF0STZORktvamw5MEx4aEtXR3VkV0lrQW5PVXhHMVdoMWVxeUdMay1IZ1kyQ1ZTQkdVREZyWWVJQlh1UUJ6VDIxenlfSjgwcmozWEZR?oc=5",
       "source": "Economedia",
@@ -2080,6 +2072,16 @@
       "published": "2026-12-17T11:29:18+00:00",
       "topics": [
         "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "ULTIMA ORĂ Statul vrea să poată prelua activele de exploatare a minei polimetalice Băița Plai în contul datoriilor bugetare ale operatorului insolvent controlat de către britanicii de la Vast Resources - Profit.ro",
+      "url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxOdVNLU1lXVUJKSHdaUnVDOFVLM1VFOG5tcHZaRmlwWTBjNFRqWVpwWUc5V0hmZFpRcFZTZ2xNNFEwUk1RQTNxMWpVektOQUtNRVEyRkFtLVU0ZjRaei1vT3RVbkxNSGVLZFRPOUJqdFdwZWNfNjQ2a2owek5HWXpDZDNQTXl5RVZYcEx0Z05KT3BLbEltLUk4SFJ2WFhNeEFZdnI0MXl2T2RyUFlMbmFKczk3QWlIcldJNXdUZm5GQ2RDalpBOEhSZk45c0diOUN6UC1aMGdrd191WV9PZ2xWWUNHLWxCdWJZekpTTXVOdGF6SHVmRUxIV1JIZXN4LUFubDBWTHRLbE9PZmJVNGtSd3JJMGtuSTNUTTU2YThoOVdLM05zbXp6M2pOVnlGRnF2Q1dhMU1wekF2WkpPbFpvT0I5QjctU3VCd3ZLMQ?oc=5",
+      "source": "Profit.ro",
+      "published": "2026-12-17T11:21:00+00:00",
+      "topics": [
+        "Companii și insolvențe"
       ],
       "region": "romania"
     }
