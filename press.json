@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T22:40:36.434088+00:00",
+  "updated": "2026-12-19T23:38:00.778542+00:00",
   "sources": {
     "Economedia": {
       "ok": true,
@@ -7,11 +7,11 @@
     },
     "Money.ro": {
       "ok": true,
-      "count": 25
+      "count": 24
     },
     "HotNews": {
       "ok": true,
-      "count": 32
+      "count": 31
     },
     "Economica.net": {
       "ok": true,
@@ -19,19 +19,23 @@
     },
     "Profit.ro": {
       "ok": true,
-      "count": 41
+      "count": 40
     },
     "Ziarul Financiar": {
       "ok": true,
       "count": 41
     },
-    "IMF": {
-      "ok": true,
-      "count": 22
-    },
     "Reuters": {
       "ok": true,
-      "count": 71
+      "count": 72
+    },
+    "Financial Times": {
+      "ok": true,
+      "count": 18
+    },
+    "IMF": {
+      "ok": true,
+      "count": 23
     },
     "CNBC": {
       "ok": true,
@@ -39,19 +43,15 @@
     },
     "BBC": {
       "ok": true,
-      "count": 22
+      "count": 23
     },
     "Associated Press": {
       "ok": true,
       "count": 29
     },
-    "Financial Times": {
-      "ok": true,
-      "count": 19
-    },
     "ECB": {
       "ok": true,
-      "count": 42
+      "count": 41
     }
   },
   "items": [
@@ -165,6 +165,26 @@
         "Macroeconomie"
       ],
       "region": "romania"
+    },
+    {
+      "title": "Analize - - Pagina 57 din 104 - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1OWXFQdjJWOFUxb1hkR1F6NWs3LU5QanlrS2NxNUdSQjI2OHUtRExnb2dJRHJ1SXBlWVdQRks1VWNGR0g5N3dfN1lnNWFGUQ?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-19T06:01:51+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Economy, Tech, AI, Work, Personal Finance, Market news - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBSemU2Q2g3a2hhblNxOWtsSEREV3BGek8zYmd3ckxYQ0dsY3JxaUJqdU9jTlhsbUVIdm9WaFF2STlkQQ?oc=5",
+      "source": "BBC",
+      "published": "2026-12-19T05:20:47+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
     },
     {
       "title": "Ministrul Economiei a pus un fost director TAROM să aducă ROMAERO pe linia de plutire. Acuze de incompatibilitate - HotNews.ro",
@@ -327,16 +347,6 @@
         "Macroeconomie"
       ],
       "region": "romania"
-    },
-    {
-      "title": "Good news for most natural gas users in the winter fuels outlook, less so for oil and electricity - AP News",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdk1ENHFRMWRTblFoNlVMOUs3NndrV3ZNRmhDNHpUd1k5QmFZbUs2aTg5RHJHcko2MVlNUzJZVVlhcTRTOGFBVnpHTmVDMG82ZXR2OE5GUjNaeTVCWlEyai1OZm8xMjQzeW1FR0dVTkVtNm13Z2J0ekluNERhdjEtQ3FYRWlTbW9LbE0yTXJWaG5ObTIxc1FPbVEzV04?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-18T19:48:00+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
     },
     {
       "title": "The Gambia: IMF Executive Board Completes the Sixth Review Under the Extended Credit Facility and the Third Review Under the Resilience and Sustainability Facility Arrangements - International Monetary Fund | IMF",
@@ -682,6 +692,16 @@
       "published": "2026-12-18T13:27:43+00:00",
       "topics": [
         "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Good news for most natural gas users in the winter fuels outlook, less so for oil and electricity - AP News",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdk1ENHFRMWRTblFoNlVMOUs3NndrV3ZNRmhDNHpUd1k5QmFZbUs2aTg5RHJHcko2MVlNUzJZVVlhcTRTOGFBVnpHTmVDMG82ZXR2OE5GUjNaeTVCWlEyai1OZm8xMjQzeW1FR0dVTkVtNm13Z2J0ekluNERhdjEtQ3FYRWlTbW9LbE0yTXJWaG5ObTIxc1FPbVEzV04?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-18T13:21:56+00:00",
+      "topics": [
+        "Energie și piețe"
       ],
       "region": "international"
     },
@@ -1361,16 +1381,6 @@
       "region": "international"
     },
     {
-      "title": "In surprise decision, Bank of England opts to keep interest rates on hold - AP News",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUTF2eUMwcHF4ZFVqSllmQ2FjMzlwNDVGWDd3Sjc5dVkwUjFfOWU5b2xYejQzQnM5N0o5Yy1uN3JXcXdZT2NCR25CekZOS1A4enJKcnNmN3Y5dWY3dUJUNlJIa215bUE3a3JkblFVZkdrNHVDWTVqRDNvR1YyZmlHMkpDM1VKMHRmazRpbGJuYTNpNExEdG1kNU5fa1JqTVc4bGREcGlSbHROZGVn?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-17T19:04:17+00:00",
-      "topics": [
-        "Bănci și creditare"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Grindeanu: Sper că bugetul va fi adoptat săpămâna viitoare. Sunt optimist că se vor găsi… - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQZWR2cWFkVkdKcEEzaEl0aFU1Q0RjQ21SQmJoWTNlcHpYeW92MkhOM2F5VHVqcHE1T2pjZ2ZseE1NdnNEV0VzSjdKck80TXV5WWY4SVVvWVY5X3hRVTNRdTNBN1dPX3VLZE5RQ3VzWHFndEMtS0kyNGU5TF9wcldDWmtIb0xHOXNHaDd0VjVpb0ZmUEtnRHkzRm5Uazd3Yk1id1Y0dGlFMy1YZHFTaW9BTm9ZdXFFS194QmNpQ1Jxd1JuQ055RXp6S01lVElwX1N6NzNlYzlpMUpqOEZJWEpYdEN1eVl3ZW1majRHV3RONjVkZWFZ0gH6AUFVX3lxTFByS2RwY1VXRDhPdFhVbXRFMXlodDBwbFdYT1BWRHItcXgyS3dKbU9UcUVBb2tkRE1RME5RUjZEazhZc3FId0hFeE9tN0dER2RQanlFVEwxdkhlZW5WU2piQ3JkeFY3Q09venRQYmJpTUQwTkhBNTktQUhfcUNJNXhaMFc0LVFmdk1hVG1BdElkVjFhZFNmT1JyVVRub2JTMWlYS1BWUm9fc0VfZzktZzgtR0pTT3l2bHhlamRHelZ0cUpUUXd2RTdQenpCS1RLQ1FyUzdaVDF4WHA2Q05VQlVqYUVKclpjdU16cHpJemdXNWlBb1JBRThSSHc?oc=5",
       "source": "Economica.net",
@@ -1982,6 +1992,16 @@
       "region": "romania"
     },
     {
+      "title": "In surprise decision, Bank of England opts to keep interest rates on hold - AP News",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUTF2eUMwcHF4ZFVqSllmQ2FjMzlwNDVGWDd3Sjc5dVkwUjFfOWU5b2xYejQzQnM5N0o5Yy1uN3JXcXdZT2NCR25CekZOS1A4enJKcnNmN3Y5dWY3dUJUNlJIa215bUE3a3JkblFVZkdrNHVDWTVqRDNvR1YyZmlHMkpDM1VKMHRmazRpbGJuYTNpNExEdG1kNU5fa1JqTVc4bGREcGlSbHROZGVn?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-17T12:54:00+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns - Reuters",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
       "source": "Reuters",
@@ -2024,16 +2044,6 @@
       "region": "international"
     },
     {
-      "title": "'Council house building revolution': Burnham on new housing plan - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBRMUhjT2NQelpyU2c3YkZQd3MtV3E5Q0N3ZXA2NHhFbFlxVUIxdkw5SXlQaDJnR1ZOMlY4a1kzNzhQdE1kYkVXSHFjMWlmOWNJUHhZV0JveDg?oc=5",
-      "source": "BBC",
-      "published": "2026-12-17T12:23:53+00:00",
-      "topics": [
-        "Imobiliare și construcții"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Două fonduri ETF Patria îşi modifică denumirea după intrarea în BRD – Groupe Societe Generale - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxObU1yT2U2dFpkZ29EOE11Rmp2MXJqLXlSbnA2TU0zbEtRSzhUWDRROWhoRnFaeWtBdjNwZXExUzFoR0JpRmFFZ29MWFM5cGgxWkJ6OUMxRHE2OV9Gc3RBYkFGcEJSa2xvS1IzYWZNOWVkeVUzQ2FMTE1NemY3MGlkeGZPaHRDemp1ME9Zczh3X2NwN1Q3RUhPZTZLRXhkWmdSVmFSVlNOOWxQM2paMFFjNzczRjFFOFR6cG52a2RVdy1fSVY0UTJwSXVR0gHPAUFVX3lxTE94RDJtbHdBMkY0TmhPRkZxa0k2RVYwM1V3T09uRjFKaHB6NFVyYmJaRTRQeFdnZFU2emM2Q1Z0azNwakZNZ2daMFBHSElkZDJIa0Y0Vlk1dWs4cldCelUtZTBfRzRJQ1pKRFpwMmxyWTNEdW9TMll3RTl0QmcyUE0tVmUyUXFHZlpWUHZDME9MR3hNbnVQczI4V1U4LXlGRnhWd3NKaGFUWHRSYjlCdmZDTm1TMFlMQ0taNGtBNlpPMDB3Y2tSSTY0Skx3OWllUQ?oc=5",
       "source": "Economica.net",
@@ -2068,16 +2078,6 @@
       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQaU5mVTA5U2ZhQVhqcnUyeXMzNUdmMW9CZWNJQmlOZW9sVWU5TUpTb19oWGhJeXpKNVZzMUw2RUhvWHdiUUFFVjBuMmo0QkJaemJMUzVfOGxpUHVTWlNMWUFURGtHWnZFZFNDblJ6NmVHZVZKMnBqU2llOEptdTFYVUYwdjNuZFRvZWFfOWFOc1VmZVNQWDF0STZORktvamw5MEx4aEtXR3VkV0lrQW5PVXhHMVdoMWVxeUdMay1IZ1kyQ1ZTQkdVREZyWWVJQlh1UUJ6VDIxenlfSjgwcmozWEZR?oc=5",
       "source": "Economedia",
       "published": "2026-12-17T11:57:49+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Nicușor Dan: Sunt optimist că încheiem anul cu buget aprobat - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQR0NoZVJrWTBhZUFYcmdTNlRuWnZkdDZkMTdBYzllRXEyallKbERXTWFBZXA0MzF3WWVROU5zWDZ2YU9mMHhxUXF4M2lLcTR4NnpPRnVQSVlNbFU0cnlzLUxpaThUNkxoSy10ZHdzaVZqZEZ2Zm9RemZISXhzZE9YdGJBRUV1bnBfaGxuQ1BadWhpMWFkRklzaUpLbC1HZWU4NVI1aEk0SEY0MmFVRkItNVJMMndBSU9JV1Z1TVNDZ3JveGYxczJycDNkUVNWR2JiMXdyWHplZ21iRWt1YmRNRDRPTXBWM2hpa2U5LWlxb09XTnFCY3BWa0hkUFc?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-17T11:34:15+00:00",
       "topics": [
         "Macroeconomie"
       ],
