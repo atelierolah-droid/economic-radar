@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-19T03:49:45.756651+00:00",
+  "updated": "2026-12-19T04:49:32.203978+00:00",
   "sources": {
     "Money.ro": {
       "ok": true,
-      "count": 24
+      "count": 22
     },
     "Economedia": {
       "ok": true,
@@ -19,15 +19,23 @@
     },
     "Profit.ro": {
       "ok": true,
-      "count": 42
+      "count": 41
     },
     "Ziarul Financiar": {
       "ok": true,
-      "count": 46
+      "count": 45
     },
     "Reuters": {
       "ok": true,
       "count": 75
+    },
+    "IMF": {
+      "ok": true,
+      "count": 24
+    },
+    "BBC": {
+      "ok": true,
+      "count": 30
     },
     "Financial Times": {
       "ok": true,
@@ -35,15 +43,7 @@
     },
     "CNBC": {
       "ok": true,
-      "count": 59
-    },
-    "IMF": {
-      "ok": true,
-      "count": 23
-    },
-    "BBC": {
-      "ok": true,
-      "count": 30
+      "count": 61
     },
     "Associated Press": {
       "ok": true,
@@ -51,7 +51,7 @@
     },
     "ECB": {
       "ok": true,
-      "count": 47
+      "count": 46
     }
   },
   "items": [
@@ -62,6 +62,17 @@
       "published": "2026-12-19T02:21:46+00:00",
       "topics": [
         "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "A Critical Matter: Geoeconomic Fragmentation, Minerals and the Energy Transition - International Monetary Fund | IMF",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQa2wyeHFWTVZoZWcwRHFKeERZQlBiejNnck5iYXZ1QnpHRDZRYmN2b1FIUUFhUDNRX2xHeUptRy1pYlk0dVVwcmdWVFhXTm9hZlB2cVkyckw1UldsQkJsTG15X1Y4T1RPTGZMSWJrWTFybjN0ZmRNcXZocjhBVVNjdE0yQzlRNTg2aWVFZHN6bXNNZi1hTjAzOTFLSV85ZjJRM2xDREtqeTA3emJPbmJRZVdvOTZNdzhiQUs1bzc3VHhvbm1qSjJBamFIMVhUTnRZZkpWakJqUFZWUQ?oc=5",
+      "source": "IMF",
+      "published": "2026-12-19T02:13:35+00:00",
+      "topics": [
+        "Macroeconomie",
+        "Energie și piețe"
       ],
       "region": "international"
     },
@@ -124,16 +135,6 @@
         "Macroeconomie"
       ],
       "region": "romania"
-    },
-    {
-      "title": "Citi duped by staff to take on client owned by sanctioned bank, US alleges - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQLVRYMjRuSXRBLXFubjVxak9mNmh5bGNNR3puZUQ3ZVFwbjdibXVLTlRzQ29qNVlLQ05Mb04xb0dlTUVidjNFQUVrZTZRNXFMNXN6VWs5WU1QbXRrZm16MzBidy1NbF96b25hLXo0VVNWQXgyczhaLXBPMDNKYWVHeGtURkI?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-18T20:10:32+00:00",
-      "topics": [
-        "Bănci și creditare"
-      ],
-      "region": "international"
     },
     {
       "title": "Guvernul a adoptat ordonanța trenuleț. Nazare: Este absolut necesară pentru credibilizarea bugetului pe care îl… - Economica.net",
@@ -280,7 +281,7 @@
     },
     {
       "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNUTJRZTBidWtPVTJtV2hwbDUxY0x0amNYdktCMGt2M09VT0daSGplcWdRWDVUckttTU1wZDc2TGRFOHE4ZDM2Z1JPR3A3V3llV0VSaTJCci1BOW1NYURZNVhYMXBGQ2NCbVNCYW9sXzJlREthdHhHd2w0UmU4TGdKSTV1RFFuZFE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNUTJRZTBidWtPVTJtV2hwbDUxY0x0amNYdktCMGt2M09VT0daSGplcWdRWDVUckttTU1wZDc2TGRFOHE4ZDM2Z1JPR3A3V3llV0VSaTJCci1BOW1NYURZNVhYMXBGQ2NCbVNCYW9sXzJlREthdHhHd2w0UmU4TGdKSTV1RFFuZFHSAYwBQVVfeXFMTTdrQXBNclNoY0RMbU9zSlk5Mmo4ODBzM2NWZFA3VnYtWFVYS3padzR6VXp6NHMydkxPREJjMXBTR2VRWkwzRHBhd0NrQ1ozWTl1ZEhYc1VwT0VEcWdURlJRWGdLZ1BLdUl3VUk2VHR4SXJSYkFORHhUTVh6SE4xM2RvdGNqTHJuWmxfS3E?oc=5",
       "source": "CNBC",
       "published": "2026-12-18T17:49:08+00:00",
       "topics": [
@@ -427,6 +428,17 @@
       "topics": [
         "Bănci și creditare",
         "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Lenders’ festive truce spares Optimum a bankruptcy brawl - Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPeUFCU0ZtNTNITzdrckcwNmZ0MjcwOGdIYUxiMUQ1eFk2cXRUUjdoV0E3Q0hJblJFb1pRNmRNRjhNUXlaU3hxUkhWQnBCQ1lNWmhpR3ZYZ2Q1NjM0YU1ubDljcDIzdFVGOG1aRVNDREF6azR1U2hfLWp3MTBMTkNYejdFT2M?oc=5",
+      "source": "Financial Times",
+      "published": "2026-12-18T14:20:02+00:00",
+      "topics": [
+        "Companii și insolvențe",
+        "Bănci și creditare"
       ],
       "region": "international"
     },
@@ -602,16 +614,6 @@
       "region": "romania"
     },
     {
-      "title": "Autostrada Sibiu – Pitești: S-a redeschis circulația până la Boița - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1lTUdIS1g3UmE0amFfZEVaSFhQQkR6UnFSX3diZFdsYW0tRTJUaGhtbE01VDZrZ3lFYzVBaGhtZXk3TUZnS3A4eXdEVjFubmtBWS1YTGtBQnpjVVI5eFp0cnBTSmpEckllRkFkSDZIcm5WMEhT0gF6QVVfeXFMTzR0QldET0xhUmI4T1UwZUp2TmpZc1lKeC1XTUc4dlNaX3JCUzhLZ0pEVDJCRnUwRUJzMXlZRHRYcVZrU0VpY2VzTTBuUHlHVlNYNXl6ZFZZZ0U0Rk5FNER5UmxuZzY3QkM2VFZmNFFJSGFEOVJ6RjZYT0E?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-18T11:41:15+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Ordonanţa trenuleţ – Aviz negativ de la Consilul Economic şi Social - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNd1o0YmtfRk1QNW9Qc083dTVvb19ac19LLWNNcDZ1b19Ydm9PeG5fZDZTUkFldE4xdGMwQnMxdjcxdld2MlRSd3lsRzJOT3gxcEV3STVWYXhWelhYV3pZYldQNHdKTjNpT1lONTRNQUhRM3N5Q2t6YmtXVXF1d24tQTZ6a01NNzNIUmVaNTBCR2hHclJFTDZ3aG9IaWFUSkF5XzZlNUczWdIBrAFBVV95cUxQcklVTUF3dG9uY0oyV3JBYnlLRWJybkg5NkVaLUkzcnZPRjItOVpiOUN4VUdoUzJfVHRhNWpqVXVERnVQZURVSXQ0amZaMjlDQ3NjVXl1aFFrcE9OLTR0OXJOVEQwQnZ5RXJWMVQtM3lYRGtDQV94Z3hLMUhtcHZzcE9KZjBIRlg1TDhEUXNMQmdUUGNFcmlsckx6MmNaalpQbGp0TldBV1BNTjlv?oc=5",
       "source": "Economica.net",
@@ -657,6 +659,16 @@
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8tSWQxczdlcDViUnlVTk5OQTkwOWdhenRyY0g4eHhWUnB0VEhOTUd4OWxNQV9COGkyTVpNZng0X1kxZF9Ma2hzMUZQM2RpQXdhbXF6ZlFkZi1zeFQwZ2VSZ1QzMEkwMEo0QVlFYVd3NExzVWMwZXIyWktKNFhQZw?oc=5",
       "source": "ECB",
       "published": "2026-12-18T10:33:24+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Most major central banks hiked in unison this year, but 2027 looks different - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRlhWOVNvQ0hoWEM5NktGUEJOVFhvYnZRMUlPeEc1VHlOUV9SYXZOM0ZXb3JZMDN5c1B1V3d6MVhySEExM0xsVUV0Mm0wOEtSZHZXekVBZmYzc3FZMm1XdUw1bjZ2bVdVenctVy1pZ0E3VGlQdTV3U0FMYTladG1sZzZJVnR2Y2JBSUF2TVM1a3JENzA?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-18T10:25:14+00:00",
       "topics": [
         "Bănci și creditare"
       ],
@@ -787,6 +799,16 @@
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbGxBR2R2Q0Jmb0J6TTA3R2JSVDVSaEFMZDVmRVVkX0ZobWhOQWN6OEd4c0hqZ0xncTJZSUpZTzUxQlBJT0oyWTAyYXMwZkl3NWFOZVNVNThZS19NT2w2ZjVoWXprMF9pdTdFemFfdEdsdC1LZWlsRTlrbmVrZFBqTVd0c2xZMm1F?oc=5",
       "source": "ECB",
       "published": "2026-12-18T09:16:47+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Bank of Japan raises rates to 31-year high - Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVWJnNno3RS1BcDFyT1BGRnByclMtYkpidVF0ODIyU2VtSjBmSV82Y2pORkIzakhJbzRrZWNWRzZDTXBMS095c2xNZ0l3OWs0VTk3YjU1RG1fUUlGYUFsTi02N083R29qX2dJU085azlxUkhhYUE2ckVlSWxvbGZjQ2hVMkU?oc=5",
+      "source": "Financial Times",
+      "published": "2026-12-18T09:03:51+00:00",
       "topics": [
         "Bănci și creditare"
       ],
@@ -1035,16 +1057,6 @@
         "Imobiliare și construcții"
       ],
       "region": "romania"
-    },
-    {
-      "title": "Bank of Japan raises rates to 31-year high - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVWJnNno3RS1BcDFyT1BGRnByclMtYkpidVF0ODIyU2VtSjBmSV82Y2pORkIzakhJbzRrZWNWRzZDTXBMS095c2xNZ0l3OWs0VTk3YjU1RG1fUUlGYUFsTi02N083R29qX2dJU085azlxUkhhYUE2ckVlSWxvbGZjQ2hVMkU?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-18T03:00:05+00:00",
-      "topics": [
-        "Bănci și creditare"
-      ],
-      "region": "international"
     },
     {
       "title": "Salarii de mii de dolari, bonusuri și petreceri de lux. În interiorul industriei din Ucraina care îi lasă pe europeni fără economii - HotNews.ro",
@@ -2014,6 +2026,16 @@
       "region": "romania"
     },
     {
+      "title": "Anuar Cele mai dinamice companii din România 2026. Noii campioni - Ziarul Financiar",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPRVNUZm82eXZVRktrbVV4RDdzZzVxV2E0T0N2MlFqVG52dU0zaUJSeVVZYlFzcGM0QnBZU3BMazZjeHU2aHBfdERFcTlndDJRaHVhWUpaS0JFZzNtenBscEJTX3VxMmY2aEFFYnRjLU1VTUQ5MGtLTEJ3YkFJbFJ2bXFVQzRQN1F3MmJ0ekJWYmtHVnZQNzZQcFBldWYtVmVw0gGjAUFVX3lxTFB3YjVrM21WWWV3eTBTc0NiWmFsbDdWTVo3N3ZDdGFGRURTeWQ3eDgzMUFDNFZqVDladTFtazJiZ1VRNWlaOVpKT3c4OHdiM25rYTAzelExRGVOSzBNZDF5em1oNnNmN1JHdlFVVG8yQ29NMldFSlF1NERTR2xHVURJd1RrdW1icGd4bzZ0ODFQSnVJS2ctQXdRQ2pxMGs1UldCSjQ?oc=5",
+      "source": "Ziarul Financiar",
+      "published": "2026-12-17T11:00:00+00:00",
+      "topics": [
+        "Companii și insolvențe"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "Taiwan hikes benchmark interest rate to curb inflation for first time in three years - Reuters",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSlE2MkJOQzVnd0M4U3o5aUplYktCYUctU0xFOHRSOWo2V1NpdTVuSzZUN1lXaEtFQmtZVVIwRlBzdVpOSnFhNlZ6Vk5IMDBiYzl6T1pJaWJ0SUU2RlMxb01XTlFxMTRjMXNNNHQ0UlFSc1pSaWVfdnIzNXRqM2tKRi01bEVNMFR1cEhjOTQtLTBtZkFpb2NRSmtR?oc=5",
       "source": "Reuters",
@@ -2061,26 +2083,6 @@
       "published": "2026-12-17T09:26:43+00:00",
       "topics": [
         "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Reliance and Repsol join forces to drill Venezuelan oil - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdUt2UDFFblhqQllKMndVNXd6U0tYYWhFWEI2WkxDc2VaNXhNa3Z0bzItQ3lDXzRWXzZfcFZjR2pCci0wcHpiRWZ2RVFVRVpVdVB3Mk44QkNwd0RVLWMwV3JwNUFxc0s1ZEZ3VV8wbHRxdjhNdEF6UDI2QTFWOE50RzNrUDQ?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-17T09:26:34+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE10ODMzMTZmS29hTlk4ZXV0ZWQzSFhSVmxBSHFfM0FJUmliZ3ItMVRwa2VSTFZUZGJ1cUhXbWs4YWpRZUtXbTRlaUw5Tm5zSkx3MGpkRnlfNmNGZHRmY1BkS05fMkZuRHZtbHZacmptTGNsQdIBd0FVX3lxTE9TdUh4dzlPNmRRZHZ3WlIycmpILXlSN0VyQy1wSFBSUjB1VVN2TFhseEE1emhXN2lDcHltXzQyOHZ4OEE3ZGdhbnlLMWg2aEU1dTBINTczZnNYWTR3TzRqbklCRFIwejJLb0dvdW5maGFGMkwzLUpz?oc=5",
-      "source": "CNBC",
-      "published": "2026-12-17T08:42:43+00:00",
-      "topics": [
-        "Macroeconomie"
       ],
       "region": "international"
     }
