@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-20T01:04:45.446078+00:00",
+  "updated": "2026-12-20T01:53:15.392775+00:00",
   "sources": {
     "Money.ro": {
       "ok": true,
-      "count": 24
+      "count": 25
     },
     "Economedia": {
       "ok": true,
@@ -13,37 +13,37 @@
       "ok": true,
       "count": 100
     },
-    "HotNews": {
+    "Ziarul Financiar": {
       "ok": true,
-      "count": 32
+      "count": 40
     },
     "Profit.ro": {
       "ok": true,
       "count": 40
     },
-    "Ziarul Financiar": {
+    "HotNews": {
       "ok": true,
-      "count": 41
+      "count": 33
+    },
+    "IMF": {
+      "ok": true,
+      "count": 23
     },
     "Reuters": {
       "ok": true,
-      "count": 72
+      "count": 71
+    },
+    "CNBC": {
+      "ok": true,
+      "count": 59
     },
     "Financial Times": {
       "ok": true,
       "count": 19
     },
-    "IMF": {
-      "ok": true,
-      "count": 22
-    },
     "BBC": {
       "ok": true,
-      "count": 21
-    },
-    "CNBC": {
-      "ok": true,
-      "count": 59
+      "count": 20
     },
     "Associated Press": {
       "ok": true,
@@ -51,7 +51,7 @@
     },
     "ECB": {
       "ok": true,
-      "count": 40
+      "count": 42
     }
   },
   "items": [
@@ -838,16 +838,6 @@
       "region": "international"
     },
     {
-      "title": "Infrastructură - Pagina 421 din 425 - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBCbTNrdklqZmNiNHVhMVFrTW5oZ3FTeHJuTDM0X3JhZGJIbFFrSTdMWFdHRXZQckV3VE1BTnF6d2FDR3JWTzFFcVUxZzIwNEhhbk54ZEl0ZnQ?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-18T11:01:48+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Plafonarea marjelor la alimente: penuria a fost înlocuită de inflație - Economedia",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQThtcFhxdmxQdy1hNkZkQURxRXlsaGpiQldGOTdYWnh1czFqQjN0Qnk2NFBwdXhBS3QxLU54WjBOeU52SUswMFA0VXpkelczakdXSEYxcVlweDBUanZTd1FhNlBfUnU5Q0VRa1RSREJFc1UxRkpCa3c1ampRMW1oOGJjSXZTY2Y2aE9tSGRfbEJJa1VFbFQ3eVJoQQ?oc=5",
       "source": "Economedia",
@@ -1419,16 +1409,6 @@
       "published": "2026-12-17T19:23:27+00:00",
       "topics": [
         "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "In surprise decision, Bank of England opts to keep interest rates on hold - AP News",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUTF2eUMwcHF4ZFVqSllmQ2FjMzlwNDVGWDd3Sjc5dVkwUjFfOWU5b2xYejQzQnM5N0o5Yy1uN3JXcXdZT2NCR25CekZOS1A4enJKcnNmN3Y5dWY3dUJUNlJIa215bUE3a3JkblFVZkdrNHVDWTVqRDNvR1YyZmlHMkpDM1VKMHRmazRpbGJuYTNpNExEdG1kNU5fa1JqTVc4bGREcGlSbHROZGVn?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-17T19:04:17+00:00",
-      "topics": [
-        "Bănci și creditare"
       ],
       "region": "international"
     },
@@ -2012,6 +1992,16 @@
       "region": "international"
     },
     {
+      "title": "Bank of England set to raise rates even as slowdown signs gather - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMkRiTDNZWG5zX3BGVm9TTmh0MVRDVmdTZjR0LTQ5YVVVRjdaWF8wOE5EZjlBYnlBUW1EZURVenpZal9RTmk2YzlTMVpOWGZrRi12Sk5IOXZPOXhIYlBwdVVZX29lTTV6YmRKSkx4Vnc2WGVudlJEZndwd3MwNDY5UG9aRkVEeG5oZThndjVwOW9aQlNRcGdNeHhtUWdOei1ObUE?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-17T13:12:26+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Anunţ despre funcţionarea Sistemului Electroenergetic Naţional în perioada sărbătorilor – Ministerul Energiei - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQc3lHa3lVZ1Rtb2ZlT3NxUWt0N0pnY3BSMVVtRXh6Szg2b2RmelMxTzdwRl92NWdYYWxyZTFWM0dpYV9lRGZ4MmxSZFJfcndoRG9oc2hYNmdTb3RVNHpqT2hmXzBsejllM0xhOC1jYnpaN1EyeGY5Uy1YRE9adEJmRUtwdFdSWFBkV1M0bmV2Z1UwVVAzUkRLLVhTZzRCYXVRenI4d0VJRTVQQ0d1aXcxNTFLRmJVNERTOXo1SndDQ0JXbDR1RWZtUU9UdHhNbzdoM2RPU05oUnMwcGJtMGs00gHkAUFVX3lxTE1ZZ2VmVkxXZFQtejBJWURtcnl3cFhKRkJsYTkwbGw1ZzQwVUNDZXp6dThlQlNMU29GTDU4OEJDTUZMckhEZzF0aG9zTTlpUUVEM0tBNzRJNUdVc0FYR3NPUHlPeElRazZySkpRUk9kckRLdXVmS2VkS1BYcU8za2pGdjdFMHdRQlFoZktSWFpSNEFJSjlQbFlMTnQ2UEtYQTdfbWx1eFN2Y0RJNGdkRkg1eXVPb1duaDE1S2ZxVWQ5UXNqdEhJQnVBTU03ZzlLYVJ4aW1WY2ZNelFiYjlTUWJodWU2aA?oc=5",
       "source": "Economica.net",
@@ -2080,6 +2070,16 @@
       "published": "2026-12-17T11:57:49+00:00",
       "topics": [
         "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Comisia Europeană aplică TikTok o amendă record de 1,9 miliarde de euro și impune o decizie care ar putea schimba radical aplicația: „Pune creierul pe pilot automat”. Replica companiei - HotNews.ro",
+      "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQZTdibW43b250SEx6UWxNUTA5Xzcza1Vzc3N0bEtfM1UtREdkU2RtSng1WUt6VWRpaTFla2tneEFKZnRCR3Z0NTBhSXNxdTZZdm1IdG85WXFYNXhSZWMtbzFWd3V5S3p6Ujh1cG1CU1pzUWd5akZwOVp6bHVpd1ZNNXZwN1FRcnhLQ1V1TlUzRW5QRDF2Sks4MmRIVmVvTDF5TlhaVGtJMXJGUW5fa1A5c1R0NlFXWmFhc01QOVR2N1RqbmdoNXpvVUNXa1BKT1c1amszMVVxRWdJdlBPNjVyM2xVVmlLdVB0WFN2azZyTFZSSExlME1LcGFrcUNPcGU3dE5xZm1Rd0hEZGd1elpXUnBuR2FvV0lYZWlMaHE1MA?oc=5",
+      "source": "HotNews",
+      "published": "2026-12-17T11:40:59+00:00",
+      "topics": [
+        "Companii și insolvențe"
       ],
       "region": "romania"
     }
