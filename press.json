@@ -1,33 +1,41 @@
 {
-  "updated": "2026-12-20T04:49:10.337360+00:00",
+  "updated": "2026-12-20T05:44:33.631004+00:00",
   "sources": {
     "Money.ro": {
       "ok": true,
-      "count": 25
+      "count": 22
     },
     "Economedia": {
       "ok": true,
       "count": 100
     },
-    "HotNews": {
+    "Profit.ro": {
       "ok": true,
-      "count": 31
+      "count": 40
     },
     "Economica.net": {
       "ok": true,
       "count": 100
     },
-    "Profit.ro": {
+    "HotNews": {
       "ok": true,
-      "count": 41
+      "count": 32
     },
     "Ziarul Financiar": {
       "ok": true,
-      "count": 41
+      "count": 40
     },
     "Reuters": {
       "ok": true,
-      "count": 71
+      "count": 72
+    },
+    "BBC": {
+      "ok": true,
+      "count": 20
+    },
+    "IMF": {
+      "ok": true,
+      "count": 21
     },
     "CNBC": {
       "ok": true,
@@ -35,15 +43,7 @@
     },
     "Financial Times": {
       "ok": true,
-      "count": 18
-    },
-    "IMF": {
-      "ok": true,
-      "count": 23
-    },
-    "BBC": {
-      "ok": true,
-      "count": 20
+      "count": 16
     },
     "Associated Press": {
       "ok": true,
@@ -339,16 +339,6 @@
       "region": "international"
     },
     {
-      "title": "Citi duped by staff to take on client owned by sanctioned bank, US alleges - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQLVRYMjRuSXRBLXFubjVxak9mNmh5bGNNR3puZUQ3ZVFwbjdibXVLTlRzQ29qNVlLQ05Mb04xb0dlTUVidjNFQUVrZTZRNXFMNXN6VWs5WU1QbXRrZm16MzBidy1NbF96b25hLXo0VVNWQXgyczhaLXBPMDNKYWVHeGtURkI?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-18T20:10:32+00:00",
-      "topics": [
-        "Bănci și creditare"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Guvernul a adoptat ordonanța trenuleț. Nazare: Este absolut necesară pentru credibilizarea bugetului pe care îl… - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQUkdVUzBvYWhGaDhyWlFESXhLc0k4V2s0QzJnMGRkbXBNZ2lNTXQzT2sxZTlicXhVelFDYUQyYktiZk9NYl93WWFveVRCS1c5N1h4MWJNMXBmSmNQc0oyWUtUZkl6Y1NlZE8tdXE5RmxJUDNiWlppc1JtVGZYU01VTU1zOTkwMzJCSXpXV0lVbEFpZ3dBc0pPMUVVSl9WUGozbjZTV21BSjBIQW9kZWpuUksxSUdRVFRaVnFTRXJTQVpTYzRDMkFSTmUyOGtKcF9NbU1vc09GdUNPeURZdzlhVHY4UFM5TVpsQWE2bkVELWNJSUY4VHZtU3V30gH_AUFVX3lxTFByejR0QzdmTUtRQVB1VVBfdFhVb0ZZdWg0dDl1UnU3aFpHUnllX3VnQk8ycEpsbWVKMjY2dmdEWHlvUFB1M0NQeWhRVnA1Y0NNeUZaVm9ZVWVRcms3Yy16Vl9wQ1ZOdW1NaTZKejI1S2JUVFo1UjNKQzlWWUppWjhmdkhTRlhJTWZ1MkdMMDdCNlZzR0hzRnZ1dHlxMjRGLVp4XzBOeThtN1luVXVSd2VsVVVXZGhKcl9PNE54ZWMtekM4T01ubWdBYm55al9fS2Jnd0c4VldHdTJJOHJJeW9jZkRXMWNYTUNtLWxSVkFSdkwwYWxIMTNEaGdHbVduNA?oc=5",
       "source": "Economica.net",
@@ -528,16 +518,6 @@
       "published": "2026-12-18T16:54:54+00:00",
       "topics": [
         "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "SIF Hoteluri (CAOR), companie listată la BVB, a vândut Hotelul şi Autogara Beta din Cluj-Napoca pentru 1,6 - Ziarul Financiar",
-      "url": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxNTTA5UnJ4N1BnX0k0emdkZE1HNEo4UkpibklLMWJ4WDQ2Ty1GLXhCUWZvRnVnVjMtbXJITktfQ0RQWVdrX3RrX3k0bjFzXzdKYjFOT0M2UDl0a2tGZXZUZVB4OFVGS040Wm4wRHB1Z3FfZGxrUEluQVdiR2FQZlBtZmp4c2o1Ui0xeV8wa0UzOXliQ09TMmtRdkR1WXF1Z0Z5Q0d4RXIyay1FZDBmUVhuWXAyU1I4ZlNHdlpoTjFoYjFHZWZPd1FITVNfODZVb0NfQWR6R3llNlVCOXUtX3laVjhvZmo3Qjh5RGRveUFuMF91d2JjU1dXZUEwbDZyLU50YnczVjRXUE0tT0s2N21nZHdCcjdSRHIzR2phb0R2RXpub21zWmZFNGNyd2pEOWdaVGRCWU1Ral9ZUUZDOGg3VVdhRVdleC1D0gHLAkFVX3lxTE1LUWZ0ZGE3RVQydE44ZGQtUWNTYkxvNnlqT2NEci1tVUFUcnhPYVBtb01tNjJqVFNuV1RudTk0dThJNW82ME1vcVlzcHNRdFNzcS1pYnJuRC1nRzBxTmtOdDNqZUxPZjBRZ1FFTDktSjJBck82NlRaMGMzYkhHV0dwcEFSWFB6TTlyRVhyX0JtYUxoaDdIRWIzVXNYN3FoX2JvbUhGR292MlJIQk5yVW5RTzJDd2FJdDAxaHBtVnQwMzhKNUZsdDNaRUdTdm15M2RoQUcwWWY4VmtQVExpUTVhN2hhbUU4WDRPdnZhTS0zY3R2M3FON2ltaF94QW9RVHNlWi14dVZHd2pCb0ZxVlVzMHZ2RDREdE1meFptdDRHWEFVVTlaVEE4RGhfZmdtXzMzSjFNOEFPWnpSd2VJLWR1ajhoYnE3d2tLQkU?oc=5",
-      "source": "Ziarul Financiar",
-      "published": "2026-12-18T16:46:07+00:00",
-      "topics": [
-        "Companii și insolvențe"
       ],
       "region": "romania"
     },
@@ -788,16 +768,6 @@
       "region": "romania"
     },
     {
-      "title": "Consiliul Economic şi Social a dat aviz negativ pe Ordonanţa \"trenuleţ\". Ce măsuri fiscale și bugetare sunt contestate - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcnpYWDVxcEVWdlkyeS00Y3pEX0t4M3FOMWk2Ui1YZFNVOVhTRWt0czAwNTk3RE41STQzNERTSnNXMDBJT25FYzdXMW1zY19hb0lwRmJUcW5rd1k3M244VFhKSnNpODVNb1dLTTFDUV9ieWZWU1RuRHJXeVhVeFlSSm1sNGJNV3ZQYlQtOHI2aDNSV19Ka1F5QVhnbVBJcElINXczblZwZXlwVWxFWFk1NnNpYTNwVDEwRGRFa0swYXFxajg3VVZGM3pwOWRIdm1tUlExZ2Rpb0hlQQ?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-18T12:07:26+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Ordonanța trenuleț a fost respinsă categoric în Consiliul Economic și Social - toate voturile celor prezenți au fost împotrivă - Profit.ro",
       "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOcFVvb1RfaXZ2d1ZnUFZTaXhmeHh5cUlScGxLZjN2cUVtYzBxdS12RElad09UN1JmeHVjU1NzdFpPRlJfRGVoN25pTE9ObDNUZDUya1dMRTY5aEFvQkVONTc0a1hkaklLUVBYekFVaV9rVWQtajlYbUpjYnYwcjVkN2J5N1A0aU1NXzJiRVJULUY4R2x1Z0tDSy1pNDVfRWhFRGkzTXVqTGJvZElKYnBPLUVPZDJoMEtnY054ZDZhNTNVRV9lZDZuaXAzUWdhMUluUFpEcHExUDhZcjhWWXVfQUZ3S3BnUUtGVkQ2Z2NQWEVvX0hXVGVWajdsTDZpbVVfVkZ3R1NB?oc=5",
       "source": "Profit.ro",
@@ -806,16 +776,6 @@
         "Macroeconomie"
       ],
       "region": "romania"
-    },
-    {
-      "title": "What the G20 actually had to say about climate and clean energy - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTVZRYnV0SGljbWs3N1ZDcS11RHluT0c0eFBMYWwtSUwwM3F2VzVROFdaY19MQ0Jja29JT2R6OVNfY3c4cEJNeTJiZjZkd3MzdDVoVXl4bW5Gd01jcFg5Z2o1YnpBN0NaX2YzMldZOUlHVERoMGFLel9BVWc1RDRCT2NFazc?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-18T12:01:09+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
     },
     {
       "title": "Can mavericks rescue the high street with housing? - Financial Times",
@@ -918,6 +878,16 @@
         "Macroeconomie"
       ],
       "region": "romania"
+    },
+    {
+      "title": "Should you buy bonds while interest rates are high? Plus how to do it. - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPM0FfY0hzLURtdjhIeDhPUlJCNFdxeFNndGhTV2VZQ2tZa3NLdDMwdWhaUVFWRmp1UUpvVEo1S2JwZ095dzlKc0pjNDVkUW5oNnVBaHc5cEQ3NFNDRlE0T2hiUEdoLVlwVTBMeU5BU3h3RlpKc2lVUWNrZ2QyM01Xei1pbC3SAYoBQVVfeXFMTWI3VWtpY3haSnljdml0VVZ6dEg0dzlic1k0SC1JWXR0eGR2ZElNRURHTU5aRV9uUWliajRpM0pScGI4N01ncGI2SDZYazAxTkI0QlNoemdUY1h5dl9ValJGYWRrSkI2a2tlb2hlVnVlUEhfT3hhUnB1WnZlQ3VMNHo5RHdkZ2lLdVFn?oc=5",
+      "source": "CNBC",
+      "published": "2026-12-18T10:33:41+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
     },
     {
       "title": "Swedish central securities depository to join T2S in 2030 - European Central Bank",
@@ -1124,16 +1094,6 @@
       "url": "https://news.google.com/rss/articles/CBMixgJBVV95cUxNN2MycHM0YWl3V3NKNGZ0YTBqV2Z5Zk5rRlI4eFAyVnUyUFJoN3k5ZUc4VUhCRVdPMTU3X0FiRWE4bGRkWEtDZjg0cXk4U3p3SUNTbEZPQ01OVmd4d1Z0bjI4bGRCWm9nekRndTNNTVNaZEh6OUdwV1d4ZHBlQnBaN3BRcEZjWnZjQUlhQS1ZT18zM2F3b3oySEdTQms5MWhHY2k3dXIwWHRqVXlnbmNITmYyQjlXbWdVRG84UlE3ZV9PNXo3cmFBRlVRRUZ6RERoYmVkUVF2cE5mekFvZE5xcXZMc3hCamtkeGdhdlNnS1daTldWZ3Bxd1pEUGQ1M1otUnVqNHZVSU1nMkp5OVJTZW0wZ3dKTkh0Uld2MVl2WV96WUtoX0llWFJXYTluWkpoMVlaaUxGV1Z4LVowSkRTNUc4bU1QUQ?oc=5",
       "source": "Ziarul Financiar",
       "published": "2026-12-18T08:33:39+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "20 de ani în UE. Investițiile străine au transformat economia României. Capitalul atras după aderare a ajuns la 135 de miliarde de euro - Money.ro",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOC1RbkFCUUFzMkNhVmFqa2xKRmNaVlQwUTNVczl4M0t1eHR4d094VzlXLUtxSTBvQTFhM1dSblh4WGJfRFJuMDRsS1ptd1hNWmhwbEphRjFBcWNrdGRYSjc5Y3pjVWtibUZMV3pzRThDSGE4UFZ2d1U0R3dLUU40b2JQMktNcUZwSk8telFoT1pqcHdiQzFLQWJ4TUxQdEhEZ3luenlMRnBWRWNVWHk4a0NJaVFraDA?oc=5",
-      "source": "Money.ro",
-      "published": "2026-12-18T08:19:00+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -1369,16 +1329,6 @@
       "published": "2026-12-17T22:05:52+00:00",
       "topics": [
         "Imobiliare și construcții"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying - AP News",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ3o0dlJNT3laN3dmUlZzcU5tQmtadE1qbHBwWFdWLU00RVljSE5zTENwSFFiV3JVR3A0U0J0dEF5NTNnV0FGWUdRWVcwaXFMSjBQUW1taEc0Y0FvZzFhNGIzcDlDWlFuMzVIRm1lX2lNenA1TXF6ZjhlX0dobWdPeGRnUzlQa0haMnhmYzJiT2g?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-17T21:46:00+00:00",
-      "topics": [
-        "Energie și piețe"
       ],
       "region": "international"
     },
@@ -1930,6 +1880,16 @@
       "region": "romania"
     },
     {
+      "title": "November housing starts miss estimates - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZUQ1dXhfYTR2WkRETVoycHBucFdMWS1HUHBBZm92Vml6SWliSWx2c1o1SFFaejVtLXVLbHMyUmN4aUFuWjZCbnJVdm1LbVBpZFB2bkVmdEg4ZjVoLUFrWnBGaHNhTHdaM042a3YzTXJJNGxyeDNDNUc5TzFNSDZUZUdjX0dDME1v?oc=5",
+      "source": "CNBC",
+      "published": "2026-12-17T14:08:00+00:00",
+      "topics": [
+        "Imobiliare și construcții"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Anunț important al Wizz Air. A deschis a zecea bază din România, la Brașov. Pe… - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQOUNiRWs0bFJJZGVmQ3FuSTJ2UXZpMUc3SXdkZXN1eGx2ejZVdl9kX3ZyQVFteGNWVjJSMjJzekJDc1RFUnZaa1lVN1ExdzlOTnotTk1TcV9Vc1BLaF9PZlVDdUVlSzREUXFFRlItbEd6emJOSFplWm04dkVvVGZkWjZlMWhfX3JWZlpsQ0NKdER4UFBMQ0lfclVfb3IwMXhmZkczSW5NYXZpU2hKMW1kS0ZhOTNfV21mY0FLNEpjWmZSNXpLWEFmckREMTBkSVdqN3JyaHoxejh5N01RWlBsTkViTk9VdWUxbGdDQdIB8gFBVV95cUxNeEpLajRCRXNYVFlaajd5VS1yTlc2QW5XN3E2QUg5Y2kzNDJPaGxmUy1MOWxUUkwwdXpTTGxsOWd4X0s3emg2SFZ4REZuNERHM095VWJBdjBzaFd0YXdCRzI5NmViN0VwSHBES2p4R1E3Q3k2UW01cDFIMy1Pc1dTeWlrQ3p6Mng5X3VEZmJoR1l4XzhvTmtPTkpPZHF2RDFsdS01SUlkUllwUDVDTUIxVVplNmRJdTNUMF9tMTJXNGpLTU1uQzRVa3RyTzdqTUktbFFVRVhiRU9DalZ4TFV1NEUwZ000N0FFR3gyTkV0bXl0QQ?oc=5",
       "source": "Economica.net",
@@ -1999,6 +1959,16 @@
         "Macroeconomie"
       ],
       "region": "romania"
+    },
+    {
+      "title": "ECB raises key inflation projection - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUGFlM3BlMFFsVWh2REFvVHhjdTFnRzA0WHY4SUVmekJDRDR0Y0hjMlFOMTRINlFpaUFidXpXTkFXcF9HeTV1U0Z2ZVdkcEwyTV9aRXVPQktOVWpabDZOZHB1SmpLZXoyV1Qybkl6ZnhySnlQMWJQQlRtMDJsaEpTVnZHQ0RvelRJXzFMbFZnRQ?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-17T13:28:59+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
     },
     {
       "title": "Ministerul Finanţelor a împrumutat 500 de milioane de lei de la bănci printr-o emisiune de… - Economica.net",
@@ -2077,6 +2047,36 @@
       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQaU5mVTA5U2ZhQVhqcnUyeXMzNUdmMW9CZWNJQmlOZW9sVWU5TUpTb19oWGhJeXpKNVZzMUw2RUhvWHdiUUFFVjBuMmo0QkJaemJMUzVfOGxpUHVTWlNMWUFURGtHWnZFZFNDblJ6NmVHZVZKMnBqU2llOEptdTFYVUYwdjNuZFRvZWFfOWFOc1VmZVNQWDF0STZORktvamw5MEx4aEtXR3VkV0lrQW5PVXhHMVdoMWVxeUdMay1IZ1kyQ1ZTQkdVREZyWWVJQlh1UUJ6VDIxenlfSjgwcmozWEZR?oc=5",
       "source": "Economedia",
       "published": "2026-12-17T11:57:49+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Comisia Europeană aplică TikTok o amendă record de 1,9 miliarde de euro și impune o decizie care ar putea schimba radical aplicația: „Pune creierul pe pilot automat”. Replica companiei - HotNews.ro",
+      "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQZTdibW43b250SEx6UWxNUTA5Xzcza1Vzc3N0bEtfM1UtREdkU2RtSng1WUt6VWRpaTFla2tneEFKZnRCR3Z0NTBhSXNxdTZZdm1IdG85WXFYNXhSZWMtbzFWd3V5S3p6Ujh1cG1CU1pzUWd5akZwOVp6bHVpd1ZNNXZwN1FRcnhLQ1V1TlUzRW5QRDF2Sks4MmRIVmVvTDF5TlhaVGtJMXJGUW5fa1A5c1R0NlFXWmFhc01QOVR2N1RqbmdoNXpvVUNXa1BKT1c1amszMVVxRWdJdlBPNjVyM2xVVmlLdVB0WFN2azZyTFZSSExlME1LcGFrcUNPcGU3dE5xZm1Rd0hEZGd1elpXUnBuR2FvV0lYZWlMaHE1MA?oc=5",
+      "source": "HotNews",
+      "published": "2026-12-17T11:40:59+00:00",
+      "topics": [
+        "Companii și insolvențe"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Nicușor Dan: Sunt optimist că încheiem anul cu buget aprobat - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQR0NoZVJrWTBhZUFYcmdTNlRuWnZkdDZkMTdBYzllRXEyallKbERXTWFBZXA0MzF3WWVROU5zWDZ2YU9mMHhxUXF4M2lLcTR4NnpPRnVQSVlNbFU0cnlzLUxpaThUNkxoSy10ZHdzaVZqZEZ2Zm9RemZISXhzZE9YdGJBRUV1bnBfaGxuQ1BadWhpMWFkRklzaUpLbC1HZWU4NVI1aEk0SEY0MmFVRkItNVJMMndBSU9JV1Z1TVNDZ3JveGYxczJycDNkUVNWR2JiMXdyWHplZ21iRWt1YmRNRDRPTXBWM2hpa2U5LWlxb09XTnFCY3BWa0hkUFc?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-17T11:34:15+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Turcia luptă să își salveze exporturile auto de 28,4 miliarde de dolari către UE - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZlZzSVh5SXAxOGp4bllkeHR5ZmxGQ20tVmJoLW1RaGJLUGl2bHlCaUVaNkh2MnNjaVFfbnpFZjRrczR6dkF2MkFKWnNnREttZFNSTlpuTWRJeE93OTFLeXRkVUI3RnV5OFY3azNwUk1ieW9BM3BSeTlKLVdFU0ctVzJJaVRhZDNzdE9mMlVaeknSAZYBQVVfeXFMUEVPZGoxUlQ2dnNKajBpd1lmWndmZWhjNUs2QWx3X0hmVnVEWnFEUFR0c1BoMUxGS1Vsa2tQRXdLUnBSNjNoTC15cXpKSWJRcjQ1ekIxSGoxRVdCWXl1WVBpVTdOWlNCRExKRTVwRnhwZDdLYnJqbVhMaDhBS3RRNDVRNW02UkdZZVBGYmM3Y19LYktrRnBn?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-17T11:29:30+00:00",
       "topics": [
         "Macroeconomie"
       ],
