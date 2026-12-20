@@ -1,13 +1,9 @@
 {
-  "updated": "2026-12-20T13:59:10.525368+00:00",
+  "updated": "2026-12-20T14:55:14.805767+00:00",
   "sources": {
-    "HotNews": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
-    },
     "Money.ro": {
       "ok": true,
-      "count": 21
+      "count": 22
     },
     "Economedia": {
       "ok": true,
@@ -17,33 +13,37 @@
       "ok": true,
       "count": 37
     },
-    "Ziarul Financiar": {
-      "ok": true,
-      "count": 41
-    },
     "Economica.net": {
       "ok": true,
       "count": 100
+    },
+    "HotNews": {
+      "ok": true,
+      "count": 30
+    },
+    "Ziarul Financiar": {
+      "ok": true,
+      "count": 40
     },
     "Reuters": {
       "ok": true,
       "count": 70
     },
-    "IMF": {
+    "BBC": {
       "ok": true,
-      "count": 23
+      "count": 15
     },
     "Financial Times": {
-      "ok": true,
-      "count": 13
-    },
-    "BBC": {
       "ok": true,
       "count": 15
     },
     "CNBC": {
       "ok": true,
       "count": 61
+    },
+    "IMF": {
+      "ok": true,
+      "count": 22
     },
     "Associated Press": {
       "ok": true,
@@ -56,8 +56,28 @@
   },
   "items": [
     {
+      "title": "Din tainele G20, grup care şi-a asumat rolul de forum principal de cooperare economică mondială. Cine l-a - Ziarul Financiar",
+      "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQLWJ4YUtQUHVaa2pjZ1N3WFhpM2FEbU9peUxhenRzMkV5WXRHZThWaERFQkR0RjZ2SUFnektKWU9pVjNtY1BuWnFqbWRVLVA0U09pdjNvZU9tS2MzVlN1VnNOVy1XdnB3SE4zeXZJMWoweWp4WHR3TWVXdENBMHB3UG90NXJOUXhfU0xjN051SW5TYWdNZk9BdThMTzZmU0tIOGlMeS1obGpLNXpGTzRGVmlXZGRvMU9xSEY5YnFmRVFQQUF5NWN4U25XTVY5SkhZSnY4eDAycjQyWlM1elNJcDgtc0JNTEVBWWhWQnhvOW85TkI3eGJLSTNfY0FIc2JPY0pXMGFzOHBNSEpnRVAxNVJTUdIBlgJBVV95cUxQbnBMcnM4OUhyVTl2WS1KTmtWMUFLekNHMTNGaXJ5T2FTME44X3NVRWJNOGZmQm42WjVSTUpRNlRfN1VMdmpBX2pvT1lwRHltT29XTlRfNllIZmJVNGJkU0hwZmhTRXNrdHpVTkRzaUNKUVF6RDZZYm1SY3FHYksteW1ldGVNcWVEeGRrYms3eFdpLVJUUjVlWEtLTGU4MjRyRVdlT0FqR0tZcl83M3hNY3hLWkxuRnp6MENkUG1oWVRzeDRmUXFUZW1rZk5oSjEtSDE3NW5uSDQ4d0FTTTZmWHM4SVB2MFZKTXNkYUF2ZGxlX252M0ZXWDE2WDNxcjJnVnl5ckUwOGQ2S2xIZzhkXzU1WUVYUQ?oc=5",
+      "source": "Ziarul Financiar",
+      "published": "2026-12-20T13:41:24+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Ministrul Economiei a pus un fost director TAROM să aducă ROMAERO pe linia de plutire. Acuze de incompatibilitate - HotNews.ro",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPWlFUTFpscUxyMDJoSnd4VHdLQ3BaMUx2cVA2SlNHMWFmd3FmTlBCR2NRX2RTMXFqOFBGWjVIdjdUcTc5VUdBNXBtb211MENFdUF0TExqRVFFc2JCY0pKRW5GSzlOZlBoamlnVU9sRFhBdDQ0VFI0MmFFVFJxUE5fTVNXN28zVUNjUHRNcjJQMzdmYzUtTnFCNHpjQW9tNFdPeHVzWVVXRTRxTnRVX2V6WUc2THczQ29TRUplM3hSSjE1Rzd3NEpXcUpwQlZaUjNNdlhNdVJ3?oc=5",
+      "source": "HotNews",
+      "published": "2026-12-20T13:30:59+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5rMlRUNENkZ01YaXFCenUyWDMyeUp1d29Bdk80dkFuMGdtZVNBWlVRZTRZZUt5S0ExMFE1VGk2TXZGajhXVndkd2NuLVhmckZSRVRhQXlfYlVJdnJKY2N4ZFlUSE5aV3VaVzdIcU1RVkttQWNneHNIUNIBfkFVX3lxTE1HZGdtRzYwOW5CZVQxclpSbGM5aG9QNXNxQXNiOWZSNXp3cmRMVDY3WDFuc0o1Tkt4VVR6Z2hnZ3ZwaVdTT3k2WGNLUlhEc295b05ua0NMWmlNYTJsNjN4eHlJcDI1TjE3MUE0cHgwQ0RzRXJEM3R4blNfWFhMUQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5rMlRUNENkZ01YaXFCenUyWDMyeUp1d29Bdk80dkFuMGdtZVNBWlVRZTRZZUt5S0ExMFE1VGk2TXZGajhXVndkd2NuLVhmckZSRVRhQXlfYlVJdnJKY2N4ZFlUSE5aV3VaVzdIcU1RVkttQWNneHNIUA?oc=5",
       "source": "CNBC",
       "published": "2026-12-20T13:26:34+00:00",
       "topics": [
@@ -80,6 +100,16 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNXFVTVNkbUVzeTExd0kwSnZuOUNnOHFLZFJMaE9qRkZURTBJelBSZUVBNDZXM3ZXbEdEWFJwbnh4LVd1MmhuYTNxNEJod1dSVG1XN0lBRnhnbENYYnRfckdjRXFONV9fRTBqc1dzZElHLU5hMlRoeTFPeEphQlN2SFBXelp2SG53cTgwZF94aWFSTnNxYXphQ3dQSDJmLWpGZWprR3Iza3I4NG9ibXIw0gG0AUFVX3lxTE1YYktOWUdfQWlmdnVHa2JUQ3BHZ2k2TWUxcGlmTVlBOEg5QVhKbml3VUVEV3dFN0tVdGV5aXBTRmNwbUxPa3BmNlRVQUsyVHFfY09mYW5XZXl4Wld3R0tBdW80M0tNd2syV2xrczZRejd1cUYyWEgtazZsS1dJR1d3cWpsVF9qekhrcm91Z291MmVxMzk4Q1E3cDJjelhUelZtVXNPM2NPUWZPekNZaXRFNDVZVA?oc=5",
       "source": "Economica.net",
       "published": "2026-12-20T12:03:25+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Guvernul din Sicilia oferă 500 de euro pe lună tinerilor care aleg să rămână pe insulă - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaHpCLWJYT1lZWmdDQ2I4WDkweFltZkNDSkxXRFBvbF85Y0NyS01KRjB4Y1ZjaThCS2ZCWEFjakxvcDVmNDlkc2Zlb2E2LURxSnRfc1dxSFN5ejd4aDdndVNncDFMSjZybV9QVFlrYUp2amRsUFpjNW8yakxNREc2a0FYNzZ3c3RPeDltWlRQT0hIUVhRN1hpQnRyX3FRU2xZNzAwU3Ftakd1dE9RQ3luNy1Qcw?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-20T10:30:57+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -111,16 +141,6 @@
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMHIzZG9lZzRVYXV5LXlrMU9RcmRwbmdHbllmdS1hTTV1WFduUUQyaHJVTGlpeFZRcE1mUWpLTTVsQlRtcjdfMTYwWk5PZjd6ZXdBZ21DLXc1Yk41T3gxMG02eWRaVUNSeS1ycGR1Tmxsdm55bDNUMDVTNnlhdkhrSVU1Mk12MURYVGE1MkVXNHJIQ1pmMHk5S21zTkdhT29qYURpWURXT213VExPVm1yOVF6NjFFTHExTTJZc3FwOGZrWUpBYVHSAcsBQVVfeXFMTzJqaHlXYnlTM1NrZ0pIMHdDQ1FZcDJwUERzQWVQd3FVOUxYMW4tRnpEWUtJcFpFU3o1VjRuNExBMzZDS1l0RTVJa2RZZTZkTWk4MlhLUFVwT0FVX3lCcU9UOTY0ZWNtMEVFcEVvYWhodGw0YmhpX1NYbGtrNVBwd2diOEJVeGhRNWN0RzUyWm9SYjdyd25WM2ZObUFNOW1LNHBFNGRqU0NqLUV2N1VpYTk4S1MxRnlIcXVzSHpkajdLaU91RlZ6Q3U3NUU?oc=5",
       "source": "Economica.net",
       "published": "2026-12-20T09:16:43+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Guvernul din Sicilia oferă 500 de euro pe lună tinerilor care aleg să rămână pe insulă - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaHpCLWJYT1lZWmdDQ2I4WDkweFltZkNDSkxXRFBvbF85Y0NyS01KRjB4Y1ZjaThCS2ZCWEFjakxvcDVmNDlkc2Zlb2E2LURxSnRfc1dxSFN5ejd4aDdndVNncDFMSjZybV9QVFlrYUp2amRsUFpjNW8yakxNREc2a0FYNzZ3c3RPeDltWlRQT0hIUVhRN1hpQnRyX3FRU2xZNzAwU3Ftakd1dE9RQ3luNy1Qcw?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-20T08:31:54+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -380,16 +400,6 @@
       "region": "international"
     },
     {
-      "title": "Ministrul Economiei a pus un fost director TAROM să aducă ROMAERO pe linia de plutire. Acuze de incompatibilitate - HotNews.ro",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPWlFUTFpscUxyMDJoSnd4VHdLQ3BaMUx2cVA2SlNHMWFmd3FmTlBCR2NRX2RTMXFqOFBGWjVIdjdUcTc5VUdBNXBtb211MENFdUF0TExqRVFFc2JCY0pKRW5GSzlOZlBoamlnVU9sRFhBdDQ0VFI0MmFFVFJxUE5fTVNXN28zVUNjUHRNcjJQMzdmYzUtTnFCNHpjQW9tNFdPeHVzWVVXRTRxTnRVX2V6WUc2THczQ29TRUplM3hSSjE1Rzd3NEpXcUpwQlZaUjNNdlhNdVJ3?oc=5",
-      "source": "HotNews",
-      "published": "2026-12-19T05:15:00+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Why does Nvidia matter? It’s a pillar of the AI industry, Wall Street and the US economy - AP News",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPb3UxME5FLW5ZRUE2dmtNVXFMdXpXQnBJSkFfTnBVck9iZll6cjhsWF96aG9QVThOb0hZc2lkWGNaRk9Rb1QyN3RDTjRFSzR0ZXlsYlRaNnRBWmw4Z284ZTJmMktzcmlTdTdtU1lSR256T3FMNHp6bnJRN1pJZW9qT2NDM2NIUkk5UWhnTkdpSGFjN3NOU0lsaWEyM1RVWFV4Ylk0?oc=5",
       "source": "Associated Press",
@@ -588,16 +598,6 @@
       "published": "2026-12-18T19:00:00+00:00",
       "topics": [
         "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Grup românesc de firme IT, vândut unei companii din Bulgaria - HotNews.ro",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQT2dlcVJUS3lvY2dlTklBb0w3UklqYkdVVWlCMWFIRVBndmt0a0VIbml5MDlWQXp2SFRlck9mMWpDOGlUQTJCMmx5ek5DejJGa2J1dmNMcW43TTAtdU9RTExxVXFDaFEwZEpmY3FUaTVRaEVEaTZURXprOTlTRkxOVVFtUjE0SWJTZFRZRkhKaw?oc=5",
-      "source": "HotNews",
-      "published": "2026-12-18T18:44:17+00:00",
-      "topics": [
-        "Companii și insolvențe"
       ],
       "region": "romania"
     },
@@ -960,6 +960,16 @@
       "region": "romania"
     },
     {
+      "title": "UK government drops clean energy target - Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQWWdLZnVST29PSzVSVWpWYzRrX1FXZUxpMVJEbm50V0hxdGJqNkl1ODN0eFM4ZXBDMzhGZDNkcTdXbzRTRnplNHVXOVVobmdfTmFiT01Cc0tURlN1cUVaZ0xoWEpRWlZJcDRWVXN6N1F6R2tkNWF6YU5tdDN6Um5fdXVQaWI?oc=5",
+      "source": "Financial Times",
+      "published": "2026-12-18T12:17:01+00:00",
+      "topics": [
+        "Energie și piețe"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Consiliul Economic şi Social a dat aviz negativ pe Ordonanţa \"trenuleţ\". Ce măsuri fiscale și bugetare sunt contestate - Economedia",
       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcnpYWDVxcEVWdlkyeS00Y3pEX0t4M3FOMWk2Ui1YZFNVOVhTRWt0czAwNTk3RE41STQzNERTSnNXMDBJT25FYzdXMW1zY19hb0lwRmJUcW5rd1k3M244VFhKSnNpODVNb1dLTTFDUV9ieWZWU1RuRHJXeVhVeFlSSm1sNGJNV3ZQYlQtOHI2aDNSV19Ka1F5QVhnbVBJcElINXczblZwZXlwVWxFWFk1NnNpYTNwVDEwRGRFa0swYXFxajg3VVZGM3pwOWRIdm1tUlExZ2Rpb0hlQQ?oc=5",
       "source": "Economedia",
@@ -1101,6 +1111,16 @@
       "region": "international"
     },
     {
+      "title": "Most major central banks hiked in unison this year, but 2027 looks different - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRlhWOVNvQ0hoWEM5NktGUEJOVFhvYnZRMUlPeEc1VHlOUV9SYXZOM0ZXb3JZMDN5c1B1V3d6MVhySEExM0xsVUV0Mm0wOEtSZHZXekVBZmYzc3FZMm1XdUw1bjZ2bVdVenctVy1pZ0E3VGlQdTV3U0FMYTladG1sZzZJVnR2Y2JBSUF2TVM1a3JENzA?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-18T10:25:14+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Băncile care vor să dea credite fermierilor, garantate de BID, urmează să fie selectate după februarie 2 - Ziarul Financiar",
       "url": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxNU3V1Y0hxZ2NoeU1VNUtWaHRUQ20xcFpuclV5Y3BBMlRLS3ZpelpILVhBNzFzMFFNU3YwZzlvTmxORU9HdjZUQV9CSHNZNVJRTXhZTUtDR1VOem9YRGJJZEVpeDlCNW1yRVhaajBlQk5MUU5Ga19DVXZDSHQ1ZTRoTEpoRF9YaDVGR0FWamRyMlljQW1vaVVCVUZHTzFPRWE3THlIZFI4MXJuaGo5OVNyLUxPS1NOd2tvVHkzX3RaVkFwU203dmpfemZtYnZVUE1WZzJFNzNBaDBfLWJkRXRkLVRZaHRneGZZZGxpRmhNWFE4ekx5NDg3Znp4cEFtSFNscUw1cG1ZVnpPQVNWbTRORkV3b3BWakZYSnJfZEpfNnY2RHJlNGdWcHdHaklzQUVERk0yZGNkS0F4LTJfQkRobnJKa05oc0cxdWlYcjNTaElSR095akVGVEs1SFNyNm1l0gHjAkFVX3lxTFBWbnlKUlBjWVpZbHFkendFbXJ4dGhvdTd5aGRJTTV5Z2dLRUhXdG9nYlNPeEpJU2VvZlBxREpWcWtJOFVHTGN6YzFqNEFEODk2aS1IUlBhcFhST00wZXIzVm4tbDNwWVVZSmI2OEdRSE5uRWJMSW5pdUoxdWpZWDloZ3pqNHB0NnJFX01jc0dHLWYwdjVpV3BUeWFIRWZGU3dFX2E0dThzRmRpaFRfY1NQaXVFeWlzQXRqNVQ5dEtyN29YeU9rT2JCQ0tIQXhHMi1iT0FybDVBWTBPLWoxR2dXUW4ydnVqRFRsbXV1LVh6cm1LbHVsS1FzT014ak00WWRMMVNUUWhlWVl4NUh2WmhJTmE5OXYwUHRmMzU1UkRJMUNFb2xxRHEwWFRpSXRMRWFqV0U3Y3JobHNhbURCNm5zLUl2STRjcGQyMUhmNkFHWHdfTXcxdEVkMEZqalNiTF9XRTg?oc=5",
       "source": "Ziarul Financiar",
@@ -1162,7 +1182,7 @@
       "region": "romania"
     },
     {
-      "title": "Wall St Week Ahead: Inflation data headlines holiday-shortened week as investors hope for Santa rally - Reuters",
+      "title": "Wall St Week Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally - Reuters",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0RiNWJzV0d5OTNlMF9sUGdnb0ppcEhNS2Jad0FOS2VTbUM4WjJUOWNzSWh5bmRkRW5vWFBnbjNzc1hsUTVKeEFieXVTalAwOHg5MkJvVUZXNmJtUERRMWh5R21KaWpMOFJfckp6TXVoeld5RklER1U1eExNTWtmN2FvZFFPblE0TWlqdnJrS2hDcGl4TVFUek5td0tKUWxCYUY5a1NQS0JWUF9mcURKNHo2SXE3dG9KSWVVazVR?oc=5",
       "source": "Reuters",
       "published": "2026-12-18T10:04:00+00:00",
@@ -1230,16 +1250,6 @@
         "Macroeconomie"
       ],
       "region": "romania"
-    },
-    {
-      "title": "Bank of Japan raises rates to 31-year high - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVWJnNno3RS1BcDFyT1BGRnByclMtYkpidVF0ODIyU2VtSjBmSV82Y2pORkIzakhJbzRrZWNWRzZDTXBMS095c2xNZ0l3OWs0VTk3YjU1RG1fUUlGYUFsTi02N083R29qX2dJU085azlxUkhhYUE2ckVlSWxvbGZjQ2hVMkU?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-18T09:03:51+00:00",
-      "topics": [
-        "Bănci și creditare"
-      ],
-      "region": "international"
     },
     {
       "title": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount - Reuters",
@@ -1595,6 +1605,16 @@
       "region": "international"
     },
     {
+      "title": "In surprise decision, Bank of England opts to keep interest rates on hold - AP News",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUTF2eUMwcHF4ZFVqSllmQ2FjMzlwNDVGWDd3Sjc5dVkwUjFfOWU5b2xYejQzQnM5N0o5Yy1uN3JXcXdZT2NCR25CekZOS1A4enJKcnNmN3Y5dWY3dUJUNlJIa215bUE3a3JkblFVZkdrNHVDWTVqRDNvR1YyZmlHMkpDM1VKMHRmazRpbGJuYTNpNExEdG1kNU5fa1JqTVc4bGREcGlSbHROZGVn?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-17T19:04:17+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Iran hits at least eight oil tankers in a day, sources say - Reuters",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
       "source": "Reuters",
@@ -1922,6 +1942,16 @@
       "region": "international"
     },
     {
+      "title": "Download latest projections - European Central Bank",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUUJHZkJqcU9OeEhNTld3VUJFLWFfeWx5Z21rLS05dWY2SEdaN2pZZU80c1JvMkN6cGtYTnVaSDZ0LWNTV3ZSV2Fzb012Wjh1WWdSRTBPYXZremUxaHlTNVBhTG5tR0ozOV9PdFhfSE9vZk9Tc3YzVGdMNWdJY25WRmpIYmdHT04wNGJkYl9kdGVXQ0NaTUowYmtkNUt5YWZhTjFrUw?oc=5",
+      "source": "ECB",
+      "published": "2026-12-17T14:46:58+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
       "title": "US single-family housing starts dive to 6-1/2-year low in November - Reuters",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQM0I1SzduYnRmei1BS0VtRzlUMnBrN0lVVWtocTdiSFptLVVpellDOW5uM1VxcFhRdU10b0txUFlMeC1mNktibl9mQ3dkVkVialZCNDVyclBtMFcybi15STk4WUN0QTZTNlhXQk5sdEZKRnRKZV9VN3RyM1ZHV2RQN19qMWNlM09MY0F6dkZRYmxWLVdNaUlGT1BzTEJwNENzNHRobTM3eDY3RWxDR24xTzNn?oc=5",
       "source": "Reuters",
@@ -1982,16 +2012,6 @@
       "region": "romania"
     },
     {
-      "title": "EU lifts sanctions on Georgian oil refinery after it halted Russian imports - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVWkxS3hiR2Z4ZWRmUWNyNE1PaVpQZDNyNDZsbHcyZ1NrTlc0a0s2ZEJwaGJCNHNHR0NobUhjNV9jTkNxV3lXSS1yLVMtSk14M2pNNFFzTmxCdy0tcFQ5WDVobTYzellVeUJJRkJsNVhodUdlUTJTXzg1RENLTGtrRDlZZExRREdxQ1hSV04tNElIaVZpUjZMS2ZUVFNtTFF2VXFDR2MxS2JmaENrd3pVUG1pajJSUkVDMlEtb2p6YU9hZw?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-17T14:12:07+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
       "title": "20 de ani în UE. Companiile românești au câștigat acces la cea mai mare piață unică din Europa. Peste 70% din exporturile României ajung în UE - Money.ro",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU3lsTlJPc25velZaOWZybm10M3lfWktfNm83eE9zdGY5WkM4d3pSRkNOdDY0bXd1YUFIYnlDcnFLUFJLcG1WaWU5WVh3b2JfVV9leG1jQUpVX3VmTHpIYW5BSGVqSmE4NTBCbHhMNUctUmtrT3VrSHJvQm5OdzloWHktT241MU9qdDA0Z3Q2VVd6cnJZN2JUcWc3a0pQczlib1RYUC1WeXV0djA5dzM2OGg2TmlCMTg?oc=5",
       "source": "Money.ro",
@@ -2000,16 +2020,6 @@
         "Companii și insolvențe"
       ],
       "region": "romania"
-    },
-    {
-      "title": "November housing starts miss estimates - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZUQ1dXhfYTR2WkRETVoycHBucFdMWS1HUHBBZm92Vml6SWliSWx2c1o1SFFaejVtLXVLbHMyUmN4aUFuWjZCbnJVdm1LbVBpZFB2bkVmdEg4ZjVoLUFrWnBGaHNhTHdaM042a3YzTXJJNGxyeDNDNUc5TzFNSDZUZUdjX0dDME1v?oc=5",
-      "source": "CNBC",
-      "published": "2026-12-17T14:08:00+00:00",
-      "topics": [
-        "Imobiliare și construcții"
-      ],
-      "region": "international"
     },
     {
       "title": "Anunț important al Wizz Air. A deschis a zecea bază din România, la Brașov. Pe… - Economica.net",
@@ -2030,16 +2040,6 @@
         "Macroeconomie"
       ],
       "region": "romania"
-    },
-    {
-      "title": "Proptech funding falls in 2026, but construction is a clear winner - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUFBGOUd5UDNwc2hLWUt2Yzk3MVVLdkFuMmFoYU5ZTVpnOE9kcTM4TDZ5RnI2Wm90Z3FodHU1MDZvMS1WclFyZk5hbWFuRlZTRloyb3VIRnhuLWdlNWZ1MjBZTmsxdnhSamV4Szh2SWxOdTBqV29nRXMxTmhSNlJPRC1QYUZUdzJWZHJvT2dKeXBsRm9kZkc5bEg1T3pKeTkwUDNPd9IBqgFBVV95cUxNakNqYjhMTVJ4bGw4aXBGNW0zd3IzRk9GaVBwaVFpb0pIdWhDcjN1d3d0azJab3NpRGZPTU9xb2ZnMmZ4Zi1CUWdsN3BEQ3dFa3NCX3hmSkpoSjNLNkZ5c2s3OGRsUmxDX0RrUHNaMm5aNFNnVUY1Nlg4dlp1SFdQRWdFencwUHNVcDJNS0hXaDkwY2dyTXRMczdlR3FCbk9YclQtb3NNQTlQQQ?oc=5",
-      "source": "CNBC",
-      "published": "2026-12-17T14:04:29+00:00",
-      "topics": [
-        "Imobiliare și construcții"
-      ],
-      "region": "international"
     },
     {
       "title": "Reacție CITR: Vânzarea combinatului Liberty Galați, fostul Sidex, continuă fără modificări - Economica.net",
@@ -2073,13 +2073,12 @@
       "region": "romania"
     },
     {
-      "title": "Anunţ despre funcţionarea Sistemului Electroenergetic Naţional în perioada sărbătorilor – Ministerul Energiei - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQc3lHa3lVZ1Rtb2ZlT3NxUWt0N0pnY3BSMVVtRXh6Szg2b2RmelMxTzdwRl92NWdYYWxyZTFWM0dpYV9lRGZ4MmxSZFJfcndoRG9oc2hYNmdTb3RVNHpqT2hmXzBsejllM0xhOC1jYnpaN1EyeGY5Uy1YRE9adEJmRUtwdFdSWFBkV1M0bmV2Z1UwVVAzUkRLLVhTZzRCYXVRenI4d0VJRTVQQ0d1aXcxNTFLRmJVNERTOXo1SndDQ0JXbDR1RWZtUU9UdHhNbzdoM2RPU05oUnMwcGJtMGs00gHkAUFVX3lxTE1ZZ2VmVkxXZFQtejBJWURtcnl3cFhKRkJsYTkwbGw1ZzQwVUNDZXp6dThlQlNMU29GTDU4OEJDTUZMckhEZzF0aG9zTTlpUUVEM0tBNzRJNUdVc0FYR3NPUHlPeElRazZySkpRUk9kckRLdXVmS2VkS1BYcU8za2pGdjdFMHdRQlFoZktSWFpSNEFJSjlQbFlMTnQ2UEtYQTdfbWx1eFN2Y0RJNGdkRkg1eXVPb1duaDE1S2ZxVWQ5UXNqdEhJQnVBTU03ZzlLYVJ4aW1WY2ZNelFiYjlTUWJodWU2aA?oc=5",
+      "title": "Ministerul Finanţelor a împrumutat 500 de milioane de lei de la bănci printr-o emisiune de… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNaXVsRDNrWjFEWG41NjJxdy1ldVVGMVZuRDFvRkNRTnVxcjZ5ajlLZjlxaFpFSjMtbEc5dG1iRjdSYUFSTzFPYzE1MlZTdkJuSE9aOVdtWmdZQzY4ZEczTTVQQzRmNzE1YmZCelgzdmVka09hWHo1a09pVW43eGJ4VGhuYkd6ckZYZTFkRF9GYkk1VUFXYXQ5VktHbXhWaGlNSjB6dzBJd3hIQl96UVcxUUtWY20wSmJNdC1mMFpqOE96TnNLQ0JhUFhIQk52SHUzQjl3bDhfR2oxUDktLUl1UFJlX0xXcTZ6a01TZzVBamZCNkZtMklHVWpn0gH_AUFVX3lxTE5zUlVVc2N2aXJVRU85NFMybVo4ejZTWDJ4OF94RGF2M0RCYldFWjAtSTdlRVdoT3JWY0poVlFqY1dybkZPU182SzZnN2hzVUE2N3lxTEtiYVd6LTMyeW54MU9NdEp5NnA4S1BZV3ZlbDZWREszcFBkVTBxbFNYRXp0WlR5NHcxazN5Rm5pbkt1dExaeEVmeTZNd3hQN1ozMTR6Zm05TWphQXZJVzZQMWdzSjU4ckYzdl8yQTlnT3JKc29OX3dGSHlKUGQ0eXIya3MyZUkxUloxVExROHNBeFI4T1VoLVNSSFBONjdVMnZpd3dfWkhJbkVEX3ZDQ2FnWQ?oc=5",
       "source": "Economica.net",
-      "published": "2026-12-17T13:12:19+00:00",
+      "published": "2026-12-17T13:16:05+00:00",
       "topics": [
-        "Macroeconomie",
-        "Energie și piețe"
+        "Macroeconomie"
       ],
       "region": "romania"
     }
