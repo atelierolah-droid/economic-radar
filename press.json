@@ -1,60 +1,80 @@
 {
-  "updated": "2026-12-20T22:53:58.313083+00:00",
+  "updated": "2026-12-20T23:47:13.739812+00:00",
   "sources": {
-    "Economedia": {
-      "ok": true,
-      "count": 100
-    },
     "Money.ro": {
       "ok": true,
       "count": 23
     },
-    "Economica.net": {
+    "Economedia": {
       "ok": true,
       "count": 100
     },
-    "HotNews": {
+    "Ziarul Financiar": {
       "ok": true,
-      "count": 25
+      "count": 41
     },
     "Profit.ro": {
       "ok": true,
       "count": 35
     },
-    "Ziarul Financiar": {
+    "HotNews": {
       "ok": true,
-      "count": 39
+      "count": 25
+    },
+    "Economica.net": {
+      "ok": true,
+      "count": 100
+    },
+    "IMF": {
+      "ok": true,
+      "count": 23
+    },
+    "Financial Times": {
+      "ok": true,
+      "count": 10
     },
     "Reuters": {
       "ok": true,
       "count": 70
     },
-    "IMF": {
-      "ok": true,
-      "count": 24
-    },
-    "Financial Times": {
-      "ok": true,
-      "count": 9
-    },
     "BBC": {
       "ok": true,
-      "count": 16
-    },
-    "Associated Press": {
-      "ok": true,
-      "count": 28
+      "count": 17
     },
     "CNBC": {
       "ok": true,
       "count": 60
     },
+    "Associated Press": {
+      "ok": true,
+      "count": 28
+    },
     "ECB": {
       "ok": true,
-      "count": 39
+      "count": 38
     }
   },
   "items": [
+    {
+      "title": "Să fiţi mulţumiţi că nu creştem taxele şi impozitele pentru companii - Ziarul Financiar",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQU3lZVmtvVDlQX05OZkJTZEV3VndGYTA5UVpLY1NnWkExSVFCUldkaUY1ZGpING5JRGxYdWlGRzNpV2pUTE9zNUZfRUg4VFcxSi1SU2VPbUVRc284NTNiX2Z4MFdPcVZqdkJWZWFvNkJEbnZ4cld0VjBaeHdPWTQwdEpMdERvZFp5ZXJfeF9PWmtxdEpmNVpDaVdscHVGN25Sa1g0aNIBpwFBVV95cUxQTDE0cUZKQ2JRNWVRYlR4T2h6c2MzdEtPUWcxc1gwNDdOVlBaZEh4eEtfX3JDdXZuekVraDJ6ZDFMYzF5WDltSXY3MXJRTTFXcmU2OWFWRkJSQXlsNjFrc1VWSW5jV3ZaVXFqb1VyRmNFTnVqOXR4LUNhdnN2QXYzM2x3aWVORkdXY216SlBkV2p6dmptWndBWGZJNzBMM1VFRUk3NDRDYw?oc=5",
+      "source": "Ziarul Financiar",
+      "published": "2026-12-20T23:10:04+00:00",
+      "topics": [
+        "Companii și insolvențe"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Care sunt măsurile de relansare economică pentru 2027: Să fiţi mulţumiţi că nu creştem taxele şi imp - Ziarul Financiar",
+      "url": "https://news.google.com/rss/articles/CBMizgJBVV95cUxNMmJLWVh4QlJoMjhfakVnSDd6cHBHXzVRb0xDOU80TWJVN1J4QlV2ai1qNUJHS3NObjVnVzk3b1d3b0JkeGdrcUdPakMzNG5XUUxsWjYzN3FpX0pJSld5V3pQamo2R0RQWTBzaGJOdEE2bHFpbERrdXpzcVJ1bXdNY2xtNlpfTGpNdGcyeWxSVl9aV1ZGSFh5UE9TZFlOYTJMMzR6SmVRX0U2OHFtd3I0eVZ1QndSMlRlSXNSYnhvMF9YX1R4SV9GSTBlLU9NWUVtZlhOMnN5VnNBVzlkN2Zuc3dlX01RSUsteTlKYmRhOEtIeDVJdWdzblNqY1BaaTRXbExqRVhpN3dRejl4dVZBOWJIY0RlbnpGWFZvSUNzNEZxLVBXc1FZMXN6SVBPMnJRYXZ6dEFUd2NwX0YwZ0NoWHNIZTZJcXB5dldsc1pB0gHQAkFVX3lxTE04QlloMm9nNHVHRWN4cDZiamVUMWFaVUU1UlRiSV9naXVpWkZsZmFqVkYtVTVkemdnR21aWWczdS1NZmdNNUkxQndfN1BaVEluU1ZqOERwTVJHaW9ST0NMdUVkYjlDNW1qQ1Yxbm1JM2ZBX29qbng0c09lSF9iMGZyZVdqZXNKLTFaLW5BcGJITy01TUlOazVjVlF2aXZpM3BJcE44Wnc4bTNadXVyZzhHcElXZm5pUTdGWXlGSDFzUWQzaDJjVEdwLXJFbTV2QnFDa3l5S3Izckl5ZFkxVzRJQzRORndlWHU2MWpZXzd6NlE2M2VocUJ5RXhRM2dZelVJa2xpVExjaGVBN3FKVFdfemIyOGVtemtxYVhKTWFSODJkZ2RoVGJ5dnI5RVR6U0NxUkV4RkwtZjY3MTVwRFdkYWhXZktVNjFXUXlnZzJNeA?oc=5",
+      "source": "Ziarul Financiar",
+      "published": "2026-12-20T23:10:00+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
     {
       "title": "Europa: seceta extremă face companiile vulnerabile la stresul hidric - Ziarul Financiar",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZTJCal90OFRMMktHa1dhOHdGRXN6cUw4eVAzOTVnMmFxUjU5R2d5bFNUclUwNlZ1UU5ZTHo3NlgzVVNHSlpxOHJGR3VrXzY3YmNUdld5cVFwSEFFUnBXZGs5ZDNMcHRuc1U2cmp5YmxJNWlYQXJpYTB1dldfZHFsT0c2MUoxZ2FKWGFLSTNMMldScFZVRVFGZnV6clZIV0h5TnMtQ2E0RC04elNudVlXTDFQMS0yczFV0gG7AUFVX3lxTE1Qc1dPN2Jtb3dQUmUtTV95SDNkYUxGd0VyTHlMNk01bDY0LWQydkMxTkJOeGM1Q19VeVdRTE0zdGhVeDdiMHRlVjN5QmpHbTJ0WUU4dm9OM2NNdV8yR2dpZHZyZWF6YjB4SlpmTThaOU9hbllDeTZ2SUkxUGJKQXFxRGhXUDhHanlGRnVTbUp6WXQtbjdka0djVkdkYl9YMVVVUkpYUUlJX2trWFFrb3p2ZVcyeUdnOFAwb1k?oc=5",
@@ -335,6 +355,16 @@
       "topics": [
         "Macroeconomie",
         "Energie și piețe"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Costul ascuns de care nu se prea vorbeşte în boomul AI: Apa pe care o consumă centrele de date - Ziarul Financiar",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxObGhpeXB4Vm03dVd1Zm4zQmh4NS1tRVNKZE4wY0paSFdDZUpCRU9PT1ljZml4S3Nva3NoX1pKdjd3cjNtTmtUWm1YYUVMSHkzcHdaakV2OGNYdWN1Q3N6SnJwMzZ4MnBRQWNsRk5QVEtqdkNyN29FZEV6Z19UWWtXQkFKNWZLb2d3QVJZbkZrWHc5V2MyZXFDWDBPV0xUelRPX05kdmh3bEMtMjNKQlpTN3BxZ0Qtbm9iLWVMVlI0c2h3a2xpWmNWV1FtcW9UQnI5ZlNGOFBsY2ZhYTTSAd4BQVVfeXFMTURmTUFJbWxpU0ZIU2Y1WDVWUUJFQVVVYTllR3UtbkV6WXQyRDhoY0NicmJlU3JtdWk2b0NJZXJzaTBnLTllbkpSQ2hRY2dnMm82T0tTNUJGUm50UVlyeEJPYmJ5V29MU0c5c1pLQ0gxcG0yYmc4YmhKb05MLW9MWHVsRGgzblEtUlozTjBrZTc3QzNVVjk3LUlac1I0b3h0Nk1rdl9VUDZvSTZyUWZJRFZ5cXcydFJNMmxpX1V6ZlBKdjIxbXVfTVh3SEtOdDhwYlIwaUNldkhGc1pfYnBn?oc=5",
+      "source": "Ziarul Financiar",
+      "published": "2026-12-20T09:20:00+00:00",
+      "topics": [
+        "Macroeconomie"
       ],
       "region": "romania"
     },
@@ -1940,37 +1970,6 @@
         "Bănci și creditare"
       ],
       "region": "international"
-    },
-    {
-      "title": "Reactoarele 3 și 4 de la Cernavodă, pe agenda discuțiilor dintre ministrul Energiei și ambasadorul Canadei - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPTlBKWFVuTUpzQWFDUWhoM3RKUWNpcjRzNzc3M2FCWHR4cWZPbXE3bjNCOTB4TERXeVZHbl94c1pRX1FvUkZoSDF1M1BWcFZDMEdpdTNYS3M3eTlwN0h4eEU5XzdfOXNRLXR3a29kTzZNTEpUWndhWTZkVG1mLWFCYjA1aUd0cXJDNUJ3aGY4dXJFQ2dtTG8tc0xWc3VlV3N6bjY3SGZuWnJfRnppYjdadjlBdVQwb1pFU0MyTW5UQTVxSTNVTFFhT0FJNGQ?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-17T16:16:15+00:00",
-      "topics": [
-        "Macroeconomie",
-        "Energie și piețe"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Medicamentele compensate se actualizează după cursul valutar / Cele până în 50 de lei, cu inflația - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQNENHNEZXTzdMdzhqOTdqRFRoSHZqR3RMRVdjWWQ0Rk93TTQxdkRESE5GZGNPUXlYNzVOanVqNU5nZWtUaU1OTzlvREdZRkFCeEdVejZMcHV6a2pLZmRoMTZiNUdIdGx6eGlITUdoUGdidmVwRF9FR1ZUY1FyNFlRWWFnTUZmaGJoZ2F6blpzQ0lXTmtob2xyaU9CRWtzY09vRC1QZ3M4T2NmNUpTeEFaQjlLbTNtRjMwbjZpSmVkQQ?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-17T16:14:59+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "O nouă ordonanță „trenuleț”. Taxele temporare rămân, iar impredictibilitatea fiscală crește pentru mediul de afaceri - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxObW5GRFA1UnlqYzdHQ3VnUm04WTRKQ1YwWEthY1RXZURiTTJ1ZUdtU19vY1dJaDk4TGpLc3hJMk4xNkgxNWtGaWJkUk9LWkZfSHh3OWM2YnVKQk1tVjNld04yTGhNLW9qS3ZpSXBKVTA0TVNqRTczSUdobEM5Z3QzSW0wYkdoSGdWNG1KS2hvQW0zVEFmczY3c3prTGJzNkN5MjRfRklWRjYyVXRwXzJMd2ZJeVQ4dWhUeEJjSUUzTEt6VGlicDhiM0F5M1AzLWw4Nm5ZOTZtRGhDS3l4a0xxVWhvMDJfd9IB6wFBVV95cUxNWEZ6dC1uZ21RdHNQVlpnUkE0T08yWmRNdjRfaGdpQW52WkNkS3ZzUXFhRDgwSzZrMUVKMFFWVnRPc2xzWkxIXzF6ZUhHLTl6YTdOQlFPNXVKQmx1NkZDMjNQNEhZUzAxLWtETGl0N1o2bGpob3N2MUxULUxnVTNPcnQtRGhVSG5Lbm93M3E0RlBsMTllcUlaQ2pQdWpENWZVcUxWdnF0ZXd3ZEEtbUwtc3pvSXNsN3htRkc0NEhiOUhabHJUdG5nZUtuVDBmeVE4Um1XV3UtY2JoS0xoUjVjQ19Ddm5qNlhtSG1v?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-17T16:11:40+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
     },
     {
       "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers - CNBC",
