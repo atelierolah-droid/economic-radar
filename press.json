@@ -1,57 +1,57 @@
 {
-  "updated": "2026-12-20T17:02:33.691525+00:00",
+  "updated": "2026-12-20T17:56:44.279881+00:00",
   "sources": {
-    "Money.ro": {
-      "ok": true,
-      "count": 23
-    },
     "Economedia": {
-      "ok": true,
-      "count": 100
-    },
-    "Profit.ro": {
-      "ok": true,
-      "count": 37
-    },
-    "HotNews": {
-      "ok": true,
-      "count": 29
-    },
-    "Economica.net": {
-      "ok": true,
-      "count": 100
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "Ziarul Financiar": {
-      "ok": true,
-      "count": 41
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
-    "Reuters": {
-      "ok": true,
-      "count": 71
+    "Profit.ro": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "Money.ro": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "HotNews": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "Economica.net": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "Financial Times": {
-      "ok": true,
-      "count": 14
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
-    "CNBC": {
-      "ok": true,
-      "count": 60
-    },
-    "BBC": {
-      "ok": true,
-      "count": 16
-    },
-    "IMF": {
-      "ok": true,
-      "count": 23
+    "Reuters": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "Associated Press": {
-      "ok": true,
-      "count": 31
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "CNBC": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "IMF": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "BBC": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "ECB": {
-      "ok": true,
-      "count": 39
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     }
   },
   "items": [
