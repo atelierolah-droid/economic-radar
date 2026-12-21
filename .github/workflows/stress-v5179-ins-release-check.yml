@@ -22,7 +22,7 @@ jobs:
           import json, pathlib, hashlib, urllib.request
           from datetime import datetime, timezone
           source='https://www.luba.ro/static/images/files/1-februarie.pdf'
-          report={'schema':'ins-release-check-v1','engineEligible':False,'coverageAdded':0,'publishedAt':'2026-01-30','source':source,'sourceType':'mirror of INS release no. 26; not independently authenticated against official host','retrievedAt':None,'checks':[]}
+          report={'schema':'ins-release-check-v1','engineEligible':False,'coverageAdded':0,'publishedAt':'2026-01-30','source':source,'sourceType':'mirror of INS release no. 26; not independently authenticated against official host','retrievedAt':None,'checks':[],'independentValidation':False,'referenceValuesOrigin':'manual constants; diagnostic only'}
           data=json.loads(pathlib.Path('ins/ins-validation-report.json').read_text())
           assert data['schema']=='ins-loc108a-candidate-validation-v1'
           def annual(v,y):
@@ -45,9 +45,26 @@ jobs:
           pathlib.Path('release-check.json').write_text(json.dumps(report,indent=2))
           print(json.dumps(report))
           PY
+      - run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('release-check.json'))
+          assert r['engineEligible'] is False and r['coverageAdded']==0
+          assert r['independentValidation'] is False
+          PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: stress-v5179-release-check
           path: |
             release-check.json
             release.pdf
+
+      - name: Require independent source validation
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('release-check.json'))
+          if not r.get('independentValidation'):
+              raise SystemExit('BLOCKED: independent official source validation missing; manual constants are not evidence')
+          PY
