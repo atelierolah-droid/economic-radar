@@ -6038,12 +6038,12 @@
         "price": 3677.89990234375
       },
       {
-        "date": "2026-12-20",
-        "price": 3684.10009765625
+        "date": "2026-12-21",
+        "price": 3689.800048828125
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-20T23:47:08.747555+00:00",
+    "updated": "2026-12-21T01:36:36.222754+00:00",
     "error": null
   },
   "banks": {
@@ -6138,7 +6138,7 @@
       }
     ],
     "source": "FDIC BankFind API · ediție 2026-12-07 · din 2024 · verificare incompletă: Lista oficială: HTTP Error 403: Forbidden",
-    "updated": "2026-12-20T23:47:09.984638+00:00",
+    "updated": "2026-12-21T01:36:38.143524+00:00",
     "error": null
   },
   "insolvencies": {
@@ -6632,8 +6632,8 @@
       "source_url": "https://data.gov.ro/dataset/23742402-21db-4b9d-a535-07edf8a4a63c"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-20T23:47:12.075927+00:00",
-    "attempted": "2026-12-20T23:47:12.075936+00:00",
+    "updated": "2026-12-21T01:36:50.279278+00:00",
+    "attempted": "2026-12-21T01:36:50.279286+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17340,15 +17340,15 @@
         "fx_date": "2026-12-18"
       },
       {
-        "date": "2026-12-20",
-        "price": 591.9841050720147,
-        "usd_price": 3684.10009765625,
+        "date": "2026-12-21",
+        "price": 592.9000086587776,
+        "usd_price": 3689.800048828125,
         "fx_rate": 4.9979,
         "fx_date": "2026-12-18"
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-20T23:47:09.010916+00:00",
+    "updated": "2026-12-21T01:36:37.635250+00:00",
     "error": null
   },
   "brent": {
@@ -23390,12 +23390,12 @@
         "price": 90.0199966430664
       },
       {
-        "date": "2026-12-20",
-        "price": 88.23999786376953
+        "date": "2026-12-21",
+        "price": 88.08000183105469
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-20T23:47:10.136086+00:00",
+    "updated": "2026-12-21T01:36:38.249118+00:00",
     "error": null
   },
   "eur_ron": {
@@ -29550,7 +29550,7 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-20T23:47:11.677123+00:00",
+    "updated": "2026-12-21T01:36:50.049489+00:00",
     "error": null
   },
   "gasoline": {
@@ -35592,12 +35592,12 @@
         "price": 0.6479083762182367
       },
       {
-        "date": "2026-12-20",
-        "price": 0.6513690060192283
+        "date": "2026-12-21",
+        "price": 0.6511048531138619
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-20T23:47:11.779248+00:00",
+    "updated": "2026-12-21T01:36:50.148743+00:00",
     "error": null
   },
   "diesel": {
@@ -41639,12 +41639,12 @@
         "price": 0.8801155966366077
       },
       {
-        "date": "2026-12-20",
-        "price": 0.8876180682106275
+        "date": "2026-12-21",
+        "price": 0.8878558310188674
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-20T23:47:11.904224+00:00",
+    "updated": "2026-12-21T01:36:50.254781+00:00",
     "error": null
   },
   "property_sales": {
@@ -74335,7 +74335,7 @@
       }
     },
     "source": "ANCPI · Anuntat.ro · Champions Radar (CC BY 4.0)",
-    "updated": "2026-12-20T01:04:38.735270+00:00",
+    "updated": "2026-12-21T01:36:52.453115+00:00",
     "error": null,
     "recovery_v31": [
       {
@@ -94073,7 +94073,7 @@
       ]
     },
     "source": "ANCPI, prelucrare Champions Radar · CC BY 4.0",
-    "updated": "2026-12-20T01:04:39.590402+00:00",
+    "updated": "2026-12-21T01:36:53.203534+00:00",
     "error": null
   },
   "editorial": {
@@ -94220,7 +94220,7 @@
         42336
       ]
     ],
-    "checked": "2026-12-20T01:04:44.023017+00:00",
+    "checked": "2026-12-21T01:36:56.916949+00:00",
     "error": null
   }
 }
