@@ -1,0 +1,48 @@
+name: Stress V5.17.11 INS TEMPO probe
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['.github/workflows/stress-v51711-ins-tempo-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve official matrix metadata
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, urllib.request
+          from datetime import datetime, timezone
+          root=pathlib.Path('tempo-probe')
+          root.mkdir()
+          report={'engineEligible':False,'coverageAdded':0,'checks':[],'transport':'HTTP; no TLS authentication','publicationDate':None}
+          for code in ('LOC108A','LOC108B'):
+              url='http://statistici.insse.ro:8077/tempo-ins/matrix/'+code
+              item={'matrix':code,'source':url,'retrievedAt':None}
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'EconomicRadar/5.17.11 metadata research','Accept':'application/json'})
+                  with urllib.request.urlopen(req,timeout=45) as response:
+                      raw=response.read(5000001)
+                      item['httpStatus']=response.status
+                      item['finalUrl']=response.geturl()
+                  if len(raw)>5000000: raise ValueError('oversize response')
+                  obj=json.loads(raw)
+                  if not isinstance(obj,dict) or not obj: raise ValueError('invalid metadata')
+                  (root/(code+'.json')).write_bytes(raw)
+                  item.update(retrievedAt=datetime.now(timezone.utc).isoformat(),sha256=hashlib.sha256(raw).hexdigest(),keys=list(obj),metadataReceived=True)
+              except Exception as exc:
+                  item.update(metadataReceived=False,error=str(exc))
+              report['checks'].append(item)
+          (root/'report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          if not all(x['metadataReceived'] for x in report['checks']):
+              raise SystemExit('Official metadata retrieval incomplete')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ins-tempo-metadata-probe
+          path: tempo-probe/
