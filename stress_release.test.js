@@ -61,3 +61,33 @@ test('historical comparison cannot substitute for insufficient general coverage'
   for(const r of rows)if(r.coverage<.75-1e-10)a.equal(r.score,null);
  }
 });
+
+test('FDIC-only estimate stays outside validated records',()=>{
+ const {combine}=require('./stress_v6'),{provisional}=require('./stress_release');
+ const r=candidate(),before=JSON.stringify(point(old));
+ a.throws(()=>provisional(r,old));
+ r.bank={coverage:0,score:null};
+ Object.assign(r,combine(r.domesticSnapshot.domains,r.market,r.bank));
+ const p=provisional(r,old);
+ a.equal(p.coverage,.95);
+ a.ok(Math.abs(p.score-(r.domestic.score*85+r.market.score*10)/95)<1e-8);
+ a.throws(()=>validate(r,old));
+ a.equal(r.general.score,null);
+ a.equal(JSON.stringify(point(old)),before);
+ const panel={},card={},ctx={radarRefreshFailed:true,radarProvisional:p,document:{querySelector:()=>({querySelector:()=>card})}};
+ vm.runInNewContext(fs.readFileSync('stress-view.js','utf8'),ctx);
+ const model={...old,archive:require('./stress-archive.json')};
+ ctx.drawRadar(panel,model);
+ a.match(panel.innerHTML,/Provizoriu .*95%/);
+ p.asOf='2000-01-01';
+ ctx.drawRadar(panel,model);
+ a.doesNotMatch(panel.innerHTML,/Provizoriu/);
+ r.errors.FDIC='timeout';
+ a.ok(provisional(r,old));
+ r.errors.eur_ron='timeout';
+ a.throws(()=>provisional(r,old));
+ delete r.errors.eur_ron;
+ r.market.coverage=.9;
+ Object.assign(r,combine(r.domesticSnapshot.domains,r.market,r.bank));
+ a.throws(()=>provisional(r,old));
+});

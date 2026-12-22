@@ -61,10 +61,15 @@ jobs:
       - name: Recalculate experimental index and retain prior report on failure
         if: github.event_name != 'push'
         run: |
+          sed -i '/^globalThis\.radarProvisional=/d' stress-current.js
+          rm -f stress_v6_report.json
           if timeout 12m node stress_v6_report.js && node stress_release.js; then
             node --test stress_release.test.js
           else
             echo '::warning::Stress refresh rejected. Previous report retained.'
+            if test -s stress_v6_report.json; then
+              node stress_release.js --preview || echo '::warning::No eligible provisional estimate.'
+            fi
             grep -q 'globalThis.radarRefreshFailed=true;' stress-current.js || echo 'globalThis.radarRefreshFailed=true;' >> stress-current.js
           fi
       - run: |

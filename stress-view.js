@@ -9,10 +9,15 @@ function drawRadar(panel,r){
  const color=n=>!Number.isFinite(n)?'var(--muted)':n>=60?'var(--high)':n>=40?'var(--warn)':'var(--ok)';
  const bar=n=>Number.isFinite(n)?'<span class="si-track"><i style="width:'+n+'%"></i></span>':'';
  const score=r.general.score,parts=Object.entries(r.parts),used=parts.reduce((s,[,v])=>s+v.used,0);
+ const q=globalThis.radarProvisional;
+ const preview=globalThis.radarRefreshFailed&&q?.excluded==='FDIC'&&q.coverage===.95&&
+  q.asOf===new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'})&&q.asOf>=r.asOf&&
+  Number.isFinite(q.score)&&q.score>=0&&q.score<=100;
+ const note=preview?'Provizoriu '+fmt(q.score,2)+' / 100 · '+date(q.asOf)+' · acoperire 95% · fără băncile SUA (FDIC)':'';
  const stamp=date(r.asOf),meta=level(score)+' · '+stamp+(globalThis.radarRefreshFailed?' · Actualizare eșuată':'');
  const card=document.querySelector('a[href="#stres-economic"]');
  card.querySelector('.value').textContent=fmt(score)+' / 100';
- card.querySelector('small').textContent=meta;
+ card.querySelector('small').textContent=meta+(preview?' · '+note:'');
  const b=r.bank;
  function rows(k){
   if(k==='banks')return Object.entries(b.scores).map(([id,s])=>[id,'FDIC',b.indexDate,id==='assetsUSD'?b[id]/1e9:b[id],'',s]);
@@ -39,7 +44,7 @@ function drawRadar(panel,r){
    const diff=v-get(x);return '<td>'+(diff>0?'+':'')+fmt(diff)+'</td>';
   }).join('')+'</tr>';
  }).join('');
- const warning=globalThis.radarRefreshFailed?'<p role="status">Actualizarea a eșuat. Se afișează ultimul raport validat.</p>':'';
+ const warning=preview?'<aside role="status"><strong>'+esc(note)+'</strong><p>Estimare pe baza celor șapte componente disponibile, cu ponderile ajustate la 100%. Scorul validat și istoricul rămân neschimbate.</p></aside>':globalThis.radarRefreshFailed?'<p role="status">Actualizarea a eșuat. Se afișează ultimul raport validat.</p>':'';
  const top=parts.filter(([,v])=>v.used).sort((a,b)=>b[1].score-a[1].score).slice(0,2);
  // Historical snapshot, independent of the live general index. GitHub run 50174740336.
  const decomposition={"from":"2026-08-31","to":"2026-11-30","change":5.216948645181738,"matched":5.416960080833725,"mix":-0.2000114356519873,"contributions":[{"id":"sales","domain":"property","weight":0.06666666666666667,"start":27.631578947368418,"end":67.08860759493672,"points":2.6304685765045535},{"id":"floor_area","domain":"property","weight":0.06666666666666667,"start":71.02473498233215,"end":94.71830985915493,"points":1.579571658454852},{"id":"industry","domain":"real","weight":0.06666666666666667,"start":82.41042345276874,"end":95.79288025889967,"points":0.8921637870753955},{"id":"permits","domain":"property","weight":0.06666666666666667,"start":86.21908127208481,"end":99.29577464788733,"points":0.8717795583868346},{"id":"robor","domain":"financial","weight":0.08333333333333333,"start":36.02150537634409,"end":41.86666666666667,"points":0.48709677419354824},{"id":"retail","domain":"real","weight":0.06666666666666667,"start":80.78175895765473,"end":82.20064724919094,"points":0.09459255276908038},{"id":"inflation","domain":"households","weight":0.044444444444444446,"start":47.04225352112676,"end":49.022346368715084,"points":0.08800412655948106},{"id":"npl","domain":"financial","weight":0.08333333333333333,"start":32.608695652173914,"end":32.608695652173914,"points":0},{"id":"deficit","domain":"fiscalExternal","weight":0.044444444444444446,"start":90,"end":90,"points":0},{"id":"policy_rate","domain":"financial","weight":0.08333333333333333,"start":57.59717314487632,"end":57.51748251748252,"points":-0.006640885616150172},{"id":"external_balance","domain":"fiscalExternal","weight":0.044444444444444446,"start":75.89285714285714,"end":75.55555555555556,"points":-0.014991181657848074},{"id":"bond_yield","domain":"fiscalExternal","weight":0.044444444444444446,"start":51.953125,"end":50.965250965250966,"points":-0.0439055126555126},{"id":"credit_growth","domain":"financial","weight":0.08333333333333333,"start":51.20967741935484,"end":50,"points":-0.10080645161290332},{"id":"unemployment","domain":"households","weight":0.044444444444444446,"start":42.67605633802817,"end":38.095238095238095,"points":-0.20359192190178105},{"id":"real_wages","domain":"households","weight":0.044444444444444446,"start":90.5982905982906,"end":82.20338983050848,"points":-0.3731067007903164},{"id":"gdp","domain":"real","weight":0.06666666666666667,"start":85.12396694214877,"end":77.8688524590164,"points":-0.48367429887549157}]};
