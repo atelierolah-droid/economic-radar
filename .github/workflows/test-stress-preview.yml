@@ -1,0 +1,19 @@
+name: Stress preview tests
+on:
+  push:
+    branches: [stress-provisional-fdic]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test stress_v6.test.js stress_release.test.js
+      - run: |
+          node stress_v6_report.js
+          node stress_release.js || node stress_release.js --preview
+          node --test stress_release.test.js
