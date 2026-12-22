@@ -1,0 +1,80 @@
+name: Stress V5.17.12 INS TEMPO numeric probe
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths: ['.github/workflows/stress-v51712-ins-tempo-numeric.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Query numeric observations using live dimension IDs
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, urllib.request, time, re
+          from datetime import datetime, timezone
+          root=pathlib.Path('tempo-numeric')
+          root.mkdir()
+          base='http://statistici.insse.ro:8077/tempo-ins'
+          report={'engineEligible':False,'coverageAdded':0,'transport':'HTTP without TLS','checks':[]}
+          def retrieve(path, name, payload=None):
+              req=urllib.request.Request(base+path,data=None if payload is None else json.dumps(payload).encode(),headers={'User-Agent':'EconomicRadar/5.17.12 research','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as response:
+                  raw=response.read(5000001)
+                  if response.geturl()!=base+path: raise ValueError('unexpected redirect')
+              if len(raw)>5000000: raise ValueError('oversize')
+              (root/name).write_bytes(raw)
+              return raw, {'sha256':hashlib.sha256(raw).hexdigest(),'retrievedAt':datetime.now(timezone.utc).isoformat(),'bytes':len(raw)}
+          for code in ('LOC108A','LOC108B'):
+              item={'matrix':code,'numericProbe':False}
+              try:
+                  raw,item['metadata']=retrieve('/matrix/'+code,code+'.json')
+                  m=json.loads(raw)
+                  item['matrixName']=m.get('matrixName')
+                  item['matrixLastUpdate']=m.get('ultimaActualizare')
+                  item['publicationDate']=None
+                  dims=m['dimensionsMap']
+                  d=m['details']
+                  assert len(dims)==int(d['matMaxDim'])
+                  groups=[]
+                  selections=[]
+                  for dim in dims:
+                      options=dim['options']
+                      label=dim['label']
+                      # Diagnostic only: prefer total, and sample 2025 time options.
+                      total=[o for o in options if str(o.get('label','')).strip().casefold()=='total']
+                      recent=[o for o in options if re.search(r'\b2025\b',str(o.get('label','')))]
+                      chosen=recent[:12] if recent else (total[:1] or options[:1])
+                      assert chosen
+                      groups.append(','.join(str(int(o['nomItemId'])) for o in chosen))
+                      selections.append({'dimension':label,'options':chosen})
+                  item['selections']=selections
+                  payload={'encQuery':':'.join(groups),'language':'ro','matCode':code,'matMaxDim':d['matMaxDim'],'matRegJ':d['matRegJ'],'matUMSpec':d['matUMSpec']}
+                  (root/(code+'-request.json')).write_text(json.dumps(payload,indent=2))
+                  time.sleep(1)
+                  raw,item['response']=retrieve('/pivot',code+'-response.txt',payload)
+                  decoded=raw.decode('utf-8-sig')
+                  item['preview']=decoded[:2000]
+                  lines=[s for s in decoded.splitlines() if s.strip()]
+                  # Require a tabular response and at least one numeric final field.
+                  if len(lines)<2 or not any(re.search(r'[,;\t]\s*"?\d+(?:[.,]\d+)?"?\s*$',s) for s in lines[1:]):
+                      raise ValueError('no numeric tabular observation detected')
+                  item['numericProbe']=True
+                  item['responseLines']=len(lines)
+              except Exception as exc:
+                  item['error']=str(exc)
+              report['checks'].append(item)
+              time.sleep(1)
+          (root/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
+          print(json.dumps(report,ensure_ascii=False))
+          if not all(x['numericProbe'] for x in report['checks']):
+              raise SystemExit('Numeric probe incomplete')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ins-tempo-numeric-probe
+          path: tempo-numeric/
