@@ -1,57 +1,57 @@
 {
-  "updated": "2026-12-22T01:12:40.163214+00:00",
+  "updated": "2026-12-22T02:10:33.044325+00:00",
   "sources": {
-    "Money.ro": {
-      "ok": true,
-      "count": 22
-    },
-    "Economedia": {
-      "ok": true,
-      "count": 100
+    "Ziarul Financiar": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "Economica.net": {
-      "ok": true,
-      "count": 95
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "Economedia": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "Money.ro": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "Profit.ro": {
-      "ok": true,
-      "count": 35
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "HotNews": {
-      "ok": true,
-      "count": 27
-    },
-    "Ziarul Financiar": {
-      "ok": true,
-      "count": 40
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "Reuters": {
-      "ok": true,
-      "count": 64
-    },
-    "Financial Times": {
-      "ok": true,
-      "count": 14
-    },
-    "IMF": {
-      "ok": true,
-      "count": 22
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "BBC": {
-      "ok": true,
-      "count": 21
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "CNBC": {
-      "ok": true,
-      "count": 54
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "Financial Times": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "IMF": {
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "Associated Press": {
-      "ok": true,
-      "count": 26
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     "ECB": {
-      "ok": true,
-      "count": 38
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     }
   },
   "items": [
