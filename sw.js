@@ -1,6 +1,6 @@
-const CACHE='radar-economic-general-65';
+const CACHE='radar-economic-general-66';
 const ROOT=new URL('./',self.location.href);
-const SHELL=['./','index.html','app.js','stress-view.js?v=onrc64','stress-current.js?v=general65','stress-preview.html','stress-history-data.js','stress-history-home.js?v=general65','stress-clifs-data.js','stress-v6.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
+const SHELL=['./','index.html','app.js','stress-view.js?v=preview66','stress-current.js?v=preview66','stress-preview.html','stress-history-data.js','stress-history-home.js?v=general65','stress-clifs-data.js','stress-v6.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('radar-economic-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{
