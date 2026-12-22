@@ -13,7 +13,31 @@ jobs:
         with:
           node-version: '22'
       - run: node --test stress_v6.test.js stress_release.test.js
-      - run: |
+      - name: Verify isolation using a controlled FDIC outage
+        run: |
+          node <<'NODE'
+          const r=require('./stress_release').previous();
+          r.asOf=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'});
+          r.bank={coverage:0,score:null};
+          Object.assign(r,require('./stress_v6').combine(r.domesticSnapshot.domains,r.market,r.bank));
+          require('fs').writeFileSync('stress_v6_report.json',JSON.stringify(r));
+          NODE
+          node stress_release.js --preview
+          grep -q '^globalThis.radarProvisional=' stress-current.js
+          git diff --exit-code -- stress-archive.json stress-v6.html stress-history-data.js
+          git restore stress-current.js
+          rm stress_v6_report.json
+      - name: Check live release eligibility
+        run: |
           node stress_v6_report.js
+          node <<'NODE'
+          const old=require('./stress_release').previous(),r=require('./stress_v6_report.json');
+          for(const [k,d] of Object.entries(old.domesticSnapshot.domains)){
+            for(const a of d.details){
+              const b=r.domesticSnapshot.domains[k].details.find(x=>x.id===a.id);
+              if(!b||!Number.isFinite(b.score)||b.period<a.period) console.log('Unavailable',a.id,a.period,b?.period);
+            }
+          }
+          NODE
           node stress_release.js || node stress_release.js --preview
           node --test stress_release.test.js
