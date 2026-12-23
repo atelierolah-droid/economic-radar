@@ -33,7 +33,7 @@
     link.href=a.url;link.rel='noopener noreferrer';link.target='_blank';
    }
    add(details,'p','Regulă experimentală, necalibrată istoric. Toate cele 7 criterii sunt obligatorii. Cele 8 domenii sintetizează 20 de indicatori interni, 12 serii de piață și datele FDIC. Estimările provizorii nu declanșează alerta. Metoda anterioară verifică aceleași tendințe fără a adăuga puncte. Defalcările locale, dosarele individuale și seriile anuale vechi oferă context.');
-   add(details,'p','Buletinul caută afirmații explicite despre o criză sistemică în România, Europa sau la nivel global în ultimele 72 de ore. Sunt necesare ambele regiuni de presă. Se filtrează titlurile duplicate, ipotezele și negațiile. Filtrul automat poate greși și nu verifică textul integral.');
+   add(details,'p','Buletinul caută afirmații explicite despre o criză sistemică în România, Europa sau la nivel global în ultimele 72 de ore. Sunt necesare ambele regiuni de presă. O dezmințire explicită detectată blochează alerta. Se filtrează titlurile duplicate, ipotezele și negațiile. Filtrul automat poate greși și nu verifică textul integral.');
    previous=v.created;
   }catch{
    previous='';host.dataset.level='partial';host.textContent='Risc sistemic · evaluare indisponibilă sau expirată. Alerta este suspendată.';

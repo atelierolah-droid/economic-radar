@@ -4,7 +4,7 @@ require('./stress-current.js');
 const t=Date.parse('2026-12-23T12:00Z');
 function sample(){
  const r=structuredClone(globalThis.radarCurrent);
- r.asOf='2026-12-23';r.bank.indexDate=r.asOf;
+ r.asOf='2026-12-23';r.domesticSnapshot.asOf=r.asOf;r.errors={};r.bank.indexDate=r.asOf;
  r.general={score:85,coverage:1};
  for(const v of Object.values(r.parts)){v.score=85;v.used=v.weight}
  for(const v of Object.values(r.market.indicators))v.period=r.asOf;
@@ -24,6 +24,7 @@ for(const [name,mutate] of Object.entries({
  gap:x=>x.r.archive.splice(1,1),clifs:x=>x.clifsFailed=true,onrc:x=>x.dev.reverse(),legacy:x=>x.legacy.score=50,
  stalePress:x=>x.p.updated='2026-12-21',oneRegion:x=>x.p.items[0].region='international',duplicate:x=>x.p.items[1].title=x.p.items[2].title,
  sameSource:x=>x.p.items[1].source=x.p.items[2].source,staleNews:x=>x.p.items[1].published='2026-12-19',
+ denial:x=>x.p.items.push({...x.p.items[0],title:'BNR anunță că România nu se confruntă cu o criză sistemică'}),
  negation:x=>x.p.items[0].title='România nu a intrat în criză sistemică',conditional:x=>x.p.items[0].title='România ar putea intra în criză sistemică',
  historical:x=>x.p.items[0].title='În 2008 România a intrat în criză sistemică',question:x=>x.p.items[0].title+='?'
 }))test(name+' blocks alert',()=>{const x=sample();mutate(x);a.equal(assess(x,t).active,false)});

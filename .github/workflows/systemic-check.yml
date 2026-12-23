@@ -22,3 +22,15 @@ jobs:
           node systemic-build.js
           cp systemic-view.js public/
       - run: node --test stress_v6.test.js stress_release.test.js
+      - name: Smoke test on phone and desktop
+        run: |
+          cp public/systemic.json .
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          for width in 390 1440; do
+            google-chrome --headless --disable-gpu --window-size=$width,900 --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ >/tmp/view.html 2>/tmp/chrome.log
+            grep -q 'Vezi criteriile și sursele' /tmp/view.html
+            grep -q 'Buletin economic ·' /tmp/view.html
+            echo "Rendered $width"
+          done
