@@ -1,7 +1,7 @@
 name: Check systemic risk
 on:
   push:
-    branches: [systemic-alert-ro, systemic-monitor-live, systemic-horizons-ro]
+    branches: [systemic-alert-ro, systemic-monitor-live, systemic-horizons-ro, systemic-recovery]
 permissions:
   contents: read
 jobs:
@@ -12,6 +12,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Read public status
+        continue-on-error: true
+        run: |
+          curl -sS --max-time 15 -D - https://atelierolah-droid.github.io/economic-radar/systemic.json -o /tmp/status.json | grep -Ei 'HTTP/|date:|age:|content-type:|last-modified:'
+          node -e "let v=require('/tmp/status.json');console.log('Public snapshot',v.monitoring,v.active,new Date(v.created),new Date(v.expires),new Date())"
+          google-chrome --headless --disable-gpu --window-size=390,900 --virtual-time-budget=12000 --dump-dom https://atelierolah-droid.github.io/economic-radar/ >/tmp/site.html 2>/tmp/chrome.log
+          grep -oE '<section id="systemic"[^>]+>[^<]*(<strong[^>]*>[^<]*)?' /tmp/site.html
       - name: Evaluate systemic risk and verify alert conditions
         run: |
           node --check systemic-view.js
