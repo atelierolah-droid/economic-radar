@@ -1,33 +1,33 @@
 {
-  "updated": "2026-12-23T00:18:04.596922+00:00",
+  "updated": "2026-12-23T00:30:32.028360+00:00",
   "sources": {
-    "Money.ro": {
-      "ok": true,
-      "count": 19
-    },
     "Economedia": {
       "ok": true,
       "count": 100
+    },
+    "Money.ro": {
+      "ok": true,
+      "count": 20
+    },
+    "Profit.ro": {
+      "ok": true,
+      "count": 32
     },
     "HotNews": {
       "ok": true,
       "count": 28
     },
-    "Profit.ro": {
+    "Economica.net": {
       "ok": true,
-      "count": 33
+      "count": 96
     },
     "Ziarul Financiar": {
       "ok": true,
       "count": 40
     },
-    "Economica.net": {
-      "ok": true,
-      "count": 95
-    },
     "Reuters": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 66
     },
     "IMF": {
       "ok": true,
@@ -61,17 +61,6 @@
       "source": "Economedia",
       "published": "2026-12-22T23:10:12+00:00",
       "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "ULTIMA ORĂ Dosarul ROBOR. Marile grupuri bancare încep să elimine analizele și prognozele despre economia românească - Profit.ro",
-      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQX3VSeXRoZUd3RklSX2JDRjBWU3FRWWE4NDcwcTljME91VmJaWlZuY2FyU28tY3lIdTFKWndBQVlJYmxma1ZzUnpPaDNlZHRBbnBibmcxMm5nMktyY21PamtDaHV5YzN5Zk9NSzZKQVJheG5kcWh4eGc5LWZwc1E0eEJzM01Wd3RSQk1pNXNFRGtWT0x4c2piR1BJcE9PSUF4Zmx3ZFlPTTlQY3NPb196dkx3SnMwbUZzRjN3YlhmMHZfM3dLQjJPSGg5WnFtczY4dlY5N3VaRjVOR29tM2RaejJCNHI0ZUxlLVl3ZWl6M3RxbF83ZFVSbGVSWktMNjJDbWFHUg?oc=5",
-      "source": "Profit.ro",
-      "published": "2026-12-22T22:18:00+00:00",
-      "topics": [
-        "Bănci și creditare",
         "Macroeconomie"
       ],
       "region": "romania"
@@ -390,6 +379,16 @@
       "region": "romania"
     },
     {
+      "title": "Holiday shoppers step up spending at a surprising pace despite some economic pressures - AP News",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbENZeTFqaEFtMkxibGZRVFFmNFl5cWNCc2RZV1pCNGZoUzNZWlpQQkxUM0l1ckhKbjlsVk9OUDNOSmJaQXBKcjdjTmZ3WVRabkN5dTdSR3cyVW41VVJvc0l6NTcwcm41akNpekNIeVEyQXJnOWVLTy1IYWtOY00ycGgwVFlERkVQcnNF?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-22T15:42:00+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Nou record pentru a doua economie a UE, care va împrumuta o sumă uriașă în 2027. De ce au explodat costurile de finanțare ale Franței - HotNews.ro",
       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOWXRhNGpuR3dUclRsbm8xcTZ1aEtNd0V6ZHVKV3JxRVc1R0hZNUlDVklfbWgtQzRhZkgxUFVMOFZzZ1lxeFJLVlo4T3BoZWpfRGdVR2YyaVY3RjQ4OGNpOExDRHFZLW1BWHNmN0F6TjhoQmx2YkNwczlHbHRTcHF4MWRKLW8tcy1abTBfQm9hWHMyTFNySnpSM3laY05xbi1Sc3ktRzRJdUgtMUxONHVVRzc1M1BfVGJsaGdkX3luWE1nTUlJQ1ZzYWpFZmlZU2VrUkQ3QVJuOHoyQ2VuR0U2V0IxelNzS3FjaUM0ekRmcw?oc=5",
       "source": "HotNews",
@@ -673,16 +672,6 @@
       "region": "international"
     },
     {
-      "title": "Public Finances in Modern History - Interest paid on public debt, percent of GDP - International Monetary Fund | IMF",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1yZ0U4aFU1OVdCejZnNlJkUG1ieG9IcVhtdzFsT21UbVJzcGJPbFZsVlNxRmJ4WXY5Qmxpc01WVXAwUGsyel9pMy14Q2p2UTBSc0ZWcTY2M09jNTBsemlF?oc=5",
-      "source": "IMF",
-      "published": "2026-12-22T08:31:05+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Ucraina – Oraşul Zaporojie se confruntă cu o situaţie „extrem de dificilă”, anunţă Zelenski - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdzM3ckVYVEFHb1pDd1k2WjFWT0NnaFZXWlZUekMxR0lMZVJpRGE0ZUZQN0pFUmYxQ2VFeFQwRnlfXzVoR1Z2a0ttR19OUUdKZ3oxM25iVmpqZHdmQVRIajdMZ250LWVHVlQ5aGtGVGFldlNRYVJhMHR1Skk4MU5sbURwNmUxQ3FyQXBaaEhJNHZNWGxZV3RrbTJKbGVWdEZRLXFLelB4LXEwTmVjVGxvREotVXBjUFBJbERyQm15akdwVDjSAcgBQVVfeXFMUHZfd1J3SlZKUzJpM01ob3VZeVFSWktzajNzVlIwVUc5VUMycnVkUzhoR25feWNSM254Yno0ZEVNTHpHbFlkWE5lekpjQlBsQ0k3dFRJc2pWZnd2TXFNUzNKbTJsNXJRUVYzUm9LTUZDekFfQXBXclRXQnctVHNwS01BTk9LZzc5Q1BCMEgzeENVVGlZUDlVTkhfc1hYTGpQOUkybEcyTGNzMWprNkF0OV9TRFpPdS1DdVhOdTkxRVlLLUlTRXBhOXk?oc=5",
       "source": "Economica.net",
@@ -731,6 +720,16 @@
         "Bănci și creditare"
       ],
       "region": "romania"
+    },
+    {
+      "title": "Public Finances in Modern History - Interest paid on public debt, percent of GDP - International Monetary Fund | IMF",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBSVGFkazFOZ0ZRTXlkNzkta0VuLUlrTlB6OXZ6WUlnd0pIV1RjVXBLSDl6YnZndkV5b2ZaYTdlT1RoQmJvUEk2VDd1LXpuSG1fT3NvbmtzODRMTmdnZnBB?oc=5",
+      "source": "IMF",
+      "published": "2026-12-22T07:09:46+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
     },
     {
       "title": "ZF Live. Paul Aparaschivei, Concordia: Ţinta de creştere economică de 1,9% pe care... - Ziarul Financiar",
@@ -848,7 +847,7 @@
       "title": "South Korea’s central bank fights plan to move it out of Seoul - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9GNDNIbEJJTGQ1UUo3ZDAwOGNIVkpIUHAzVVdFcVB6bW84MXlfc1hPcDZKU2ZoMjdVT2FKWlNOVzlfTnVlbmtXcHFyZ3JyQmdXeDFuQ2VBWGRrSV9sQldJWFpBQUtSdUYwQ0NoaUx3U2o?oc=5",
       "source": "Financial Times",
-      "published": "2026-12-22T01:53:18+00:00",
+      "published": "2026-12-22T01:52:42+00:00",
       "topics": [
         "Bănci și creditare"
       ],
@@ -1201,16 +1200,6 @@
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVUxua2YtUXdzNkU5RzVhamJCN2l2cXktZjlpeEdLWU1WenY1cXk1eEFkeEE2a1VLUk5QQVpKdnJUWnRJZkdFU3pRMzJtNFdTUUgzMF80b3cwVTZjRWNFYlNqcm4tQmdBZmhNMXFlTTliRUNGRmpRTWNxbjZWQ3FLYm4za1BTeFJvUm1URDJnU2hna2p1ZlEtMkIyOHA1cmk2YUJJUUxlTHZzNS0yMFJZdXBTYXIwTFdFTnczN0JB?oc=5",
       "source": "Reuters",
       "published": "2026-12-21T17:13:23+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Another record wave of borrowing could shake global markets in 2027 - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTGZuNURSOF9IbFVuU3Y0bmZEZ3U2eXRrazJsdDBLNWJXRTZRWWFQdHZYVU1UWEVXSHAza08wUEVudTBYMkVTVW5mU2N3MmM0cVBlNFp4Q1ItSnlGNTlwVWxERFJaaURsMDYyTkxieF9HSEpHTFl2UGJWd0xwNHZNWXV5MURZV1hvVnpzOWZLWXBxcmptUHpCZDhYcWxfdHh5Rk01alp2RjFZd3hZTnFSekhYekM?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-21T17:02:49+00:00",
       "topics": [
         "Energie și piețe"
       ],
@@ -1779,6 +1768,16 @@
       "region": "international"
     },
     {
+      "title": "Raiffeisen Bank România lansează „Depozit Plus Investiții” în Smart Mobile, cu dobânzi anuale de 6,20% la lei și 2,50% la euro - Profit.ro",
+      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNc3l2TUhHYVpuT0cydUZMRkQ5a052Vy04UXN3SEpMbE5nNS1kdEMzOGEtdkt4cGRFbXYzYWlSTjdJYmRycWxfd1JTOHZnYnJuVFNfa0FRclpqNUlXUnVGc3hWQjZSbjhWVF9PZTB2Z1NSdThpZloxUFMtcXRSMXluWTVoZERuWDFoemlHM2NQbjZZTXdhS3lTdm04Mkc1STZaaG1lTlRuQk1qeGxCM2hwemhjcXpqY1NfRTZMc1dwRkRtX0RkSVJRWkdRRHUwSGV4TlJNVmpPS19mYVowbmFFT3hWMmdCTWFYZnB2UXBmUG1YeVRPTy1yU25IM2RjSDFjRURpUW9vOFFTVUFC?oc=5",
+      "source": "Profit.ro",
+      "published": "2026-12-21T09:55:22+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "The three pillars of a good life in old age: making the numbers add up - European Central Bank",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQa0dpalcxUk5uNkJQbzJuTm9iM09zc3E1WHpRMDNoNlRITWQ2NEFkVzdUZ011QjY5R3E3YUtCUlBaQ0Q0NzU1clVCVFpWbS1Vby14QkE3UE81b1BaemJjUHJFd2lvSDU2S3FDUnZFeGdpZFFrYk5FVlMxYW5uQ21TbFJnQjNiY21FZjhGSE95a28?oc=5",
       "source": "ECB",
@@ -1799,12 +1798,12 @@
       "region": "international"
     },
     {
-      "title": "Holiday shoppers step up spending at a surprising pace despite some economic pressures - AP News",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbENZeTFqaEFtMkxibGZRVFFmNFl5cWNCc2RZV1pCNGZoUzNZWlpQQkxUM0l1ckhKbjlsVk9OUDNOSmJaQXBKcjdjTmZ3WVRabkN5dTdSR3cyVW41VVJvc0l6NTcwcm41akNpekNIeVEyQXJnOWVLTy1IYWtOY00ycGgwVFlERkVQcnNF?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-21T08:00:00+00:00",
+      "title": "Another record wave of borrowing could shake global markets in 2027 - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTGZuNURSOF9IbFVuU3Y0bmZEZ3U2eXRrazJsdDBLNWJXRTZRWWFQdHZYVU1UWEVXSHAza08wUEVudTBYMkVTVW5mU2N3MmM0cVBlNFp4Q1ItSnlGNTlwVWxERFJaaURsMDYyTkxieF9HSEpHTFl2UGJWd0xwNHZNWXV5MURZV1hvVnpzOWZLWXBxcmptUHpCZDhYcWxfdHh5Rk01alp2RjFZd3hZTnFSekhYekM?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-21T08:09:58+00:00",
       "topics": [
-        "Macroeconomie"
+        "Energie și piețe"
       ],
       "region": "international"
     },
