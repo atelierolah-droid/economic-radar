@@ -73,11 +73,6 @@ jobs:
             fi
             grep -q 'globalThis.radarRefreshFailed=true;' stress-current.js || echo 'globalThis.radarRefreshFailed=true;' >> stress-current.js
           fi
-      - run: |
-          git config user.name 'economic-radar-bot'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add stress-clifs-data.js data.json press.json stress-current.js stress-archive.json stress-v6.html stress-history-data.js
-          git diff --cached --quiet || (git commit -m 'Update economic indicators' && git push)
       - name: Evaluate systemic risk and verify alert conditions
         run: |
           node --check systemic-view.js
@@ -87,10 +82,17 @@ jobs:
           mkdir -p public
           node systemic-build.js
           cp systemic-view.js public/
+      - run: |
+          git config user.name 'economic-radar-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cp public/systemic.json systemic.json
+          git add systemic.json stress-clifs-data.js data.json press.json stress-current.js stress-archive.json stress-v6.html stress-history-data.js
+          git diff --cached --quiet || (git commit -m 'Update economic indicators' && git push)
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public
-          cp index.html stress-current.js stress-archive.json stress-view.js stress-history-data.js stress-history-home.js stress-clifs-data.js stress-v6.html stress-preview.html press.json data.json app.js manifest.webmanifest sw.js onrc_monthly_v90.json ins_history.json bitcoin_history.json public/
+          test -s public/index.html
+          cp stress-current.js stress-archive.json stress-view.js stress-history-data.js stress-history-home.js stress-clifs-data.js stress-v6.html stress-preview.html press.json data.json app.js manifest.webmanifest sw.js onrc_monthly_v90.json ins_history.json bitcoin_history.json public/
           python - <<'PY'
           import json, pathlib, re
           root = pathlib.Path('public')

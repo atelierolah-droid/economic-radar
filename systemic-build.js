@@ -28,3 +28,9 @@ result.context=[
 ];
 console.log('Systemic monitor',result.monitoring,result.active,result.current,result.supporting);console.log(JSON.stringify(result.checks),result.active,result.incomplete);
 fs.writeFileSync('public/systemic.json',JSON.stringify(result));
+
+const html=fs.readFileSync('index.html','utf8');
+const anchor='<!--systemic-snapshot-->';
+if(!html.includes(anchor))throw Error('Missing snapshot mount');
+const payload=JSON.stringify(result).replaceAll('<','\\u003c');
+fs.writeFileSync('public/index.html',html.replace(anchor,()=>'<script type="application/json" id="systemic-snapshot">'+payload+'</script>'));
