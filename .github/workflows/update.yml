@@ -132,3 +132,18 @@ jobs:
           path: public
       - uses: actions/deploy-pages@v4
         id: deployment
+
+      - name: Verify published alert on mobile after interface updates
+        if: github.event_name == 'push'
+        run: |
+          site="https://atelierolah-droid.github.io/economic-radar/"
+          for attempt in 1 2 3; do
+            google-chrome --headless --disable-gpu --window-size=390,900 --virtual-time-budget=12000 --dump-dom "$site?release=$GITHUB_SHA-$attempt" > /tmp/monitor.html 2>/tmp/chrome.log || true
+            if grep -oE '<section id="systemic"[^>]+data-level="(normal|watch|alarm)"><strong[^>]*>[^<]+' /tmp/monitor.html; then
+              echo 'Published monitor verified'
+              exit 0
+            fi
+            sleep 6
+          done
+          echo '::error::Published monitor could not be verified'
+          exit 1
