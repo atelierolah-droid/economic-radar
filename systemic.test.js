@@ -7,7 +7,8 @@ function sample(){
  r.asOf='2026-12-23';r.domesticSnapshot.asOf=r.asOf;r.errors={};r.bank.indexDate=r.asOf;
  r.general={score:85,coverage:1};
  for(const v of Object.values(r.parts)){v.score=85;v.used=v.weight}
- for(const v of Object.values(r.market.indicators))v.period=r.asOf;
+ for(const d of Object.values(r.domesticSnapshot.domains))for(const v of d.details)Object.assign(v,{period:r.asOf,value:1,score:85});
+ for(const v of Object.values(r.market.indicators))Object.assign(v,{period:r.asOf,score:85});
  for(const d of Object.values(r.domesticSnapshot.domains))for(const v of d.details)v.period=r.asOf;
  r.archive=[21,22,23].map(n=>({asOf:'2026-12-'+n,version:r.version,score:85,coverage:1}));
  const p={updated:new Date(t).toISOString(),sources:{},items:[]};

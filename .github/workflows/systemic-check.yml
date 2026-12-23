@@ -34,3 +34,7 @@ jobs:
             grep -q 'Buletin economic ·' /tmp/view.html
             echo "Rendered $width"
           done
+          node -e "let v=require('./systemic.json');v.active=true;v.incomplete=false;v.date=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'});v.checks=v.checks.map(x=>[true,true,x[2]]);require('fs').writeFileSync('systemic.json',JSON.stringify(v))"
+          google-chrome --headless --disable-gpu --window-size=390,900 --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ >/tmp/active.html 2>/tmp/chrome.log
+          grep -q 'ALERTĂ · Risc de criză sistemică' /tmp/active.html
+          grep -q 'data-level="alarm"' /tmp/active.html
