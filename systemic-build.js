@@ -7,8 +7,19 @@ const d=require('./data.json'),p=require('./press.json'),r=globalThis.radarCurre
 const legacy=require('./legacy-check.cjs')(d,require('./onrc_monthly_v90.json'),require('./ins_history.json'),require('./bitcoin_history.json'));
 const t=Date.now();
 const result=assess({r,p,legacy,dev:d.onrc_history,onrcError:d.onrc.error,clifs:globalThis.radarClifs,clifsFailed:globalThis.clifsFailed,failed:globalThis.radarRefreshFailed,provisional:globalThis.radarProvisional},t);
+require('./stress-history-data.js');
+const {estimate}=require('./systemic-horizons');
+const rows=globalThis.radarHistory?.rows||[];
+const args=[rows,globalThis.radarClifs||{},result.assessed];
+const horizon=estimate(...args);
+horizon.strict=estimate(...args,80).bands;
+horizon.cached=!!globalThis.clifsFailed;
+result.horizon=horizon;
+result.crisis=result.active;
+result.active=result.crisis||horizon.triggered;
+console.log('Horizons',JSON.stringify({bands:horizon.bands,audit:horizon.audit,strict:horizon.strict,cached:horizon.cached,crisis:result.crisis}));
 result.created=t;
-result.expires=result.active?Math.min(t+6*3600000,Date.parse(p.updated)+12*3600000,...result.hits.map(a=>Date.parse(a.published)+72*3600000)):t+6*3600000;
+result.expires=result.crisis?Math.min(t+6*3600000,Date.parse(p.updated)+12*3600000,...result.hits.map(a=>Date.parse(a.published)+72*3600000)):t+6*3600000;
 result.context=[
  'Buletin · '+p.items.length+' titluri analizate din '+Object.values(p.sources).filter(v=>v.ok).length+' fluxuri active.',
  'Serii auxiliare fără valoare eligibilă · '+(legacy.metrics.filter(m=>m.weight>0&&!Number.isFinite(m.score)).map(m=>m.name).join(', ')||'niciuna')+'.',

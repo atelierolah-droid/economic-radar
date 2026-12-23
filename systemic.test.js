@@ -48,3 +48,36 @@ for(const [key,value] of Object.entries({asOf:'2026-12-22',coverage:.8,score:79,
  const x=sample();x.failed=true;x.provisional={asOf:x.r.asOf,coverage:.95,excluded:'FDIC',score:85,[key]:value};
  a.equal(assess(x,t).active,false);
 });
+
+const {estimate,signals}=require('./systemic-horizons');
+test('thresholds are inclusive and independent',()=>{
+ for(const [values,flags] of [[[.2,.3,.4],[true,false,false]],[[0,.35,.4],[false,true,false]],[[0,0,.5],[false,false,true]],[[.199,.349,.499],[false,false,false]]])
+ a.deepEqual(signals(values).map(v=>v.triggered),flags);
+});
+test('invalid input cannot trigger',()=>{
+ for(const v of [[null,.3,.5],[.4,.3,.5],[.1,.2,2],[NaN,0,0]])a.deepEqual(signals(v),[]);
+ a.equal(estimate([],{},'2026-12-23').triggered,false);
+});
+test('analogue pool excludes future months, gaps, stale data and continuous stress',()=>{
+ const rows=[],cl={};
+ for(let i=0;i<240;i++){
+  const date=new Date(Date.UTC(2000,i,1)).toISOString().slice(0,7);
+  rows.push({date,fixed:85,fixedCount:11});cl[date]=i/240;
+ }
+ const compute=()=>estimate(rows,cl,'2020-01-21');
+ const x=compute();a.equal(x.bands.length,3);a.ok(x.bands.every(b=>b.rate===0));
+ a.ok(x.training.every(k=>k+11<=x.lastOutcome));
+ rows.push({date:'2020-03',fixed:20,fixedCount:11});cl['2020-04']=0;
+ a.deepEqual(compute(),x);
+ a.equal(estimate(rows,cl,'2021-01-01').triggered,false);
+});
+test('repeated transitions produce a warning',()=>{
+ const rows=[],cl={};
+ for(let i=0;i<240;i++){
+  const date=new Date(Date.UTC(2000,i,1)).toISOString().slice(0,7);
+  rows.push({date,fixed:i%2?40:78,fixedCount:11});cl[date]=i/240;
+ }
+ const v=estimate(rows,cl,'2020-01-01');
+ a.ok(v.triggered);a.ok(v.bands.every(b=>b.triggered));
+ a.equal(estimate(rows,cl,'2020-01-01',80).triggered,false);
+});
