@@ -1,43 +1,31 @@
 {
-  "updated": "2026-12-23T18:59:44.881232+00:00",
+  "updated": "2026-12-23T19:52:28.747406+00:00",
   "sources": {
     "Money.ro": {
       "ok": true,
-      "count": 24
-    },
-    "HotNews": {
-      "ok": true,
-      "count": 30
-    },
-    "Economedia": {
-      "ok": true,
-      "count": 100
+      "count": 23
     },
     "Profit.ro": {
       "ok": true,
       "count": 35
     },
-    "Ziarul Financiar": {
+    "Economedia": {
       "ok": true,
-      "count": 41
+      "count": 100
     },
     "Economica.net": {
       "ok": true,
       "count": 94
     },
-    "Reuters": {
+    "HotNews": {
       "ok": true,
-      "count": 67
+      "count": 30
+    },
+    "Ziarul Financiar": {
+      "ok": true,
+      "count": 42
     },
     "IMF": {
-      "ok": true,
-      "count": 24
-    },
-    "CNBC": {
-      "ok": true,
-      "count": 48
-    },
-    "Financial Times": {
       "ok": true,
       "count": 25
     },
@@ -45,16 +33,59 @@
       "ok": true,
       "count": 20
     },
+    "Reuters": {
+      "ok": true,
+      "count": 66
+    },
+    "CNBC": {
+      "ok": true,
+      "count": 47
+    },
+    "Financial Times": {
+      "ok": true,
+      "count": 25
+    },
     "Associated Press": {
       "ok": true,
       "count": 22
     },
     "ECB": {
       "ok": true,
-      "count": 28
+      "count": 27
     }
   },
   "items": [
+    {
+      "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes is soon to become law - AP News",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYWJBd2l2QW4xUnFFbGg5R0l4UHdHRW04QUdRRVU5UzV4Rzh3TkwzRGNSZ0tkemNTbkVXVFhMZ2Ftbm12WmdDVXVhZTd3SkFoUXhGMkw1LWdGUzZSb3AwY1hLRC1WQU9sSGIxSTRQS1h2VjE0eEJ6WTE5a05YLV9tbWRvS09jYU5qZTJEcW9yOG9IRXNWTUF2eTNRdHVOdGVsV2c?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-23T19:03:00+00:00",
+      "topics": [
+        "Energie și piețe"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’ - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ1NFbDdjbDZTeGduaXAzVjJXYnl2WnloUHFacnpfaGZqMUJJY19mMGhvckZPVHVYcWotX04xeWgyOE5wN3BpYnIzaHp3ZHRqVXRKZjdBeU05eThlN0lScW91MTc4NG1jSzZncUVrSm9QLXRtTTZuODV1aG1nRE9xU1R3eW5STjJzTWM5UGxZNHNhZVVqNnYyNWt4NGxlUnY1RTVqbNIBqgFBVV95cUxQMTkwaEhBNmtOMk9VenV3Ymw0djhnRWdwLWFjdUptT0Z2Y2czLXA4TmlsTVZOV3pqNGtObVRDQUJFOEVJNWpVV3MzOFpENTZNSUUwNXBacVlXdGRSODhvZEtQaS1TVTllMnp1Y1p6TlVhaVFlM3FuT1U2RzdvT1ZrbGpvMVR2X29Rb0loQXdZMVRNQy1Fakowd0FvWFpRblVSSXJWOWNZci1WQQ?oc=5",
+      "source": "CNBC",
+      "published": "2026-12-23T18:50:01+00:00",
+      "topics": [
+        "Energie și piețe"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Gasoline tempers monthly US PCE inflation, but price pressures remain elevated - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOHZ4Nmp6YmlIN29faEJFVHN4S2FMMzhiN0Y3YUQyeDUxdU5mNmFndjkzYmFTY1dsUEt6S052WW1LazloY3lsNlp5RzBMZmFQWmRzWG94ZGJiVXN1VkpRMzJrUTdvS1JiYzV6U01JS2dFXzhxTmFFUHBqOWd3RXoySWExZzdybW1kckxzMFpRdGZVdE0?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-23T18:39:18+00:00",
+      "topics": [
+        "Macroeconomie",
+        "Energie și piețe"
+      ],
+      "region": "international"
+    },
     {
       "title": "Three oil tankers attacked off Iraq's Basra port - Reuters",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0x0bDNGN3hSY0Z4YlY4TmYxNUc5MUwxbXFDbTNscFF2RURyai1TQjg1WXhYdDdGQnJvenJZcmh6Z3hHUUViMG9Zdm9aTF9zQzNObWRRZjZTYjV2WWZlcllXbnFDX1BGc2ZoMVk3Qk1DLXZqLUVERG4wZGlvOVJHY2hGS0lSd1F0bzh4SHYxV3E3UWtPaE5UclJVdUVPQQ?oc=5",
@@ -86,20 +117,20 @@
       "region": "international"
     },
     {
+      "title": "Inflația lunară din SUA a încetinit în luna noiembrie, ca urmare a scăderii costurilor cu… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWlN2RERVLWpaZG1NWVpfRlNQbHlLMjYzT1BkQnYycGRhZHl3eVJDWS10TExRdkFRVzhqbmwwMG1OZlc0dnlCcmFveXdyMy1EcXY0ZG9ZWEFOZ3VkQkZPVzB0Z0RFODZ4VkVFZ3dCNFhtMXZZMlM3ZmlRU1BLOUlqemo0SWgtOFFlOTk1Wk1nOVRfWWRVcldhdjVabHhtakl5enhVdkpwQ2U0bEZZbngyR3dBanZYTkxRMGRrdTR4ODA5bnBIYVhUV2JMcDh5Sjdh0gHWAUFVX3lxTE9aZkRiQTJKZ2ZCMngtWTNHWkptS1dTQ3BvVE1mbXEwcWJnNkFQdFM2b0duaGRYOUJpODIyMW10TGVkbU5GNWhhTFhjanh3WERFUjE4SFJac2VpZ2J0Z1Mza0h6M3hxc1VZMnJ6TjBqeHEzUnlPaEFtY1RSY2xSRkE5OUlTaGh3eVVhTFRleVgzZWYwdkJfMk90NnVQT2FndUUweGIxb3JIMy1aVnRKTWNRTE9zZ0h0cHlNMEdzWUl3R1JXRjVFZ28zOUlHSEJIU3E5U2VaSFE?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-23T17:17:18+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "Gold falls as US rate-hike bets persist despite soft inflation data - Reuters",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRmJDVjB4WW5VUUtfX3ZFTE1mak9NTGg3YnRiTzNZMXBxRHNVM0diRURfQWJXZnYwVE9oU0MxSHNUZlptaHNFcmtKRFRKXzI5RURWMzNxRGtIQnhyemUxV0hkbFA3Ymk5ZlVDb09IRUpDSGFkM19GQS13dWdoSS1ZYmhnbGxiQ1NkODJfSzBBUmVoRmhSWXhiUWdKdUNpZw?oc=5",
       "source": "Reuters",
       "published": "2026-12-23T16:42:18+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Monthly US PCE inflation slows in November, but price pressures remain elevated - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOHZ4Nmp6YmlIN29faEJFVHN4S2FMMzhiN0Y3YUQyeDUxdU5mNmFndjkzYmFTY1dsUEt6S052WW1LazloY3lsNlp5RzBMZmFQWmRzWG94ZGJiVXN1VkpRMzJrUTdvS1JiYzV6U01JS2dFXzhxTmFFUHBqOWd3RXoySWExZzdybW1kckxzMFpRdGZVdE0?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-23T16:30:46+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -211,16 +242,6 @@
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPQlNXeWVudGZlMzNDMTJGM04xWlExeWhSY29SeHltYkRCMHpnMXFJYzZ1R2FqRk1vaEFOX1hpNlRDN051Z3JZMzY4R1YtYkVDMXFkNmZRSnVmZjdLWXpzaHBrY2RUalRzakg2TExkVHItN1RFNGJjYWF5UElTYmhMbkQtLWM?oc=5",
       "source": "Financial Times",
       "published": "2026-12-23T14:34:42+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes is soon to become law - AP News",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYWJBd2l2QW4xUnFFbGg5R0l4UHdHRW04QUdRRVU5UzV4Rzh3TkwzRGNSZ0tkemNTbkVXVFhMZ2Ftbm12WmdDVXVhZTd3SkFoUXhGMkw1LWdGUzZSb3AwY1hLRC1WQU9sSGIxSTRQS1h2VjE0eEJ6WTE5a05YLV9tbWRvS09jYU5qZTJEcW9yOG9IRXNWTUF2eTNRdHVOdGVsV2c?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-23T14:33:00+00:00",
       "topics": [
         "Energie și piețe"
       ],
@@ -430,7 +451,7 @@
       "region": "romania"
     },
     {
-      "title": "10-year Treasury yield rises above 5.02% as inflation remains elevated - CNBC",
+      "title": "10-year Treasury yield rises above 5.03% as inflation remains elevated - CNBC",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBTZmRkWnkydXhJSGlzVzMydEpueU9KZ0E5NUtVcnNvb3FpLTdkbG1yRU8xVE5QNXRKSzhoZThCY2hicUFvNGZnaTBERmV6LUx1Ty1MUmhZVkJPYWRTOGRtRUJCMGF3N19hSnZleGU4UdIBdEFVX3lxTE5KZ2xXSVhfaXhNV05UOWtUSE5lVGJUVzhiZVFkLVBqYXMxeDZwNmlScjZaZ2dFNVNmUDh4Z0tlYU1fM0EzTFFuY3dGX1ZFTW5LR3hDWGdlSlN6bFdDWXJUWEhaZy1TU1k4TmlZNGJrRHNYRFdz?oc=5",
       "source": "CNBC",
       "published": "2026-12-23T10:06:04+00:00",
@@ -490,16 +511,6 @@
         "Energie și piețe"
       ],
       "region": "international"
-    },
-    {
-      "title": "Salariu minim pe economie: 4.325 lei brut, 2.699 lei net. Proiect: 4.600 lei din iulie 2027 - Money.ro",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1Sc05wVjViaWQ2Nll6bzRuTWQyM0hsNkRoM05IdlFuVTUzMnpwVjFuTVc4eGlIV2pjX2Y3bmstWDVUS3A1SGhYVi1jT2dJbTJXdGxqWE01SjJWS2xpZ1V6eFZBTQ?oc=5",
-      "source": "Money.ro",
-      "published": "2026-12-23T08:41:18+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "romania"
     },
     {
       "title": "A fost semnat contractul de finanţare pentru Magistrala de metrou 6 1 Mai – Otopeni - Economica.net",
@@ -706,7 +717,7 @@
       "title": "Chinese investors pile back into US stocks - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTE5Pd0JPYUE2SUxneVhYSjFMSEpIdldTeS1rQ0tGVEtVTzItWnNUVEh0dUFhME4wQTFkRVNOOWdDY2pmaTRXVEpwdW55TTdxRWNPV3dhTWQ1QUhmTWhEUXJFODVsWUtvLTg1aXdjdlUzMzhRYWszM3FFSThjeXFsd3JRel8?oc=5",
       "source": "Financial Times",
-      "published": "2026-12-23T04:11:50+00:00",
+      "published": "2026-12-23T04:07:40+00:00",
       "topics": [
         "Energie și piețe"
       ],
@@ -869,7 +880,7 @@
       "title": "Tech stocks fall and help break Wall Street’s 4-day winning streak - AP News",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZVlBd2dPOFhqWXZGVWtla3JZOHlhbDdxVlphdzYzWEZWZVc2YjFYOWxuVUhXbXRGSnliajNYR0R3R2kyLW81Y0RhWEdpbjBWalY3M1IzZ25UeHBrTF8wTDllRUxDYWdpaVJDNHpyVkVWamZiWk9GLWg1eS1QbndFczNjUUQ0UnNVSUZvT0JIZ25hTHhDbVp2cFF1MA?oc=5",
       "source": "Associated Press",
-      "published": "2026-12-22T21:24:21+00:00",
+      "published": "2026-12-22T21:50:00+00:00",
       "topics": [
         "Energie și piețe"
       ],
@@ -936,6 +947,26 @@
         "Macroeconomie"
       ],
       "region": "romania"
+    },
+    {
+      "title": "GRAFIC Umbrărescu a livrat aproape 300 de kilometri de autostradă și drum expres în trei… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8tWXdxQjRzTmFfTW9pTGt5OGRnSUJZVWNLeWxPUjRQbFhvY2RDTkNyRVZMOFBNeGk3cVFmUkRpOUlZdXhVcERFbllwVVczLXlQMWRUcldhb1NOTl82STQ4Q2lvOEgxLUQ5SE5XbE96VEfSAXZBVV95cUxQN1dOVXpVR25kTEZCNEsxMVp4YUhYdnAxb3FZT042blpuQ2l3bkRUaFlPUjI5UXhmMjhGQmZXNHdCUFdIVUlMRUJZU0RmUnhDanJDcGFnU1hsWGxTVlg0S2JfekRCa2l4c01od2U3THZ4THdlUGhR?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-22T20:33:06+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Rotation is the new momentum trade, says Charles Schwab's Liz Ann Sonders - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbFV2ZnhuNmd6RUlSMG9JWFBhYkpmal94WjdDZFh6MXdSdzlQV0hHQ2lfZVFVZTJ1M1ZxM3V5Wlk4UUI5dC1KLUcxNG9lNmN4NVNHaEZ6bjc0cXVTU2s2MF9Ed184ZVlBejVqaE9vOGdUYU5yQnZMLTA2cXJyNFkyOUhpbUlRWmtjd2ZjbGZjaExFLVZfY2xMNkpwc0dSQmZ4XzRUeWxPQkxQdmU2ZE9IV2sxVXQ?oc=5",
+      "source": "CNBC",
+      "published": "2026-12-22T20:12:00+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
     },
     {
       "title": "Macroeconomie - - Pagina 43 din 86 - Economedia",
@@ -1169,16 +1200,6 @@
       "region": "romania"
     },
     {
-      "title": "Holiday shoppers step up spending at a surprising pace despite some economic pressures - AP News",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbENZeTFqaEFtMkxibGZRVFFmNFl5cWNCc2RZV1pCNGZoUzNZWlpQQkxUM0l1ckhKbjlsVk9OUDNOSmJaQXBKcjdjTmZ3WVRabkN5dTdSR3cyVW41VVJvc0l6NTcwcm41akNpekNIeVEyQXJnOWVLTy1IYWtOY00ycGgwVFlERkVQcnNF?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-22T15:42:00+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Nou record pentru a doua economie a UE, care va împrumuta o sumă uriașă în 2027. De ce au explodat costurile de finanțare ale Franței - HotNews.ro",
       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOWXRhNGpuR3dUclRsbm8xcTZ1aEtNd0V6ZHVKV3JxRVc1R0hZNUlDVklfbWgtQzRhZkgxUFVMOFZzZ1lxeFJLVlo4T3BoZWpfRGdVR2YyaVY3RjQ4OGNpOExDRHFZLW1BWHNmN0F6TjhoQmx2YkNwczlHbHRTcHF4MWRKLW8tcy1abTBfQm9hWHMyTFNySnpSM3laY05xbi1Sc3ktRzRJdUgtMUxONHVVRzc1M1BfVGJsaGdkX3luWE1nTUlJQ1ZzYWpFZmlZU2VrUkQ3QVJuOHoyQ2VuR0U2V0IxelNzS3FjaUM0ekRmcw?oc=5",
       "source": "HotNews",
@@ -1321,7 +1342,17 @@
       "region": "international"
     },
     {
-      "title": "O româncă primește peste 1,2 milioane dolari în bani și acțiuni de la o companie canadiană care a cumpărat o firmă din România - HotNews.ro",
+      "title": "Holiday shoppers step up spending at a surprising pace despite some economic pressures - AP News",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbENZeTFqaEFtMkxibGZRVFFmNFl5cWNCc2RZV1pCNGZoUzNZWlpQQkxUM0l1ckhKbjlsVk9OUDNOSmJaQXBKcjdjTmZ3WVRabkN5dTdSR3cyVW41VVJvc0l6NTcwcm41akNpekNIeVEyQXJnOWVLTy1IYWtOY00ycGgwVFlERkVQcnNF?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-22T13:07:40+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "O româncă primește peste 1,2 milioane de dolari în bani și acțiuni de la o companie canadiană care a cumpărat o firmă din România - HotNews.ro",
       "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQVmNYMFJqTGtTeUVubWZKYTgtWExmQVIwa3RTdFRTQUJwbzlqdVZOZVJpSmlJVGNVa1NuV0pjMjRBb1dqNFZSMUZHUVNRcURwbTdiVzJCdEdrajBjVk81MFdfYUVWZVZ5bEQ3cjA0TEZwNmJDNEtEaDFaSHJybWZveHFnQVVlUGVXTVd5X0FRcEloZ3lHZC13NlNBX0NZSnhmcE9hZG0wRnBGbS1QMzNCSVNLSmRoTGs0VXZhRUpESHU4VHo5RkZGNm9JVXdSYW9OdVBMT3F3VFUtVkdkWFdPUlBRSEtHWVk?oc=5",
       "source": "HotNews",
       "published": "2026-12-22T12:50:23+00:00",
@@ -2046,36 +2077,6 @@
       "published": "2026-12-21T17:34:11+00:00",
       "topics": [
         "Energie și piețe"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "FTSE 100 climbs on defence, energy share gains - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUU53aDVtaGxlQzliQnhtVTM0TzZCQ2JNTUFFS2IyZkFpMTBtWTJxNlAzcFRWZzZRU1dhZEJiYXpndFBKczNQUzZWblduX09EQ08wVURkdWxzZ0g3NnhIZlVCd1d1U1Foek5jMG9tRGlNMHpiNUZZdEllS1I3bGtvLWJsU1p0QWZiQ2JMaVNYTjVTZVZnN1JhdGRaejg?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-21T17:32:29+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Prio, PetroChina, TotalEnergies, ExxonMobil win Brazil oil cargo auction - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVUxua2YtUXdzNkU5RzVhamJCN2l2cXktZjlpeEdLWU1WenY1cXk1eEFkeEE2a1VLUk5QQVpKdnJUWnRJZkdFU3pRMzJtNFdTUUgzMF80b3cwVTZjRWNFYlNqcm4tQmdBZmhNMXFlTTliRUNGRmpRTWNxbjZWQ3FLYm4za1BTeFJvUm1URDJnU2hna2p1ZlEtMkIyOHA1cmk2YUJJUUxlTHZzNS0yMFJZdXBTYXIwTFdFTnczN0JB?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-21T17:13:23+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Ministrul Muncii Florin Manole: În doar cinci zile, am avut 1.801 controale, 919 sancţiuni şi… - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNZk5YdXJacW1xdExUV002ellvMF92VEd1aXJnWmRObHZpR25mVDBYc2s0enNsOGg4NU1hWklTM1I5NDNfajhGSEh2anpCZ0U0ckFkVlF4bUUweHdCY3V3OVlNX19RRHpCX01obHNLLUktNldGbWxqQ1NWTW9XV2tQMnVJRGtONGp1VFByV3MteXhJOWlaNFlJaW1iQUlGUFBRLW9PRlRwenZRd1hhVFk2Zm9OX195REJxanBINUpuRS1HNzlwT2RDLVVMRzhSWmIwOUMzbmNoNmlOMTZtdDdDZmF6M1hMYnRmWmtIQ1hscklLVGVpOVIw0gH8AUFVX3lxTFBoWE1PaGVhVkhiSzNfSFQ0QXduZVppLTEzMEZuOTdPbEFKWlNacFBwMHRYT3VldW53R2JTZ0lYcGpDNW0wN0dxLXA4SXBlam1vR1c3S2djVXEwbXphNU0zOVFzNXptX3E4M0Z2MDBObGZfZ1hIdzcyUWdaMjlpZzZUMjNzS2Q1bjVnQ0xwNW5vV0lRX3pNbUlQdUVIMU1XWG9wQ3ZVU053Uy1ZQjZpUlVpa0NGb0FnY2xJclZ4WTRZQS1ONFZJb04zdmpCZDJpNGtjSmp2aUVDS2kxV3BoUTZHb3hxRHZRRlNyQzVveDVYTlJYblpQTi0xM1lsTw?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-21T16:38:46+00:00",
-      "topics": [
-        "Macroeconomie"
       ],
       "region": "romania"
     }
