@@ -28,4 +28,23 @@ for(const [name,mutate] of Object.entries({
  denial:x=>x.p.items.push({...x.p.items[0],title:'BNR anunță că România nu se confruntă cu o criză sistemică'}),
  negation:x=>x.p.items[0].title='România nu a intrat în criză sistemică',conditional:x=>x.p.items[0].title='România ar putea intra în criză sistemică',
  historical:x=>x.p.items[0].title='În 2008 România a intrat în criză sistemică',question:x=>x.p.items[0].title+='?'
-}))test(name+' blocks alert',()=>{const x=sample();mutate(x);a.equal(assess(x,t).active,false)});
+}))test(name+' blocks alert',()=>{const x=sample();mutate(x);a.equal(assess(x,t).sustained,false)});
+
+test('monitoring stays enabled even with missing data',()=>{
+ const x=sample();x.failed=true;x.p.items=[];x.clifsFailed=true;
+ const v=assess(x,t);a.equal(v.monitoring,true);a.equal(v.active,false);
+});
+test('same-day alert without waiting for history',()=>{
+ const x=sample();x.r.archive=x.r.archive.slice(-1);x.clifsFailed=true;
+ const v=assess(x,t);a.equal(v.active,true);a.equal(v.sustained,false);
+});
+test('partial score requires press and two current corroborating checks',()=>{
+ const x=sample();x.failed=true;x.provisional={asOf:x.r.asOf,coverage:.95,excluded:'FDIC',score:85};
+ a.equal(assess(x,t).active,true);
+ x.clifsFailed=true;x.onrcError=true;a.equal(assess(x,t).active,false);
+ x.onrcError=false;x.p.items.pop();a.equal(assess(x,t).active,false);
+});
+for(const [key,value] of Object.entries({asOf:'2026-12-22',coverage:.8,score:79,excluded:'other'}))test('reject invalid provisional '+key,()=>{
+ const x=sample();x.failed=true;x.provisional={asOf:x.r.asOf,coverage:.95,excluded:'FDIC',score:85,[key]:value};
+ a.equal(assess(x,t).active,false);
+});

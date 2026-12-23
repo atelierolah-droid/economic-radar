@@ -60,6 +60,12 @@ function assess(x,t){
  [news.ready,news.pass,'Buletin economic · '+news.hits.length+' surse cu titluri relevante, minim 3 din România și străinătate'+(news.conflict?' · contradicție detectată':'')]
  ];
  const incomplete=checks.some(([ready])=>!ready);
- return {active:!incomplete&&checks.every(([,pass])=>pass),incomplete,checks,hits:news.hits,domains:Object.keys(names).map(k=>[names[k],r.parts[k]?.score]),date:r.asOf};
+ const q=x.provisional;
+ const partial=x.failed===true&&q?.asOf===today&&q.excluded==='FDIC'&&q.coverage===.95&&valid(q.score);
+ const current=good&&complete?score:partial?q.score:null;
+ const supporting=checks.slice(3,6).filter(([ready,pass])=>ready&&pass).length;
+ const immediate=valid(current)&&current>=80&&news.ready&&news.pass&&supporting>=2;
+ const sustained=!incomplete&&checks.every(([,pass])=>pass);
+ return {monitoring:true,active:sustained||immediate,sustained,immediate,current,supporting,partial,assessed:today,incomplete,checks,hits:news.hits,domains:Object.keys(names).map(k=>[names[k],r.parts[k]?.score]),date:r.asOf};
 }
 module.exports={assess,evidence};

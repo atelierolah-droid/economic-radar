@@ -1,7 +1,7 @@
 name: Check systemic risk
 on:
   push:
-    branches: [systemic-alert-ro]
+    branches: [systemic-alert-ro, systemic-monitor-live]
 permissions:
   contents: read
 jobs:
@@ -28,13 +28,14 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
           trap 'kill $!' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node -e "let v=require('./systemic.json');v.active=false;require('fs').writeFileSync('systemic.json',JSON.stringify(v))"
           for width in 390 1440; do
             google-chrome --headless --disable-gpu --window-size=$width,900 --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ >/tmp/view.html 2>/tmp/chrome.log
-            grep -q 'Vezi criteriile și sursele' /tmp/view.html
-            grep -q 'Buletin economic ·' /tmp/view.html
+            grep -q '>Alertă activă</strong></section>' /tmp/view.html
+            ! grep -q 'Alerta este inactivă' /tmp/view.html
             echo "Rendered $width"
           done
-          node -e "let v=require('./systemic.json');v.active=true;v.incomplete=false;v.date=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'});v.checks=v.checks.map(x=>[true,true,x[2]]);require('fs').writeFileSync('systemic.json',JSON.stringify(v))"
+          node -e "let v=require('./systemic.json');v.active=true;v.current=86;v.incomplete=false;v.date=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'});v.checks=v.checks.map(x=>[true,true,x[2]]);require('fs').writeFileSync('systemic.json',JSON.stringify(v))"
           google-chrome --headless --disable-gpu --window-size=390,900 --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ >/tmp/active.html 2>/tmp/chrome.log
           grep -q 'ALERTĂ · Risc de criză sistemică' /tmp/active.html
           grep -q 'data-level="alarm"' /tmp/active.html

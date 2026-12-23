@@ -2,7 +2,7 @@
  const host=document.getElementById('systemic');
  if(!host)return;
  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
- let busy=false,previous='';
+ let busy=false,previous='',expiry=0;
  async function refresh(){
   if(busy)return;
   busy=true;
@@ -10,17 +10,19 @@
    const res=await fetch('systemic.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});
    if(!res.ok)throw Error();
    const v=await res.json(),now=Date.now();
-   const day=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'});
-   if(!(v.created<=now+60000&&now<v.expires&&day(v.created)===day(now)))throw Error();
+   if(!(v.monitoring===true&&v.created<=now+60000&&now<v.expires&&typeof v.active==='boolean'))throw Error();
    if(previous===v.created)return;
    const expanded=host.querySelector('details')?.open;
    host.replaceChildren();
-   const active=v.active===true&&v.date===day(now)&&v.checks.length===7&&v.checks.every(([a,b])=>a===true&&b===true);
-   host.dataset.level=active?'alarm':v.incomplete?'partial':'normal';
-   const head=add(host,'strong',active?'ALERTĂ · Risc de criză sistemică':v.incomplete?'Risc sistemic · evaluare incompletă':'Risc sistemic · criterii neîndeplinite');
+   const active=v.active;
+   host.dataset.level=active?'alarm':'normal';
+   const head=add(host,'strong',active?'ALERTĂ · Risc de criză sistemică':'Alertă activă');
    head.setAttribute('role',active?'alert':'status');
+   previous=v.created;expiry=v.expires;
+   if(!active)return;
    const when=new Date(v.created).toLocaleString('ro-RO',{timeZone:'Europe/Bucharest',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-   add(host,'div',(active?'Toate criteriile sunt îndeplinite. Semnal experimental, fără confirmare oficială.':v.incomplete?'Date insuficiente pentru activarea alertei.':'Alerta este inactivă.')+' · '+when+' RO');
+   add(host,'div','Semnal experimental · '+(v.partial?'scor provizoriu fără FDIC':'scor validat')+' · '+v.current.toLocaleString('ro-RO',{maximumFractionDigits:2})+'/100 · '+when+' RO');
+   add(host,'p','Semnalul indică stres ridicat. Nu estimează probabilitatea unei crize și nu reprezintă o confirmare oficială.');
    const details=add(host,'details','');details.open=!!expanded;
    add(details,'summary','Vezi criteriile și sursele');
    const list=add(details,'ul','');
@@ -32,11 +34,12 @@
     const link=add(add(details,'p',''),'a',a.source+' · '+a.title);
     link.href=a.url;link.rel='noopener noreferrer';link.target='_blank';
    }
-   add(details,'p','Regulă experimentală, necalibrată istoric. Toate cele 7 criterii sunt obligatorii. Cele 8 domenii sintetizează 20 de indicatori interni, 12 serii de piață și datele FDIC. Estimările provizorii nu declanșează alerta. Metoda anterioară verifică aceleași tendințe fără a adăuga puncte. Defalcările locale, dosarele individuale și seriile anuale vechi oferă context.');
+   add(details,'p','Regulă experimentală, necalibrată istoric. Avertizare imediată la un scor de azi de cel puțin 80, cu susținere din presă și cel puțin două dintre cele trei verificări suplimentare (BCE, ONRC, metoda anterioară). Cele 7 criterii complete verifică separat persistența. Cele 8 domenii sintetizează 20 de indicatori interni, 12 serii de piață și datele FDIC. Este eligibilă și estimarea cu 95% acoperire dacă lipsește doar FDIC. Metoda anterioară verifică aceleași tendințe fără a adăuga puncte. Defalcările locale, dosarele individuale și seriile anuale vechi oferă context.');
    add(details,'p','Buletinul caută afirmații explicite despre o criză sistemică în România, Europa sau la nivel global în ultimele 72 de ore. Sunt necesare ambele regiuni de presă. O dezmințire explicită detectată blochează alerta. Se filtrează titlurile duplicate, ipotezele și negațiile. Filtrul automat poate greși și nu verifică textul integral.');
    previous=v.created;
   }catch{
-   previous='';host.dataset.level='partial';host.textContent='Risc sistemic · evaluare indisponibilă sau expirată. Alerta este suspendată.';
+   if(previous&&host.dataset.level==='alarm'&&Date.now()<expiry)return;
+   previous='';host.dataset.level='partial';host.textContent='Monitorizare indisponibilă temporar.';
   }finally{busy=false}
  }
  refresh();setInterval(refresh,300000);
