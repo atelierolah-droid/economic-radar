@@ -139,7 +139,8 @@ jobs:
           site="https://atelierolah-droid.github.io/economic-radar/"
           for attempt in 1 2 3; do
             google-chrome --headless --disable-gpu --window-size=390,900 --virtual-time-budget=12000 --dump-dom "$site?release=$GITHUB_SHA-$attempt" > /tmp/monitor.html 2>/tmp/chrome.log || true
-            if grep -oE '<section id="systemic"[^>]+data-level="(normal|watch|alarm)"><strong[^>]*>[^<]+' /tmp/monitor.html; then
+            if grep -q '<summary>Metodologia</summary>' /tmp/monitor.html && test "$(grep -oE '(30 zile|90 zile|12 luni) - Alertă (activă|declanșată)' /tmp/monitor.html | wc -l)" = 3; then
+              grep -oE '(30 zile|90 zile|12 luni) - Alertă (activă|declanșată)' /tmp/monitor.html
               echo 'Published monitor verified'
               exit 0
             fi

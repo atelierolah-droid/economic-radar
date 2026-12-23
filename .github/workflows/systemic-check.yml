@@ -1,7 +1,7 @@
 name: Check systemic risk
 on:
   push:
-    branches: [systemic-alert-ro, systemic-monitor-live, systemic-horizons-ro, systemic-recovery]
+    branches: [systemic-alert-ro, systemic-monitor-live, systemic-horizons-ro, systemic-recovery, alert-rows-ro]
 permissions:
   contents: read
 jobs:
@@ -28,29 +28,24 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
           trap 'kill $!' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
-          node -e "let v=require('./systemic.json');v.active=false;v.crisis=false;v.horizon.triggered=false;require('fs').writeFileSync('systemic.json',JSON.stringify(v))"
-          for width in 390 1440; do
-            google-chrome --headless --disable-gpu --window-size=$width,900 --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ >/tmp/view.html 2>/tmp/chrome.log
-            grep -q '>Alertă activă</strong></section>' /tmp/view.html
-            ! grep -q 'Alerta este inactivă' /tmp/view.html
-            echo "Rendered $width"
+          check_rows() {
+            google-chrome --headless --disable-gpu --window-size=$1,900 --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ >/tmp/view.html 2>/tmp/chrome.log
+            node <<'NODE'
+          const a=require('node:assert/strict'),fs=require('fs');
+          const html=fs.readFileSync('/tmp/view.html','utf8');
+          const section=html.match(/<section id="systemic"[^>]*>(.*?)<\/section>/s)[1];
+          const bands=JSON.parse(fs.readFileSync(fs.existsSync('systemic.json')?'systemic.json':'public/systemic.json')).horizon.bands;
+          const rows=bands.map(b=>'<div class="'+(b.triggered?'triggered':'monitoring')+'">'+b.label+' - Alertă '+(b.triggered?'declanșată':'activă')+'</div>').join('');
+          a.ok(section.startsWith(rows+'<details><summary>Metodologia</summary>'));
+          a.ok(section.endsWith('</details>'));console.log(rows);
+          NODE
+          }
+          check_rows 390
+          check_rows 1440
+          for flag in true false; do
+            node -e "let v=require('./systemic.json');v.active=v.horizon.triggered=$flag;v.crisis=false;for(let b of v.horizon.bands){b.rate=$flag?b.threshold:0;b.triggered=$flag}require('fs').writeFileSync('systemic.json',JSON.stringify(v))"
+            check_rows 390
           done
-          node -e "let v=require('./systemic.json');v.active=true;v.crisis=true;v.current=86;v.incomplete=false;v.date=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'});v.checks=v.checks.map(x=>[true,true,x[2]]);require('fs').writeFileSync('systemic.json',JSON.stringify(v))"
-          google-chrome --headless --disable-gpu --window-size=390,900 --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ >/tmp/active.html 2>/tmp/chrome.log
-          grep -q 'ALERTĂ · Risc de criză sistemică' /tmp/active.html
-          grep -q 'data-level="alarm"' /tmp/active.html
-          node -e "let v=require('./systemic.json');v.crisis=false;v.horizon.triggered=true;v.horizon.bands[2].triggered=true;require('fs').writeFileSync('systemic.json',JSON.stringify(v))"
-          google-chrome --headless --disable-gpu --window-size=390,900 --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ >/tmp/watch.html 2>/tmp/chrome.log
-          grep -q 'data-level="watch"' /tmp/watch.html
-          grep -q 'Nu reprezintă probabilitatea' /tmp/watch.html
-          grep -q 'În testul retrospectiv' /tmp/watch.html
-          mv index.html original.html
           cp public/index.html index.html
           rm systemic.json
-          google-chrome --headless --disable-gpu --window-size=390,900 --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ >/tmp/recovered.html 2>/tmp/chrome.log
-          grep -Eq '<section id="systemic"[^>]+data-level="(normal|watch|alarm)"><strong' /tmp/recovered.html
-          echo "Recovered mobile view with 404"
-          echo '<!DOCTYPE html><title>Error</title>' > systemic.json
-          google-chrome --headless --disable-gpu --window-size=1440,900 --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8765/ >/tmp/invalid.html 2>/tmp/chrome.log
-          grep -Eq '<section id="systemic"[^>]+data-level="(normal|watch|alarm)"><strong' /tmp/invalid.html
-          echo "Recovered desktop with invalid JSON"
+          check_rows 390

@@ -7,49 +7,31 @@
  function render(v,now){
    if(!valid(v,now))throw Error('Invalid or expired status');
    if(previous>=v.created&&now<expiry)return;
-   const expanded=host.querySelector('details')?.open;
-   const box=document.createElement('div');
-   const active=v.active;
-   const watch=v.horizon?.triggered===true;
-   const severe=v.crisis===true;
-   const level=severe?'alarm':watch?'watch':'normal';
-   const head=add(box,'strong',severe?'ALERTĂ · Risc de criză sistemică':watch?'Atenționare · Stres economic și financiar':'Alertă activă');
-   head.setAttribute('role',active?'alert':'status');
-   const commit=()=>{host.dataset.level=level;host.replaceChildren(...box.childNodes);previous=v.created;expiry=v.expires};
-   if(!active)return commit();
-   const when=new Date(v.created).toLocaleString('ro-RO',{timeZone:'Europe/Bucharest',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-   if(watch){
-    const h=v.horizon;
-    const pct=n=>(100*n).toLocaleString('ro-RO',{maximumFractionDigits:1})+'%';
-    for(const b of h.bands.filter(b=>b.triggered))add(box,'div',b.label+' · prag '+pct(b.threshold)+' atins în simulare · '+Math.round(b.rate*h.neighbors)+' din '+h.neighbors+' luni similare ('+pct(b.rate)+')');
-    add(box,'p','Frecvență istorică a începutului unui episod de stres ridicat. Nu reprezintă probabilitatea unei crize sistemice.');
-    const info=add(box,'details','');
-    info.open=!!expanded;
-    add(info,'summary','Cum se calculează atenționarea');
-    add(info,'p','Comparăm ultimele valori disponibile ale indicelui intern pe 11 serii și ale percentilei BCE CLIFS cu 30 de luni apropiate din '+h.examples+'. Debutul înseamnă trecerea de la o lună fără stres simultan la un indice intern de cel puțin 70 și CLIFS la cel puțin percentila 90. Ferestrele se suprapun și pot surprinde același episod. Datele sunt revizuite. 30 și 90 de zile sunt aproximări de una și trei luni.');
-    add(info,'p','Date de referință cu decalaj de '+h.lag[0]+' luni pentru indice și '+h.lag[1]+' luni pentru CLIFS.'+(h.cached?' Actualizarea BCE a eșuat. Folosim ultima serie publicată.':''));
-    for(const [i,b] of h.bands.entries()){
-     const q=h.audit[i];
-     add(info,'p',b.label+' · '+pct(b.rate)+' față de pragul de '+pct(b.threshold)+'. Cu pragul intern mai sever de 80, frecvența este '+pct(h.strict[i].rate)+'. În testul retrospectiv pe '+q.n+' luni, '+(q.alerts?q.correctAlerts+' din '+q.alerts+' semnale au anticipat un debut.':'pragul nu a fost atins. Precizia alertei nu poate fi estimată.'));
-    }
-    if(!severe)return commit();
+   const h=v.horizon;
+   const bands=h?.bands;
+   if(!Array.isArray(bands)||bands.length!==3||!bands.every((b,i)=>
+    b.label===['30 zile','90 zile','12 luni'][i]&&Number.isFinite(b.rate)&&b.rate>=0&&b.rate<=1&&
+    b.threshold===[.2,.35,.5][i]&&b.triggered===(b.rate>=b.threshold)))throw Error('Missing horizon data');
+   const old=host.querySelector('details');
+   const focused=old?.querySelector('summary')===document.activeElement;
+   const box=document.createDocumentFragment();
+   for(const b of bands){
+    const row=add(box,'div',b.label+' - '+(b.triggered?'Alertă declanșată':'Alertă activă'));
+    row.className=b.triggered?'triggered':'monitoring';
    }
-   add(box,'div','Semnal experimental · '+(v.partial?'scor provizoriu fără FDIC':'scor validat')+' · '+v.current.toLocaleString('ro-RO',{maximumFractionDigits:2})+'/100 · '+when+' RO');
-   add(box,'p','Semnalul indică stres ridicat. Nu estimează probabilitatea unei crize și nu reprezintă o confirmare oficială.');
-   const details=add(box,'details','');details.open=!!expanded;
-   add(details,'summary','Vezi criteriile și sursele');
-   const list=add(details,'ul','');
-   for(const [ok,pass,label] of v.checks)add(list,'li',(!ok?'Indisponibil':pass?'Îndeplinit':'Neîndeplinit')+' · '+label);
-   add(details,'p',v.domains.map(([k,n])=>k+' '+(Number.isFinite(n)?n.toFixed(1):'—')).join(' · ').replace(/(\d)\.(\d)/g,'$1,$2'));
-   for(const item of v.context)add(details,'p',item);
-   for(const a of v.hits){
-    if(!/^https:\/\//i.test(a.url))continue;
-    const link=add(add(details,'p',''),'a',a.source+' · '+a.title);
-    link.href=a.url;link.rel='noopener noreferrer';link.target='_blank';
-   }
-   add(details,'p','Regulă experimentală, necalibrată istoric. Avertizare imediată la un scor de azi de cel puțin 80, cu susținere din presă și cel puțin două dintre cele trei verificări suplimentare (BCE, ONRC, metoda anterioară). Cele 7 criterii complete verifică separat persistența. Cele 8 domenii sintetizează 20 de indicatori interni, 12 serii de piață și datele FDIC. Este eligibilă și estimarea cu 95% acoperire dacă lipsește doar FDIC. Metoda anterioară verifică aceleași tendințe fără a adăuga puncte. Defalcările locale, dosarele individuale și seriile anuale vechi oferă context.');
-   add(details,'p','Buletinul caută afirmații explicite despre o criză sistemică în România, Europa sau la nivel global în ultimele 72 de ore. Sunt necesare ambele regiuni de presă. O dezmințire explicită detectată blochează alerta. Se filtrează titlurile duplicate, ipotezele și negațiile. Filtrul automat poate greși și nu verifică textul integral.');
-   commit();
+   const info=add(box,'details','');
+   info.open=!!old?.open;
+   add(info,'summary','Metodologia');
+   add(info,'p','Fiecare alertă se declanșează când frecvența istorică atinge sau depășește pragul perioadei. Sub prag, monitorizarea rămâne activă.');
+   const pct=n=>(100*n).toLocaleString('ro-RO',{maximumFractionDigits:1})+'%';
+   for(const b of bands)add(info,'p',b.label+' · prag '+pct(b.threshold)+' · frecvență '+pct(b.rate));
+   add(info,'p','Din istoricul disponibil alegem cele 30 de luni cele mai apropiate de situația actuală după indicele intern și percentila de stres financiar BCE CLIFS. Numărăm în câte dintre ele a urmat un episod în care indicele intern a ajuns la cel puțin 70 din 100 și CLIFS la cel puțin percentila 90, după o lună în care condițiile nu erau întrunite simultan.');
+   add(info,'p','Folosim una și trei luni pentru a aproxima 30 și 90 de zile. Ferestrele se pot suprapune. Frecvențele sunt experimentale și nu reprezintă probabilități validate de criză sistemică.');
+   if(h.cached)add(info,'p','Calculul folosește ultima serie BCE disponibilă.');
+   host.dataset.level=bands.some(b=>b.triggered)?'watch':'normal';
+   host.replaceChildren(box);
+   if(focused)host.querySelector('summary').focus({preventScroll:true});
+   previous=v.created;expiry=v.expires;
  }
  function apply(v,now){
   try{render(v,now);return true}catch{ return false }
