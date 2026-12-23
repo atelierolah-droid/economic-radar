@@ -1,0 +1,29 @@
+const test=require('node:test'),a=require('node:assert/strict');
+const {assess}=require('./systemic');
+require('./stress-current.js');
+const t=Date.parse('2026-12-23T12:00Z');
+function sample(){
+ const r=structuredClone(globalThis.radarCurrent);
+ r.asOf='2026-12-23';r.bank.indexDate=r.asOf;
+ r.general={score:85,coverage:1};
+ for(const v of Object.values(r.parts)){v.score=85;v.used=v.weight}
+ for(const v of Object.values(r.market.indicators))v.period=r.asOf;
+ for(const d of Object.values(r.domesticSnapshot.domains))for(const v of d.details)v.period=r.asOf;
+ r.archive=[21,22,23].map(n=>({asOf:'2026-12-'+n,version:r.version,score:85,coverage:1}));
+ const p={updated:new Date(t).toISOString(),sources:{},items:[]};
+ ['România a intrat în criză sistemică','Europe is facing a systemic banking crisis','Global systemic crisis has begun'].forEach((title,i)=>{
+ const source='Feed'+i;p.sources[source]={ok:true};p.items.push({source,title,region:i?'international':'romania',published:p.updated,url:'https://example.org/'+i})});
+ const clifs={};for(let i=0;i<72;i++)clifs[new Date(Date.UTC(2020, i,1)).toISOString().slice(0,7)]=.1;
+ clifs['2026-11']=.9;
+ return {r,p,clifs,legacy:{coverage:95,score:75},dev:[1,2].map(n=>({snapshot_date:'2026-'+(10+n)+'-01',total_dezvoltatori_identificati:100,insolventa:n,faliment:1}))};
+}
+test('all signals activate',()=>a.equal(assess(sample(),t).active,true));
+for(const [name,mutate] of Object.entries({
+ provisional:x=>x.provisional=true,failed:x=>x.failed=true,stale:x=>x.r.asOf='2026-12-22',coverage:x=>x.r.general.coverage=.95,
+ missing:x=>x.r.bank.indexDate='2026-12-07',domain:x=>{x.r.parts.markets.score=65;x.r.general.score=x.r.archive[2].score=83},
+ gap:x=>x.r.archive.splice(1,1),clifs:x=>x.clifsFailed=true,onrc:x=>x.dev.reverse(),legacy:x=>x.legacy.score=50,
+ stalePress:x=>x.p.updated='2026-12-21',oneRegion:x=>x.p.items[0].region='international',duplicate:x=>x.p.items[1].title=x.p.items[2].title,
+ sameSource:x=>x.p.items[1].source=x.p.items[2].source,staleNews:x=>x.p.items[1].published='2026-12-19',
+ negation:x=>x.p.items[0].title='România nu a intrat în criză sistemică',conditional:x=>x.p.items[0].title='România ar putea intra în criză sistemică',
+ historical:x=>x.p.items[0].title='În 2008 România a intrat în criză sistemică',question:x=>x.p.items[0].title+='?'
+}))test(name+' blocks alert',()=>{const x=sample();mutate(x);a.equal(assess(x,t).active,false)});

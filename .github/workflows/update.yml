@@ -7,6 +7,7 @@ on:
       - .github/workflows/update.yml
       - update_press.py
       - update_clifs.py
+      - systemic*.js
       - app.js
       - index.html
       - stress-v6.html
@@ -77,6 +78,15 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add stress-clifs-data.js data.json press.json stress-current.js stress-archive.json stress-v6.html stress-history-data.js
           git diff --cached --quiet || (git commit -m 'Update economic indicators' && git push)
+      - name: Evaluate systemic risk and verify alert conditions
+        run: |
+          node --check systemic-view.js
+          node --test systemic.test.js
+          sed -n '/^function onrcStressComponents(/,/^function setupStressTab(/{ /^function setupStressTab(/!p; }' app.js > legacy-check.cjs
+          echo 'module.exports=economicStress;' >> legacy-check.cjs
+          mkdir -p public
+          node systemic-build.js
+          cp systemic-view.js public/
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public

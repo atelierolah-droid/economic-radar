@@ -1,0 +1,24 @@
+name: Check systemic risk
+on:
+  push:
+    branches: [systemic-alert-ro]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Evaluate systemic risk and verify alert conditions
+        run: |
+          node --check systemic-view.js
+          node --test systemic.test.js
+          sed -n '/^function onrcStressComponents(/,/^function setupStressTab(/{ /^function setupStressTab(/!p; }' app.js > legacy-check.cjs
+          echo 'module.exports=economicStress;' >> legacy-check.cjs
+          mkdir -p public
+          node systemic-build.js
+          cp systemic-view.js public/
+      - run: node --test stress_v6.test.js stress_release.test.js
