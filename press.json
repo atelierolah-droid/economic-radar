@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T08:23:45.601969+00:00",
+  "updated": "2026-12-24T08:39:41.748114+00:00",
   "sources": {
     "Money.ro": {
       "ok": true,
@@ -11,11 +11,7 @@
     },
     "HotNews": {
       "ok": true,
-      "count": 28
-    },
-    "Profit.ro": {
-      "ok": true,
-      "count": 32
+      "count": 27
     },
     "Economica.net": {
       "ok": true,
@@ -25,6 +21,14 @@
       "ok": true,
       "count": 43
     },
+    "Profit.ro": {
+      "ok": true,
+      "count": 32
+    },
+    "Reuters": {
+      "ok": true,
+      "count": 66
+    },
     "IMF": {
       "ok": true,
       "count": 25
@@ -32,10 +36,6 @@
     "BBC": {
       "ok": true,
       "count": 18
-    },
-    "Reuters": {
-      "ok": true,
-      "count": 66
     },
     "Financial Times": {
       "ok": true,
@@ -69,7 +69,7 @@
       "title": "Interview with Frankfurter Allgemeine Zeitung - European Central Bank",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUnNZdmtERUlHNDQwbkJwT2tacjB5M2tnV2oyUUlHNTNYeDRmMnVlYTJXY3YwRGMybUMyZ1FqaWQ3UG1TMTg3V0hpRHN3eUFhRGJibF9KSGIzdXdnaWpZYzNFV00yVmNHVjY0M2hsc250Qm44SzZtX1FGV0p5SzFPWkZWUC1VWW9lbVc4bw?oc=5",
       "source": "ECB",
-      "published": "2026-12-24T07:05:51+00:00",
+      "published": "2026-12-24T07:00:50+00:00",
       "topics": [
         "Bănci și creditare"
       ],
@@ -113,6 +113,16 @@
       "topics": [
         "Bănci și creditare",
         "Energie și piețe"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "3 killed, 3 injured in Texas after warehouse under construction collapses - AP News",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNaGtndEhpSjdkNnFtWHZlb2J5MVk3a3ZBWmtoemVsUjVFbFdxV0JWY1d3dGtvTWtUeEN2Qm9YU1llTGU5ZmlOMmNULWZMODFWTlBaSW8wT09YU3VLTXBCUWM1LVlXcDVkbHlKRVRtU3J5YUhHZmVLOUVYMkozRW1IVHNib2Utd2Q2V0p2RQ?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-24T05:52:00+00:00",
+      "topics": [
+        "Imobiliare și construcții"
       ],
       "region": "international"
     },
@@ -205,16 +215,6 @@
       "published": "2026-12-24T04:50:47+00:00",
       "topics": [
         "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "3 killed, 3 injured in Texas after warehouse under construction collapses - AP News",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNaGtndEhpSjdkNnFtWHZlb2J5MVk3a3ZBWmtoemVsUjVFbFdxV0JWY1d3dGtvTWtUeEN2Qm9YU1llTGU5ZmlOMmNULWZMODFWTlBaSW8wT09YU3VLTXBCUWM1LVlXcDVkbHlKRVRtU3J5YUhHZmVLOUVYMkozRW1IVHNib2Utd2Q2V0p2RQ?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-24T01:06:00+00:00",
-      "topics": [
-        "Imobiliare și construcții"
       ],
       "region": "international"
     },
@@ -1123,7 +1123,7 @@
       "title": "Energy supply shock from Iran war will cast ‘dark and long shadow’, warns IEA - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQM1dNMnJuMnRzZERvTHIxMGtfeEt6VHpnTkRjNmtmdTE3MnFJMGpmMXdoUGxFVW16RGNzTFBPeWd3M1dkWm44SFdENE95elJneDhPLWd6bDh0UlVmbUZFaFVTOTVNNGpYYWtLZVkxbXVVTTJGaHZETVNuWDBRV0dTYm96RGM?oc=5",
       "source": "Financial Times",
-      "published": "2026-12-23T05:00:59+00:00",
+      "published": "2026-12-23T05:01:16+00:00",
       "topics": [
         "Energie și piețe"
       ],
@@ -1491,16 +1491,6 @@
       "published": "2026-12-22T18:49:33+00:00",
       "topics": [
         "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "UniCredit Bank lansează încasările instant în euro. Clienţii pot primi bani în câteva secunde, inclusi - Ziarul Financiar",
-      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNWVRrRGVlUVk4RHpUMlQxeXczRHlFZ0hUQlI3NVpjbnN1RVVmWUwxa3VnWTdYazZHZjRETVF1cDFabTFac005MWltWnB1NFh6QXlLTE1ZNXlweGVSMExPbGEyWTc0cENfeHlyMGs3SklKY3YwbXN3QnNETkgwYl9uTFpWN3l0SjBzN2wwT25Xd1I3dUFhOTNERnUxZkdyQzFvektyc0ZObWRUZjZuR1VEdmltY0Y0a2ZyaW5uMHpNWENKZVVvdU1pNjdkTzRPMEJBV2R6Wkg3dmg1Y2kwbHVwYWgxcW9QRkJTMms1bmFYR0RKQ0hNZE1ZSUZQOU1WVU5INUF0ck5zRTFNUkt6QlB2MnVseWxRektF0gGbAkFVX3lxTE9nTnUxUy12WDNDMEZjSGFuUHdWX18xTmlkSFVSNU93dzNveFUxNVhJWEdnZi1zYXc0Z04wdnJDYnhVZ19LRGpiWFY1azYzZHJIVTB3aEY1cGFTcElFWW83RVc0N2JKakw5NEFvZERyeVA3OExkdHNSMy1jd0hhbERaSjVPZHJyMm5EU3l6NXFWMEtvY0ZZRkR1cDBDb3hpVHQ4bDVYVXBzcVZfYUhpUXhjdWZ2Q21OUENjSEREX2VscUdjYW02ZnNFSzdnV0Y2dnVqYmhRU0VCMjZsbVhqVXVKS2p5ZWJtcFg4M2JFNlE1ZUJzV2xzTTJsLTVGaFlBMFRZT05OcC1IRThjTGxfLXEyMUZZUTZKMXJJWDQ?oc=5",
-      "source": "Ziarul Financiar",
-      "published": "2026-12-22T18:05:17+00:00",
-      "topics": [
-        "Bănci și creditare"
       ],
       "region": "romania"
     },
@@ -2073,6 +2063,16 @@
       "published": "2026-12-22T06:57:10+00:00",
       "topics": [
         "Companii și insolvențe"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Motivele pentru care românii au amânat cumpărarea unei locuințe în 2026 - HotNews.ro",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUk1uOC1FRzU5ZnRJVTVjRW0tLWpoQ09TekRHZEtxd21ya01rQk5hTm9tYmtkbU9nODFiQlprQUpBS19uTGRwYTVxaXUtUjZPTDdKTmFZb24ycjB4MEFxTWpJOFhuRkExamhTNW0wR2YtMkFyQlpVX3JMVEppTG4xSHFhWVp3ckR2aUY5S0RNVUhyQkRMTWdRcnhIYzVaZkU?oc=5",
+      "source": "HotNews",
+      "published": "2026-12-22T06:25:25+00:00",
+      "topics": [
+        "Imobiliare și construcții"
       ],
       "region": "romania"
     }
