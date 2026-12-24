@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-24T22:51:35.730989+00:00",
+  "updated": "2026-12-24T23:45:57.567366+00:00",
   "sources": {
+    "Profit.ro": {
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "Ziarul Financiar": {
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
     "Money.ro": {
       "ok": true,
       "count": 23
@@ -9,45 +17,37 @@
       "ok": true,
       "count": 100
     },
-    "Ziarul Financiar": {
+    "Economica.net": {
       "ok": true,
-      "count": 40
-    },
-    "Profit.ro": {
-      "ok": true,
-      "count": 30
+      "count": 96
     },
     "HotNews": {
       "ok": true,
       "count": 28
     },
-    "Economica.net": {
-      "ok": true,
-      "count": 95
-    },
     "Reuters": {
       "ok": true,
       "count": 61
     },
-    "IMF": {
-      "ok": true,
-      "count": 25
-    },
-    "CNBC": {
-      "ok": true,
-      "count": 53
-    },
-    "BBC": {
-      "ok": true,
-      "count": 20
-    },
-    "Associated Press": {
+    "Financial Times": {
       "ok": true,
       "count": 21
     },
-    "Financial Times": {
+    "BBC": {
       "ok": true,
-      "count": 24
+      "count": 21
+    },
+    "CNBC": {
+      "ok": true,
+      "count": 54
+    },
+    "IMF": {
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "Associated Press": {
+      "ok": true,
+      "count": 22
     },
     "ECB": {
       "ok": true,
@@ -77,6 +77,27 @@
       "region": "international"
     },
     {
+      "title": "Rusia extinde lista oficialilor europeni cărora le interzice intrarea pe teritoriul său, ca reacție la… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOa29uak5XMFRGZ0lqVmloa19Qd2Mwbk9Pa1dwTXA4RGNIWFhfNnR2cWZhQXV4NnF5LXBRbkphX2RyZHZTeWdYUWpDLWthQ3lMY1dmb1RhekVRblRWNW5UbEJuWmRtZUNoWm9rYWkwcFlzeVpDWnRHS2h0VHktdk5lYUoyRWQtV25IT0Fya05WR2I4clZnWjQ3YkYxVXp3Y0JUU1JjeHlfOFh4d2FoY0k3NkNCalhiMHFhMTFCOXNpTy11b2pxS1BHWXFGcUJKcll2aXlrSHFibkdBLWFkREZIcm9ZeVUxenJ4YkFOOVRhNEV2TDY5NGZmVHVHRi1nT05ZLXZ0Yjl2V1RNRVJh0gGSAkFVX3lxTFA0WE1TSGVPM3NrRXVkN1FpU242TW9XUHVCZDdWdXBjZFplYTFDOVZCTkdZVVpwdkNNclRzR19BUTVpNXVJb1VMaExqUnpfdE1XOVZBZV8yTXZsc1RlWW9OY21TZUp1SUpGX3ZjdE4ycF84Ty1DZ21YVXBOMUU4ZnhzaTUzSzRNUFdXQl96WnppNUdzWFkyZVBUaW5uVW1ldzlwWHh1S2ptRzI4Zk9HTVZxTmVBV3JhLTBPMFp1Nk43anpkc0hwT0tEZC1WeGVtSHU0YUpTdEFmaVJDVHNOOEhnUXBOVEVtd2JBODB5Q0x6YWlsSHlCbW9DeFRnbF9QalVWVm9PWWw2eEFzdW1sRjd2dkE?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-24T19:48:19+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Veniturile Rusiei din petrol şi gaze ar urma să scadă cu 6% anul acesta - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZjU4WTNkNkh1LURnV3JOcEI0S2twNnB6QkZZVlk4VWNGVHFQd3NfZDdIX3R5djc2VkdHUm9STzZhYWVIQnFFbmlKVEFsYktpRUZsSUV2VHMzeVgydHE5Nm9PdXJlcDZJcGJ3OFM1N2NRTWtEZGtDUUM1Q1duRzlzM2VxTzVOYU5ueG91R21Ya0RKeHBGMldQc0Y5dXdWamdCQlVhV3lnTmRPTHNzVFAtV1U1VDctaTJYbXQxcGo1ZmdtaVdhMnBOMjJ6dy01ZFFsOWVGaFZMbnR6d0tseFRQc2E3cnU?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-24T19:18:42+00:00",
+      "topics": [
+        "Macroeconomie",
+        "Energie și piețe"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "Canadian banks seek to ease cash shortage concerns after cyber-attack warning - BBC",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11Qm9wbnlvVzAtVlhkUi1mZ1pqN21ya0VVaHJYQWJyekNpMVlneVNUMWJOa3lIYjlMbk1yWGpSYU9KWnlBY0lYWGlCTnRVQ25kZUZLNWk5dnpzOXc?oc=5",
       "source": "BBC",
@@ -85,6 +106,17 @@
         "Bănci și creditare"
       ],
       "region": "international"
+    },
+    {
+      "title": "Bușoi: Românii vor plăti aproape același preț la gaze și în iarna 2027-2028 - Economedia",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPS2dDa1VBSkFmQmFOOGtYN3JsbHdqQlVWdkNleEZibzFqV0tlNmRsZWliQmVETVJwaUhhUThlcE9acThoRXdtY2JjOTdBMjVuMnp4dmd5VV9pWFRhSURSRVRldHJQRmxFWHJReENTcUgwSm05YWl5LTlCbWxFenVRQ2NncHZxQXo0Rkw5OUdGcldVTFBZMGdkemZVendQdjVwYzExN1U2d2Y4U2ptNjdqcWNWd2V0dVdaZThmVXM3RUdvYlQ4WWhtZEJhdWZSMWthX0d1RFR0MlBEUlBGcEhV?oc=5",
+      "source": "Economedia",
+      "published": "2026-12-24T19:02:47+00:00",
+      "topics": [
+        "Macroeconomie",
+        "Energie și piețe"
+      ],
+      "region": "romania"
     },
     {
       "title": "US stocks rise to the finish of a second straight winning week - AP News",
@@ -103,28 +135,6 @@
       "published": "2026-12-24T18:14:26+00:00",
       "topics": [
         "Macroeconomie"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Bușoi: Românii vor plăti aproape același preț la gaze și în iarna 2027-2028 - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPS2dDa1VBSkFmQmFOOGtYN3JsbHdqQlVWdkNleEZibzFqV0tlNmRsZWliQmVETVJwaUhhUThlcE9acThoRXdtY2JjOTdBMjVuMnp4dmd5VV9pWFRhSURSRVRldHJQRmxFWHJReENTcUgwSm05YWl5LTlCbWxFenVRQ2NncHZxQXo0Rkw5OUdGcldVTFBZMGdkemZVendQdjVwYzExN1U2d2Y4U2ptNjdqcWNWd2V0dVdaZThmVXM3RUdvYlQ4WWhtZEJhdWZSMWthX0d1RFR0MlBEUlBGcEhV?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-24T18:03:04+00:00",
-      "topics": [
-        "Macroeconomie",
-        "Energie și piețe"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "Veniturile Rusiei din petrol şi gaze ar urma să scadă cu 6% anul acesta - Economedia",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZjU4WTNkNkh1LURnV3JOcEI0S2twNnB6QkZZVlk4VWNGVHFQd3NfZDdIX3R5djc2VkdHUm9STzZhYWVIQnFFbmlKVEFsYktpRUZsSUV2VHMzeVgydHE5Nm9PdXJlcDZJcGJ3OFM1N2NRTWtEZGtDUUM1Q1duRzlzM2VxTzVOYU5ueG91R21Ya0RKeHBGMldQc0Y5dXdWamdCQlVhV3lnTmRPTHNzVFAtV1U1VDctaTJYbXQxcGo1ZmdtaVdhMnBOMjJ6dy01ZFFsOWVGaFZMbnR6d0tseFRQc2E3cnU?oc=5",
-      "source": "Economedia",
-      "published": "2026-12-24T17:19:08+00:00",
-      "topics": [
-        "Macroeconomie",
-        "Energie și piețe"
       ],
       "region": "romania"
     },
@@ -352,16 +362,6 @@
       "region": "international"
     },
     {
-      "title": "Bank of Japan highlights AI as key factor affecting rate-hike schedule - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTEhZRTR3VTRLSTdDWHlFcUdNVms5NWxuRWhOWnNsMnF5Z2FfaUkzUUpHbGZjMGRKWDRsbnJXeXdzbjlOZWFrc2FKTXZjMlBBTjRxUkhCYmpwLVBfRlZWemt2bFQxNUpwUW9oQVFWd1ZlN3I5Yzc2NTk3c0tRRXdjckVzMXYxbmhmb2NzLS1HajI1SWJDdzQzUXVpZlA0RUlwNUw5djBsZlBOYXVVTmVVQ0RCZ1c2UQ?oc=5",
-      "source": "Reuters",
-      "published": "2026-12-24T09:27:55+00:00",
-      "topics": [
-        "Bănci și creditare"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Vești bune pentru aproape 200.000 de firme: Statul acordă automat bonificația de 3% la impozit.… - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOSTk3UTRPVTEtMHNIakNEQkVsbVJyc0o5UnNnZ2JVeXI1ZFlWMl8wei10eDVTMVlfdE85WXNUUlhVbjMwVHlpWnVNbVNwaVdha1Bma25aYlRrQTN6d3N6bFVtM2JMVG5UcTIxR2IyTVZTdDRtbHQ5d2pqbnQ1WG8xQjhGbE04bi0yOGNaanM5dnRycVJqRmszaXF0MlRLUnlFOU1EMVJTTS1OandQNVdLanhZdkZuZ3BUMl9XdUE3bDNkSC1UVU5Ucms0QlIyWWg3aTUtS1VMcW5nWUY4eWp6T0M2UzlaZE95UEl5cTdfcjloOVZWX2FaTkVzX0PSAYICQVVfeXFMT1puXzdFMWMwQk1nYXBMVkpyTWRmNWlWZ05TOURJUS0wWFFzbS1Qbkl0R0dIcFVfYS1jbEhVVVdFTTBLWUtBSGltTDl3emFibHVxYTVGUk01SlNGeUZvTkdwX1ZKXzItUnk3TkZTTmNVLVl1emVYdFhnZnp0cTZsdlQ4MDdkUnVFSVluNnMyeE05TENHYkRVNWdhTnlpNlhmd1k2OEt6WURMbWJsM0JpZGtUdG9UUTItTEw3ZlpETjZzZmVneTBsR21fR3YtZmE4bGxmdkJIaEkwVnVvY0lMSUV1N0w5RTllVmFMWWZzc0p5aTk0T2hRYkNKbjFMYUFxOUh3?oc=5",
       "source": "Economica.net",
@@ -518,7 +518,7 @@
       "title": "Climate change cost London’s economy £2.5bn this summer - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZm5aWmFfTzhsQ3hHQXJZZndaZDNhMHZua0ppQW5XVl9qTEhCWkRPSExtcExaN1ZkdHNPR0libDk1bjlZZE9zaUk1NXlMOXVCUW9hTHl6WjlKYlptT0ZHckhMeXloS1Y3QzNnYWtvSTNtVFNWVUd6Z2Fqd3BRTkZaeXhmZGM?oc=5",
       "source": "Financial Times",
-      "published": "2026-12-24T05:01:52+00:00",
+      "published": "2026-12-24T05:00:09+00:00",
       "topics": [
         "Macroeconomie"
       ],
@@ -571,6 +571,16 @@
       "published": "2026-12-24T00:33:24+00:00",
       "topics": [
         "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZWxUSllNUVU4bzlNem1RTHUySjZLQzNFZWVHdTFNbHNZcmlKQ0ZoMjlFUkpHZWs4OXBDSFlsTno5bG9xR0tFQTlXZmxYclVJSmZ6LTRZM190VXpNQWllSXU3bFVZQTNsd3dKTkFwM193WmkxNnFiR2NwdEVhY2JmYy1oNmFVRjRWSmfSAY8BQVVfeXFMTVJhZm8ybk9Xc1FnTVU2Zlg3UHNUbktKb1dMZzNwUWZjTUVjQUFaaHh5dXl6WHphUzNMak5fSFB2Y3FzTkdGUGwyRmU0UmJ5UnJiaHpwSUdTdmtoOVlPdFVyVmE5RFJkRERaWGx1UlNiS3RSbU84aEFlS195aXZCMC1reXlvV0ZiUnpRRjdOWGc?oc=5",
+      "source": "CNBC",
+      "published": "2026-12-23T23:58:09+00:00",
+      "topics": [
+        "Energie și piețe"
       ],
       "region": "international"
     },
@@ -1983,14 +1993,14 @@
       "region": "international"
     },
     {
-      "title": "Uzbekistanul interzice exporturile de benzină, ca urmare a scăderii livrărilor din Rusia. Guvernul de la… - Economica.net",
-      "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNT3haOUxxeWF2bUQyQng1YzdpR20xTmZsZFhwT05kSkRoVTg1SWJCeF81djVGZWVva0NMYlU0R0dZVzV6M2hpNGpOZUxaRjh0ajVDc3c0aDZmalhqU0FtcnNmMzdXNXFuMEFQaEZfMjF5NFMzNGhVOVZkcDNZcWFGQTg5RUJiTHBrTERIWG8yOHlwdEFOUndxUENmeVNJYmFHXzJvUm1vYXlrZE1aSWlxZkt2VDFueHhLbTVmcFkzLXE1dXhOMzBjbUZJVjlDd3Nuc1RwR2ZyYk5vZXEydnItNFVQLWF1czRVemxMdkF2YVIxWUpWWHJzWVc5aFF3MFA1T3Znd21Cc0JiLXBIR1NBLWx0VzRweXRGU1pNZlRiS1HSAaYCQVVfeXFMTTRIOXhUQUlFNmVrZ1pOVVRJZE5HOWVSdmwtZkdzc3Itb1JnZ3h5NExNZ0tranlfc0twMC0zdkhMQlJ2ZTYxYnUwN2lKdHJNSV8yZUJGZWNBYjk2dXNiUnU0TFJkSXl3U1NLa0UzNGFYRFZKRGV1UHlFVEg1OFVXbHllTnJtLTQyWUpPZC1VSnBJd2JfOGN2NFZIOXJGMVBDQmdYZHdxNkJNMFNRRnE2U3VRWXhHZTZJcnFKM2lueXE0eWFnZXhZb1hVZEE5VkRjNEhSLWZYOWs5M0FNM2RWMkJBNE1Qdk9YNWI1UE4tdGQzb1FXMU5Eel9SRy1HckVtM2kzMU8tcXZTd0R0MjFoVFE3Nnh5UzNvTllsNG9xeld1SXNzclVn?oc=5",
-      "source": "Economica.net",
-      "published": "2026-12-22T16:53:43+00:00",
+      "title": "Federal Reserve to deliver more tightening in first half of 2027 - Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4yZURTT1hmbzFibEFDeGlGdjVhQ0x4cDhxV2JSYzlWM0dHSDFtc0p6Sl9aNG40QzE5N29QLVJocGdZaTZYRHA2UnBMREV2dXFESENzaWpMa0tVUHBVYTJJMy1hLXhhQUFXSzNIdE9vSGE?oc=5",
+      "source": "Financial Times",
+      "published": "2026-12-22T16:30:01+00:00",
       "topics": [
-        "Macroeconomie"
+        "Bănci și creditare"
       ],
-      "region": "romania"
+      "region": "international"
     },
     {
       "title": "Oil prices up more than 3% on escalating Middle East attacks - Reuters",
@@ -2070,16 +2080,6 @@
       "published": "2026-12-22T14:26:00+00:00",
       "topics": [
         "Bănci și creditare"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Watch: Protests over council refugee housing vote - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5EWU9SYWhuR0tBT0txN1kzelhQUEh6ZlA5aEVFdTNwdlJmVzhlWS1rUzFOTTJZb3Q5bExnMUx4ZWFEM0hWdmhBRnFRLXhTLWh0Nk1qRnVrTFk?oc=5",
-      "source": "BBC",
-      "published": "2026-12-22T14:24:46+00:00",
-      "topics": [
-        "Imobiliare și construcții"
       ],
       "region": "international"
     }
