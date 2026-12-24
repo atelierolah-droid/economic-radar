@@ -28,3 +28,14 @@ test('December 2010 official national NPL remains archival only',()=>{
  assert.equal(o.value,11.9); assert.equal(o.engineEligible,false); assert.equal(o.published,null); assert.match(o.source,/#page=81$/);
  assert.equal(importHistory('BNR-standard',{pointInTime:true,asOf:'2026-12-17'}).some(x=>x.period===o.period),false);
 });
+
+test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
+ const rows=importHistory('EBA-FINREP-2025-3117');
+ assert.equal(rows.length,10);
+ assert.equal(rows[0].value,2.72);
+ assert.equal(rows.at(-1).period,'2026-10-31');
+ assert.equal(rows.at(-1).value,2.91);
+ assert.ok(rows.every(o=>o.published==='2026-12-08'&&o.engineEligible===false&&o.provisional===true));
+ assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,0);
+ assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-08'}).length,10);
+});
