@@ -548,3 +548,121 @@ renderINS();
 
 // Independent Bitcoin feed; other market data is unaffected by feed errors.
 (async()=>{const statusNode=document.getElementById('bitcoinStatus');if(!statusNode)return;try{const r=await fetch('bitcoin_history.json',{cache:'no-store'});if(!r.ok)throw Error('Istoricul Bitcoin este în curs de colectare.');const d=await r.json();const rows=d.data.filter(x=>Number.isFinite(x.price)&&x.price>0);if(!rows.length)throw Error('Istoric indisponibil.');const last=rows.at(-1);document.getElementById('bitcoinValue').textContent=last.price.toLocaleString('ro-RO',{maximumFractionDigits:2})+' USD';statusNode.textContent=status(d)+' · Ultima cotație: '+formatDate(last.date);marketChart(rows,'USD/BTC','bitcoinChart','#f97316');}catch(e){statusNode.textContent=e.message;}})();
+
+// Verified openings are independent of ONRC stock and monthly history.
+;(() => {
+  const panel = document.getElementById('radar-firms');
+  if (!panel || document.getElementById('insolvente-confirmate')) return;
+  const cases = [
+    {"date":"2026-12-23","name":"MARMAI ALLWORKS S.R.L.","cui":"47241137","reg":"J2022008149237","court":"Tribunalul Ilfov","docket":"4387/93/2026","decision":null,"procedure":"generală","caen":"4110"},
+    {"date":"2026-12-22","name":"AYLE CAPITAL S.R.L.","cui":"36580391","reg":"J2022023755406","court":"Tribunalul București","docket":"53806/3/2026","decision":null,"procedure":"generală","caen":"6812"},
+    {"date":"2026-12-21","name":"KAEL 1 DEVELOPMENT S.R.L.","cui":"37965892","reg":"J2017012453403","court":"Tribunalul București","docket":"28116/3/2026","decision":"7481/2026","procedure":"generală","caen":"6812"},
+    {"date":"2026-12-18","name":"HERMES SIBSPED SRL","cui":"33292017","reg":"J32/547/2014","court":"Tribunalul Sibiu","docket":"3316/85/2026","decision":"237/2026","procedure":"simplificată","caen":"4110"},
+    {"date":"2026-12-18","name":"SILCARS RENT S.R.L.","cui":"47820007","reg":"J29/651/2023","court":"Tribunalul Prahova","docket":"3992/105/2026","decision":"2716/2026","procedure":"generală","caen":"4110"},
+    {"date":"2026-12-18","name":"YVP NORDCON S.R.L.","cui":"45660430","reg":"J12/841/2022","court":"Tribunalul Specializat Cluj","docket":"975/1285/2026","decision":"2134/2026","procedure":"simplificată","caen":"4110","pub":["21.12.2026","31964"]},
+    {"date":"2026-12-17","name":"AHL DESIGN & ENGINEERING SRL","cui":"30684857","reg":"J2012010753409","court":"Tribunalul București","docket":"51130/3/2026","decision":null,"procedure":"generală","caen":"6812"},
+    {"date":"2026-12-17","name":"CTM POWERCON S.R.L.","cui":"51236139","reg":"J2025007530008","court":"Tribunalul Sibiu","docket":"3367/85/2026","decision":"230/2026","procedure":"generală","caen":"6812"},
+    {"date":"2026-12-17","name":"HERMANNSTADT IMOB PROIECT SRL","cui":"35925379","reg":"J2016000522327","court":"Tribunalul Sibiu","docket":"3371/85/2026","decision":"231/2026","procedure":"generală","caen":"4110","pub":["22.12.2026","32076"]},
+    {"date":"2026-12-15","name":"HIDRO TOP CONSTRUCT SRL","cui":"18597298","reg":"J2006006533403","court":"Tribunalul București","docket":"49388/3/2026","decision":null,"procedure":"generală","caen":"PUZ","pub":["18.12.2026","31786"],"project":"https://www.primariaorasbragadiru.ro/downloads/hcl/p1__2020_____.pdf"},
+    {"date":"2026-12-15","name":"INFINIT INTERCONSTRUCT SRL","cui":"35015144","reg":"J40/11407/2015","court":"Tribunalul București","docket":"34464/3/2026","decision":"7380/2026","procedure":"generală","caen":"4110","pub":["21.12.2026","31965"]},
+    {"date":"2026-12-15","name":"KRENO ALL SERVICE S.R.L.","cui":"43700270","reg":"J12/630/2021","court":"Tribunalul Specializat Cluj","docket":"714/1285/2026","decision":"2057/2026","procedure":"generală","caen":"4110"},
+    {"date":"2026-12-14","name":"TECHNO EXPERIENCE CONSTRUCT S.R.L.","cui":"43450114","reg":"J2020006087234","court":"Tribunalul Ilfov","docket":"1172/93/2026","decision":"2134/2026","procedure":"generală","caen":"6812"}
+  ];
+  const section = document.createElement('section');
+  section.id = 'insolvente-confirmate';
+  section.setAttribute('aria-labelledby','opening-title');
+  section.innerHTML = `
+    <style>
+      #insolvente-confirmate{--line:#354253;--muted:#b3c0d1;scroll-margin-top:16px}
+      html[data-theme=light] #insolvente-confirmate{--line:#ddd;--muted:#585e65}
+      #insolvente-confirmate h2{margin:0 0 6px}
+      #insolvente-confirmate p{line-height:1.55;margin:6px 0 14px}
+      #insolvente-confirmate .case-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+      #insolvente-confirmate :is(input,select){min-width:0;max-width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+      #insolvente-confirmate input{flex:1 1 240px}
+      #insolvente-confirmate input::placeholder{color:var(--muted)}
+      #insolvente-confirmate table{font-size:14px;line-height:1.5}
+      #insolvente-confirmate :is(td,th){vertical-align:top;padding:12px 6px}
+      #insolvente-confirmate small{display:block;color:var(--muted);font-size:13px}
+      #insolvente-confirmate details{margin-top:16px;font-size:14px}
+      #insolvente-confirmate summary{cursor:pointer;font-weight:600}
+      #insolvente-confirmate tr[hidden]{display:none}
+      @media(max-width:850px){
+        #insolvente-confirmate :is(table,tbody){display:block}
+        #insolvente-confirmate thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+        #insolvente-confirmate tbody tr:not([hidden]){display:flex;flex-direction:column;border-top:1px solid var(--line);padding:12px 0}
+        #insolvente-confirmate td{display:block;padding:3px 0;border:none;overflow-wrap:anywhere}
+        #insolvente-confirmate td:nth-child(2){order:-1}
+        #insolvente-confirmate td:first-child::before{content:"Deschidere · "}
+        #insolvente-confirmate td:last-child::before{content:"Publicare BPI · "}
+      }
+    </style>
+    <h2 id="opening-title">Dezvoltatori imobiliari · Insolvențe confirmate</h2>
+    <p>13–24 decembrie 2026 · <strong>${cases.length} dosare distincte</strong> · Acoperire națională parțială<br>
+    Data deschiderii este cea a hotărârii instanței. Aceste dosare sunt prezentate separat de statisticile ONRC și nu se adună la ele.</p>
+    <div class="case-controls">
+      <input type="search" aria-label="Caută după firmă, CUI, număr de înmatriculare sau dosar" placeholder="Firmă, CUI, nr. registru sau dosar">
+      <select aria-label="Filtrează după instanță"><option value="">Toate instanțele</option></select>
+      <output aria-live="polite"></output>
+    </div>
+    <table aria-label="Deschideri confirmate prin hotărâri judecătorești">
+      <thead><tr><th>Deschidere</th><th>Firmă și identificatori</th><th>Instanță și dosar</th><th>Procedură</th><th>Publicare BPI</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <details><summary>Surse și criterii de includere</summary>
+      <p>Am verificat soluția pe scurt prin <a href="http://portalquery.just.ro/query.asmx?op=CautareDosare2">serviciul instanțelor</a>. Numărul dosarului deschide căutarea pe portal.just.ro. Numărăm o singură dată fiecare combinație de CUI și dosar de bază. Cererile, apelurile și actele ulterioare nu generează cazuri noi.</p>
+      <p>Identitatea și activitățile autorizate provin din datele ONRC din <a href="https://data.gov.ro/dataset/firme-04-11-2026">4 noiembrie</a> și <a href="https://data.gov.ro/dataset/firme-03-12-2026">3 decembrie 2026</a> (CC BY 4.0). Codurile CAEN 4110 Rev. 2 și 6812 Rev. 3 pot fi și activități secundare. Autorizarea singură nu dovedește realizarea unui proiect. Pentru HIDRO TOP CONSTRUCT am folosit documentația urbanistică din Bragadiru.</p>
+      <p>Datele publicării notificărilor sunt preluate din indexul secundar DateBPI și nu au putut fi verificate direct în <a href="https://myportal.onrc.ro/bpi-published-persons/pj">BPI oficial</a>. O dată neconfirmată nu înseamnă că notificarea nu a fost publicată.</p>
+    </details>`;
+  const search = section.querySelector('input'), select = section.querySelector('select');
+  const body = section.querySelector('tbody'), status = section.querySelector('output');
+  const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  for (const court of [...new Set(cases.map(c=>c.court))].sort((a,b)=>a.localeCompare(b,'ro'))) {
+    select.add(new Option(court+' ('+cases.filter(c=>c.court===court).length+')',court));
+  }
+  function add(parent,tag,txt,url) {
+    const node = document.createElement(tag);
+    node.textContent = txt;
+    if(url){node.href=url;node.target='_blank';node.rel='noopener noreferrer'}
+    parent.append(node);
+    return node;
+  }
+  for(const c of cases){
+    const tr=body.insertRow();
+    const date=tr.insertCell(), firm=tr.insertCell(), court=tr.insertCell(), proc=tr.insertCell(), bpi=tr.insertCell();
+    date.textContent=c.date.split('-').reverse().join('.');
+    add(firm,'strong',c.name);
+    add(firm,'small','CUI '+c.cui+' · '+c.reg);
+    if(c.project) add(firm,'a','PUZ · Bragadiru',c.project);
+    else add(firm,'small','CAEN '+c.caen+(c.caen==='4110'?' Rev. 2':' Rev. 3'));
+    add(court,'div',c.court);
+    add(court,'a',c.docket,'https://portal.just.ro/SitePages/cautare.aspx?k='+encodeURIComponent(c.docket));
+    proc.textContent=c.procedure==='generală'?'Generală':'Simplificată';
+    add(proc,'small',c.decision?'Act nr. '+c.decision:'Nr. act indisponibil');
+    if(c.pub){
+      add(bpi,'a',c.pub[0],'https://www.datebpi.ro/insolventa/'+c.cui);
+      add(bpi,'small','DateBPI · '+c.pub[1]);
+    } else add(bpi,'span','Neconfirmată');
+  }
+  function filter(){
+    const query=normalize(search.value);
+    let count=0;
+    cases.forEach((c,i)=>{
+      const show=(!select.value || select.value===c.court) && [c.name,c.cui,c.reg,c.docket,c.court,c.caen].some(v=>normalize(v).includes(query));
+      body.rows[i].hidden=!show;
+      if(show) count++;
+    });
+    status.textContent=count?count+' din '+cases.length:'Nicio potrivire în listă';
+  }
+  search.addEventListener('input',filter);
+  select.addEventListener('change',filter);
+  filter();
+  panel.prepend(section);
+  function openCases(){
+    if(location.hash!=='#'+section.id)return;
+    document.getElementById('nav-firms').click();
+    section.scrollIntoView();
+  }
+  window.addEventListener('hashchange',openCases);
+  openCases();
+})();
