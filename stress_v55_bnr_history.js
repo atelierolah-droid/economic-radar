@@ -13,6 +13,7 @@ const methodology=Object.freeze({
   denominator:'FINREP F18.00 lines 005,070,191,221 column 10; gross carrying amount of total loans and advances',
   breaks:Object.freeze([
     Object.freeze({effective:'2012-01',kind:'accounting/reporting',detail:'IFRS transition; earlier accounting-based portfolio-quality ratios replaced and are not directly spliceable.'}),
+    Object.freeze({effective:'2018-01',kind:'accounting classification',detail:'IFRS 9 became applicable from 2018-01-01. This changes the accounting impairment classification context used by the CRR/FINREP framework; it is recorded as a classification transition, not asserted to be a standalone break in the published ABE ratio formula.'}),
     Object.freeze({effective:'2014-06',kind:'supervisory reporting',detail:'Commission Regulation (EU) 680/2014 supervisory reporting framework.'}),
     Object.freeze({effective:'2021-06',kind:'supervisory reporting',detail:'Regulation (EU) 451/2021 replaced 680/2014.'}),
     Object.freeze({effective:'2025-01',kind:'supervisory reporting',detail:'Regulation (EU) 3117/2024 replaced 451/2021; ABE NPL definition mapped to CRR Article 47a(3).'})
