@@ -39,3 +39,13 @@ test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,0);
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-08'}).length,10);
 });
+
+test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
+ const {methodology}=require('./stress_v55_bnr_history');
+ assert.equal(methodology.scope,'Romanian legal-person banks');
+ assert.match(methodology.numerator,/F18\.00.*column 60/);
+ assert.match(methodology.denominator,/F18\.00.*column 10/);
+ assert.deepEqual(methodology.breaks.map(x=>x.effective),['2012-01','2014-06','2021-06','2025-01']);
+ assert.equal(methodology.published,'2026-12-08');
+ assert.equal(methodology.dataAsOf,'2026-12-08');
+});
