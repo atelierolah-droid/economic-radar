@@ -1,14 +1,6 @@
 {
-  "updated": "2026-12-24T23:45:57.567366+00:00",
+  "updated": "2026-12-25T01:13:51.899157+00:00",
   "sources": {
-    "Profit.ro": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    "Ziarul Financiar": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
-    },
     "Money.ro": {
       "ok": true,
       "count": 23
@@ -17,37 +9,45 @@
       "ok": true,
       "count": 100
     },
-    "Economica.net": {
+    "Ziarul Financiar": {
       "ok": true,
-      "count": 96
+      "count": 40
+    },
+    "Profit.ro": {
+      "ok": true,
+      "count": 30
     },
     "HotNews": {
       "ok": true,
-      "count": 28
+      "count": 29
+    },
+    "Economica.net": {
+      "ok": true,
+      "count": 96
     },
     "Reuters": {
       "ok": true,
       "count": 61
     },
-    "Financial Times": {
+    "IMF": {
       "ok": true,
-      "count": 21
+      "count": 25
     },
     "BBC": {
       "ok": true,
       "count": 21
     },
-    "CNBC": {
+    "Financial Times": {
       "ok": true,
-      "count": 54
-    },
-    "IMF": {
-      "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
+      "count": 22
     },
     "Associated Press": {
       "ok": true,
-      "count": 22
+      "count": 21
+    },
+    "CNBC": {
+      "ok": true,
+      "count": 53
     },
     "ECB": {
       "ok": true,
@@ -56,12 +56,52 @@
   },
   "items": [
     {
+      "title": "Core inflation in Japan's capital accelerates, cements case for more BOJ hikes - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSEJJOVlfaHZPS0tDRkdlWGp1a3NITDVWRGtrUFVJUEhhNVRNUHlpclNvalF4WkdySzdrWDVScjg2M3V1RlVYSlAxSUNkeFZZSFJfOGpLanY5NTltd2FaRlJkOS1Mc29xTjc3WS02VlVPTmx3VVJkWDZqVW9hMnV2eVdCTlhLUVk0REpNSW03NUpTbHZRc2lSd2NxdGlRc01wSGh1dU5nUUlfNDFLNUlvWmF0SjJYRWhQZ3c?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-24T23:41:27+00:00",
+      "topics": [
+        "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "US stocks rise to the finish of a second straight winning week - AP News",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMFlxRDlZMjlOSjdmR05KaGtfVnFBdE50bFl3dWZmNlhsVlE3elhLOTBzRUhjazZkS3lNemREOWllTzhBeFdSWFU3d24xWUdsMHNqaWVhMkJqa3FEeGJaUGxyRVRLY3NVTml1Q0RYQjc1TUJMRHJkcWFsNW5hckdsbTRrNFh3bl9sRk1JbjY3ay1YOTMzU3FOMG03eTlEYmM?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-24T21:50:00+00:00",
+      "topics": [
+        "Energie și piețe"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPaE94N3g5bmFuYzNzbnNKX1J0NjYwbDRmS01YSUlTN2hUckpVcDZtZUxnLTQ1RGw4dnctYmllQXFlcEUxeUdiU3VGY2RIMTlldEptX2s4NjNzMWljYjZLSUVhNzV1ekk3U28wZTZhbzc5bllPc1J4clZOWFB6aUh6eXF0ckN2ZmZmSzRB0gGQAUFVX3lxTE1oeU1qQVhvRGt1MTJUbDg5OGRiVWZuM20zUzBsQlcyYXhVM1U0VkxCTEI4WHM0R3hndm92QTRZSEg0U1VUN2kySmd6NFotZ1Y3RVZTZDR2ZXROaGl0NnhTczV1aGtaMXdxcDNvZHFQVElxTHg5SG5nLTA3V0VWcDR0R0Q1ZDhHUUt4OEctYzZ1LQ?oc=5",
+      "source": "CNBC",
+      "published": "2026-12-24T21:23:37+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Frații Pavăl schimbă structura Carrefour în ultima zi a anului. Ce preia compania înainte de… - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNWm1nSW1NVzc3cmtNV092VVZzNzh4UFNCZE1kR0ZFdHdVaFRsNjFyRkR3SDRvaF91a0JYZDVIcm9RcHVSVFNIMDJRS29idEVjejhfb2NvQ1UtMTQ1SWlORzRRN09BSG9mYVR6R19ra2hQVVA2UEw3bXktTVVYWTZNWUNXNDA1aVdnYldFOHltSlN4bFd1WkNTNURuaU9PbDZTU1ZnTVlXano5OVlxZXlpUnllTUtGazRIVXNhQnlvc2JVR045UWpjZkFROFpvTGw0S21Pc2w1b0RvMC1TUklHZVlaOVlEcFpfQjNmYzh2Wkt2RGoyX0HSAfsBQVVfeXFMUGRiZzVmTklMdzF0SzRjMkNYdFNOTnlaU29zVk0tb1lWeTRYM3Rkc1NfblBjZEFxSkNxTlhMTFhZZ2lTYkZ5WmczX05HdTU0N29UX2xkTlhqLVllOWRRSXdRQ2xqbGtXVHpnVmExeXdhZVdiU2Rub3ZieS1pcGQ2czFiNVdnS09LU1ZfWEg4ZHFhTzJKRGE4NXpvOWF6UjRVN21nLUEwS2pvRFl6Znprb05GTVBWaFVQbkE4LWRiLWxpNE1qcm90cVhyT1VBcldlbnRDNE9SeXRjZVNPaDNrclc4YnRJYjA1MkE4cE9yclF1Y25Ud1plRGJabzA?oc=5",
       "source": "Economica.net",
       "published": "2026-12-24T20:36:01+00:00",
       "topics": [
         "Companii și insolvențe",
+        "Macroeconomie"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Decizia unei intervenții americane în Cuba, „în câteva săptămâni” - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOODlEa0hFWV9SNDFnY2Izb0RfSjM0VWlaQ2t4TzJ1VFVoaThZYVM3Z1BvQ0J2WlpITDk4cDJoazBBOXdVUV9PRjZvdlViZWllbXV6RW5Dd2Y4eVNUUGphQWZZVTdMTUx0X242ZjNtbHB3RmhDcFdEN2pnSUgwUVZnZTFjWGVSRXdua1lydzlldnUyV3djYm5sNklSYzQ5UVVSWVZV0gGoAUFVX3lxTE8zZTlyOS1mR2NmUzNpZjRfc1pCRVh4MXpNa0xqaW82azZjeDY3TWhtMnlQcnhJdWVKbXdQc0VyM2JDM3NXMWJ0dkpzTDR2M3Vzbk4xWU1RWTluTC1sZ3hpLWxLMWVDSmNvZ2pJMHlmMkcyY0dNRVlkRS1tazlEcWFxM3dxaGw2TEdjbDh5YUFON3lWM1FvVF9DNlNWNTBOTEs1OXJuQVFQXw?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-24T20:33:15+00:00",
+      "topics": [
         "Macroeconomie"
       ],
       "region": "romania"
@@ -117,16 +157,6 @@
         "Energie și piețe"
       ],
       "region": "romania"
-    },
-    {
-      "title": "US stocks rise to the finish of a second straight winning week - AP News",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMFlxRDlZMjlOSjdmR05KaGtfVnFBdE50bFl3dWZmNlhsVlE3elhLOTBzRUhjazZkS3lNemREOWllTzhBeFdSWFU3d24xWUdsMHNqaWVhMkJqa3FEeGJaUGxyRVRLY3NVTml1Q0RYQjc1TUJMRHJkcWFsNW5hckdsbTRrNFh3bl9sRk1JbjY3ay1YOTMzU3FOMG03eTlEYmM?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-24T18:56:00+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
     },
     {
       "title": "AGERPRES - Economica.net",
@@ -272,6 +302,16 @@
       "region": "romania"
     },
     {
+      "title": "Cât de mulţi români deţin criptomonede? Un studiu publicat de BNR estimează că numărul acestora s-ar r - Ziarul Financiar",
+      "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxPcnRtRjhQX1ZTeDBoSVNHZDI1bmU1S21QQlV6REFRUzc3dDhnMm9EamF5bmhSYVlzNXZWLWFnWE9hWHhsOWxGQnRkZjBNamp4ZDlhRUZtU25mTnkxMXV5TDlXdGtLTzJHVzZNc2lMYVNDaURVeENPaTUwTEJ6SFl2TVNuY0VRcTZDV1FBTHNuQk5ud0dPeEZKSE1nSTFMcGtvTWdfOGJQOWtpSHVrMnQxWlg1MjVyNzN0OFQzVGRXMnU4aFdmYWw2VGdvdnFDSlZ5eEdtVjY3N29UZGVkWDE0SlYwWTVpZTVlZ3hSd002eV92ZlpZTi16c3RaOUM0akxrRlVlMFRzYnV4LV9DMmp4UEVQbWRKcU1pQ0hnbFRIUmo2UldaRXd5Tm9BcjZENWd4RjgwMktEQ0FoX1hWdE1BWjRNZVVQVzExbnVieXFrRdIB0gJBVV95cUxNMVJuaWVMSUpoVDAzb0sxZFdCdlEzczhRX0M0Q2ItdWdDUVRiM1JxcXJ1NHhBX2pKaUN2VGl2RE9zbWprUjBxaWd5alBGeXRJWXM1ZllpRHlGZTdMT3o1alZvTlc1LVZhekZZZV8yUkJGV1E3NUVLQ3lDVnZRLUlnQllhWnpFNmlHalRJd0J4STZWVG5JVnRFa2tUN0J6RjJJTy1UYUZ0SzZ2NlYyd1F1cVpHNkhFMmJPam8zb1hwTGJZOWFCVGxJUy1kRnJyUV9nT1NrLUgwQVYzQXBjYmpKQ1NBMGdva0x0LTVyeENFZzlVdmhBTDZtMFJDakpMOHFwUXVpUzJMU2lIbFFjRVFkZnhMTEN2VUotYW9peHd0RW9vYms1QlpsSTc3ZXltSm4waHpXbmlmV1hYbV9paUhNeU94S0dCdUh5YTdaNlA5QXVsZw?oc=5",
+      "source": "Ziarul Financiar",
+      "published": "2026-12-24T12:52:10+00:00",
+      "topics": [
+        "Bănci și creditare"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "Câţi români deţin criptomonede? Un studiu publicat de BNR estimează că numărul acestora s-ar ridica la - Ziarul Financiar",
       "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxNWDJYb0VVeG5TY1VMckdjNm1FRFVXZlhHeHNjdVpkOWhqNDFHZlpwaU8xdXduMnpsWEg0eDIySzh3SnZEb3RwRXhNcTF1VlRYQWY1dk1TUnBXcVIzSFVUMTVGVDlBTGdXOWU5anVOMWgydk1TenZlZ3pqRkJqWXMzMHJ6cDM2RWx6ckZuX0ItMk5kM2VjNHBOZzhJNzh6Z2xvTlhNR0UyV0p6N3c1M1J5TC1yVE1uOC1jMFBTTFA4YnRORXdkNk9aOU1CVG0tbGFDenZYc196Zno0Sk5vdVl0d3ZVVlEtR2hkYUVGT0U1R3dKajNNdGNXamZYMGgyMDlJXzRzaXFqb0lTRTRvaFhVakNXenY1c3ZJdFFWRGJId2RINjBRWEppMDMzSnF5VWQ4RHlER21vWjFSbjN0TkhXQURfcXjSAccCQVVfeXFMT2x5NjRxY0FXQlhyeDRraFFzUW03dUFjaklpaGk0ZllqTWhBdW51RDBUZXMzTXQyNlRsTEhoU25CTHpRNXNZQkhUQ3AyOUNnU0hCcm8xYW9EN3pBY1NJUlBkSE1QMHc0NHkzekhUdEZSTVpYWXVzeUtVVVpXUFdrTF9zWHhlMGhZT1lSXzVWMzZJR1hsWjZ0NHhRY0c0X1A4UzdxaGZtbnJ1UEJ6NHdWdnowX1hBOUs0WjdDMi1aZ2NiX2d2cE1rX2YwZkp2amZOYUxieU0yR1Y5ZmE3RDNJYUs0elBKaElkMEd4b2p4VkNJS0RQS3puZ01fdnh5ZC1lWjRqWl8zY1gtanJWYTdkQXBrcGtzWFNteDRUSURUWmIzd3hPaTFMZ01JVjBwdzdNcGgyUWhDd0JWaVg1U0drLWxPN3JHWXJr?oc=5",
       "source": "Ziarul Financiar",
@@ -318,16 +358,6 @@
       "published": "2026-12-24T11:15:52+00:00",
       "topics": [
         "Energie și piețe"
-      ],
-      "region": "romania"
-    },
-    {
-      "title": "100 Cele mai valoroase companii din România 2026: 13 - LIDL DISCOUNT - Ziarul Financiar",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNbHlvSm05eXBmbXlzdm9fZlVmS2JlamV4ZDlqWmFQanE1Ukc0SGdrYThCWXc4YVpGZ0xfTFpoTUJfbnZVd254MWROVjFJOVBsSHU2LTVucnRaYy1Pd0JSa3B0VU51UFMzSWVMNmlkdnFKc3RnRG1yc3FUSTRrUUJNYWNjcjhBVmRLakZMSDZpaC1rTW9sSF9zVWdHd0gyLWZrTW5xb1Z30gGoAUFVX3lxTE9Ta1FsVVJQclVwMnA4RjdSbFYtMndtRncyMFJvQUJNUWRJcms5VUs5eTgxV3hoNTZRYVRtcDdRX2xjcG1PWGVzdTMzSW03QkU0MWp6NUVjczJoQVlVU0VpVUhWeS1yUXJldzJHdXpSVVBZX0E5NGZkVHRkc3VKN0dHMDQ0dXRTU3Z2YnJpREw5dFF2SnJTUnE0djJ2dHFUdXNiQnhZdFNVdw?oc=5",
-      "source": "Ziarul Financiar",
-      "published": "2026-12-24T11:01:29+00:00",
-      "topics": [
-        "Companii și insolvențe"
       ],
       "region": "romania"
     },
@@ -575,16 +605,6 @@
       "region": "international"
     },
     {
-      "title": "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZWxUSllNUVU4bzlNem1RTHUySjZLQzNFZWVHdTFNbHNZcmlKQ0ZoMjlFUkpHZWs4OXBDSFlsTno5bG9xR0tFQTlXZmxYclVJSmZ6LTRZM190VXpNQWllSXU3bFVZQTNsd3dKTkFwM193WmkxNnFiR2NwdEVhY2JmYy1oNmFVRjRWSmfSAY8BQVVfeXFMTVJhZm8ybk9Xc1FnTVU2Zlg3UHNUbktKb1dMZzNwUWZjTUVjQUFaaHh5dXl6WHphUzNMak5fSFB2Y3FzTkdGUGwyRmU0UmJ5UnJiaHpwSUdTdmtoOVlPdFVyVmE5RFJkRERaWGx1UlNiS3RSbU84aEFlS195aXZCMC1reXlvV0ZiUnpRRjdOWGc?oc=5",
-      "source": "CNBC",
-      "published": "2026-12-23T23:58:09+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
       "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes becomes law - AP News",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYWJBd2l2QW4xUnFFbGg5R0l4UHdHRW04QUdRRVU5UzV4Rzh3TkwzRGNSZ0tkemNTbkVXVFhMZ2Ftbm12WmdDVXVhZTd3SkFoUXhGMkw1LWdGUzZSb3AwY1hLRC1WQU9sSGIxSTRQS1h2VjE0eEJ6WTE5a05YLV9tbWRvS09jYU5qZTJEcW9yOG9IRXNWTUF2eTNRdHVOdGVsV2c?oc=5",
       "source": "Associated Press",
@@ -601,6 +621,16 @@
       "published": "2026-12-23T23:39:48+00:00",
       "topics": [
         "Macroeconomie",
+        "Energie și piețe"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Brazil police foil group alleged to be plotting violence before Lula’s inauguration - Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNldIbkdBc0hKYUpuUEtoUlQwY3JEczdnSHRia0gtTXhobUJTX1dRaDM5cmtPV3A5VDcxRldqOVJoUC02WUJqMEtrelRhb3dmZFRkaFBST093TFNDbE9mTlNzay11M1V6VlI3bW5tQUkwUjRxNGNVVVl3WldfVlA4OWRkczI?oc=5",
+      "source": "Financial Times",
+      "published": "2026-12-23T22:28:46+00:00",
+      "topics": [
         "Energie și piețe"
       ],
       "region": "international"
@@ -710,7 +740,7 @@
       "title": "Democrats seek to halt Trump's overhaul of agencies that oversee national parks, wildlife and energy - AP News",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMVkyUk9CQzJ2a1dBWWtTOTNGN2VTQzBVSEdSSVZJaW1WRTAyb2dMRFoyNkxiR2I2SEZ6dHc4bGphYWRieXVEeWtSd0M0a2NWb09TRWhsc09jcjdaaDg1N1R5SWlobS02eTZFNDh0T2Z2LWlxUEwzWmxBUTBCNWhhdmJjeVVMWWxidXZMcWdVTFVJZWlFRjNsdVJlZ2tnQkU4U1dTdTVlZHJ4a3pMamdOazJ5MS1DYkZwTDEw?oc=5",
       "source": "Associated Press",
-      "published": "2026-12-23T20:56:00+00:00",
+      "published": "2026-12-23T20:57:15+00:00",
       "topics": [
         "Energie și piețe"
       ],
@@ -1698,16 +1728,6 @@
       "region": "romania"
     },
     {
-      "title": "Harta scumpirilor din IT care au dat peste cap bugetele companiilor în 2026: serverele standard s-au scumpit - Ziarul Financiar",
-      "url": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxPQTAtci1UMEtSeTNPREpvRVNtZ3lwVWtnV24yVVJPS3k3ZHR6QWd4WkgyOGNkLU5yclI4bGJjeF83eEdicXRsUWh2U25qR0JFWGVoeWM1aGVfZkdhTEo2LV9DQTF3Z1otNThuZzN6dUZDUlRGdlNoSHM2MmpPaklfN0FmZVdMamxKVHR3aFQyMVExOHZ4Z1dBeTVWWHcxZTZQMldZNlhmV1hyd1lmMVV6NDhSQVpkaXpLblBVZHhyWmNRQ1RFVjJOR1d2aHJRLWdVVnV0SE1scXRFT3NJMVF2aGUzSlEtVkdBQ0tkZExtaFdGN2ZjTVFveVZhMkNKSVhrOC1TdzVnSGgxTzZaQjRXVVdPNmhsVlMxa3FndGVjWENpOFJWc3VpYnpIRTRSempFXzdyLXl5bGRoZThNbm1Qb0lKUGhYazJHdF9TNUZpUFF5LTNvVjMzU3YtTFRWZ9IB4AJBVV95cUxQNzlNZkY3dnRrckptUW1aUGt3YTMyMlVlRFQteERBWmtJS3dWSEtPWmJtOW5iWmNKeXJiVExtN2VQUFZEM1FLQUdGaWQ4WHBhTUlJN3ZLaGx2eWhjbWZnaVktNHdaY2NYZTByTEJCN0Y3VUZCdVJoVmh1QU5XMDJoRF9wNE5lRlJ2YnhYOFhiQTNrU2RLd2ZrQmR2NmhQX0Q2TTl5VXBSRldEWWFqZUloeVdNV25UTW9UN19YdXNhYUw2bktuZUptSTJtUFY1S055bVdJUWZ5YW5qb2JzQTF6MUhZT0hhU08xLVdDNmxnNG5jemNSUWh0YjZ2MWdTZUpVc0t2MGdyMC1NR1l2ZzA3a3AwUHFFNGJWa3B0Ynk5T2ViTDhJRTNJU2stRkd0Z3ByOEFkRkNLdGZOV244bXNwM0FHTTJYd3poVDlqRDlBOXdURGR3anJwb1ZQemlEMGdU?oc=5",
-      "source": "Ziarul Financiar",
-      "published": "2026-12-22T22:13:35+00:00",
-      "topics": [
-        "Companii și insolvențe"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Ce a arătat un an de CEC Bank pentru Afaceri Româneşti: firmele mici cer bani pentru... - Ziarul Financiar",
       "url": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxPZ1l5ZjFvNkZvWXQtbDBsbHd3SzRCRFN1dEZKTFUtV1JCdVJBcFhubkhBSFNlWGJua29OVlVCdHN2SldlQzR3RHBTSEhwUXpSN2tKTTNtclQxNmJrMG9vMnlHbkpNZUhGc1FKZ0ZiVHFBbTV5a25ScXIzNW8yS0ZiSnE3eFR4R2d6TldhaGUzUW8wb0lTVlNVdWFxS21WSmpTVkNxWU9rY0V0UnowZzRoMm5vUHNLU0pwWWZOYmJxR2o1SjROUm5kUENUOXQzY1NSWHVvaEpoQl9Udmh3ZHc5UlhDOVI4WkFMa3ZrYWpPRDFZNW5EcmhlMThDR1BHZUJpaWE4bnBVRFFUWkhrbDdaV2VKWlhtYkZobEZFTWozSWhrQ1FNR0Q3T1R5YXdVXzF1VzlqRTMzcUliYjEwUEktOHh2WHFvQmo4eldtNkJfTWhNd3ZrdGFYWQ?oc=5",
       "source": "Ziarul Financiar",
@@ -1913,16 +1933,6 @@
       "region": "romania"
     },
     {
-      "title": "A year of economic progress and pitfalls - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTDY2VkVLZ3lpdlc3MVBaa3J6VDYwT0xvblVvYmdPYlhSUnlXNWRDZkxtZUdkWXNtWVg5VnFqLWc2RUlxV3FNaDBJRTlqNFpPTmJRazNjajNIbEJGanN3WDJYY1JIOFBxd1JqTG5uU1dZSWdjRlpRYkN2RjJpY2lQRXc1ZDg?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-22T18:00:01+00:00",
-      "topics": [
-        "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Protestul drumarilor: Guvernul ar pregăti majorările salariale - Economedia",
       "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxOY2pxbGZhTk9Zd291UldCWWt2RWM4WkRSR1pnazlxRkd1NFR1QWNFRVgyRnlSMmVtN3p1akZPSF96NkFYZVZ3LUlWM2tNSE5Jck1vOXdGdTc5N2E3WFQ2cWNRcEpoc0ZJSmJNTW1haTJTOEE2T2FKMDVsTWlWc1J3blpzWG1obkVzRlFOMFVSdjBCOS1zYUJGY01JclVmdjlUNmV5MTVyVUl6UkRMRHR1Y1YyV1kwdXRTNWN2dk5HcGk4NTEtWkNSc0JNdHhIaExwczFTSFJtRjlSbU9URndmWWhqTDFKekR5dFFDbzVDb3FGT2ZzdFN4TjdiTUY3RFNTQ0xZN29udzRPVVhzNThBdXVzQmNSSW1kWUVITk9EQzNHQy1VTmVIUWxTaDBsYlU2TkczcHRBOHE?oc=5",
       "source": "Economedia",
@@ -2070,16 +2080,6 @@
       "published": "2026-12-22T14:57:13+00:00",
       "topics": [
         "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "IMF Staff Completes the 2026 Article IV Consultation and Reaches Staff-Level Agreement with Chad on the Combined First and Second Reviews under the Extended Credit Facility - International Monetary Fund | IMF",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMk1VUm9tNlJESVFGdGJKNVptUEJ5c01HNkNSWGNLMFlPWkpKT3dsRzV1RFVQV3hzVmhWNlljc1BmZ0w2UWFIbHRNWjJiTTZOVllza1ZWTlU0Y2tfVEc5V3Fpdl92ZHF1blR5WU82OVd0d3lCNnE0ZWFwNVgxZXRGdnNXVTV1NHI5X2g5QVgtUlZSQ3pNcGEwMk9POWN6RTdacnBsRGNLOUhfME8zd05vOUNaTDcydkRPc2VfdUo5THhlV29E?oc=5",
-      "source": "IMF",
-      "published": "2026-12-22T14:26:00+00:00",
-      "topics": [
-        "Bănci și creditare"
       ],
       "region": "international"
     }
