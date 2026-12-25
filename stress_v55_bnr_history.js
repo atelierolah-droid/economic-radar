@@ -19,7 +19,9 @@ const methodology=Object.freeze({
   ]),
   source:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56',
   published:'2026-12-08',
-  dataAsOf:'2026-12-08'
+  dataAsOf:'2026-10-31',
+  publicationDate:'2026-12-08',
+  downloadDate:null
 });
 const observations=Object.freeze([
  // BNR Annual Report 2011, printed p.80: national banking sector, classified gross loans and interest; exact publication day unverified.
