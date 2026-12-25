@@ -15,7 +15,8 @@ test('official BNR ABE quarterly series has exact continuous observations',()=>{
 test('quarterly history never masquerades as monthly or point-in-time data',()=>{
   assert.equal(q.monthlyCoverageEligible,false);
   assert.equal(q.importHistory({pointInTime:true,asOf:'2026-Q3'}).length,0);
-  assert.equal(q.importHistory({asOf:'2020-Q4'}).length,27);
+  // 2014-Q3..Q4 (2) plus 2015-Q1..2020-Q4 (24) = 26 observations.
+  assert.equal(q.importHistory({asOf:'2020-Q4'}).length,26);
   assert.equal(q.importHistory({asOf:'2020-Q4'}).at(-1).period,'2020-Q4');
 });
 
