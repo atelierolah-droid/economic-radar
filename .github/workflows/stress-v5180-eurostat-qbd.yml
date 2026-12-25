@@ -11,86 +11,58 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch official Eurostat quarterly bankruptcy index
+      - name: Fetch and inspect official Eurostat series dimensions
         run: |
           python - <<'PY'
           import json, urllib.request, urllib.parse, hashlib, pathlib
           from datetime import datetime, timezone
-          params = {
-              "lang": "EN", "freq": "Q", "geo": "RO",
-              "indic_bt": "BKRT", "nace_r2": "B-S",
-              "s_adj": "SCA", "unit": "I15"
-          }
+          params = {"lang":"EN","freq":"Q","geo":"RO","indic_bt":"BKRT","s_adj":"SCA","unit":"I15"}
           url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_rb_q?" + urllib.parse.urlencode(params)
           req = urllib.request.Request(url, headers={"Accept":"application/json","User-Agent":"economic-radar-research/1.0"})
           with urllib.request.urlopen(req, timeout=60) as response:
               raw = response.read()
               retrieved = datetime.now(timezone.utc).isoformat()
           data = json.loads(raw)
-          ids = data["id"]
-          sizes = data["size"]
-          dims = data["dimension"]
+          ids, sizes, dims = data["id"], data["size"], data["dimension"]
           assert len(ids) == len(sizes) == len(dims)
           by_id = {k.lower(): k for k in ids}
-          required = {"freq":"Q","geo":"RO","indic_bt":"BKRT","nace_r2":"B-S","s_adj":"SCA","unit":"I15"}
+          required = {"freq":"Q","geo":"RO","indic_bt":"BKRT","s_adj":"SCA","unit":"I15"}
           for name, expected in required.items():
               key = by_id[name]
               labels = dims[key]["category"].get("index", {})
               assert set(labels) == {expected}, (name, labels)
+          nace_key = by_id["nace_r2"]
+          nace_dim = dims[nace_key]["category"]
+          nace_index = nace_dim.get("index", {})
+          nace_labels = nace_dim.get("label", {})
+          assert nace_index, "Eurostat returned no NACE breakdown"
           time_key = by_id["time"]
           time_index = dims[time_key]["category"]["index"]
-          assert time_index, "Eurostat returned no time periods"
-          # JSON-stat flat indexing, preserving the dataset's declared dimension order.
-          strides = []
-          for i in range(len(sizes)):
-              stride = 1
-              for n in sizes[i+1:]:
-                  stride *= n
-              strides.append(stride)
-          value_map = data.get("value", {})
-          status_map = data.get("status", {})
-          time_pos = ids.index(time_key)
-          series = []
-          for label, pos in sorted(time_index.items(), key=lambda x: x[1]):
-              flat = pos * strides[time_pos]
-              value = value_map.get(str(flat)) if isinstance(value_map, dict) else (value_map[flat] if flat < len(value_map) else None)
-              status = status_map.get(str(flat)) if isinstance(status_map, dict) else None
-              if value is not None:
-                  assert isinstance(value, (int,float)) and value >= 0, (label,value)
-              series.append({"period":label,"index_2015_100":value,"flag":status})
-          assert len(series) >= 30, f"Unexpectedly short quarterly history: {len(series)}"
-          assert all(series[i]["period"] < series[i+1]["period"] for i in range(len(series)-1))
-          assert any(x["index_2015_100"] is not None for x in series)
+          assert len(time_index) >= 30, f"Unexpectedly short quarterly history: {len(time_index)}"
+          # Preserve the full JSON-stat payload; do not assume an aggregate code or convert index to counts.
+          pathlib.Path("eurostat-sts-rb-q-romania.json").write_bytes(raw)
           report = {
-              "schema":"eurostat-sts-rb-q-romania-bkrt-v1",
-              "dataset":"sts_rb_q",
-              "doi":"10.2908/sts_rb_q",
-              "sourceUrl":url,
-              "sourceUpdated":data.get("updated"),
-              "retrievedAt":retrieved,
+              "schema":"eurostat-sts-rb-q-romania-bkrt-dimension-probe-v1",
+              "dataset":"sts_rb_q","doi":"10.2908/sts_rb_q","sourceUrl":url,
+              "sourceUpdated":data.get("updated"),"retrievedAt":retrieved,
               "sha256":hashlib.sha256(raw).hexdigest(),
               "definition":"Legal units that started the procedure of being declared bankrupt by court declaration; not all insolvency openings and not firm deaths.",
-              "unit":"Index, 2015=100; never absolute counts",
-              "frequency":"quarterly",
-              "geo":"RO",
-              "nace":"B-S aggregate",
-              "seasonalAdjustment":"SCA (seasonally and calendar adjusted)",
-              "first":series[0]["period"],
-              "last":series[-1]["period"],
-              "observations":len(series),
-              "vintageAvailable":False,
-              "publishedAt":None,
-              "engineEligible":False,
-              "coverageAdded":0,
-              "exclusionReason":"Quarterly index is not a monthly absolute count; Eurostat API exposes latest vintage only. Keep as separately labelled diagnostic until model frequency and point-in-time rules explicitly support it.",
-              "series":series
+              "unit":"Index, 2015=100; never absolute counts","frequency":"quarterly",
+              "geo":"RO","indicator":"BKRT","seasonalAdjustment":"SCA",
+              "timePeriods":sorted(time_index,key=time_index.get),
+              "naceDimensionId":nace_key,
+              "naceCategories":[{"code":code,"label":nace_labels.get(code)} for code in sorted(nace_index,key=nace_index.get)],
+              "vintageAvailable":False,"publishedAt":None,"engineEligible":False,"coverageAdded":0,
+              "exclusionReason":"Quarterly index is not a monthly absolute count; NACE aggregate code must be selected from returned category labels and latest-vintage API cannot reconstruct point-in-time history."
           }
-          pathlib.Path("eurostat-qbd-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-          print(json.dumps({k:v for k,v in report.items() if k!="series"},ensure_ascii=False))
-          print("SERIES",json.dumps(series,ensure_ascii=False))
+          assert report["timePeriods"] == sorted(report["timePeriods"])
+          pathlib.Path("eurostat-qbd-dimension-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: stress-v5180-eurostat-qbd
-          path: eurostat-qbd-report.json
+          path: |
+            eurostat-qbd-dimension-report.json
+            eurostat-sts-rb-q-romania.json
           if-no-files-found: error
