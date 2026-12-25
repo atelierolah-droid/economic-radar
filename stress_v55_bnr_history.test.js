@@ -83,3 +83,15 @@ test('exact June 2021 BNR annual/quarterly evidence stays separate and non-month
  assert.equal(a.importHistory({pointInTime:true}).length,0);
  assert.equal(a.monthlyCoverageEligible,false);
 });
+
+test('all 13 monthly ABE observations match the official October 2026 bulletin table 11.1',()=>{
+ const rows=importHistory('EBA-FINREP-2025-3117');
+ assert.deepEqual(rows.map(o=>[o.period,o.value]),[
+  ['2025-10-31',2.90],['2025-11-30',2.72],['2025-12-31',2.71],
+  ['2026-01-31',2.72],['2026-02-28',2.74],['2026-03-31',2.83],
+  ['2026-04-30',2.84],['2026-05-31',2.92],['2026-06-30',2.89],
+  ['2026-07-31',2.92],['2026-08-31',2.89],['2026-09-30',2.95],
+  ['2026-10-31',2.91]
+ ]);
+ assert.ok(rows.every(o=>o.publicationDate==='2026-12-08'&&o.downloadDate===null));
+});
