@@ -133,3 +133,10 @@ Metadata and limitations:
 The quarterly series is a materially better official historical path than chart digitisation. It supplies 49 exact quarterly observations, but it does not meet the monthly-frequency gate or establish historical publication vintages. Keep `monthlyCoverageEligible=false`, `engineEligible=false`, and the 75% fixed-basket threshold unchanged.
 
 The official report is accessible as HTML and was independently opened during this audit; its displayed rows include 2026-Q3 2.95, 2026-Q2 2.89, 2025-Q4 2.71, 2014-Q4 20.71 and 2014-Q3 21.47. The absence of values before 2014-Q3 is explicit in the report, not a local extraction failure.
+
+
+## Additional accounting-classification transition: IFRS 9 from 1 January 2018
+
+BNR's *Annual Report 2025*, printed page 146, footnote 1, states that the ABE non-performing loans and advances ratio is calculated under BNR Order 9/2017 and that the new IFRS 9 accounting standard was implemented from 1 January 2018. Official source: https://www.bnr.ro/uploads/2025-6raportanual_documentpdf_545_1782459656.pdf#page=147.
+
+This is recorded separately from the January 2012 legacy accounting/reporting discontinuity. IFRS 9 changes the accounting impairment-classification context relevant to the Article 47a(3) NPE definition, but the reviewed source does not establish a numeric discontinuity in the ABE ratio itself on that date. Therefore it is a classification-transition marker and a reason to preserve source vintage and reporting metadata, not permission to splice legacy impairment ratios into ABE NPL or to mechanically adjust the series.
