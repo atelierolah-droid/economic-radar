@@ -38,9 +38,9 @@ test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
  assert.equal(rows.at(-1).value,2.91);
  assert.ok(rows.every(o=>o.source.includes('2026-12-08buletinlunarnr.102026')));
  for(let i=1;i<rows.length;i++){
-  const prev=new Date(rows[i-1].period+'T00:00:00Z');
-  const next=new Date(prev); next.setUTCMonth(next.getUTCMonth()+1);
-  assert.equal(rows[i].period,next.toISOString().slice(0,10));
+  const [year,month]=rows[i-1].period.split('-').map(Number);
+  const nextMonthEnd=new Date(Date.UTC(year,month,0)).toISOString().slice(0,10);
+  assert.equal(rows[i].period,nextMonthEnd);
  }
  assert.ok(rows.every(o=>o.published==='2026-12-08'&&o.engineEligible===false&&o.provisional===true));
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,0);
