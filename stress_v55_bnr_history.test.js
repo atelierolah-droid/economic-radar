@@ -45,7 +45,7 @@ test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
  }
  assert.ok(rows.every(o=>o.published==='2026-12-08'&&o.engineEligible===false&&o.provisional===true));
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,0);
- assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-08'}).length,10);
+ assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-08'}).length,13);
 });
 
 test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
