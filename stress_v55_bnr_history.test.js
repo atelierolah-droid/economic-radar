@@ -22,16 +22,13 @@ test('unknown vintage excluded and no methodology mixing',()=>{
  assert.throws(()=>importHistory('all'));
  assert.equal(monthlyCoverageEligible,false);
 });
-
 test('December 2010 official national NPL remains archival only',()=>{
  const o=importHistory('BNR-standard').find(x=>x.period==='2010-12-31');
  assert.equal(o.value,11.9); assert.equal(o.engineEligible,false); assert.equal(o.published,null); assert.match(o.source,/#page=81$/);
  assert.equal(importHistory('BNR-standard',{pointInTime:true,asOf:'2026-12-17'}).some(x=>x.period===o.period),false);
 });
-
 test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
  const rows=importHistory('EBA-FINREP-2025-3117');
- console.log('BNR_NPL_METHOD_ROWS',JSON.stringify(rows.map(o=>({period:o.period,method:o.method,value:o.value}))));
  assert.equal(rows.length,13);
  assert.equal(rows[0].period,'2025-10-31');
  assert.equal(rows[0].value,2.90);
@@ -47,7 +44,6 @@ test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,0);
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-08'}).length,13);
 });
-
 test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
  const {methodology}=require('./stress_v55_bnr_history');
  assert.equal(methodology.scope,'Romanian legal-person banks');
@@ -59,7 +55,6 @@ test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
  assert.equal(methodology.dataAsOf,'2026-10-31');
  assert.equal(methodology.downloadDate,null);
 });
-
 test('December 2026 BNR publications are reconciled by precision and scope, not overwritten',()=>{
  const {methodology}=require('./stress_v55_bnr_history');
  const p=methodology.publicationComparisons;
@@ -77,4 +72,14 @@ test('December 2026 BNR publications are reconciled by precision and scope, not 
  assert.match(monthly.source,/2026-12-08/);
  assert.match(summary.source,/2026-12-15/);
  assert.match(corporate.source,/2026-12-15/);
+});
+test('exact June 2021 BNR annual/quarterly evidence stays separate and non-monthly',()=>{
+ const a=require('./stress_v55_bnr_annual_history');
+ assert.deepEqual(a.validate(),{observations:6,annual:5,quarterly:1,monthlyCoverageEligible:false});
+ assert.deepEqual(a.observations.map(o=>o.value),[9.62,6.41,4.96,4.09,3.83,3.94]);
+ assert.equal(a.observations[0].period,'2016-12-31');
+ assert.equal(a.observations.at(-1).period,'2021-03-31');
+ assert.ok(a.observations.every(o=>o.published===null&&o.vintageEligible===false&&o.engineEligible===false));
+ assert.equal(a.importHistory({pointInTime:true}).length,0);
+ assert.equal(a.monthlyCoverageEligible,false);
 });
