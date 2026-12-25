@@ -45,6 +45,21 @@ The statement also mentions approximately 1.5–1.6 million active juridical/eco
 - Revision/vintage history: not supplied.
 - Primary ONRC machine-readable source: still required.
 
+## Distinct official-source access attempts
+
+1. ONRC's official portal lists the BPI statistical service ("Statistici BPI") and free "Persoane publicate în BPI" lookup. The BPI service description says statistics can be consulted by bulletin, debtor, tax identifier, registration number, court file and publication interval. This confirms that a structured official statistics service exists, but does not itself provide a public bulk time-series export.
+   - Official portal/service description: https://myportal.onrc.ro/?page_id=567
+   - ONRC BPI service information: https://www.onrc.ro/documente/Flyer_online.pdf
+2. ONRC's legacy statistics endpoints were separately attempted through search/open for the statistics index and direct XLS/PDF paths. The returned pages were "Request Rejected" (support IDs surfaced by the web gateway), so the underlying files could not be retrieved in this run.
+3. The public BERC portal was checked separately and returned "Serviciul este indisponibil" at the time of retrieval: https://portal.berc.onrc.ro/
+4. AGERPRES's 2026-10-27 report was used only as attributed discovery evidence from the ONRC director, not as a substitute for the unavailable primary workbook.
+
+Exact missing access/data:
+- A downloadable ONRC BPI statistics export or authorised API/endpoint;
+- the underlying monthly/quarterly national table, with separate procedure-opening and bankruptcy-status counts;
+- publication dates and any revisions/vintage metadata;
+- clear deduplication rules (procedures versus unique debtors) and compatible population denominator.
+
 ## Ingestion decision
 
 Do not ingest these values into the monthly stress score, fixed-basket nominal coverage numerator, historical monthly coverage, or point-in-time backtest. The evidence is suitable only for a clearly labelled national context panel after source-class labelling, and even that should wait for the primary ONRC source or an explicitly approved secondary-evidence policy.
