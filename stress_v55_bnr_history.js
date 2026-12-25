@@ -1,5 +1,5 @@
 'use strict';
-const source='https://bnr.ro/files/d/Pubs_ro/Lunare/2017bl/2017bl02.pdf#page=59';
+const source='https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56';
 // BNR methodological metadata verified against Monthly Bulletin 10/2026, published 2026-12-08.
 // Table 11.1 covers Romanian legal-person banks only. The ABE NPL ratio is gross
 // carrying amount of non-performing loans and advances (F18.00 lines 005, 070,
