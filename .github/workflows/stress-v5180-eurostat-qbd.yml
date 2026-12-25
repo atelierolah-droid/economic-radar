@@ -51,6 +51,12 @@ jobs:
           assert len(series)==len(time_index)
           assert all(series[i]["period"]<series[i+1]["period"] for i in range(len(series)-1))
           assert any(x["index_2015_100"] is not None for x in series)
+          flags={}
+          for item in series:
+              flag=item["flag"] or "no_flag"
+              flags[flag]=flags.get(flag,0)+1
+          observed=[x for x in series if x["index_2015_100"] is not None]
+          missing=[x["period"] for x in series if x["index_2015_100"] is None]
           report={
             "schema":"eurostat-sts-rb-q-romania-bkrt-v1","dataset":"sts_rb_q","doi":"10.2908/sts_rb_q",
             "sourceUrl":url,"sourceUpdated":data.get("updated"),"retrievedAt":retrieved,
@@ -59,8 +65,12 @@ jobs:
             "unit":"Index, 2015=100; never absolute counts","frequency":"quarterly","geo":"RO",
             "naceCode":"B-S_X_O_S94","naceLabel":"Industry, construction and market services (except public administration and defence; compulsory social security; activities of membership organisations)",
             "indicator":"BKRT","seasonalAdjustment":"SCA","first":series[0]["period"],"last":series[-1]["period"],
-            "observations":len(series),"vintageAvailable":False,"publishedAt":None,"engineEligible":False,"coverageAdded":0,
-            "exclusionReason":"Quarterly index is not a monthly absolute count; latest-vintage API does not reconstruct historical publication vintages.",
+            "observations":len(series),"numericObservations":len(observed),"missingPeriods":missing,
+            "firstNumeric":observed[0]["period"] if observed else None,"lastNumeric":observed[-1]["period"] if observed else None,
+            "observationFlagCounts":flags,"allNumericValuesImputed":bool(observed) and all(x["flag"]=="i" for x in observed),
+            "vintageAvailable":False,"publishedAt":None,"engineEligible":False,"coverageAdded":0,
+            "dataQualityStatus":"diagnostic_only" if missing or (observed and all(x["flag"]=="i" for x in observed)) else "review_required",
+            "exclusionReason":"Quarterly index is not a monthly absolute count; latest-vintage API has no point-in-time snapshots; missing quarters and/or imputation flags prevent use as a validated national count series.",
             "series":series}
           pathlib.Path("eurostat-qbd-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
           print(json.dumps({k:v for k,v in report.items() if k!="series"},ensure_ascii=False))
