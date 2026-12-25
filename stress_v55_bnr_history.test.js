@@ -51,3 +51,22 @@ test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
  assert.equal(methodology.dataAsOf,'2026-10-31');
  assert.equal(methodology.downloadDate,null);
 });
+
+test('December 2026 BNR publications are reconciled by precision and scope, not overwritten',()=>{
+ const {methodology}=require('./stress_v55_bnr_history');
+ const p=methodology.publicationComparisons;
+ assert.equal(p.length,3);
+ const monthly=p.find(x=>x.published==='2026-12-08');
+ const summary=p.find(x=>x.published==='2026-12-15'&&x.role.includes('rounded'));
+ const corporate=p.find(x=>x.scope==='non-financial corporations');
+ assert.equal(monthly.dataAsOf,'2026-09-30');
+ assert.equal(monthly.value,2.95);
+ assert.equal(summary.value,2.9);
+ assert.equal(summary.precision,'one decimal');
+ assert.equal(corporate.value,5.8);
+ assert.equal(corporate.scope,'non-financial corporations');
+ assert.notEqual(corporate.value,monthly.value);
+ assert.match(monthly.source,/2026-12-08/);
+ assert.match(summary.source,/2026-12-15/);
+ assert.match(corporate.source,/2026-12-15/);
+});
