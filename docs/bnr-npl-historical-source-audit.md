@@ -57,3 +57,29 @@ https://www.bnr.ro/12058-buletine-lunare
 ## Result
 
 This audit adds one official historical source and a documented reason not to ingest its chart-derived values. It does not claim increased numeric coverage or eligibility for the stress score.
+
+## New December 2026 publication check
+
+The BNR *Financial Stability Report*, December 2026, was approved by the BNR Board on 2026-12-14 and states that its analysis uses information available through 2026-12-02. This is the report's information cut-off, not a download timestamp and not a substitute for each underlying observation's release vintage.
+
+Official source:
+https://www.bnr.ro/uploads/2026-12-15raportasuprastabilit%C4%83%C8%9Biifinanciare-decembrie2026_documentpdf_545_1797332307.pdf
+
+The report distinguishes three NPL concepts that must remain separate:
+- Banking-system aggregate NPL: 2.9% in September 2026 (rounded narrative figure; the monthly statistical bulletin's 2.95% is the more precise publication for the same reference period).
+- Non-financial corporations' bank-loan NPL: 5.8% in September 2026, versus 5.1% in September 2025.
+- Within non-financial corporations, the report gives 4.6% for corporations and 6.3% for SMEs in September 2026.
+
+The corporate figure is not the banking-system aggregate and must never be substituted into the aggregate series or the fixed-basket score. The report's sectoral charts contain additional breakdowns; values read approximately from charts remain discovery evidence unless an exact table or machine-readable official series is found.
+
+The report also states that the banking-system aggregate NPL ratio was 2.9% in September 2026 and above the EU average. This is consistent with the 2.95% exact value in the December 8 monthly bulletin after rounding, not evidence of a revision.
+
+Provenance distinctions:
+- Report publication/document date: 2026-12-15 (report approved 2026-12-14).
+- Information cut-off: 2026-12-02.
+- Observation date for the quoted NPL rates: 2026-09-30 (corporate sector rates are reported for September 2026).
+- Download timestamp: unavailable; do not invent one.
+
+Source navigation: https://www.bnr.ro/1877-sondaje-date-statistice lists the BNR statistical item “Volumul creditelor și a ratei creditelor neperformante pentru companiile nefinanciare” as updated in September 2026. The page identifies the series but the public HTML extraction in this run did not expose a direct downloadable data file or API endpoint. Continue only through a documented, distinct attempt to obtain the underlying data; do not claim that the series was downloaded.
+
+This update is documentary only. It adds no numeric observation, does not increase monthly-history coverage, does not change `monthlyCoverageEligible=false`, does not change the 75% threshold, and does not enable the NPL series in the engine.
