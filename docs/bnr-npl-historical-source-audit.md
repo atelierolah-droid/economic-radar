@@ -4,9 +4,33 @@ Audit date: 2026-12-25
 Branch: stress-v4-validation
 Scope: official BNR historical evidence for the banking-system non-performing-loan ratio.
 
+## Newly documented structural break: January 2012 IFRS transition
+
+The BNR Monthly Bulletin explicitly states that, starting in January 2012, alignment of the chart of accounts and financial/prudential reporting with IFRS meant that some earlier loan-quality ratios based on financial statements and the numerator “overdue and doubtful claims” could no longer be calculated. BNR replaced them with three different ratios:
+1. net impaired assets of non-bank customers / net loan portfolio of non-bank customers;
+2. net impaired assets of non-bank customers / total net assets;
+3. net impaired assets of non-bank customers / total liabilities.
+
+These are not the same numerator/denominator as the later ABE NPL ratio. They must be represented as distinct indicator definitions and must not be spliced into a single continuous NPL series.
+
+The current ABE NPL ratio is defined using gross carrying amounts in FINREP F18.00: the gross carrying amount of non-performing loans and advances (lines 005, 070, 191 and 221, column 60) divided by the total gross carrying amount of loans and advances (same lines, column 10). Under the ABE/CRR definition, non-performing exposures include defaulted exposures under CRR Article 178, accounting-impaired exposures, specified probation/restructured exposures and certain off-balance-sheet commitments and financial guarantees under Article 47a(3).
+
+Official source documenting the break and formula:
+https://www.bnr.ro/uploads/2026-09buletinlunar-iulie_documentpdf_545_1788780813.pdf#page=77
+
+The retrieved Monthly Bulletin is the July 2026 issue (published in the September 2026 upload path). The page is an explanatory methodological note, not a historical raw data table. Its upload/download timestamp is not inferred from the URL.
+
+Implementation consequence:
+- keep pre-2012 “overdue and doubtful claims” based ratios in a separate legacy regime;
+- keep the three post-IFRS impairment ratios separate from ABE NPL;
+- keep ABE NPL as its own FINREP/CRR regime;
+- do not use a change in the label “NPL” as evidence of methodological continuity;
+- no observations or score weights are changed by this note.
+
 ## Newly verified official source
 
 BNR, *Financial Stability Report*, June 2022, printed page 64 / PDF page 65, Graph 3.10:
+
 https://www.bnr.ro/uploads/publicatii/RSF_062022.pdf#page=65
 
 The graph covers annual observations from 2014 through 2021 and March 2022. The indexed textual extraction describes the plotted NPL-rate labels as values read approximately from the chart:
@@ -22,6 +46,7 @@ The graph covers annual observations from 2014 through 2021 and March 2022. The 
 - March 2022: approximately 3.3%
 
 BNR, *Financial Stability Report*, June 2021, printed page 53 / PDF page 74, Graph 3.11, independently shows a quarterly/monthly path from December 2014 to March 2021, but its values are graphical rather than a machine-readable table:
+
 https://www.bnr.ro/uploads/publicatii/RSF_2021.pdf#page=74
 
 ## Ingestion decision
@@ -33,6 +58,7 @@ They are not eligible for the monthly fixed-basket score, 36-observation history
 ## Current exact statistical series
 
 The latest directly tabulated BNR ABE NPL series remains the October 2026 Monthly Bulletin, table 11.1, pp. 55–56:
+
 https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56
 
 - Observation period ends: 2026-10-31
@@ -42,11 +68,12 @@ https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_17967
 - Definition: ABE non-performing exposures under CRR Article 47a(3), with FINREP F18.00 gross carrying amounts; keep separate from accounting impairment ratios and sector-specific corporate NPL rates.
 
 The BNR monthly bulletin archive currently lists October 2026 as its latest issue:
+
 https://www.bnr.ro/12058-buletine-lunare
 
 ## Methodological and coverage constraints
 
-1. Preserve the existing separate methodology regimes in the adapter; do not splice national, pre-2015 FINREP, later FINREP, and current ABE series.
+1. Preserve the existing separate methodology regimes in the adapter; do not splice national, pre-2012 legacy ratios, post-2012 IFRS impairment ratios, and ABE NPL.
 2. A publication date is not a download timestamp.
 3. Historical chart values are not point-in-time vintages unless the original release date is evidenced.
 4. Annual or chart-derived observations do not satisfy a monthly-history gate.
@@ -56,7 +83,7 @@ https://www.bnr.ro/12058-buletine-lunare
 
 ## Result
 
-This audit adds one official historical source and a documented reason not to ingest its chart-derived values. It does not claim increased numeric coverage or eligibility for the stress score.
+This audit adds an official methodological break date and explicit definitions. It adds no numeric observation and does not increase monthly coverage.
 
 ## New December 2026 publication check
 
