@@ -21,7 +21,12 @@ const methodology=Object.freeze({
   published:'2026-12-08',
   dataAsOf:'2026-10-31',
   publicationDate:'2026-12-08',
-  downloadDate:null
+  downloadDate:null,
+  publicationComparisons:Object.freeze([
+    Object.freeze({published:'2026-12-08',dataAsOf:'2026-09-30',value:2.95,unit:'percent',precision:'two decimals',source:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56',role:'monthly statistical table; exact published value'}),
+    Object.freeze({published:'2026-12-15',dataAsOf:'2026-09-30',value:2.9,unit:'percent',precision:'one decimal',source:'https://www.bnr.ro/uploads/2026-12-15raportasuprastabilitatiiifinanciare-decembrie2026_documentpdf_545_1797332307.pdf#page=87',role:'financial stability narrative; rounded summary, not a revision'}),
+    Object.freeze({published:'2026-12-15',dataAsOf:'2026-09-30',value:5.8,unit:'percent',precision:'one decimal',scope:'non-financial corporations',source:'https://www.bnr.ro/uploads/2026-12-15raportasuprastabilitatiiifinanciare-decembrie2026_documentpdf_545_1797332307.pdf#page=62',role:'sector-specific corporate NPL; never substitute for banking-system aggregate'})
+  ])
 });
 const observations=Object.freeze([
  // BNR Annual Report 2011, printed p.80: national banking sector, classified gross loans and interest; exact publication day unverified.
