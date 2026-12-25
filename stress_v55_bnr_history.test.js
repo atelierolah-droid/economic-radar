@@ -47,5 +47,7 @@ test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
  assert.match(methodology.denominator,/F18\.00.*column 10/);
  assert.deepEqual(methodology.breaks.map(x=>x.effective),['2012-01','2014-06','2021-06','2025-01']);
  assert.equal(methodology.published,'2026-12-08');
- assert.equal(methodology.dataAsOf,'2026-12-08');
+ assert.equal(methodology.publicationDate,'2026-12-08');
+ assert.equal(methodology.dataAsOf,'2026-10-31');
+ assert.equal(methodology.downloadDate,null);
 });
