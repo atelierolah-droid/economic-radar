@@ -31,6 +31,7 @@ test('December 2010 official national NPL remains archival only',()=>{
 
 test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
  const rows=importHistory('EBA-FINREP-2025-3117');
+ console.log('BNR_NPL_METHOD_ROWS',JSON.stringify(rows.map(o=>({period:o.period,method:o.method,value:o.value}))));
  assert.equal(rows.length,13);
  assert.equal(rows[0].period,'2025-10-31');
  assert.equal(rows[0].value,2.90);
