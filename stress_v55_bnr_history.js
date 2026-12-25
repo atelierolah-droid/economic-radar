@@ -1,5 +1,26 @@
 'use strict';
 const source='https://bnr.ro/files/d/Pubs_ro/Lunare/2017bl/2017bl02.pdf#page=59';
+// BNR methodological metadata verified against Monthly Bulletin 10/2026, published 2026-12-08.
+// Table 11.1 covers Romanian legal-person banks only. The ABE NPL ratio is gross
+// carrying amount of non-performing loans and advances (F18.00 lines 005, 070,
+// 191, 221; column 60) divided by gross carrying amount of total loans and
+// advances (same lines; column 10). Do not splice with accounting impairment ratios.
+const methodology=Object.freeze({
+  scope:'Romanian legal-person banks',
+  indicator:'ABE non-performing loans and advances ratio',
+  unit:'percent',
+  numerator:'FINREP F18.00 lines 005,070,191,221 column 60; gross carrying amount of non-performing loans and advances',
+  denominator:'FINREP F18.00 lines 005,070,191,221 column 10; gross carrying amount of total loans and advances',
+  breaks:Object.freeze([
+    Object.freeze({effective:'2012-01',kind:'accounting/reporting',detail:'IFRS transition; earlier accounting-based portfolio-quality ratios replaced and are not directly spliceable.'}),
+    Object.freeze({effective:'2014-06',kind:'supervisory reporting',detail:'Commission Regulation (EU) 680/2014 supervisory reporting framework.'}),
+    Object.freeze({effective:'2021-06',kind:'supervisory reporting',detail:'Regulation (EU) 451/2021 replaced 680/2014.'}),
+    Object.freeze({effective:'2025-01',kind:'supervisory reporting',detail:'Regulation (EU) 3117/2024 replaced 451/2021; ABE NPL definition mapped to CRR Article 47a(3).'})
+  ]),
+  source:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56',
+  published:'2026-12-08',
+  dataAsOf:'2026-12-08'
+});
 const observations=Object.freeze([
  // BNR Annual Report 2011, printed p.80: national banking sector, classified gross loans and interest; exact publication day unverified.
  Object.freeze({period:'2010-12-31',value:11.9,method:'BNR-standard',unit:'percent',published:null,engineEligible:false,source:'https://www.bnr.ro/uploads/2011-6-annualreport_documentpdf_545_1733482882.pdf#page=81'}),
@@ -18,4 +39,4 @@ function importHistory(method,{pointInTime=false,asOf=null}={}){
 }
 // Table 11.1, footnotes 4–6: May 2014 standard approach series discontinued;
 // June 2015 FINREP denominator/reporting change. No interpolation or vintage inference.
-module.exports={observations,importHistory,monthlyCoverageEligible:false,blocker:'Incomplete monthly history and engine compatibility not established',methodologySource:source};
+module.exports={observations,methodology,importHistory,monthlyCoverageEligible:false,blocker:'Incomplete monthly history and engine compatibility not established',methodologySource:source};
