@@ -83,3 +83,26 @@ Provenance distinctions:
 Source navigation: https://www.bnr.ro/1877-sondaje-date-statistice lists the BNR statistical item “Volumul creditelor și a ratei creditelor neperformante pentru companiile nefinanciare” as updated in September 2026. The page identifies the series but the public HTML extraction in this run did not expose a direct downloadable data file or API endpoint. Continue only through a documented, distinct attempt to obtain the underlying data; do not claim that the series was downloaded.
 
 This update is documentary only. It adds no numeric observation, does not increase monthly-history coverage, does not change `monthlyCoverageEligible=false`, does not change the 75% threshold, and does not enable the NPL series in the engine.
+
+## Newly recovered exact quarterly BNR series — interactive database
+
+Distinct retrieval attempt completed on 2026-12-25: the BNR interactive-database report endpoint exposes the exact series **IAICT_RCNNABE**, “Rata creditelor neperformante potrivit definiției ABE”, in percent. The report explicitly warns that observations are provisional and may be revised periodically.
+
+Official report URL:
+https://www.bnr.ro/report?i=eNrzdPR0DokPcvbzc3Ry1QEAHoQD7w
+
+The report currently returns 49 consecutive quarterly observations from 2014-Q3 through 2026-Q3. 2014-Q1 and Q2, and all earlier quarters displayed by the report, are missing (“-”); they are not imputed. The exact quarterly values are preserved in `stress_v55_bnr_quarterly_history.js`, series code IAICT_RCNNABE, with one row per quarter. Latest observation: 2026-Q3 = 2.95%.
+
+Metadata and limitations:
+- Frequency: quarterly; unit: percent.
+- Scope: aggregate indicators for credit institutions, not the corporate-only NPL series and not the IFN portfolio.
+- Definition: ABE NPL ratio (the report's explicit label).
+- Provisional/revision status: explicitly stated by BNR.
+- Report publication date: not exposed on the report page.
+- Download/retrieval timestamp: not exposed by the source; do not infer it from this audit date.
+- Vintage history: not supplied. The adapter therefore returns no observations for point-in-time requests.
+- Eligibility: quarterly archive only; never count these observations as monthly coverage and never feed them into the monthly fixed-basket score.
+
+The quarterly series is a materially better official historical path than chart digitisation. It supplies 49 exact quarterly observations, but it does not meet the monthly-frequency gate or establish historical publication vintages. Keep `monthlyCoverageEligible=false`, `engineEligible=false`, and the 75% fixed-basket threshold unchanged.
+
+The official report is accessible as HTML and was independently opened during this audit; its displayed rows include 2026-Q3 2.95, 2026-Q2 2.89, 2025-Q4 2.71, 2014-Q4 20.71 and 2014-Q3 21.47. The absence of values before 2014-Q3 is explicit in the report, not a local extraction failure.
