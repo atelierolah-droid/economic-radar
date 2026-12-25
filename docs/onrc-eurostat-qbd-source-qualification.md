@@ -61,3 +61,22 @@ Do not infer absolute counts from index values. Do not mix quarterly legal-unit 
 The metadata's 100% administrative-source coverage describes the QBD population, not Economic Radar's fixed nominal indicator coverage. It grants no automatic coverage credit. Keep current and historical 75% thresholds unchanged until the exact series is retrieved, validated and mapped to the fixed nominal basket.
 
 No score, weights, V3.2 behaviour, `main`, or Pages deployment is changed by this source qualification.
+
+
+## Access-channel clarification (verified 2026-12-26)
+
+A fresh review of the Romania national reference metadata (metadata updated 8 June 2026) resolves an important ambiguity:
+
+- Section 3.1 says the INS collects quarterly QBD data as absolute values from the Trade Register and Statistical Business Register.
+- Section 8.3 says INS transmits those absolute values to Eurostat through e-DAMIS/SDMX within 40 calendar days after quarter-end, with no external pre-release access.
+- Sections 10.2–10.4 explicitly report no national news release, publication, online database, or microdata access for this QBD series.
+- Section 10.5 says the data are sent to Eurostat for European aggregates and national-data dissemination. The public Eurostat dissemination product is the index series, not the underlying INS absolute-count submission.
+
+Official source reviewed on 2026-12-26:
+https://ec.europa.eu/eurostat/cache/metadata/en/sts_tot_rb_esms_ro.htm
+
+Operational consequence: the public Eurostat API endpoint `sts_rb_q` cannot be treated as a route to the INS absolute-count payload. The current public endpoint returns an index (2015=100), with observation flags and missing periods. The prior probe found 36 numeric observations, all flagged `i`, and 11 unavailable quarters through 2026-Q3. These remain diagnostic-only and contribute zero to nominal coverage.
+
+The remaining acquisition route for absolute counts is an authorised INS/ONRC administrative export or a separately published official INS table/file. No such publicly downloadable QBD absolute-count resource was verified in this run. Do not retry the same public index endpoint expecting counts; do not reverse-engineer counts from the index.
+
+This access clarification does not change the separate ONRC BPI insolvency series, the fixed nominal basket, the 75% current/historical coverage gates, any score, V3.2, main, or Pages.
