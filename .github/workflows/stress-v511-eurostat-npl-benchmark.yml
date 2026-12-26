@@ -1,0 +1,21 @@
+name: Stress Eurostat ECB NPL benchmark
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths:
+      - 'stress_v511_eurostat_npl_benchmark.js'
+      - 'stress_v511_eurostat_npl_benchmark.test.js'
+      - '.github/workflows/stress-v511-eurostat-npl-benchmark.yml'
+  workflow_dispatch:
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test JSON-stat parser
+        run: node --test stress_v511_eurostat_npl_benchmark.test.js
+      - name: Fetch and validate official Eurostat ECB series
+        run: node stress_v511_eurostat_npl_benchmark.js
