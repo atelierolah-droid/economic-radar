@@ -1,0 +1,19 @@
+name: Stress BNR live source reconciliation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  reconcile-official-quarterly-series:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stress-v4-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile every published BNR quarterly cell
+        run: node stress_v55_bnr_live_source_check.js
