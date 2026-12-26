@@ -16,7 +16,8 @@ function checkInputs(r,old,partial){
  for(const [k,d] of Object.entries(old.domesticSnapshot.domains)){
   for(const a of d.details){
    const b=r.domesticSnapshot.domains[k].details.find(x=>x.id===a.id);
-   assert.ok(b&&(!a.period||b.period>=a.period)&&(!b.period||b.period<=r.asOf),a.id+' regressed');
+   assert.ok(b&&(!a.period||b.period),a.id+' missing: source returned no observation');
+   assert.ok((!a.period||b.period>=a.period)&&(!b.period||b.period<=r.asOf),a.id+' regressed');
    if(Number.isFinite(a.score))assert.ok(Number.isFinite(b.score)&&Number.isFinite(b.value),a.id+' missing');
   }
  }
