@@ -1,5 +1,7 @@
 name: Stress BNR live source reconciliation
 on:
+  push:
+    branches: [stress-v4-validation]
   workflow_dispatch:
   schedule:
     - cron: '17 5 * * 1'
