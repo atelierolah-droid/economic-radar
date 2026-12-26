@@ -2,52 +2,27 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {extractSeries}=require('./stress_v511_eurostat_npl_benchmark');
-test('extracts only Romania annual percent observations from JSON-stat',()=>{
- const fixture={
-  id:['freq','unit','geo','time'],size:[1,1,1,2],
+function fixture({geo='RO',sector='67',values=[20.7,13.4],time=['2014','2015']}={}){
+ return {
+  id:['freq','unit','geo','sector','time'],size:[1,1,1,1,time.length],
   dimension:{
    freq:{category:{index:{A:0}}},unit:{category:{index:{PC:0}}},
-   geo:{category:{index:{RO:0}}},time:{category:{index:{'2014':0,'2015':1}}}
-  },value:[20.7,13.4]
+   geo:{category:{index:{[geo]:0}}},sector:{category:{index:{[sector]:0}}},
+   time:{category:{index:Object.fromEntries(time.map((v,i)=>[v,i]))}}
+  },value:values
  };
- const rows=extractSeries(fixture);
+}
+test('extracts only Romania annual percent observations for ECB reporting sector 67',()=>{
+ const rows=extractSeries(fixture());
  assert.deepEqual(rows.map(x=>[x.period,x.value]),[['2014',20.7],['2015',13.4]]);
  assert.ok(rows.every(x=>x.frequency==='annual'&&x.unit==='percent'&&x.geo==='RO'));
 });
-test('rejects wrong/missing dimensions instead of silently relabelling data',()=>{
- const fixture={id:['freq','unit','geo','time'],size:[1,1,1,1],dimension:{
-  freq:{category:{index:{A:0}}},unit:{category:{index:{PC:0}}},
-  geo:{category:{index:{BG:0}}},time:{category:{index:{'2014':0}}}
- },value:[2.0]};
- assert.throws(()=>extractSeries(fixture),/dimension mismatch/);
-});
+test('rejects wrong geography',()=>assert.throws(()=>extractSeries(fixture({geo:'BG'})),/dimension mismatch/));
+test('rejects a different reporting sector',()=>assert.throws(()=>extractSeries(fixture({sector:'47'})),/dimension mismatch/));
 test('does not convert missing Eurostat cells to zero',()=>{
- const fixture={id:['freq','unit','geo','time'],size:[1,1,1,2],dimension:{
-  freq:{category:{index:{A:0}}},unit:{category:{index:{PC:0}}},
-  geo:{category:{index:{RO:0}}},time:{category:{index:{'2014':0,'2015':1}}}
- },value:[2.0,null]};
- assert.deepEqual(extractSeries(fixture).map(x=>x.period),['2014']);
+ assert.deepEqual(extractSeries(fixture({values:[2.0,null]})).map(x=>x.period),['2014']);
 });
-
-test('rejects unfiltered extra reporting-sector dimensions',()=>{
- const fixture={
-  id:['freq','unit','geo','sector','time'],size:[1,1,1,2,1],
-  dimension:{
-   freq:{category:{index:{A:0}}},unit:{category:{index:{PC:0}}},
-   geo:{category:{index:{RO:0}}},sector:{category:{index:{S1:0,S2:1}}},
-   time:{category:{index:{'2014':0}}}
-  },value:[2.0,3.0]
- };
- assert.throws(()=>extractSeries(fixture),/unfiltered reporting sector/);
-});
-
-
-test('supports sparse JSON-stat value objects without coercing absent cells to zero',()=>{
- const fixture={
-  id:['freq','unit','geo','time'],size:[1,1,1,3],dimension:{
-   freq:{category:{index:{A:0}}},unit:{category:{index:{PC:0}}},
-   geo:{category:{index:{RO:0}}},time:{category:{index:{'2014':0,'2015':1,'2016':2}}}
-  },value:{'0':2.0,'2':4.0}
- };
- assert.deepEqual(extractSeries(fixture).map(x=>[x.period,x.value]),[['2014',2.0],['2016',4.0]]);
+test('supports sparse JSON-stat values without coercing absent cells to zero',()=>{
+ const f=fixture({values:{'0':2.0,'2':4.0},time:['2014','2015','2016']});
+ assert.deepEqual(extractSeries(f).map(x=>[x.period,x.value]),[['2014',2.0],['2016',4.0]]);
 });
