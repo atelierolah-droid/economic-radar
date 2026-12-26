@@ -117,3 +117,11 @@ test('official November 2024 bulletin recovers six exact missing monthly ABE obs
  assert.ok(recovered.every(o=>o.engineEligible!==true));
  assert.equal(monthlyCoverageEligible,false);
 });
+
+test('legacy BNR observations with inherited series URLs are explicitly not row-verified',()=>{
+ const rows=observations.filter(o=>['BNR-standard','BNR-national','EBA-FINREP-pre-2015-06','EBA-FINREP'].includes(o.method)&&o.period>='2013-01-01'&&o.period<='2017-12-31');
+ assert.ok(rows.length>0);
+ assert.ok(rows.every(o=>o.sourceStatus==='series-level-reference-not-row-verified'));
+ assert.ok(rows.every(o=>o.engineEligible===false));
+ assert.ok(rows.every(o=>o.published===null));
+});
