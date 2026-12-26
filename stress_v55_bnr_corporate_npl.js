@@ -16,7 +16,7 @@ const observations=Object.freeze([
 function validate(){
   const keys=new Set();
   for(const o of observations){
-    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(o.period)||!Number.isFinite(o.value)||o.value<0||o.value>100)throw new Error('Invalid BNR corporate NPL observation');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(o.period)||!Number.isFinite(o.value)||o.value<0||o.value>100)throw new Error('Invalid BNR corporate NPL observation');
     if(o.scope!=='non-financial-corporations'||o.unit!=='percent'||o.frequency!=='annual-snapshot'||o.engineEligible!==false)throw new Error('Corporate NPL scope/frequency/eligibility mismatch');
     if(o.published!=='2026-12-15'||o.source!==source)throw new Error('BNR publication provenance mismatch');
     const key=[o.period,o.currency].join('|'); if(keys.has(key))throw new Error('Duplicate corporate NPL observation'); keys.add(key);
