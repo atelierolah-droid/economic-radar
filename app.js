@@ -128,7 +128,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
    const all=metrics.filter(m=>m.group===i),used=valid.filter(m=>m.group===i);
    return {name,score:mean(used),weight:weight(all),used:weight(used)};
  });
- const score=coverage>=60&&parts.filter(g=>g.used).length>=3?mean(valid):null;
+ const score=coverage>=75&&parts.filter(g=>g.used).length>=3?mean(valid):null;
  return {score,coverage,parts,metrics,today};
 }
 
