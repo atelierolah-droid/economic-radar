@@ -1,8 +1,8 @@
 'use strict';
 
 // Read-only Eurostat/ECB annual NPL benchmark. This is NOT the BNR national-legal-entity series.
-const source = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tipsbd10?freq=A&geo=RO&unit=PC&lang=EN';
-const expected = Object.freeze({ dataset:'tipsbd10', geo:'RO', freq:'A', unit:'PC' });
+const source = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tipsbd10?freq=A&geo=RO&unit=PC&sector=67&lang=EN';
+const expected = Object.freeze({ dataset:'tipsbd10', geo:'RO', freq:'A', unit:'PC', sector:'67' });
 
 function categoryCodes(dimension) {
   const index = dimension && dimension.category && dimension.category.index;
@@ -17,12 +17,12 @@ function extractSeries(json) {
     throw new Error('Unexpected Eurostat JSON-stat structure; top-level keys='+keys);
   }
   const ids = json.id;
-  const required = ['freq','geo','unit','time'];
+  const required = ['freq','geo','unit','sector','time'];
   if (ids.length !== required.length || required.some(id => !ids.includes(id))) {
     throw new Error('Unexpected Eurostat dimensions; refusing implicit selection of an unfiltered reporting sector');
   }
   const dims = ids.map(id => categoryCodes(json.dimension[id]));
-  const wanted = {freq:'A',geo:'RO',unit:'PC'};
+  const wanted = {freq:'A',geo:'RO',unit:'PC',sector:'67'};
   const positions = {};
   for (const [key, code] of Object.entries(wanted)) {
     const d = ids.indexOf(key);
