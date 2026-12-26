@@ -28,3 +28,15 @@ test('does not convert missing Eurostat cells to zero',()=>{
  },value:[2.0,null]};
  assert.deepEqual(extractSeries(fixture).map(x=>x.period),['2014']);
 });
+
+test('rejects unfiltered extra reporting-sector dimensions',()=>{
+ const fixture={
+  id:['freq','unit','geo','sector','time'],size:[1,1,1,2,1],
+  dimension:{
+   freq:{category:{index:{A:0}}},unit:{category:{index:{PC:0}}},
+   geo:{category:{index:{RO:0}}},sector:{category:{index:{S1:0,S2:1}}},
+   time:{category:{index:{'2014':0}}}
+  },value:[2.0,3.0]
+ };
+ assert.throws(()=>extractSeries(fixture),/unfiltered reporting sector/);
+});
