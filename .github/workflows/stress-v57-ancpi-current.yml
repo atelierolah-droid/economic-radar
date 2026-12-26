@@ -1,0 +1,18 @@
+name: Stress ANCPI current release
+on:
+  push:
+    branches: [stress-v4-validation]
+    paths:
+      - 'stress_v57_ancpi_current.js'
+      - 'stress_v57_ancpi_current.test.js'
+      - '.github/workflows/stress-v57-ancpi-current.yml'
+  workflow_dispatch:
+jobs:
+  release-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node --test stress_v57_ancpi_current.test.js
