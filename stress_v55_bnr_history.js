@@ -1,5 +1,5 @@
 'use strict';
-const source='https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56';
+const source='https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46';
 // BNR methodological metadata verified against Monthly Bulletin 10/2026, published 2026-12-08.
 // Table 11.1 covers Romanian legal-person banks only. The ABE NPL ratio is gross
 // carrying amount of non-performing loans and advances (F18.00 lines 005, 070,
@@ -18,13 +18,13 @@ const methodology=Object.freeze({
     Object.freeze({effective:'2021-06',kind:'supervisory reporting',detail:'Regulation (EU) 451/2021 replaced 680/2014.'}),
     Object.freeze({effective:'2025-01',kind:'supervisory reporting',detail:'Regulation (EU) 3117/2024 replaced 451/2021; ABE NPL definition mapped to CRR Article 47a(3).'})
   ]),
-  source:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56',
+  source:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46',
   published:'2026-12-08',
   dataAsOf:'2026-10-31',
   publicationDate:'2026-12-08',
   downloadDate:null,
   publicationComparisons:Object.freeze([
-    Object.freeze({published:'2026-12-08',dataAsOf:'2026-09-30',value:2.95,unit:'percent',precision:'two decimals',source:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56',role:'monthly statistical table; exact published value'}),
+    Object.freeze({published:'2026-12-08',dataAsOf:'2026-09-30',value:2.95,unit:'percent',precision:'two decimals',source:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46',role:'monthly statistical table; exact published value'}),
     Object.freeze({published:'2026-12-15',dataAsOf:'2026-09-30',value:2.9,unit:'percent',precision:'one decimal',source:'https://www.bnr.ro/uploads/2026-12-15raportasuprastabilitatiiifinanciare-decembrie2026_documentpdf_545_1797332307.pdf#page=87',role:'financial stability narrative; rounded summary, not a revision'}),
     Object.freeze({published:'2026-12-15',dataAsOf:'2026-09-30',value:5.8,unit:'percent',precision:'one decimal',scope:'non-financial corporations',source:'https://www.bnr.ro/uploads/2026-12-15raportasuprastabilitatiiifinanciare-decembrie2026_documentpdf_545_1797332307.pdf#page=62',role:'sector-specific corporate NPL; never substitute for banking-system aggregate'})
   ])
@@ -45,7 +45,7 @@ const observations=Object.freeze([
 // Bulletin-wide note says some data are provisional, but table 11.1 does not flag these rows individually;
 // preserve that status as unspecified rather than assigning provisional=true to every observation.
  // ABE NPL ratio; reporting framework cites Commission Implementing Regulation (EU) 2024/3117 from 2025-01-01.
- ...[['2025-10-31',2.90],['2025-11-30',2.72],['2025-12-31',2.71],['2026-01-31',2.72],['2026-02-28',2.74],['2026-03-31',2.83],['2026-04-30',2.84],['2026-05-31',2.92],['2026-06-30',2.89],['2026-07-31',2.92],['2026-08-31',2.89],['2026-09-30',2.95],['2026-10-31',2.91]].map(([period,value])=>Object.freeze({period,value,method:'EBA-FINREP-2025-3117',unit:'percent',published:'2026-12-08',publicationDate:'2026-12-08',downloadDate:null,provisionalStatus:'not_individually_identified_in_bulletin',engineEligible:false,source:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56'}))
+ ...[['2025-10-31',2.90],['2025-11-30',2.72],['2025-12-31',2.71],['2026-01-31',2.72],['2026-02-28',2.74],['2026-03-31',2.83],['2026-04-30',2.84],['2026-05-31',2.92],['2026-06-30',2.89],['2026-07-31',2.92],['2026-08-31',2.89],['2026-09-30',2.95],['2026-10-31',2.91]].map(([period,value])=>Object.freeze({period,value,method:'EBA-FINREP-2025-3117',unit:'percent',published:'2026-12-08',publicationDate:'2026-12-08',downloadDate:null,provisionalStatus:'not_individually_identified_in_bulletin',engineEligible:false,source:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46'}))
 ]);
 function importHistory(method,{pointInTime=false,asOf=null}={}){
  if(!['BNR-standard','BNR-IFRS-transition','BNR-national','EBA-FINREP-pre-2015-06','EBA-FINREP','EBA-FINREP-2024-bulletin','EBA-FINREP-2025-3117'].includes(method))throw new Error('Explicit NPL methodology required');
@@ -53,4 +53,4 @@ function importHistory(method,{pointInTime=false,asOf=null}={}){
 }
 // Table 11.1, footnotes 4–6: May 2014 standard approach series discontinued;
 // June 2015 FINREP denominator/reporting change. No interpolation or vintage inference.
-module.exports={observations,methodology,importHistory,monthlyCoverageEligible:false,blocker:'Incomplete monthly history and engine compatibility not established',methodologySource:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56'};
+module.exports={observations,methodology,importHistory,monthlyCoverageEligible:false,blocker:'Incomplete monthly history and engine compatibility not established',methodologySource:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46'};
