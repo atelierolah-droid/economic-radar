@@ -1,6 +1,6 @@
 # BNR NPL historical source audit
 
-Audit date: 2026-12-25
+Audit date: 2026-12-26
 Branch: stress-v4-validation
 Scope: official BNR historical evidence for the banking-system non-performing-loan ratio.
 
@@ -57,9 +57,9 @@ They are not eligible for the monthly fixed-basket score, 36-observation history
 
 ## Current exact statistical series
 
-The latest directly tabulated BNR ABE NPL series remains the October 2026 Monthly Bulletin, table 11.1, pp. 55–56:
+The latest directly tabulated BNR ABE NPL series remains the October 2026 Monthly Bulletin, table 11.1, printed pages 55–56. The relevant continuation containing the latest observations is printed page 56, which is PDF page 46 (PDF page numbering, not the printed page number):
 
-https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=56
+https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46
 
 - Observation period ends: 2026-10-31
 - Value: 2.91 percent
