@@ -35,6 +35,8 @@ test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
  assert.equal(rows.at(-1).period,'2026-10-31');
  assert.equal(rows.at(-1).value,2.91);
  assert.ok(rows.every(o=>o.source.includes('2026-12-08buletinlunarnr.102026')));
+ assert.ok(rows.every(o=>o.source.endsWith('#page=46')));
+ assert.ok(require('./stress_v55_bnr_history').methodology.source.endsWith('#page=46'));
  for(let i=1;i<rows.length;i++){
   const [year,month]=rows[i-1].period.split('-').map(Number);
   const nextMonthEnd=new Date(Date.UTC(year,month+1,0)).toISOString().slice(0,10);
