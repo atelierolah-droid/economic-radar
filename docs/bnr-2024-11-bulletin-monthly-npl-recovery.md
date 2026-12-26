@@ -8,7 +8,7 @@ Priority: V5.5
 
 BNR, *Buletin lunar — Noiembrie 2024*, statistical section, table 11.1, printed pages 55–56:
 
-https://www.bnr.ro/uploads/2024-11buletinlunar_documentpdf_545_1736513112.pdf#page=56
+https://www.bnr.ro/uploads/2024-11buletinlunar_documentpdf_545_1736513112.pdf#page=46
 
 The PDF front matter states that statistical data used were those available on 10 January 2025 and warns that some data are provisional and may be revised in later publications. That date is recorded as the information cut-off, **not** asserted to be the publication date. A precise first-publication timestamp and a download timestamp are not independently exposed by the retrieved document; both remain null.
 
