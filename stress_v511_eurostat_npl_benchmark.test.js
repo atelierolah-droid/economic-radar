@@ -40,3 +40,14 @@ test('rejects unfiltered extra reporting-sector dimensions',()=>{
  };
  assert.throws(()=>extractSeries(fixture),/unfiltered reporting sector/);
 });
+
+
+test('supports sparse JSON-stat value objects without coercing absent cells to zero',()=>{
+ const fixture={
+  id:['freq','unit','geo','time'],size:[1,1,1,3],dimension:{
+   freq:{category:{index:{A:0}}},unit:{category:{index:{PC:0}}},
+   geo:{category:{index:{RO:0}}},time:{category:{index:{'2014':0,'2015':1,'2016':2}}}
+  },value:{'0':2.0,'2':4.0}
+ };
+ assert.deepEqual(extractSeries(fixture).map(x=>[x.period,x.value]),[['2014',2.0],['2016',4.0]]);
+});
