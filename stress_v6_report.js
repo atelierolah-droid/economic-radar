@@ -44,6 +44,7 @@ async function run(){
  const dir=process.env.MARKET_DIR||'.';
  const get=k=>JSON.parse(fs.readFileSync(dir+'/'+k+'.json','utf8'));
  const [v5,{inputs,errors,provenance}]=await Promise.all([collect(asOf),load(get('data'),get('bitcoin_history'))]);
+ for(const d of v5.diagnostics.filter(d=>d.error))console.log('::warning::Source failed: '+d.id+' ('+d.source+'): '+d.error);
  const t=time(asOf),market=markets(inputs,t),bank=banking(inputs.FDIC,t),base=v5.currentWithLag;
  const scores=combine(base.domains,market,bank);
  const rows=historical(v5.history.rows,inputs);

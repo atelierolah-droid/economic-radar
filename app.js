@@ -34,6 +34,9 @@ function onrcStressComponents(rows,i,j,today){
  return {a,short,annual,acc,components,coverage,score,historicalWindows:hist.length,last:sorted.at(-1)?.[1]};
 }
 
+// Fixed nominal coverage threshold: no score below 75%.
+function nominalGate(coverage,score){return Number.isFinite(coverage)&&coverage>=75?score:null}
+
 function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bucharest'})){
  const groups=['Firme din România','Dezvoltatori imobiliari','Piață imobiliară','Piețe financiare','Bănci SUA'];
  const metrics=[],day=86400000,now=Date.parse(today),finite=Number.isFinite;
@@ -116,7 +119,7 @@ function economicStress(d={},onrc={},ins={},btc={},today=new Date().toLocaleDate
    const all=metrics.filter(m=>m.group===i),used=valid.filter(m=>m.group===i);
    return {name,score:mean(used),weight:weight(all),used:weight(used)};
  });
- const score=coverage>0?mean(valid):null;
+ const score=nominalGate(coverage,mean(valid));
  return {score,coverage,parts,metrics,today};
 }
 
@@ -192,7 +195,7 @@ function setupStressTab(){
      const f=n=>!Number.isFinite(n)?'—':n.toLocaleString('ro-RO',{maximumFractionDigits:1});
      const color=n=>n===null?'var(--muted)':n<40?'var(--ok)':n<60?'var(--warn)':'var(--high)';
      const bar=n=>`<div class="es-track"><i style="width:${n??0}%;background:${color(n)}"></i></div>`;
-     const level=score===null?'Date indisponibile':coverage<75?'Scor parțial · acoperire redusă':['Redus','Moderat','Atenție','Ridicat','Sever'][Math.min(4,Math.floor(score/20))];
+     const level=score===null?'Acoperire insuficientă':['Redus','Moderat','Atenție','Ridicat','Sever'][Math.min(4,Math.floor(score/20))];
      const used=metrics.filter(m=>m.score!==null&&m.weight>0&&!m.unconfirmed);
      const strongest=used.filter(m=>m.score>0).sort((a,b)=>b.weight*b.score-a.weight*a.score).slice(0,2);
      legacyBody.innerHTML=`<section class="es-head"><div>
