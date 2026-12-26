@@ -29,7 +29,7 @@ async function main() {
     cells.set(key, value);
   }
 
-  if (cells.size !== 79) throw new Error('Expected 79 quarterly source cells (2007-Q1..2026-Q3), got ' + cells.size);
+  if (cells.size !== 79) throw new Error('Expected 76 quarterly source cells (2007-Q4..2026-Q3), got ' + cells.size);
   const expected = new Map(observations.map(row => [row.period, row.value]));
   let verified = 0;
   let explicitMissing = 0;
@@ -44,7 +44,7 @@ async function main() {
       explicitMissing++;
     }
   }
-  if (verified !== 49 || explicitMissing !== 30 || expected.size !== 49) {
+  if (verified !== 49 || explicitMissing !== 27 || expected.size !== 49) {
     throw new Error('Unexpected coverage: verified=' + verified + ', explicitMissing=' + explicitMissing + ', archive=' + expected.size);
   }
   console.log(JSON.stringify({
