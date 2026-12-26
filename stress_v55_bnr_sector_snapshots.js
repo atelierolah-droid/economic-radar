@@ -5,7 +5,7 @@
 // They are kept separate from the monthly system-wide ABE/FINREP series.
 // Publication: 2026-12-15; reference period: 2026-09-30.
 // All rates are percentages. These snapshots are archival/source context only.
-const officialSource='https://www.bnr.ro/uploads/2026-12-15raportasuprastabilitatiiifinanciare-decembrie2026_documentpdf_545_1797332307.pdf';
+const officialSource='https://www.bnr.ro/uploads/2026-12-15raportasuprastabilit%C4%83%C8%9Biifinanciare-decembrie2026_documentpdf_545_1797332307.pdf';
 const transcriptionSource='https://agerpres.ro/economic/2026/12/15/bnr-prognoza-pe-2027-indica-o-majorare-usoara-a-riscului-de-credit-in-cazul-companiilor-nefinanciare--1622654';
 const observations=Object.freeze([
   Object.freeze({period:'2025-09-30',scope:'non-financial-corporations',portfolio:'all',value:5.1,unit:'percent',frequency:'annual-snapshot',published:'2026-12-15',officialSource,transcriptionSource,engineEligible:false}),
