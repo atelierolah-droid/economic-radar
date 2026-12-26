@@ -113,6 +113,7 @@ test('official November 2024 bulletin recovers six exact missing monthly ABE obs
   ['2024-09-30',2.54],['2024-10-31',2.45],['2024-11-30',2.41]
  ]);
  assert.ok(recovered.every(o=>o.published===null&&o.source.includes('2024-11buletinlunar')));
+ assert.ok(recovered.every(o=>o.source.endsWith('#page=46')));
  assert.ok(recovered.every(o=>o.engineEligible!==true));
  assert.equal(monthlyCoverageEligible,false);
 });
