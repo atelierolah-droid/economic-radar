@@ -127,3 +127,12 @@ test('legacy BNR observations with inherited series URLs are explicitly not row-
  assert.ok(rows.every(o=>o.engineEligible===false));
  assert.ok(rows.every(o=>o.published===null));
 });
+
+
+test('BNR historical source audit links printed table page 56 to PDF page 46',()=>{
+ const fs=require('node:fs');
+ const audit=fs.readFileSync('docs/bnr-npl-historical-source-audit.md','utf8');
+ assert.match(audit,/printed page 56, which is PDF page 46/);
+ assert.match(audit,/1796733546\.pdf#page=46/);
+ assert.doesNotMatch(audit,/1796733546\.pdf#page=56/);
+});
