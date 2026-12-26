@@ -48,3 +48,20 @@ Provenance: BNR, *Raport asupra stabilității financiare – decembrie 2026*, p
 Source: https://www.bnr.ro/uploads/2026-12-15raportasuprastabilit%C4%83%C8%9Biifinanciare-decembrie2026_documentpdf_545_1797332307.pdf
 
 Integration decision: preserve these as separately labelled source observations pending the underlying machine-readable series, exact numerator/denominator metadata, and historical release vintages. Do not add them to the monthly coverage basket or the score solely from this report excerpt.
+
+
+## Exact corporate-size split verified in the same BNR report (new review: 2026-12-26)
+
+The text on printed page 53 (PDF page 54) of the BNR December 2026 Financial Stability Report states that for September 2026:
+
+- the NPL ratio for corporations was **4.6%**;
+- the NPL ratio for SMEs was **6.3%**;
+- the aggregate non-financial-corporations NPL ratio elsewhere in the same section was **5.8%**.
+
+The same passage says corporate exposures fell by approximately 3.4% year-on-year while SME exposures grew by 11%; the volume of non-performing corporate loans rose by 61% year-on-year. These are distinct exposure and NPL-volume growth measures, not additional NPL ratios. The report says the corporate NPL-volume increase arose from a relatively small number of companies.
+
+Source: BNR, *Raport asupra stabilității financiare – decembrie 2026*, printed p. 53 / PDF p. 54, section 2.1.2; approved 14 December 2026, published 15 December 2026; information available to the report through 2 December 2026; reference period September 2026. Official PDF: https://www.bnr.ro/uploads/2026-12-15raportasuprastabilit%C4%83%C8%9Biifinanciare-decembrie2026_documentpdf_545_1797332307.pdf#page=54
+
+### Interpretation and ingestion boundary
+
+These are exact, text-stated cross-sectional values. They are not a monthly historical series, do not provide the underlying gross-NPL numerator or total-loan denominator, and do not provide a vintage history for each reference period. Keep corporations, SMEs and the all-company aggregate as separate populations. Do not average the 4.6% and 6.3% values to reconstruct 5.8%; no exposure weights or common denominator sufficient for that reconstruction are supplied in this passage. Do not treat the +61% NPL-volume growth as an NPL ratio or as a count of insolvent firms. They remain source-qualified observations, not inputs to the fixed nominal coverage basket or score.
