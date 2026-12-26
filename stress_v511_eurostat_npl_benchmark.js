@@ -1,7 +1,7 @@
 'use strict';
 
 // Read-only Eurostat/ECB annual NPL benchmark. This is NOT the BNR national-legal-entity series.
-const source = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tipsbd10?freq=A&geo=RO&unit=PC';
+const source = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tipsbd10?freq=A&geo=RO&unit=PC&lang=EN';
 const expected = Object.freeze({ dataset:'tipsbd10', geo:'RO', freq:'A', unit:'PC' });
 
 function categoryCodes(dimension) {
@@ -35,7 +35,7 @@ function extractSeries(json) {
     const offset = coords.reduce((sum,c,i)=>sum+c*strides[i],0);
     const value = json.value[offset];
     const year = dims[timeDim][t];
-    if (/^\d{4}$/.test(year) && value !== null && value !== undefined) {
+    if (/^\\d{4}$/.test(year) && value !== null && value !== undefined) {
       if (!Number.isFinite(value)) throw new Error('Non-numeric Eurostat value for '+year);
       rows.push({period:year,value,unit:'percent',frequency:'annual',geo:'RO',source,dataset:'tipsbd10'});
     }
@@ -44,6 +44,7 @@ function extractSeries(json) {
 }
 
 async function main() {
+  const retrievedAt = new Date().toISOString();
   const response = await fetch(source, {headers:{'user-agent':'economic-radar-eurostat-npl-benchmark/1.0'}});
   if (!response.ok) throw new Error('Eurostat API HTTP '+response.status);
   const json = await response.json();
@@ -54,11 +55,12 @@ async function main() {
   for (let i=1;i<rows.length;i++) if (+rows[i].period !== +rows[i-1].period+1) throw new Error('Annual gap in Eurostat series');
   console.log(JSON.stringify({
     status:'verified',source,dataset:expected.dataset,dimensions:expected,
+    sourceLastUpdated:json.updated || null,retrievedAt,
     observations:rows.length,first:rows[0],last:rows.at(-1),
     methodology:'ECB consolidated banking data; EBA-harmonised NPL definition since end-2014',
     scope:'domestic banking groups and stand-alone banks, foreign-controlled subsidiaries and foreign-controlled branches; all institutions',
     comparisonEligible:false,engineEligible:false,pointInTimeEligible:false,
-    limitation:'Different reporting perimeter from BNR series for Romanian legal-person banks; annual benchmark only, not a splice or monthly score input.'
+    limitation:'Different reporting perimeter from BNR series for Romanian legal-person banks; annual benchmark only, not a splice or monthly score input. Eurostat API returns the latest dataset version, not a historical release vintage.'
   },null,2));
 }
 if (require.main === module) main().catch(e=>{console.error(e);process.exitCode=1;});
