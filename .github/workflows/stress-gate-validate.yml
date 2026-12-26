@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test stress_gate.test.js stress_v6.test.js stress_release.test.js systemic.test.js
+      - run: node --test stress_gate.test.js stress_bis_bulk.test.js stress_v6.test.js stress_release.test.js systemic.test.js
       - name: Dry run of the live report (nothing is committed or deployed)
         run: |
           if timeout 12m node stress_v6_report.js; then
@@ -21,14 +21,3 @@ jobs:
           else
             echo '::error::Report generation failed'; exit 1
           fi
-      - name: Probe BIS official bulk file
-        run: |
-          code=$(curl -sS -m 120 -o bis.zip -w '%{http_code}' https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip || true)
-          echo "PROBE HTTP $code $(stat -c %s bis.zip 2>/dev/null)"
-          [ "$code" = 200 ] || exit 0
-          unzip -o -q bis.zip -d bis
-          f=$(ls bis/*.csv | head -n 1)
-          head -n 1 "$f" | sed 's/^/PROBE head /'
-          grep -E '(^|,|")M(:[^,"]*)?"?,"?RO:' "$f" > ro.csv || true
-          echo "PROBE rows $(wc -l < ro.csv)"
-          sort -r ro.csv | grep -E '2026-(09|10|11|12)' | cut -c1-400 | sed 's/^/PROBE row /'
