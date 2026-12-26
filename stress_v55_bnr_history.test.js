@@ -103,3 +103,16 @@ test('BNR bulletin-wide provisional disclaimer is not misapplied to every NPL ro
  assert.ok(rows.every(o=>o.provisionalStatus==='not_individually_identified_in_bulletin'));
  assert.ok(rows.every(o=>!Object.hasOwn(o,'provisional')));
 });
+
+
+test('official November 2024 bulletin recovers six exact missing monthly ABE observations without inventing publication vintages',()=>{
+ const rows=importHistory('EBA-FINREP-2024-bulletin');
+ const recovered=rows.filter(o=>['2024-06-30','2024-07-31','2024-08-31','2024-09-30','2024-10-31','2024-11-30'].includes(o.period));
+ assert.deepEqual(recovered.map(o=>[o.period,o.value]),[
+  ['2024-06-30',2.49],['2024-07-31',2.55],['2024-08-31',2.56],
+  ['2024-09-30',2.54],['2024-10-31',2.45],['2024-11-30',2.41]
+ ]);
+ assert.ok(recovered.every(o=>o.published===null&&o.source.includes('2024-11buletinlunar')));
+ assert.ok(recovered.every(o=>o.engineEligible!==true));
+ assert.equal(monthlyCoverageEligible,false);
+});
