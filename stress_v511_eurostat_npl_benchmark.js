@@ -16,6 +16,10 @@ function extractSeries(json) {
     throw new Error('Unexpected Eurostat JSON-stat structure');
   }
   const ids = json.id;
+  const required = ['freq','geo','unit','time'];
+  if (ids.length !== required.length || required.some(id => !ids.includes(id))) {
+    throw new Error('Unexpected Eurostat dimensions; refusing implicit selection of an unfiltered reporting sector');
+  }
   const dims = ids.map(id => categoryCodes(json.dimension[id]));
   const wanted = {freq:'A',geo:'RO',unit:'PC'};
   const positions = {};
