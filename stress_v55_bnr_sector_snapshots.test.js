@@ -21,6 +21,7 @@ test('sector snapshots never enter monthly aggregate ABE history or point-in-tim
   assert.equal(a.engineEligible,false);
   assert.equal(a.importHistory({pointInTime:true,asOf:'2026-12-14'}).length,0);
   assert.equal(a.importHistory({pointInTime:true,asOf:'2026-12-15'}).length,6);
-  assert.equal(a.importHistory({asOf:'2026-06-30'}).length,1);\n  assert.equal(a.importHistory({pointInTime:true,asOf:'2026-06-30'}).length,0);
+  assert.equal(a.importHistory({asOf:'2026-06-30'}).length,1);
+  assert.equal(a.importHistory({pointInTime:true,asOf:'2026-06-30'}).length,0);
   assert.ok(a.observations.every(o=>o.scope!=='banking-system-aggregate'));
 });
