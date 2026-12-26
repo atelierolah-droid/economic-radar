@@ -21,15 +21,14 @@ jobs:
           else
             echo '::error::Report generation failed'; exit 1
           fi
-      - name: Probe BIS policy rate endpoints
+      - name: Probe BIS official bulk file
         run: |
-          for u in \
-            'https://stats.bis.org/api/v1/data/BIS,WS_CBPOL,1.0/M.RO?format=csv' \
-            'https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.RO?format=csv' ; do
-            for attempt in 1 2 3; do
-              code=$(curl -sS -m 60 -o bis.csv -w '%{http_code}' "$u" || true)
-              echo "PROBE $attempt HTTP $code $u"
-              if [ "$code" = 200 ]; then echo "PROBE rows $(wc -l < bis.csv)"; head -n 1 bis.csv | sed 's/^/PROBE head /'; tail -n 3 bis.csv | cut -c1-200 | sed 's/^/PROBE tail /'; break; fi
-              sleep 10
-            done
-          done
+          code=$(curl -sS -m 120 -o bis.zip -w '%{http_code}' https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip || true)
+          echo "PROBE HTTP $code $(stat -c %s bis.zip 2>/dev/null)"
+          [ "$code" = 200 ] || exit 0
+          unzip -o -q bis.zip -d bis
+          f=$(ls bis/*.csv | head -n 1)
+          head -n 1 "$f" | sed 's/^/PROBE head /'
+          grep -E '(^|,|")M(:[^,"]*)?"?,"?RO:' "$f" > ro.csv || true
+          echo "PROBE rows $(wc -l < ro.csv)"
+          sort -r ro.csv | grep -E '2026-(09|10|11|12)' | cut -c1-400 | sed 's/^/PROBE row /'
