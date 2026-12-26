@@ -1,0 +1,23 @@
+name: Validate stress gate (no publishing)
+on:
+  push:
+    branches: [fix/stress-gate-freshness]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test stress_gate.test.js stress_v6.test.js stress_release.test.js systemic.test.js
+      - name: Dry run of the live report (nothing is committed or deployed)
+        run: |
+          if timeout 12m node stress_v6_report.js; then
+            node stress_release.js || echo '::warning::Full report rejected'
+            if test -s stress_v6_report.json; then node stress_release.js --preview || echo '::warning::No eligible provisional estimate'; fi
+          else
+            echo '::error::Report generation failed'; exit 1
+          fi
