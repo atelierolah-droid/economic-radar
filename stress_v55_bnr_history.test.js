@@ -40,7 +40,9 @@ test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
   const nextMonthEnd=new Date(Date.UTC(year,month+1,0)).toISOString().slice(0,10);
   assert.equal(rows[i].period,nextMonthEnd);
  }
- assert.ok(rows.every(o=>o.published==='2026-12-08'&&o.engineEligible===false&&o.provisional===true));
+ assert.ok(rows.every(o=>o.published==='2026-12-08'&&o.engineEligible===false));
+ assert.ok(rows.every(o=>o.provisionalStatus==='not_individually_identified_in_bulletin'));
+ assert.ok(rows.every(o=>!Object.hasOwn(o,'provisional')));
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,0);
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-08'}).length,13);
 });
@@ -94,4 +96,10 @@ test('all 13 monthly ABE observations match the official October 2026 bulletin t
   ['2026-10-31',2.91]
  ]);
  assert.ok(rows.every(o=>o.publicationDate==='2026-12-08'&&o.downloadDate===null));
+});
+
+test('BNR bulletin-wide provisional disclaimer is not misapplied to every NPL row',()=>{
+ const rows=importHistory('EBA-FINREP-2025-3117');
+ assert.ok(rows.every(o=>o.provisionalStatus==='not_individually_identified_in_bulletin'));
+ assert.ok(rows.every(o=>!Object.hasOwn(o,'provisional')));
 });
