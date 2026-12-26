@@ -15,3 +15,4 @@ jobs:
           node-version: '22'
       - run: node --test stress_v55_bnr_history.test.js
       - run: node --test stress_v55_bnr_quarterly_history.test.js
+      - run: node --test stress_v55_bnr_corporate_npl.test.js
