@@ -35,7 +35,7 @@ function extractSeries(json) {
     const offset = coords.reduce((sum,c,i)=>sum+c*strides[i],0);
     const value = json.value[offset];
     const year = dims[timeDim][t];
-    if (/^\\d{4}$/.test(year) && value !== null && value !== undefined) {
+    if (/^\d{4}$/.test(year) && value !== null && value !== undefined) {
       if (!Number.isFinite(value)) throw new Error('Non-numeric Eurostat value for '+year);
       rows.push({period:year,value,unit:'percent',frequency:'annual',geo:'RO',source,dataset:'tipsbd10'});
     }
