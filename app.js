@@ -36,7 +36,7 @@ function legalStress(rows,i,j,today){
  const components=[{name:'Nivel istoric',w:40,s:level},{name:'Variație anuală',w:30,s:F(annual)?clamp(annual/40*100):null},{name:'Tendință recentă',w:20,s:F(short)?clamp(short/40*100):null},{name:'Accelerare',w:10,s:F(short)&&F(previous)?clamp((short-previous)/40*100):null}];
  const used=components.filter(x=>F(x.s)),coverage=used.reduce((s,x)=>s+x.w,0);
  const age=Date.parse(today)/day-end;
- const reason=!F(age)||age<0?'Dată invalidă':age>90?'Date vechi':!F(a)||coverage<60?'Istoric insuficient':'';
+ const reason=!F(age)||age<0?'Dată invalidă':age>90?'Date vechi':!F(a)||coverage<75?'Istoric insuficient':'';
  return {score:reason?null:used.reduce((s,x)=>s+x.w*x.s,0)/coverage,reason,coverage,history:hist.length,components,a,short,annual,previous};
 }
 
