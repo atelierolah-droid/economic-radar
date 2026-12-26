@@ -16,7 +16,7 @@ The BNR Financial Stability Report, December 2026, was published on 2026-12-15 a
 | 2026-09-30 | Households, consumer non-bank loans | 10.12% |
 
 Primary source: BNR, Financial Stability Report, December 2026, published 2026-12-15:
-https://www.bnr.ro/uploads/2026-12-15raportasuprastabilitatiiifinanciare-decembrie2026_documentpdf_545_1797332307.pdf
+https://www.bnr.ro/uploads/2026-12-15raportasuprastabilit%C4%83%C8%9Biifinanciare-decembrie2026_documentpdf_545_1797332307.pdf
 
 Accessible text transcription/corroboration: AGERPRES, 2026-12-15:
 https://agerpres.ro/economic/2026/12/15/bnr-prognoza-pe-2027-indica-o-majorare-usoara-a-riscului-de-credit-in-cazul-companiilor-nefinanciare--1622654
