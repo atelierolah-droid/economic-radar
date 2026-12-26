@@ -12,8 +12,9 @@ function categoryCodes(dimension) {
 }
 
 function extractSeries(json) {
-  if (!json || !Array.isArray(json.id) || !Array.isArray(json.size) || !json.dimension || !Array.isArray(json.value)) {
-    throw new Error('Unexpected Eurostat JSON-stat structure');
+  if (!json || !Array.isArray(json.id) || !Array.isArray(json.size) || !json.dimension || !(Array.isArray(json.value) || (json.value && typeof json.value === 'object'))) {
+    const keys = json && typeof json === 'object' ? Object.keys(json).slice(0,20).join(',') : typeof json;
+    throw new Error('Unexpected Eurostat JSON-stat structure; top-level keys='+keys);
   }
   const ids = json.id;
   const required = ['freq','geo','unit','time'];
@@ -37,7 +38,7 @@ function extractSeries(json) {
     for (const [d,p] of Object.entries(positions)) coords[Number(d)] = p;
     coords[timeDim] = t;
     const offset = coords.reduce((sum,c,i)=>sum+c*strides[i],0);
-    const value = json.value[offset];
+    const value = Array.isArray(json.value) ? json.value[offset] : json.value[String(offset)];
     const year = dims[timeDim][t];
     if (/^[0-9]{4}$/.test(year) && value !== null && value !== undefined) {
       if (!Number.isFinite(value)) throw new Error('Non-numeric Eurostat value for '+year);
