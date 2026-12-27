@@ -62,7 +62,7 @@ test('missing interior data blocks the comparison, duplicate months rejected',()
 });
 test('common subset cannot bypass gates or include the unfinished month',()=>{
  const {domains}=require('./stress_v4');
- const basket=Object.keys(domains).map(id=>({id,domain:id,maxAgeDays:10,source:'test',direction:'high'}));
+ const basket=Object.keys(domains).map(id=>({id,domain:id,weight:domains[id],maxAgeDays:10,source:'test',direction:'high'}));
  const data=basket.map(b=>({...b,observations:rows.filter((r,i)=>!(b.id==='financial'&&i===42)&&!(b.id==='property'&&i===43)).map(r=>({value:r.score,period:r.date,published:r.date}))}));
  const r=trend(data,[],'2003-12-14',basket);
  assert.equal(r.dates.at(-1),'2003-11-30');
