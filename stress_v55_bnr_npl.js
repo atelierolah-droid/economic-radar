@@ -27,13 +27,13 @@ function validate(rows,label){
  if(!Array.isArray(rows)||!rows.length)throw Error('Empty BNR '+label);
  const seen=new Set();
  for(const r of rows){
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(r.period)||!Number.isFinite(Date.parse(r.period))||
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(r.period)||!Number.isFinite(Date.parse(r.period))||
      new Date(r.period).toISOString().slice(0,10)!==r.period)throw Error('Invalid BNR period');
   if(seen.has(r.period))throw Error('Duplicate BNR period '+r.period);
   seen.add(r.period);
   if(!Number.isFinite(r.value)||r.value<0||r.value>100)throw Error('Invalid BNR NPL percentage');
   if(![1,2].includes(r.precision)||r.source!=='early'&&r.source!=='bulletin'||
-     !/^\\d{4}-\\d{2}-\\d{2}$/.test(r.releaseDate))throw Error('Invalid BNR provenance');
+     !/^\d{4}-\d{2}-\d{2}$/.test(r.releaseDate))throw Error('Invalid BNR provenance');
  }
  return true;
 }
