@@ -11,6 +11,7 @@ test('parses Romanian month labels and exact ABE NPL column',()=>{
  ].join('\n');
  const rows=parseMonthlyRows(fixture);
  assert.equal(rows.get('2025-01-31'),2.52);
+ assert.equal(rows.has('2024-01-31'),false);
  assert.equal(rows.get('2025-02-28'),2.50);
  assert.equal(rows.get('2025-12-31'),2.69);
  assert.equal(rows.get('2026-10-31'),2.91);
