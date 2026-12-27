@@ -197,3 +197,8 @@ For the first nine recovered 2025 observations, the adapter records the bulletin
 The exact quarterly BNR interactive-database archive remains a separate 49-observation series from 2014-Q3 to 2026-Q3. It is not merged into the monthly archive and does not count as monthly coverage.
 
 This update supersedes the earlier statement in this audit that monthly coverage remained incomplete. It does **not** make the BNR series eligible for the score or a point-in-time backtest.
+
+
+### Automated PDF extraction limitation recorded
+
+A read-only CI experiment attempted to reconcile the 37 monthly rows directly from nine official BNR PDFs with `pdftotext`. The PDFs are reachable, but the same `11.1` heading is repeated in the statistical tables and the methodological appendix, and the extracted multi-page layout does not preserve the NPL table consistently enough for a safe automated row parser. This is a PDF-layout/parser limitation, **not** an unavailable BNR source. The experimental parser was removed rather than weakening checks or accepting unverified rows. The monthly values remain linked to the exact official bulletin pages and covered by deterministic archive/provenance/revision tests; the independent quarterly interactive-database reconciliation remains live-validated by GitHub Actions. No monthly row is described as having passed an automated PDF reconciliation.
