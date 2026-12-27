@@ -86,7 +86,7 @@ test('December 2026 BNR publications are reconciled by precision and scope, not 
  assert.equal(summary.value,2.9);
  assert.equal(summary.precision,'one decimal');
  assert.equal(corporate.value,5.8);
- assert.equal(corporate.scope,'non-financial corporations');
+ assert.equal(corporate.scope,'non-financial corporations, aggregate');
  assert.notEqual(corporate.value,monthly.value);
  const large=p.find(x=>x.scope==='large corporations');
  const sme=p.find(x=>x.scope==='small and medium-sized enterprises');
