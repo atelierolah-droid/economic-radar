@@ -202,3 +202,18 @@ This update supersedes the earlier statement in this audit that monthly coverage
 ### Automated PDF extraction limitation recorded
 
 A read-only CI experiment attempted to reconcile the 37 monthly rows directly from nine official BNR PDFs with `pdftotext`. The PDFs are reachable, but the same `11.1` heading is repeated in the statistical tables and the methodological appendix, and the extracted multi-page layout does not preserve the NPL table consistently enough for a safe automated row parser. This is a PDF-layout/parser limitation, **not** an unavailable BNR source. The experimental parser was removed rather than weakening checks or accepting unverified rows. The monthly values remain linked to the exact official bulletin pages and covered by deterministic archive/provenance/revision tests; the independent quarterly interactive-database reconciliation remains live-validated by GitHub Actions. No monthly row is described as having passed an automated PDF reconciliation.
+
+
+## Supervisory-reporting timeline corrected — 2026-12-27
+
+The adapter previously represented the 2021/451 and 2024/3117 transition with imprecise dates. The official EUR-Lex acts distinguish the dates as follows:
+
+- **2021-06-28:** Regulation (EU) 2021/451 applies from 28 June 2021 and repeals Regulation (EU) 680/2014. EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0451
+- **2025-01-01:** Article 25 of Regulation (EU) 2024/3117 provides that 2021/451 ceases to apply from 1 January 2025 subject to specified transitional exceptions. This is not the full application date of 2024/3117. EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202403117
+- **2025-06-28:** Article 26 of Regulation (EU) 2024/3117 states that it applies from 28 June 2025. This is distinct from the partial cessation date above.
+
+The 2025 amendment Regulation (EU) 2025/2475 further changes transitional wording for a limited reporting provision. EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2475
+
+These are supervisory-reporting framework dates, not proof of a numerical discontinuity in the BNR NPL time series. The adapter therefore records them as separate metadata events and does not splice, shift, or adjust observations on the basis of regulation dates alone. A numerical break requires overlapping source observations or an explicit BNR methodological reconciliation.
+
+The dates of adoption, publication, entry into force, application, reporting reference period, first public release, and local download are separate concepts. The adapter must not populate a publication vintage from a PDF URL or file timestamp.
