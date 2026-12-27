@@ -10,6 +10,8 @@ test('BNR official annual and monthly NPL benchmarks validate independently',()=
  assert.equal(x.monthly.at(-1).period,'2026-10-31');
  assert.equal(x.monthly.at(-1).value,2.91);
  assert.equal(x.unit,'percent of gross carrying amount');
+ assert.equal(x.retrievedAt,'2026-12-27');
+ assert.equal(x.annual[0].originalReleaseDate,null);
 });
 test('BNR benchmark preserves frequency gaps and provenance',()=>{
  const x=bnr.benchmark();
@@ -23,5 +25,5 @@ test('BNR benchmark preserves frequency gaps and provenance',()=>{
 test('rejects duplicate periods, invalid percentages and invalid publication dates',()=>{
  assert.throws(()=>bnr.validate([{...bnr.monthly[0]},{...bnr.monthly[0]}],'fixture'),/Duplicate/);
  assert.throws(()=>bnr.validate([{...bnr.monthly[0],value:101}],'fixture'),/percentage/);
- assert.throws(()=>bnr.validate([{...bnr.monthly[0],releaseDate:'not-a-date'}],'fixture'),/provenance/);
+ assert.throws(()=>bnr.validate([{...bnr.monthly[0],documentReleaseDate:'not-a-date'}],'fixture'),/provenance/);
 });
