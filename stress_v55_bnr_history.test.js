@@ -63,6 +63,10 @@ test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
  assert.equal(methodology.publicationDate,'2026-12-08');
  assert.equal(methodology.dataAsOf,'2026-10-31');
  assert.equal(methodology.downloadDate,null);
+ assert.equal(methodology.definitionReference,'CRR Article 47a(3), as cited in BNR Monthly Bulletin October 2026, table 11.1 footnote 4');
+ assert.deepEqual(methodology.legalBasis,['BNR Order 9/2017','BNR Order 10/2017','CRR Article 47a(3)']);
+ assert.equal(methodology.seasonalAdjustment,'not-seasonally-adjusted; month-end prudential stock ratio');
+ assert.equal(methodology.referenceTable,'BNR Monthly Bulletin October 2026, table 11.1, printed page 56 / PDF page 46');
 });
 test('December 2026 BNR publications are reconciled by precision and scope, not overwritten',()=>{
  const {methodology}=require('./stress_v55_bnr_history');
