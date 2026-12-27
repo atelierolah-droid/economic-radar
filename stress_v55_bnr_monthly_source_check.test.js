@@ -26,6 +26,6 @@ test('parses Romanian month labels and exact ABE NPL column only inside table 11
  assert.equal(rows.get('2026-10-31'),2.91);
 });
 test('does not silently accept conflicting duplicate month rows',()=>{
- const fixture='11.1. Principalii indicatori de prudențialitate\n2025 ian. 0,99 0,56 0,51 2,52 254,07\n2025 ian. 0,99 0,56 0,51 2,53 254,07\n11.2. Informatii de risc de credit';
+ const fixture='11.1. Principalii indicatori de prudențialitate\nRata creditelor neperformante potrivit definiției ABE\n2025 ian. 0,99 0,56 0,51 2,52 254,07\n2025 ian. 0,99 0,56 0,51 2,53 254,07\n11.2. Informatii de risc de credit';
  assert.throws(()=>parseMonthlyRows(fixture),/Conflicting/);
 });
