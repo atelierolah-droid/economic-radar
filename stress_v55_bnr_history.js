@@ -48,17 +48,17 @@ const observations=Object.freeze([
  // The inherited URL below is a methodological/series reference only; the original row-level bulletin citation and first-publication vintage have not been verified.
  ...[["2015-12-31",13.51],["2016-02-29",13.56],["2016-03-31",13.52],["2016-04-30",13.11],["2016-05-31",12.4],["2016-06-30",11.3],["2016-07-31",11.02],["2016-08-31",10.56],["2016-09-30",10],["2016-10-31",10.02],["2016-11-30",9.9],["2016-12-31",9.46],["2017-01-31",9.75],["2017-02-28",9.58]].map(([period,value])=>Object.freeze({period,value,method:'EBA-FINREP',unit:'percent',published:null,source,sourceStatus:'series-level-reference-not-row-verified',engineEligible:false})),
  ...[["2020-12-31",3.83],["2021-12-31",3.35],["2022-12-31",2.65],["2023-12-31",2.37],["2023-10-31",2.47],["2023-11-30",2.42],["2024-01-31",2.39],["2024-02-29",2.39],["2024-03-31",2.41],["2024-04-30",2.41],["2024-05-31",2.48],["2024-06-30",2.49],["2024-07-31",2.55],["2024-08-31",2.56],["2024-09-30",2.54],["2024-10-31",2.45],["2024-11-30",2.41],["2024-12-31",2.48]].map(([period,value])=>{
-  const rowSource=period==='2023-10-31'
+  const rowSource=period==='2023-10-31'||period==='2023-12-31'
    ?'https://www.bnr.ro/uploads/2024-10buletinlunar_documentpdf_545_1735563881.pdf#page=61'
-   :period==='2023-11-30'||period==='2023-12-31'||period>='2024-06-30'&&period<='2024-11-30'
+   :period==='2023-11-30'||period>='2024-06-30'&&period<='2024-11-30'
     ?'https://www.bnr.ro/uploads/2024-11buletinlunar_documentpdf_545_1738241598.pdf#page=59'
     :period==='2024-12-31'
      ?'https://www.bnr.ro/uploads/2025-09-08buletinlunarnr.72025_documentpdf_545_1759227020.pdf#page=59'
      :period<='2024-05-31'
       ?'https://www.bnr.ro/uploads/2025-03-07buletinlunarnr.012025_documentpdf_545_1741348451.pdf#page=46'
       :'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46';
-  const dataAvailableAt=period==='2023-10-31'?'2024-12-27'
-   :period==='2023-11-30'||period==='2023-12-31'||period>='2024-06-30'&&period<='2024-11-30'?'2025-01-27'
+  const dataAvailableAt=period==='2023-10-31'||period==='2023-12-31'?'2024-12-27'
+   :period==='2023-11-30'||period>='2024-06-30'&&period<='2024-11-30'?'2025-01-27'
    :period<='2024-05-31'?'2025-03-25'
    :period==='2024-12-31'?'2025-09-23':null;
   return Object.freeze({period,value,method:'EBA-FINREP-2024-bulletin',unit:'percent',frequency:period<'2023-10-01'?'annual':'monthly',published:null,publicationDate:null,downloadDate:null,dataAvailableAt,provisionalStatus:'not_individually_identified_in_bulletin',source:rowSource,sourceStatus:'row-verified-official-bulletin',engineEligible:false});
