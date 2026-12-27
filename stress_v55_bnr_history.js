@@ -9,6 +9,10 @@ const methodology=Object.freeze({
   scope:'Romanian legal-person banks',
   indicator:'ABE non-performing loans and advances ratio',
   unit:'percent',
+  definitionReference:'CRR Article 47a(3), as cited in BNR Monthly Bulletin October 2026, table 11.1 footnote 4',
+  legalBasis:Object.freeze(['BNR Order 9/2017','BNR Order 10/2017','CRR Article 47a(3)']),
+  seasonalAdjustment:'not-seasonally-adjusted; month-end prudential stock ratio',
+  referenceTable:'BNR Monthly Bulletin October 2026, table 11.1, printed page 56 / PDF page 46',
   numerator:'FINREP F18.00 lines 005,070,191,221 column 60; gross carrying amount of non-performing loans and advances',
   denominator:'FINREP F18.00 lines 005,070,191,221 column 10; gross carrying amount of total loans and advances',
   breaks:Object.freeze([
