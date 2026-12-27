@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {recover}=require('./stress_v58');
 const {domains}=require('./stress_v4');
-const basket=Object.keys(domains).flatMap(domain=>[0,1,2,3].map(i=>({id:domain+i,domain,source:'test fixture',direction:'high',maxAgeDays:90})));
+const basket=Object.keys(domains).flatMap(domain=>[0,1,2,3].map(i=>({id:domain+i,domain,weight:domains[domain]/4,source:'test fixture',direction:'high',maxAgeDays:90})));
 const observations=Array.from({length:40},(_,i)=>{const period=new Date(Date.UTC(2020,i+1,0)).toISOString().slice(0,10);return {period,published:period,value:i};});
 test('omitted series preserve nominal weight and domain gates',()=>{
  const full=basket.map(s=>({...s,observations}));
@@ -53,4 +53,9 @@ test('insufficient data has no interpretable sensitivity or invented critical ID
  assert.deepEqual(report.criticalIds,[]);
  assert.equal(report.baselineScore,null);
  assert.equal(report.maxAbsoluteDelta,null);
+});
+
+test('fixed nominal basket rejects inferred equal weights',()=>{
+ const invalid=basket.map(({weight,...s})=>s);
+ assert.throws(()=>recover(invalid,[],end),/explicit positive nominal weight/);
 });
