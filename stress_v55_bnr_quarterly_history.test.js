@@ -24,18 +24,30 @@ test('quarterly observations retain the official source and provisional warning'
   assert.match(q.source,/bnr\.ro\/report\?i=/);
 });
 
-test('BNR quarterly values reconcile to same-quarter monthly bulletin endpoints',()=>{
+test('only same-regime, row-verified recent quarter ends reconcile to monthly bulletins',()=>{
   const monthly=require('./stress_v55_bnr_history').observations;
   const monthlyByPeriod=new Map(monthly.map(o=>[o.period,o]));
   const checked=[];
-  for(const row of q.observations){
+  for(const row of q.observations.filter(o=>o.period>='2025-Q1')){
     const match=row.period.match(/^(\d{4})-Q([1-4])$/);
     const month=String(Number(match[2])*3).padStart(2,'0');
     const period=match[1]+'-'+month+'-'+new Date(Date.UTC(Number(match[1]),Number(month),0)).getUTCDate();
     const bulletin=monthlyByPeriod.get(period);
-    if(!bulletin) continue;
+    assert.ok(bulletin,'missing monthly endpoint for '+row.period);
     assert.equal(bulletin.value,row.value,'quarter/month mismatch at '+row.period);
+    assert.equal(bulletin.sourceStatus,'row-verified-official-bulletin');
     checked.push(row.period);
   }
   assert.deepEqual(checked,['2025-Q1','2025-Q2','2025-Q3','2025-Q4','2026-Q1','2026-Q2','2026-Q3']);
+});
+
+test('legacy 2016 values with unresolved row provenance are not silently spliced into current quarterly history',()=>{
+  const monthly=require('./stress_v55_bnr_history').observations;
+  const legacy=monthly.find(o=>o.period==='2016-12-31'&&o.method==='EBA-FINREP');
+  const current=q.observations.find(o=>o.period==='2016-Q4');
+  assert.equal(legacy.value,9.46);
+  assert.equal(legacy.sourceStatus,'series-level-reference-not-row-verified');
+  assert.equal(current.value,9.62);
+  assert.equal(current.engineEligible,false);
+  assert.equal(legacy.engineEligible,false);
 });
