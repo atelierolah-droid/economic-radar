@@ -73,7 +73,7 @@ const observations=Object.freeze([
  ['2025-06-30',2.81,'https://www.bnr.ro/uploads/2026-08buletinlunar-iunie_documentpdf_545_1786017884.pdf#page=46','2026-08-06'],
  ['2025-07-31',2.84,'https://www.bnr.ro/uploads/2026-09buletinlunar-iulie_documentpdf_545_1788780813.pdf#page=46','2026-09-07'],
  ['2025-08-31',2.82,'https://www.bnr.ro/uploads/2026-09buletinlunar-iulie_documentpdf_545_1788780813.pdf#page=46','2026-09-07'],
- ['2025-09-30',2.87,'https://www.bnr.ro/uploads/2026-09buletinlunar-iulie_documentpdf_545_1788780813.pdf#page=46','2026-09-07']].map(([period,value,source,dataAvailableAt])=>Object.freeze({period,value,method:'EBA-FINREP-2025-3117',unit:'percent',frequency:'monthly',published:null,publicationDate:null,downloadDate:null,dataAvailableAt,provisionalStatus:'not_individually_identified_in_bulletin',engineEligible:false,source,sourceStatus:'row-verified-official-bulletin'}))
+ ['2025-09-30',2.87,'https://www.bnr.ro/uploads/2026-09buletinlunar-iulie_documentpdf_545_1788780813.pdf#page=46','2026-09-07']].map(([period,value,source,dataAvailableAt])=>Object.freeze({period,value,method:'EBA-FINREP-2025-3117',unit:'percent',frequency:'monthly',published:null,publicationDate:null,downloadDate:null,dataAvailableAt,provisionalStatus:'not_individually_identified_in_bulletin',engineEligible:false,source,sourceStatus:'row-verified-official-bulletin'})),
  // BNR Monthly Bulletin October 2026, table 11.1, pp. 55–56; published 2026-12-08.
  // Exact monthly ABE observations from Oct 2025 through Oct 2026; same reporting scope and regime.
 // Bulletin-wide note says some data are provisional, but table 11.1 does not flag these rows individually;
