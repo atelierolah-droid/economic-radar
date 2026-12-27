@@ -7,14 +7,14 @@ const sources={
   bulletin:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf'
 };
 const annual=[
-  {period:'2018-12-31',value:5.0,precision:1,source:'early',releaseDate:'2025-12-09'},
-  {period:'2019-12-31',value:4.1,precision:1,source:'early',releaseDate:'2025-12-09'},
-  {period:'2020-12-31',value:3.8,precision:1,source:'early',releaseDate:'2025-12-09'},
-  {period:'2021-12-31',value:3.4,precision:1,source:'early',releaseDate:'2025-12-09'},
-  {period:'2022-12-31',value:2.65,precision:2,source:'bulletin',releaseDate:'2026-12-08'},
-  {period:'2023-12-31',value:2.37,precision:2,source:'bulletin',releaseDate:'2026-12-08'},
-  {period:'2024-12-31',value:2.48,precision:2,source:'bulletin',releaseDate:'2026-12-08'},
-  {period:'2025-12-31',value:2.71,precision:2,source:'bulletin',releaseDate:'2026-12-08'}
+  {period:'2018-12-31',value:5.0,precision:1,source:'early',originalReleaseDate:null,documentReleaseDate:'2025-12-09'},
+  {period:'2019-12-31',value:4.1,precision:1,source:'early',documentReleaseDate:'2025-12-09'},
+  {period:'2020-12-31',value:3.8,precision:1,source:'early',documentReleaseDate:'2025-12-09'},
+  {period:'2021-12-31',value:3.4,precision:1,source:'early',documentReleaseDate:'2025-12-09'},
+  {period:'2022-12-31',value:2.65,precision:2,source:'bulletin',originalReleaseDate:null,documentReleaseDate:'2026-12-08'},
+  {period:'2023-12-31',value:2.37,precision:2,source:'bulletin',originalReleaseDate:null,documentReleaseDate:'2026-12-08'},
+  {period:'2024-12-31',value:2.48,precision:2,source:'bulletin',originalReleaseDate:null,documentReleaseDate:'2026-12-08'},
+  {period:'2025-12-31',value:2.71,precision:2,source:'bulletin',originalReleaseDate:null,documentReleaseDate:'2026-12-08'}
 ];
 const monthly=[
   ['2025-10-31',2.90],['2025-11-30',2.72],['2025-12-31',2.71],
@@ -22,7 +22,7 @@ const monthly=[
   ['2026-04-30',2.84],['2026-05-31',2.92],['2026-06-30',2.89],
   ['2026-07-31',2.92],['2026-08-31',2.89],['2026-09-30',2.95],
   ['2026-10-31',2.91]
-].map(([period,value])=>({period,value,precision:2,source:'bulletin',releaseDate:'2026-12-08'}));
+].map(([period,value])=>({period,value,precision:2,source:'bulletin',originalReleaseDate:null,documentReleaseDate:'2026-12-08'}));
 function validate(rows,label){
  if(!Array.isArray(rows)||!rows.length)throw Error('Empty BNR '+label);
  const seen=new Set();
@@ -33,7 +33,7 @@ function validate(rows,label){
   seen.add(r.period);
   if(!Number.isFinite(r.value)||r.value<0||r.value>100)throw Error('Invalid BNR NPL percentage');
   if(![1,2].includes(r.precision)||r.source!=='early'&&r.source!=='bulletin'||
-     !/^\d{4}-\d{2}-\d{2}$/.test(r.releaseDate))throw Error('Invalid BNR provenance');
+     !/^\d{4}-\d{2}-\d{2}$/.test(r.documentReleaseDate))throw Error('Invalid BNR provenance');
  }
  return true;
 }
@@ -46,6 +46,7 @@ function benchmark(){
  }
  return {
   source:'Banca Națională a României',
+  retrievedAt:'2026-12-27',
   indicator:'Rata creditelor neperformante potrivit definiției ABE',
   unit:'percent of gross carrying amount',
   scope:'Banks that are Romanian legal persons; not the entire financial sector and not IFNs',
@@ -71,8 +72,8 @@ function benchmark(){
    'Annual points and monthly points are separate frequency series; do not merge them as a continuous monthly panel.'
   ],
   sources:[
-   {id:'early',url:sources.early,title:'BNR Financial Stability Report, December 2025',releaseDate:'2025-12-09'},
-   {id:'bulletin',url:sources.bulletin,title:'BNR Monthly Bulletin, October 2026',releaseDate:'2026-12-08',statisticsAvailableAt:'2026-12-08'}
+   {id:'early',url:sources.early,title:'BNR Financial Stability Report, December 2025',documentReleaseDate:'2025-12-09'},
+   {id:'bulletin',url:sources.bulletin,title:'BNR Monthly Bulletin, October 2026',documentReleaseDate:'2026-12-08',statisticsAvailableAt:'2026-12-08'}
   ]
  };
 }
