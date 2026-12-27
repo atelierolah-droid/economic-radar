@@ -41,7 +41,7 @@ function benchmark(){
  validate(annual,'annual series');validate(monthly,'monthly series');
  if(annual.some(r=>!r.period.endsWith('-12-31')))throw Error('Annual BNR observations must be year-end stocks');
  for(let i=1;i<monthly.length;i++){
-  const prev=new Date(monthly[i-1].period),next=new Date(Date.UTC(prev.getUTCFullYear(),prev.getUTCMonth()+1,0));
+  const prev=new Date(monthly[i-1].period),next=new Date(Date.UTC(prev.getUTCFullYear(),prev.getUTCMonth()+2,0));
   if(next.toISOString().slice(0,10)!==monthly[i].period)throw Error('Gap in BNR monthly benchmark');
  }
  return {
