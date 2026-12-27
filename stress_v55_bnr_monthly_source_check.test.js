@@ -14,7 +14,7 @@ test('parses Romanian month labels and exact ABE NPL column only inside table 11
   '2026 oct. 1,29 0,76 0,68 2,91 220,05',
   '11.2. Informatii de risc de credit',
   '2025 ian. 0,99 0,56 0,51 8,88 254,07'
- ].join('\\n');
+ ].join('\n');
  const rows=parseMonthlyRows(fixture);
  assert.equal(rows.get('2025-01-31'),2.52);
  assert.equal(rows.has('2024-01-31'),false);
@@ -23,6 +23,6 @@ test('parses Romanian month labels and exact ABE NPL column only inside table 11
  assert.equal(rows.get('2026-10-31'),2.91);
 });
 test('does not silently accept conflicting duplicate month rows',()=>{
- const fixture='11.1. Principalii indicatori de prudențialitate\\n2025 ian. 0,99 0,56 0,51 2,52 254,07\\n2025 ian. 0,99 0,56 0,51 2,53 254,07\\n11.2. Informatii de risc de credit';
+ const fixture='11.1. Principalii indicatori de prudențialitate\n2025 ian. 0,99 0,56 0,51 2,52 254,07\n2025 ian. 0,99 0,56 0,51 2,53 254,07\n11.2. Informatii de risc de credit';
  assert.throws(()=>parseMonthlyRows(fixture),/Conflicting/);
 });
