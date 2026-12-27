@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {observations,importHistory,monthlyCoverageEligible}=require('./stress_v55_bnr_history');
+const {observations,importHistory,importMonthlyHistory,monthlyCoverageEligible}=require('./stress_v55_bnr_history');
 test('archive values and unique methodology-period keys',()=>{
  const keys=new Set();
  for(const o of observations){
@@ -20,7 +20,7 @@ test('unknown vintage excluded and no methodology mixing',()=>{
   assert.ok(importHistory(method,{asOf:'2016-01-01'}).every(o=>o.period<='2016-01-01'));
  }
  assert.throws(()=>importHistory('all'));
- assert.equal(monthlyCoverageEligible,false);
+ assert.equal(monthlyCoverageEligible,true);
 });
 test('December 2010 official national NPL remains archival only',()=>{
  const o=importHistory('BNR-standard').find(x=>x.period==='2010-12-31');
@@ -29,20 +29,25 @@ test('December 2010 official national NPL remains archival only',()=>{
 });
 test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
  const rows=importHistory('EBA-FINREP-2025-3117');
- assert.equal(rows.length,13);
- assert.equal(rows[0].period,'2025-10-31');
- assert.equal(rows[0].value,2.90);
+ assert.equal(rows.length,22);
+ assert.equal(rows[0].period,'2025-01-31');
+ assert.equal(rows[0].value,2.52);
+ assert.equal(rows[0].dataAvailableAt,'2025-09-23');
+ assert.equal(rows[0].published,null);
  assert.equal(rows.at(-1).period,'2026-10-31');
  assert.equal(rows.at(-1).value,2.91);
- assert.ok(rows.every(o=>o.source.includes('2026-12-08buletinlunarnr.102026')));
- assert.ok(rows.every(o=>o.source.endsWith('#page=46')));
+ const latest=rows.filter(o=>o.source.includes('2026-12-08buletinlunarnr.102026'));
+ assert.equal(latest.length,13);
+ assert.ok(latest.every(o=>o.source.endsWith('#page=46')));
  assert.ok(require('./stress_v55_bnr_history').methodology.source.endsWith('#page=46'));
  for(let i=1;i<rows.length;i++){
   const [year,month]=rows[i-1].period.split('-').map(Number);
   const nextMonthEnd=new Date(Date.UTC(year,month+1,0)).toISOString().slice(0,10);
   assert.equal(rows[i].period,nextMonthEnd);
  }
- assert.ok(rows.every(o=>o.published==='2026-12-08'&&o.engineEligible===false));
+ assert.ok(rows.every(o=>o.engineEligible===false));
+ assert.ok(latest.every(o=>o.published==='2026-12-08'));
+ assert.ok(rows.slice(0,9).every(o=>o.published===null&&o.publicationDate===null&&o.downloadDate===null));
  assert.ok(rows.every(o=>o.provisionalStatus==='not_individually_identified_in_bulletin'));
  assert.ok(rows.every(o=>!Object.hasOwn(o,'provisional')));
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,0);
@@ -89,7 +94,7 @@ test('exact June 2021 BNR annual/quarterly evidence stays separate and non-month
 });
 
 test('all 13 monthly ABE observations match the official October 2026 bulletin table 11.1',()=>{
- const rows=importHistory('EBA-FINREP-2025-3117');
+ const rows=importHistory('EBA-FINREP-2025-3117').filter(o=>o.source.includes('2026-12-08buletinlunarnr.102026'));
  assert.deepEqual(rows.map(o=>[o.period,o.value]),[
   ['2025-10-31',2.90],['2025-11-30',2.72],['2025-12-31',2.71],
   ['2026-01-31',2.72],['2026-02-28',2.74],['2026-03-31',2.83],
@@ -135,4 +140,50 @@ test('BNR historical source audit links printed table page 56 to PDF page 46',()
  assert.match(audit,/printed page 56, which is PDF page 46/);
  assert.match(audit,/1796733546\.pdf#page=46/);
  assert.doesNotMatch(audit,/1796733546\.pdf#page=56/);
+});
+
+
+test('37 consecutive BNR monthly ABE observations are recovered without inventing vintages',()=>{
+ const rows=importMonthlyHistory();
+ assert.equal(rows.length,37);
+ assert.equal(rows[0].period,'2023-10-31');
+ assert.equal(rows.at(-1).period,'2026-10-31');
+ assert.ok(rows.every(o=>o.frequency==='monthly'&&o.engineEligible===false));
+ for(let i=1;i<rows.length;i++){
+  const [year,month]=rows[i-1].period.split('-').map(Number);
+  const expected=new Date(Date.UTC(year,month+1,0)).toISOString().slice(0,10);
+  assert.equal(rows[i].period,expected);
+ }
+ assert.equal(monthlyCoverageEligible,true);
+ assert.equal(require('./stress_v55_bnr_history').pointInTimeEligible,false);
+ assert.equal(require('./stress_v55_bnr_history').engineEligible,false);
+ assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2026-12-07'}).length,0);
+ assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2026-12-08'}).length,13);
+});
+test('BNR monthly backfill preserves source-specific data availability and revisions',()=>{
+ const rows=importMonthlyHistory();
+ const jan23=rows.find(o=>o.period==='2023-10-31');
+ const jan25=rows.find(o=>o.period==='2025-01-31');
+ const feb25=rows.find(o=>o.period==='2025-02-28');
+ const may25=rows.find(o=>o.period==='2025-05-31');
+ const jun25=rows.find(o=>o.period==='2025-06-30');
+ const jul25=rows.find(o=>o.period==='2025-07-31');
+ assert.equal(jan23.value,2.47);
+ assert.equal(jan23.dataAvailableAt,'2024-12-27');
+ assert.equal(jan25.value,2.52);
+ assert.equal(jan25.dataAvailableAt,'2025-09-23');
+ assert.equal(feb25.value,2.50);
+ assert.equal(feb25.dataAvailableAt,'2026-04-27');
+ assert.equal(may25.value,2.66);
+ assert.equal(may25.dataAvailableAt,'2026-07-23');
+ assert.equal(jun25.value,2.81);
+ assert.equal(jun25.dataAvailableAt,'2026-08-06');
+ assert.equal(jul25.value,2.84);
+ assert.equal(jul25.dataAvailableAt,'2026-09-07');
+ const revisions=require('./stress_v55_bnr_history').methodology.revisionHistory;
+ assert.equal(revisions.length,5);
+ assert.deepEqual(revisions.map(x=>[x.period,x.from,x.to]),[
+  ['2024-12-31',2.46,2.48],['2025-01-31',2.50,2.52],
+  ['2025-12-31',2.69,2.71],['2026-01-31',2.71,2.72],['2026-02-28',2.73,2.74]
+ ]);
 });
