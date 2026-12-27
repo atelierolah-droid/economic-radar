@@ -61,7 +61,7 @@ test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
  assert.deepEqual(methodology.breaks.map(x=>x.effective),['2012-01','2014-06','2018-01','2021-06-28','2025-01-01','2025-06-28']);
  const jan2025=methodology.breaks.find(x=>x.effective==='2025-01-01');
  const jun2025=methodology.breaks.find(x=>x.effective==='2025-06-28');
- assert.match(jan2025.detail,/partial carve-outs/i);
+ assert.match(jan2025.kind,/partial cessation.*carve-outs/i);
  assert.match(jan2025.detail,/2024R3117/);
  assert.match(jun2025.detail,/applies from 28 June 2025/);
  assert.match(jun2025.detail,/2024R3117/);
