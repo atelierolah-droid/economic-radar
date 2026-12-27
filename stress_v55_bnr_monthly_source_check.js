@@ -27,6 +27,7 @@ function parseMonthlyRows(text){
   if(rows.has(period)&&rows.get(period)!==value)throw new Error('Conflicting NPL rows in BNR PDF for '+period);
   rows.set(period,value);
  }
+ if(rows.size===0)throw new Error('No monthly rows parsed from BNR table 11.1. Section excerpt: '+text.slice(0,3500));
  return rows;
 }
 async function reconcile(){
