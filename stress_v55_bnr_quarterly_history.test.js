@@ -22,5 +22,21 @@ test('quarterly history never masquerades as monthly or point-in-time data',()=>
 
 test('quarterly observations retain the official source and provisional warning',()=>{
   assert.ok(q.observations.every(o=>o.source===q.source));
-  assert.match(q.source,/bnr\.ro\/report\?i=/);
+  assert.match(q.source,/bnr\\.ro\\/report\\?i=/);
+});
+
+test('BNR quarterly values reconcile to same-quarter monthly bulletin endpoints',()=>{
+  const monthly=require('./stress_v55_bnr_history').observations;
+  const monthlyByPeriod=new Map(monthly.map(o=>[o.period,o]));
+  const checked=[];
+  for(const row of q.observations){
+    const match=row.period.match(/^(\\d{4})-Q([1-4])$/);
+    const month=String(Number(match[2])*3).padStart(2,'0');
+    const period=match[1]+'-'+month+'-'+new Date(Date.UTC(Number(match[1]),Number(month),0)).getUTCDate();
+    const bulletin=monthlyByPeriod.get(period);
+    if(!bulletin) continue;
+    assert.equal(bulletin.value,row.value,'quarter/month mismatch at '+row.period);
+    checked.push(row.period);
+  }
+  assert.deepEqual(checked,['2025-Q1','2025-Q2','2025-Q3','2025-Q4','2026-Q1','2026-Q2','2026-Q3']);
 });
