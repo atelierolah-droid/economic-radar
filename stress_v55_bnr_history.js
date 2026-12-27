@@ -28,7 +28,7 @@ const methodology=Object.freeze({
   dataAsOf:'2026-10-31',
   publicationDate:'2026-12-08',
   downloadDate:null,
-  monthlySeries:Object.freeze({first:'2023-10-31',last:'2026-10-31',observations:37,consecutiveMonths:37,monthlyCoverageEligible:true,pointInTimeEligible:false,engineEligible:false,reason:'Monthly source coverage is complete for the 36-observation window, but earlier bulletin rows do not expose per-observation publication vintages; keep outside the score until the calibration and point-in-time gates are resolved.'}),
+  monthlySeries:Object.freeze({first:'2023-10-31',last:'2026-10-31',observations:37,consecutiveMonths:37,monthlyCoverageEligible:false,pointInTimeEligible:false,engineEligible:false,reason:'Monthly source coverage is complete for the 36-observation window, but earlier bulletin rows do not expose per-observation publication vintages; keep outside the score until the calibration and point-in-time gates are resolved.'}),
   revisionHistory:Object.freeze([
    Object.freeze({period:'2024-12-31',from:2.46,to:2.48,earlierDataAvailableAt:'2025-03-25',laterDataAvailableAt:'2025-09-23',unit:'percentage points',reason:'later BNR monthly bulletin snapshot'}),
    Object.freeze({period:'2025-01-31',from:2.50,to:2.52,earlierDataAvailableAt:'2025-03-25',laterDataAvailableAt:'2025-09-23',unit:'percentage points',reason:'later BNR monthly bulletin snapshot'}),
