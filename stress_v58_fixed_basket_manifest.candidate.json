@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0",
+  "manifestId": "v58-fixed-basket-recovered-2026-12-27",
+  "status": "recovered_candidate_pending_v42_baseline_reconciliation",
+  "engineEligible": false,
+  "sourceEvidence": {
+    "reportVersion": "5.14",
+    "workflowRunId": 52119275951,
+    "artifactId": 17980336515,
+    "reportPath": "stress_v41_report.json",
+    "reportField": "publicationAudit.generalCoverage.episodes.2008.indicators[].nominalWeight",
+    "inspectedHead": "9bdc9053670e3c4d544af32cf20c53085a615f9f",
+    "recoveryDate": "2026-12-27",
+    "note": "Weights are copied exactly from the production audit evidence. They are not inferred by this manifest. They remain a candidate until reconciled against the immutable V4.2 baseline; do not use to certify a score before that reconciliation."
+  },
+  "domainWeights": {
+    "financial": 0.25,
+    "companies": 0.2,
+    "property": 0.2,
+    "real": 0.15,
+    "households": 0.1,
+    "fiscalExternal": 0.1
+  },
+  "indicators": [
+    {
+      "id": "insolvencies",
+      "domain": "companies",
+      "weight": 0.06666666666666667
+    },
+    {
+      "id": "bankruptcies",
+      "domain": "companies",
+      "weight": 0.06666666666666667
+    },
+    {
+      "id": "policy_rate",
+      "domain": "financial",
+      "weight": 0.0625
+    },
+    {
+      "id": "npl",
+      "domain": "financial",
+      "weight": 0.0625
+    },
+    {
+      "id": "sales",
+      "domain": "property",
+      "weight": 0.05
+    },
+    {
+      "id": "mortgages",
+      "domain": "property",
+      "weight": 0.05
+    },
+    {
+      "id": "external_balance",
+      "domain": "fiscalExternal",
+      "weight": 0.03333333333333333
+    },
+    {
+      "id": "credit_growth",
+      "domain": "financial",
+      "weight": 0.0625
+    },
+    {
+      "id": "bond_yield",
+      "domain": "fiscalExternal",
+      "weight": 0.03333333333333333
+    },
+    {
+      "id": "robor",
+      "domain": "financial",
+      "weight": 0.0625
+    },
+    {
+      "id": "registrations",
+      "domain": "companies",
+      "weight": 0.06666666666666667
+    },
+    {
+      "id": "permits",
+      "domain": "property",
+      "weight": 0.05
+    },
+    {
+      "id": "floor_area",
+      "domain": "property",
+      "weight": 0.05
+    },
+    {
+      "id": "industry",
+      "domain": "real",
+      "weight": 0.049999999999999996
+    },
+    {
+      "id": "retail",
+      "domain": "real",
+      "weight": 0.049999999999999996
+    },
+    {
+      "id": "gdp",
+      "domain": "real",
+      "weight": 0.049999999999999996
+    },
+    {
+      "id": "unemployment",
+      "domain": "households",
+      "weight": 0.03333333333333333
+    },
+    {
+      "id": "inflation",
+      "domain": "households",
+      "weight": 0.03333333333333333
+    },
+    {
+      "id": "real_wages",
+      "domain": "households",
+      "weight": 0.03333333333333333
+    },
+    {
+      "id": "deficit",
+      "domain": "fiscalExternal",
+      "weight": 0.03333333333333333
+    }
+  ]
+}
