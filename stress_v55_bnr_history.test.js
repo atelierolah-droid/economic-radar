@@ -80,7 +80,7 @@ test('December 2026 BNR publications are reconciled by precision and scope, not 
  assert.equal(p.length,5);
  const monthly=p.find(x=>x.published==='2026-12-08');
  const summary=p.find(x=>x.published==='2026-12-15'&&x.role.includes('rounded'));
- const corporate=p.find(x=>x.scope==='non-financial corporations');
+ const corporate=p.find(x=>x.scope==='non-financial corporations, aggregate');
  assert.equal(monthly.dataAsOf,'2026-09-30');
  assert.equal(monthly.value,2.95);
  assert.equal(summary.value,2.9);
