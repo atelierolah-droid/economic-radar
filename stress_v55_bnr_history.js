@@ -98,4 +98,4 @@ function importMonthlyHistory({pointInTime=false,asOf=null}={}){
 }
 // Table 11.1, footnotes 4–6: May 2014 standard approach series discontinued;
 // June 2015 FINREP denominator/reporting change. No interpolation or vintage inference.
-module.exports={observations,methodology,importHistory,importMonthlyHistory,monthlyCoverageEligible:true,pointInTimeEligible:false,engineEligible:false,blocker:'Current monthly history is complete for 36 observations, but historical release vintages and calibration are incomplete',methodologySource:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46'};
+module.exports={observations,methodology,importHistory,importMonthlyHistory,monthlyCoverageEligible:false,pointInTimeEligible:false,engineEligible:false,blocker:'Current monthly history is complete for 36 observations, but historical release vintages and calibration are incomplete',methodologySource:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46'};
