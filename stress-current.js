@@ -7,4 +7,5 @@ globalThis.radarRefreshFailed=true;
 
 
 
-globalThis.radarProvisional={"asOf":"2026-12-27","coverage":0.95,"score":71.08283792864805,"excluded":"FDIC"};
+
+globalThis.radarProvisional={"asOf":"2026-12-27","coverage":0.95,"score":71.20913175397818,"excluded":"FDIC"};
