@@ -1,6 +1,8 @@
 'use strict';
 const {recover,sensitivity}=require('./stress_v58');
-function calculate({asOf,series},availability){return recover(registry,series,asOf,availability).result;}
+const {calculate:legacyCalculate}=require('./stress_v4');
+// Keep the established V4 engine operational until the immutable weighted V5.8 basket manifest exists.
+function calculate({asOf,series},availability){return legacyCalculate({asOf,series},availability);}
 const {snapshotReport}=require('./stress_v43_quality');
 const {confirmedRegistration,legalRates,provisional}=require('./stress_v46');
 const bis=require('./stress_v48');
@@ -44,16 +46,17 @@ const withoutFlags=snapshotReport(asOf,excludeEcbFlags(series),calculate);
 const excludingEcbProvisionalAndEstimated={coverage:withoutFlags.coverage,provisional:provisional(withoutFlags)};
 const restricted=snapshotReport(asOf,excludeEcbFlags(series).map(s=>({...s,observations:s.observations.filter(o=>!o.flags?.some(f=>/[pe]/i.test(f)))})),calculate);
 const excludingEcbAndNewMacroFlags={coverage:restricted.coverage,provisional:provisional(restricted)};
-const reconstruction=require('./stress_v5').history(series,onrc,result,registry);
+const reconstruction=require('./stress_v5').history(series,onrc,result);
 require('./stress_v51').enrich(reconstruction,series,data);
 const publicationAudit=require('./stress_v52').audit(series,reconstruction,result,onrc.intervals);
 const availableInSnapshot=o=>o.published??o.observedAt;
-const coverageRecovery=recover(registry,series,asOf,availableInSnapshot);
-const snapshotSensitivity=sensitivity(registry,series,asOf,availableInSnapshot);
-if(snapshotSensitivity.baselineScore!==coverageRecovery.result.score||snapshotSensitivity.baselineCoverage!==coverageRecovery.eligibleCoverage)throw Error('Sensitivity baseline mismatch');
+const fixedBasketReady=registry.every(s=>Number.isFinite(s.weight)&&s.weight>0)&&Object.entries(require('./stress_v4').domains).every(([domain,w])=>Math.abs(registry.filter(s=>s.domain===domain).reduce((n,s)=>n+s.weight,0)-w)<1e-10);
+const coverageRecovery=fixedBasketReady?recover(registry,series,asOf,availableInSnapshot):{status:'fixed_basket_manifest_missing',result:{score:null,coverage:null},nominalCoverage:null,eligibleCoverage:null,nominalGate:false,eligibleGate:false,publicationReady:false};
+const snapshotSensitivity=fixedBasketReady?sensitivity(registry,series,asOf,availableInSnapshot):{status:'fixed_basket_manifest_missing',baselineScore:null,baselineCoverage:null,criticalIds:[],maxAbsoluteDelta:null,trials:[],publicationReady:false};
+if(fixedBasketReady&&(snapshotSensitivity.baselineScore!==coverageRecovery.result.score||snapshotSensitivity.baselineCoverage!==coverageRecovery.eligibleCoverage))throw Error('Sensitivity baseline mismatch');
 console.log('Snapshot sensitivity',JSON.stringify(snapshotSensitivity));
 const calibration=require('./stress_v59').calibrate(reconstruction.rows.filter(r=>r.date>='2005-01-01'),{trainEnd:'2019-12-31',validationEnd:asOf});
-const stressTrend=require('./stress_v5').trend(series,onrc.intervals,asOf,registry);
+const stressTrend=fixedBasketReady?require('./stress_v5').trend(series,onrc.intervals,asOf,registry):{status:'fixed_basket_manifest_missing',reference:null,delayed:null,publicationReady:false};
 console.log('Stress trend',JSON.stringify(stressTrend));
 const rollingCalibration=require('./stress_v59').rolling36(reconstruction.rows,asOf);
 console.log('Rolling diagnostic',JSON.stringify(rollingCalibration));
