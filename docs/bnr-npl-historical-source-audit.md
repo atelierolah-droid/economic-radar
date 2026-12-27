@@ -1,6 +1,6 @@
 # BNR NPL historical source audit
 
-Audit date: 2026-12-26
+Audit date: 2026-12-27
 Branch: stress-v4-validation
 Scope: official BNR historical evidence for the banking-system non-performing-loan ratio.
 
@@ -140,3 +140,60 @@ The official report is accessible as HTML and was independently opened during th
 BNR's *Annual Report 2025*, printed page 146, footnote 1, states that the ABE non-performing loans and advances ratio is calculated under BNR Order 9/2017 and that the new IFRS 9 accounting standard was implemented from 1 January 2018. Official source: https://www.bnr.ro/uploads/2025-6raportanual_documentpdf_545_1782459656.pdf#page=147.
 
 This is recorded separately from the January 2012 legacy accounting/reporting discontinuity. IFRS 9 changes the accounting impairment-classification context relevant to the Article 47a(3) NPE definition, but the reviewed source does not establish a numeric discontinuity in the ABE ratio itself on that date. Therefore it is a classification-transition marker and a reason to preserve source vintage and reporting metadata, not permission to splice legacy impairment ratios into ABE NPL or to mechanically adjust the series.
+
+
+## Update 2026-12-27 — exact monthly archive recovered from BNR bulletins
+
+A distinct bulletin-by-bulletin retrieval pass recovered **37 consecutive month-end ABE NPL observations from 2023-10-31 through 2026-10-31**. These are exact table values, not chart digitisation, interpolation, or developer-specific observations. The rows are preserved in `stress_v55_bnr_history.js` and exposed separately by `importMonthlyHistory()`.
+
+Recovered source segments and BNR-stated data-availability cut-offs:
+
+| Observation segment | Official BNR bulletin | Data available at | PDF table page |
+|---|---|---:|---:|
+| 2023-10 | October 2024 | 2024-12-27 | 61 |
+| 2023-11 to 2023-12; 2024-06 to 2024-11 | November 2024 | 2025-01-27 | 59 |
+| 2024-01 to 2024-05 | January 2025 | 2025-03-25 | 46 |
+| 2024-12 and 2025-01 | July 2025 | 2025-09-23 | 59 |
+| 2025-02 to 2025-04 | February 2026 | 2026-04-27 | 57 |
+| 2025-05 | May 2026 | 2026-07-23 | 57 |
+| 2025-06 | June 2026 | 2026-08-06 | 46 |
+| 2025-07 to 2025-09 | July 2026 | 2026-09-07 | 46 |
+| 2025-10 to 2026-10 | October 2026 | 2026-12-08 | 46 |
+
+Official bulletin URLs:
+- https://www.bnr.ro/uploads/2024-10buletinlunar_documentpdf_545_1735563881.pdf#page=61
+- https://www.bnr.ro/uploads/2024-11buletinlunar_documentpdf_545_1738241598.pdf#page=59
+- https://www.bnr.ro/uploads/2025-03-07buletinlunarnr.012025_documentpdf_545_1741348451.pdf#page=46
+- https://www.bnr.ro/uploads/2025-09-08buletinlunarnr.72025_documentpdf_545_1759227020.pdf#page=59
+- https://www.bnr.ro/uploads/2026-04-08buletinullunarnr.22026_documentpdf_545_1777461859.pdf#page=57
+- https://www.bnr.ro/uploads/2026-07-07buletinlunarmai2026_documentpdf_545_1785403308.pdf#page=57
+- https://www.bnr.ro/uploads/2026-08buletinlunar-iunie_documentpdf_545_1786017884.pdf#page=46
+- https://www.bnr.ro/uploads/2026-09buletinlunar-iulie_documentpdf_545_1788780813.pdf#page=46
+- https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46
+
+The table values are month-end stock ratios in percent. They are not seasonally adjusted. The 2025-01 reporting-framework transition is retained as a distinct method regime (`EBA-FINREP-2025-3117`); the underlying ABE NPL definition continues to reference CRR Article 47a(3). The series is kept out of the score pending calibration and vintage controls.
+
+### Revisions preserved rather than overwritten silently
+
+The current snapshot records five explicit changes between BNR bulletin vintages:
+
+- 2024-12: 2.46 → 2.48.
+- 2025-01: 2.50 → 2.52.
+- 2025-12: 2.69 → 2.71.
+- 2026-01: 2.71 → 2.72.
+- 2026-02: 2.73 → 2.74.
+
+For the first nine recovered 2025 observations, the adapter records the bulletin's stated `dataAvailableAt` cut-off separately from `publicationDate`, `published`, and `downloadDate`. Those publication/download fields remain null where an exact date is not evidenced. The latest October 2026 bulletin has a verified document publication date of 2026-12-08; this is not represented as the original first-release date for every observation in that bulletin.
+
+### Eligibility decision after recovery
+
+- Monthly continuity: **37 consecutive observations**, enough for the 36-observation monthly history window.
+- `monthlyCoverageEligible=true` describes frequency/continuity only.
+- `pointInTimeEligible=false`: historical bulletins do not provide a complete per-observation first-publication vintage archive. BNR-stated data-availability cut-offs are not silently promoted to release dates.
+- `engineEligible=false`: calibration, revision-aware point-in-time treatment and V5.8 nominal-coverage review remain pending.
+- The fixed-basket scoring registry is unchanged; the existing ECB NPL feed remains the scoring input for now.
+- The 75% nominal fixed-basket threshold is unchanged. No score, weight or threshold is relaxed.
+
+The exact quarterly BNR interactive-database archive remains a separate 49-observation series from 2014-Q3 to 2026-Q3. It is not merged into the monthly archive and does not count as monthly coverage.
+
+This update supersedes the earlier statement in this audit that monthly coverage remained incomplete. It does **not** make the BNR series eligible for the score or a point-in-time backtest.
