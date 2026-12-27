@@ -150,8 +150,8 @@ Recovered source segments and BNR-stated data-availability cut-offs:
 
 | Observation segment | Official BNR bulletin | Data available at | PDF table page |
 |---|---|---:|---:|
-| 2023-10 | October 2024 | 2024-12-27 | 61 |
-| 2023-11 to 2023-12; 2024-06 to 2024-11 | November 2024 | 2025-01-27 | 59 |
+| 2023-10 and 2023-12 | October 2024 | 2024-12-27 | 61 |
+| 2023-11; 2024-06 to 2024-11 | November 2024 | 2025-01-27 | 59 |
 | 2024-01 to 2024-05 | January 2025 | 2025-03-25 | 46 |
 | 2024-12 and 2025-01 | July 2025 | 2025-09-23 | 59 |
 | 2025-02 to 2025-04 | February 2026 | 2026-04-27 | 57 |
