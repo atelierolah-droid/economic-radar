@@ -217,3 +217,17 @@ The 2025 amendment Regulation (EU) 2025/2475 further changes transitional wordin
 These are supervisory-reporting framework dates, not proof of a numerical discontinuity in the BNR NPL time series. The adapter therefore records them as separate metadata events and does not splice, shift, or adjust observations on the basis of regulation dates alone. A numerical break requires overlapping source observations or an explicit BNR methodological reconciliation.
 
 The dates of adoption, publication, entry into force, application, reporting reference period, first public release, and local download are separate concepts. The adapter must not populate a publication vintage from a PDF URL or file timestamp.
+
+
+## 2026-12-27 — corporate NPL size-segment reconciliation
+
+The BNR Financial Stability Report, December 2026, separates three corporate-population rates for 2026-09-30:
+- 5.8% for the aggregate non-financial-corporations bank-loan portfolio;
+- 4.6% for corporations;
+- 6.3% for small and medium-sized enterprises (SMEs).
+
+The aggregate corporate rate and the two size-segment rates are different population cuts. They are not substitutes for the banking-system-wide aggregate ABE NPL ratio (2.9% rounded in the report; 2.95% in the December 8 monthly bulletin for the same September reference date). The adapter stores the three corporate snapshots separately, with one-decimal precision and the report publication date 2026-12-15. They are descriptive cross-checks only and are not added as observations to the fixed-basket NPL series.
+
+Official source: https://www.bnr.ro/uploads/2026-12-15raportasuprastabilit%C4%83%C8%9Biifinanciare-decembrie2026_documentpdf_545_1797332307.pdf#page=54 (corporate size split); page 53 (aggregate non-financial corporations).
+
+No monthly history coverage, score, nominal weight, point-in-time eligibility, or 75% threshold is changed by this addition.
