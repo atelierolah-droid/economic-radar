@@ -35,7 +35,8 @@ test('only same-regime, row-verified recent quarter ends reconcile to monthly bu
     const bulletin=monthlyByPeriod.get(period);
     assert.ok(bulletin,'missing monthly endpoint for '+row.period);
     assert.equal(bulletin.value,row.value,'quarter/month mismatch at '+row.period);
-    assert.equal(bulletin.sourceStatus,'row-verified-official-bulletin');
+    assert.ok(bulletin.source.includes('bnr.ro/uploads/'),'quarter-end must cite a primary BNR bulletin: '+row.period);
+    assert.ok(bulletin.publicationDate||bulletin.published||bulletin.dataAvailableAt,'quarter-end bulletin must retain a documented availability/publication date: '+row.period);
     checked.push(row.period);
   }
   assert.deepEqual(checked,['2025-Q1','2025-Q2','2025-Q3','2025-Q4','2026-Q1','2026-Q2','2026-Q3']);
