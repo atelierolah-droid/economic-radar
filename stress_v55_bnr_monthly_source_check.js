@@ -9,26 +9,30 @@ const {execFileSync}=require('node:child_process');
 const {importMonthlyHistory}=require('./stress_v55_bnr_history');
 const months={ian:'01',feb:'02',mar:'03',apr:'04',mai:'05',iun:'06',iul:'07',aug:'08',sep:'09',oct:'10',nov:'11',dec:'12'};
 function parseMonthlyRows(text){
- const starts=[...text.matchAll(/11\.1\.\s+Principalii\s+indicatori\s+de\s+pruden(?:ț|t)ialitate/gi)];
- const startMatch=starts.at(-1);
- if(!startMatch)throw new Error('BNR table 11.1 start marker not found');
- const tail=text.slice(startMatch.index);
- const endMatch=/11\.2\.\s+Informa(?:ț|t)ii\s+de\s+risc\s+de\s+credit/i.exec(tail);
- if(!endMatch)throw new Error('BNR table 11.2 end marker not found');
- text=tail.slice(0,endMatch.index);
- const rows=new Map();
- const re=/(20\d{2})\s+(ian\.?|feb\.?|mar\.?|apr\.?|mai|iun\.?|iul\.?|aug\.?|sep\.?|oct\.?|nov\.?|dec\.?)\s*\*?\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)/gi;
- for(const m of text.matchAll(re)){
-  const month=months[m[2].replace('.','').toLowerCase()];
-  if(!month)continue;
-  const end=new Date(Date.UTC(Number(m[1]),Number(month),0)).toISOString().slice(0,10);
-  const period=m[1]+'-'+month+'-'+end.slice(8,10);
-  const value=Number(m[6].replace(',','.'));
-  if(rows.has(period)&&rows.get(period)!==value)throw new Error('Conflicting NPL rows in BNR PDF for '+period);
-  rows.set(period,value);
+ const startRe=/11\\.1\\.\\s+Principalii\\s+indicatori\\s+de\\s+pruden(?:ț|t)ialitate/gi;
+ const endRe=/11\\.2\\.\\s+Informa(?:ț|t)ii\\s+de\\s+risc\\s+de\\s+credit/i;
+ const rowRe=/(20\\d{2})\\s+(ian\\.?|feb\\.?|mar\\.?|apr\\.?|mai|iun\\.?|iul\\.?|aug\\.?|sep\\.?|oct\\.?|nov\\.?|dec\\.?)\\s*\\*?\\s+([0-9]+,[0-9]+)\\s+([0-9]+,[0-9]+)\\s+([0-9]+,[0-9]+)\\s+([0-9]+,[0-9]+)\\s+([0-9]+,[0-9]+)/gi;
+ const starts=[...text.matchAll(startRe)];
+ let best=new Map(),bestSection='';
+ for(const start of starts){
+  const tail=text.slice(start.index);
+  const end=endRe.exec(tail);
+  if(!end)continue;
+  const section=tail.slice(0,end.index);
+  const rows=new Map();
+  for(const m of section.matchAll(rowRe)){
+   const month=months[m[2].replace('.','').toLowerCase()];
+   if(!month)continue;
+   const lastDay=new Date(Date.UTC(Number(m[1]),Number(month),0)).toISOString().slice(8,10);
+   const period=m[1]+'-'+month+'-'+lastDay;
+   const value=Number(m[6].replace(',','.'));
+   if(rows.has(period)&&rows.get(period)!==value)throw new Error('Conflicting NPL rows in BNR PDF for '+period);
+   rows.set(period,value);
+  }
+  if(rows.size>best.size){best=rows;bestSection=section;}
  }
- if(rows.size===0)throw new Error('No monthly rows parsed from BNR table 11.1. Section excerpt: '+text.slice(0,3500));
- return rows;
+ if(best.size===0)throw new Error('No monthly rows parsed from BNR table 11.1. Section excerpt: '+bestSection.slice(0,3500));
+ return best;
 }
 async function reconcile(){
  if(!importMonthlyHistory)throw new Error('Monthly BNR adapter unavailable');
