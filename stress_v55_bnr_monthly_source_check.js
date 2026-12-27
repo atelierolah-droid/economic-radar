@@ -21,6 +21,7 @@ function parseMonthlyRows(text){
   if(!end)continue;
   const section=tail.slice(0,end.index);
   if(!nplHeaderRe.test(section))continue;
+  if(!bestSection)bestSection=section;
   const rows=new Map();
   for(const m of section.matchAll(rowRe)){
    const month=months[m[2].replace('.','').toLowerCase()];
