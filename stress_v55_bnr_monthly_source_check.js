@@ -9,9 +9,9 @@ const {execFileSync}=require('node:child_process');
 const {importMonthlyHistory}=require('./stress_v55_bnr_history');
 const months={ian:'01',feb:'02',mar:'03',apr:'04',mai:'05',iun:'06',iul:'07',aug:'08',sep:'09',oct:'10',nov:'11',dec:'12'};
 function parseMonthlyRows(text){
- const startRe=/11\\.1\\.\\s+Principalii\\s+indicatori\\s+de\\s+pruden(?:ț|t)ialitate/gi;
- const endRe=/11\\.2\\.\\s+Informa(?:ț|t)ii\\s+de\\s+risc\\s+de\\s+credit/i;
- const rowRe=/(20\\d{2})\\s+(ian\\.?|feb\\.?|mar\\.?|apr\\.?|mai|iun\\.?|iul\\.?|aug\\.?|sep\\.?|oct\\.?|nov\\.?|dec\\.?)\\s*\\*?\\s+([0-9]+,[0-9]+)\\s+([0-9]+,[0-9]+)\\s+([0-9]+,[0-9]+)\\s+([0-9]+,[0-9]+)\\s+([0-9]+,[0-9]+)/gi;
+ const startRe=/11\.1\.\s+Principalii\s+indicatori\s+de\s+pruden(?:ț|t)ialitate/gi;
+ const endRe=/11\.2\.\s+Informa(?:ț|t)ii\s+de\s+risc\s+de\s+credit/i;
+ const rowRe=/(20\d{2})\s+(ian\.?|feb\.?|mar\.?|apr\.?|mai|iun\.?|iul\.?|aug\.?|sep\.?|oct\.?|nov\.?|dec\.?)\s*\*?\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)/gi;
  const starts=[...text.matchAll(startRe)];
  let best=new Map(),bestSection='';
  for(const start of starts){
