@@ -77,7 +77,7 @@ test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
 test('December 2026 BNR publications are reconciled by precision and scope, not overwritten',()=>{
  const {methodology}=require('./stress_v55_bnr_history');
  const p=methodology.publicationComparisons;
- assert.equal(p.length,3);
+ assert.equal(p.length,5);
  const monthly=p.find(x=>x.published==='2026-12-08');
  const summary=p.find(x=>x.published==='2026-12-15'&&x.role.includes('rounded'));
  const corporate=p.find(x=>x.scope==='non-financial corporations');
@@ -88,6 +88,16 @@ test('December 2026 BNR publications are reconciled by precision and scope, not 
  assert.equal(corporate.value,5.8);
  assert.equal(corporate.scope,'non-financial corporations');
  assert.notEqual(corporate.value,monthly.value);
+ const large=p.find(x=>x.scope==='large corporations');
+ const sme=p.find(x=>x.scope==='small and medium-sized enterprises');
+ assert.equal(large.value,4.6);
+ assert.equal(sme.value,6.3);
+ assert.equal(large.dataAsOf,'2026-09-30');
+ assert.equal(sme.dataAsOf,'2026-09-30');
+ assert.match(large.source,/#page=54$/);
+ assert.match(sme.source,/#page=54$/);
+ assert.notEqual(large.scope,corporate.scope);
+ assert.notEqual(sme.scope,corporate.scope);
  assert.match(monthly.source,/2026-12-08/);
  assert.match(summary.source,/2026-12-15/);
  assert.match(corporate.source,/2026-12-15/);
