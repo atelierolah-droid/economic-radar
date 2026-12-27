@@ -17,7 +17,7 @@ function parseMonthlyRows(text){
  if(!endMatch)throw new Error('BNR table 11.2 end marker not found');
  text=tail.slice(0,endMatch.index);
  const rows=new Map();
- const re=/^\s*(20\d{2})\s+(ian\.?|feb\.?|mar\.?|apr\.?|mai|iun\.?|iul\.?|aug\.?|sep\.?|oct\.?|nov\.?|dec\.?)\s*\*?\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)/gim;
+ const re=/(20\d{2})\s+(ian\.?|feb\.?|mar\.?|apr\.?|mai|iun\.?|iul\.?|aug\.?|sep\.?|oct\.?|nov\.?|dec\.?)\s*\*?\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)/gi;
  for(const m of text.matchAll(re)){
   const month=months[m[2].replace('.','').toLowerCase()];
   if(!month)continue;
@@ -53,7 +53,7 @@ async function reconcile(){
    const parsed=parseMonthlyRows(text);
    for(const row of expected){
     const value=parsed.get(row.period);
-    if(value===undefined)throw new Error('Missing '+row.period+' in live BNR bulletin '+url);
+    if(value===undefined){const debug=text.split(/\r?\n/).filter(line=>/2023|oct|2,47/i.test(line)).slice(0,40);console.error('BNR PDF row diagnostic',JSON.stringify({url,parsed:[...parsed.entries()],debug},null,2));throw new Error('Missing '+row.period+' in live BNR bulletin '+url);}
     if(value!==row.value)throw new Error('BNR mismatch '+row.period+': live='+value+', archive='+row.value);
    }
    checked.push({url,rows:expected.length,bytes:bytes.length});
