@@ -8,6 +8,7 @@ test('parses Romanian month labels and exact ABE NPL column only inside table 11
   '11.2. Informatii de risc de credit — 59',
   '2024 ian. 0,99 0,56 0,51 9,99 254,07',
   '11.1. Principalii indicatori de prudențialitate',
+  'Rata creditelor neperformante potrivit definiției ABR',
   '2025 ian. 0,99 0,56',
   '0,51 2,52 254,07',
   '2025 feb. 0,98 0,55 0,50 2,50 250,00',
