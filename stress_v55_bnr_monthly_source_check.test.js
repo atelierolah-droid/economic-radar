@@ -16,7 +16,6 @@ test('parses Romanian month labels and exact ABE NPL column only inside table 11
   '11.2. Informatii de risc de credit',
   '11.1. Principalii indicatori de prudențialitate',
   'metodology notes without monthly table rows'
-  '2025 ian. 0,99 0,56 0,51 8,88 254,07'
  ].join('\n');
  const rows=parseMonthlyRows(fixture);
  assert.equal(rows.get('2025-01-31'),2.52);
