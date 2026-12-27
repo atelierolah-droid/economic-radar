@@ -13,10 +13,10 @@ test('official BNR chart benchmarks preserve annual/month precision and source r
   assert.ok(b.observations.every(x=>x.precision==='one decimal'&&x.published==='2022-06'));
 });
 
-test('BNR benchmarks are not expanded into monthly history or PIT vintages',()=>{
-  assert.equal(b.importBenchmarks().length,9);
-  assert.equal(b.importBenchmarks({asOf:'2018-12-31'}).length,5);
-  assert.equal(b.importBenchmarks({asOf:'2022-02-28'}).length,8);
+test('BNR chart values cannot leak into backtests before the report was public',()=>{
+  assert.equal(b.importBenchmarks({asOf:'2018-12-31'}).length,0);
+  assert.equal(b.importBenchmarks({asOf:'2022-06-30'}).length,0);
+  assert.equal(b.importBenchmarks({asOf:'2022-07-01'}).length,9);
   assert.ok(b.importBenchmarks().every(x=>!x.pointInTimeEligible&&x.engineEligible===false));
   assert.equal(b.engineEligible,false);
 });
