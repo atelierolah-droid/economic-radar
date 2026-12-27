@@ -20,7 +20,7 @@ test('unknown vintage excluded and no methodology mixing',()=>{
   assert.ok(importHistory(method,{asOf:'2016-01-01'}).every(o=>o.period<='2016-01-01'));
  }
  assert.throws(()=>importHistory('all'));
- assert.equal(monthlyCoverageEligible,true);
+ assert.equal(monthlyCoverageEligible,false);
 });
 test('December 2010 official national NPL remains archival only',()=>{
  const o=importHistory('BNR-standard').find(x=>x.period==='2010-12-31');
@@ -142,7 +142,7 @@ test('official November 2024 bulletin recovers six exact missing monthly ABE obs
  assert.ok(recovered.every(o=>o.published===null&&o.source.includes('2024-11buletinlunar')));
  assert.ok(recovered.every(o=>o.source.endsWith('#page=59')));
  assert.ok(recovered.every(o=>o.engineEligible!==true));
- assert.equal(monthlyCoverageEligible,true);
+ assert.equal(monthlyCoverageEligible,false);
 });
 
 test('legacy BNR observations with inherited series URLs are explicitly not row-verified',()=>{
@@ -174,7 +174,7 @@ test('37 consecutive BNR monthly ABE observations are recovered without inventin
   const expected=new Date(Date.UTC(year,month+1,0)).toISOString().slice(0,10);
   assert.equal(rows[i].period,expected);
  }
- assert.equal(monthlyCoverageEligible,true);
+ assert.equal(monthlyCoverageEligible,false);
  assert.equal(require('./stress_v55_bnr_history').pointInTimeEligible,false);
  assert.equal(require('./stress_v55_bnr_history').engineEligible,false);
  assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2026-12-07'}).length,0);
