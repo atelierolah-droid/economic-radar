@@ -85,6 +85,10 @@ function importHistory(method,{pointInTime=false,asOf=null}={}){
  if(!['BNR-standard','BNR-IFRS-transition','BNR-national','EBA-FINREP-pre-2015-06','EBA-FINREP','EBA-FINREP-2024-bulletin','EBA-FINREP-2025-3117'].includes(method))throw new Error('Explicit NPL methodology required');
  return observations.filter(o=>o.method===method&&(!asOf||o.period<=asOf)&&(!pointInTime||(o.published&&asOf&&o.published<=asOf))).map(o=>({...o})).sort((a,b)=>Date.parse(a.period)-Date.parse(b.period));
 }
-function importMonthlyHistory({pointInTime=false,asOf=null}={}){\n const methods=new Set(['EBA-FINREP-2024-bulletin','EBA-FINREP-2025-3117']);\n return observations.filter(o=>methods.has(o.method)&&o.frequency==='monthly'&&(!asOf||o.period<=asOf)&&(!pointInTime||(o.published&&asOf&&o.published<=asOf))).map(o=>({...o})).sort((a,b)=>Date.parse(a.period)-Date.parse(b.period));\n}\n// Table 11.1, footnotes 4–6: May 2014 standard approach series discontinued;
+function importMonthlyHistory({pointInTime=false,asOf=null}={}){
+ const methods=new Set(['EBA-FINREP-2024-bulletin','EBA-FINREP-2025-3117']);
+ return observations.filter(o=>methods.has(o.method)&&o.frequency==='monthly'&&(!asOf||o.period<=asOf)&&(!pointInTime||(o.published&&asOf&&o.published<=asOf))).map(o=>({...o})).sort((a,b)=>Date.parse(a.period)-Date.parse(b.period));
+}
+// Table 11.1, footnotes 4–6: May 2014 standard approach series discontinued;
 // June 2015 FINREP denominator/reporting change. No interpolation or vintage inference.
 module.exports={observations,methodology,importHistory,importMonthlyHistory,monthlyCoverageEligible:true,pointInTimeEligible:false,engineEligible:false,blocker:'Current monthly history is complete for 36 observations, but historical release vintages and calibration are incomplete',methodologySource:'https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46'};
