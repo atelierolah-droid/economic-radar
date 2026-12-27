@@ -9,7 +9,8 @@ const {execFileSync}=require('node:child_process');
 const {importMonthlyHistory}=require('./stress_v55_bnr_history');
 const months={ian:'01',feb:'02',mar:'03',apr:'04',mai:'05',iun:'06',iul:'07',aug:'08',sep:'09',oct:'10',nov:'11',dec:'12'};
 function parseMonthlyRows(text){
- const startMatch=/11\.1\.\s+Principalii\s+indicatori\s+de\s+pruden(?:ț|t)ialitate/i.exec(text);
+ const starts=[...text.matchAll(/11\.1\.\s+Principalii\s+indicatori\s+de\s+pruden(?:ț|t)ialitate/gi)];
+ const startMatch=starts.at(-1);
  if(!startMatch)throw new Error('BNR table 11.1 start marker not found');
  const tail=text.slice(startMatch.index);
  const endMatch=/11\.2\.\s+Informa(?:ț|t)ii\s+de\s+risc\s+de\s+credit/i.exec(tail);
