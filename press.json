@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-26T23:54:53.241232+00:00",
+  "updated": "2026-12-27T00:45:50.790711+00:00",
   "sources": {
-    "Money.ro": {
-      "ok": true,
-      "count": 19
-    },
     "Economedia": {
       "ok": true,
       "count": 100
     },
-    "Profit.ro": {
+    "Money.ro": {
       "ok": true,
-      "count": 31
-    },
-    "Ziarul Financiar": {
-      "ok": true,
-      "count": 40
+      "count": 19
     },
     "Economica.net": {
       "ok": true,
       "count": 93
     },
+    "Profit.ro": {
+      "ok": true,
+      "count": 31
+    },
     "HotNews": {
       "ok": true,
-      "count": 21
+      "count": 20
+    },
+    "Ziarul Financiar": {
+      "ok": true,
+      "count": 40
     },
     "Reuters": {
       "ok": true,
@@ -31,19 +31,19 @@
     },
     "Financial Times": {
       "ok": true,
-      "count": 14
-    },
-    "BBC": {
-      "ok": true,
-      "count": 19
+      "count": 12
     },
     "IMF": {
       "ok": true,
       "count": 25
     },
+    "BBC": {
+      "ok": true,
+      "count": 19
+    },
     "CNBC": {
       "ok": true,
-      "count": 48
+      "count": 47
     },
     "Associated Press": {
       "ok": true,
@@ -51,7 +51,7 @@
     },
     "ECB": {
       "ok": true,
-      "count": 17
+      "count": 18
     }
   },
   "items": [
@@ -62,6 +62,16 @@
       "published": "2026-12-26T22:08:00+00:00",
       "topics": [
         "Companii și insolvențe"
+      ],
+      "region": "romania"
+    },
+    {
+      "title": "Am interzis importul de cereale, dar cumpăram produse procesate. România a devenit cel mai mare… - Economica.net",
+      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxPR191aXE3d3Njb3JKc3VqWHFqZXNWVW0zNzdrNkt6MEc5M1RibTdQdHRpYzVFTDJGTlNHRkhHbWtCS1pxSzY4OHdUekJlSnVXOExmajBQVlIyajVGdmJ2bGVYb0xzRUJZVzF0aWNPVzduSmF5cElkb0FuVWJEMFZzdjZMdmc5bHR1dUFkVWhSQTVkZGJlWXBDbFAycW1XU1RPS0ZkYTZodjBobE53MUtuaklGenZtci1kc3dzbHg5UGw0MzN1Tm00UkluV0xPV05HV1M0WnlhSFMyVXVXdERjQUVKR2VSNW9vNW9SOURZb24yOVh0WTBPSmpmaTFOMnFfYTlQc1VrUGlQVVFCQWpZZU5xeWlHVHQ3WFpfRnZn0gGjAkFVX3lxTE5DaXpzRHBVQ2l5a25IX1p4emh3NHdySEJ5ZzJ2TFZlRElybGNJNjdMYlR2T1RMb2pVZnA4V2poZklQc085Yk5hcS0wYm9tdUFwaWZaQXVxWWJSZzNVdGtkVlllWHVOQ0FsMDFiOVJ1dG5ZUW9LbjlHZnRBUlhiYjBfTTZCWU12end5TmNpTkx3eERTakx0T3BuYzN2ZUhnZWM4Y2RraXdKRmh0d1JndHh0TWFZbVpyYmVBSkZmRXljNFVtMHdUX056eG04Tzd3RUZkRG1ENENTYTRlX3hJQWc4ZnFBUkNELWtfM1ZrXy0wM3ItdzhwMHROMEE3cXU3WE1lbi1fX0pENG42M25OQUtNLTI2UVJXQmtzN2paTVJnUTFqYw?oc=5",
+      "source": "Economica.net",
+      "published": "2026-12-26T20:51:16+00:00",
+      "topics": [
+        "Macroeconomie"
       ],
       "region": "romania"
     },
@@ -272,7 +282,7 @@
       "title": "China dominates DR Congo mining despite US drive for share of spoils - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOaEV4SF8xY0g4UXFVM2psekFCYlVmeHF1R20ya0dhT0g4WmVXVnc4eEUxT1NIVG4wMW9fMXdDUEo5LTdycmMxdmk0Z2N2OXhNLWEtNzJ0d1lSUHdueDJqWmFFVVQ4cW5tcC05UkJHMS1wWnFVeXFNMUxQZ0JfZ2E5WFJBeWU?oc=5",
       "source": "Financial Times",
-      "published": "2026-12-26T05:01:10+00:00",
+      "published": "2026-12-26T05:00:19+00:00",
       "topics": [
         "Energie și piețe"
       ],
@@ -849,16 +859,6 @@
       "region": "romania"
     },
     {
-      "title": "[P] De sărbători, locuința cu semnal slab este mai greu de ignorat. Cum rezolvi problema? - HotNews.ro",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQR1k3czBSVFYzZzVoR3drLXFIejRhREk2TXhKMHBNN3VzQkRiZ2IzQ2h6YWlZQmVveUQ2SS11WmN6aUd6ZG1rdkJZODhkT0JNVGFIdHlvYjdYNFlPOW5TbmQ2NWtiVzRaN043ZjRRRGRuNUFCVUw1dHFuLU1sM20tcU5TcEozSFgzOENYSVVBM2xVdERPZlVVb1JNcW9tODBYV0Z2c2JhZUlrUmtLdFBBOA?oc=5",
-      "source": "HotNews",
-      "published": "2026-12-24T13:45:37+00:00",
-      "topics": [
-        "Imobiliare și construcții"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Uzbek president fires state oil and gas company head as fuel runs short - Reuters",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMFZGUXNRX0xYbjRhT3ZhY2xsejlrdG1oZ2drNXVUX045djN3QjNjZ3ljY1NLRG13YldpWjd1NXY2YmVzenp0MHJEOEstdHdRWHRzOEdmdV8zbUVKVDl1dVVPWHA2U3RPVDZWNWtZWGo0Rjd3YXktME4ybWlLWGxhZFZkOXdrZUItczdfVWwzdVIxTnhMcndRYjRlclFpbWpNNDlUSVRHRm44Q0pkeU15V0FINkRqemc?oc=5",
       "source": "Reuters",
@@ -1021,16 +1021,6 @@
       "region": "romania"
     },
     {
-      "title": "100 Cele mai valoroase companii din România 2026: 12 - Kaufland România SCS - Ziarul Financiar",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNenZrNmtEaHdnN0VDaklFTEhYdlNlYkh0QmZVWEp0NVhJU0JnWmh1aEVldEpUY2RQYTFRMVVLbFVWRElCTWpUYlB3QlF1ekJGRF81Q3NaQ3hGbWdySXI4bHFKVVAwX3BzNGlXSEtDUEIzR094SFRFTE4wQXZkYkpSdkNDdjVHSnlHYmFQUW9qNGptWTRqTGhpbjFNT0pSWFpvWmpxNlJsbU9hUkJpWWFZ0gGyAUFVX3lxTE1IUkdibWdCN2pMekJoTUQ5Y0dlSmozVUJ4QkRvbVVqSW5UdGNZQ29QLXlnMUNZMDJpUF9JVVRaaWJJUUhqa1RibG9nWTl0ZkY1QkVsdXBmZVljUW1ISGNDd2dYVk1oMUJfMGdfUkp4a3ExWklsUkhKbTkwdHh2MG5HNjZYMy1xSmpLdFA2STlYUDVpYjlXOWx6NmhVTjZBWndYYmxqQmdrU2VHdG96ME1naGc?oc=5",
-      "source": "Ziarul Financiar",
-      "published": "2026-12-24T09:00:27+00:00",
-      "topics": [
-        "Companii și insolvențe"
-      ],
-      "region": "romania"
-    },
-    {
       "title": "Economia României ar putea crește cu 2,4% în 2027, după aproape trei ani de stagnare.… - Economica.net",
       "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNMU16eE1lRUxUYlU4cjRpZ091LV9La29TOW1uMld0eEtTVmQ2LXpxS0ZuLTktRkFROU84eXB6QTdtUWhSajJUNGlIdnE4TVZDNDFzbTFJVmxibjc3LVNVV05mM0Zob19YQTZabFp2YVQ3N2RxQ0tSd1AzcWtWdjk5M3d3Wk1xYWZGNGZKc0d6RjNmbG1rSU5vOHhoMy10WXBaQVZsT202QmQyQXdsQjNOUkdBWXQxMWtGdUtjUVN6WU5jVDk4THdfMUVvcklkQ1BUQ0lOZ3MtTVlTNDFUUDMtbXdnbXFNYnVYWHNhcTQ4ZTU2T1BpalRrMHJUN3AyZUVy0gGGAkFVX3lxTE9OblA3d2JEenNxNnl4dG9rQnA5NW54S0dGVGNPWkNQalkzVzI5dUk4SU1WaF9ETU9VbVpjUFVNcVZBTjJiU0xBa2J3WEpvT1hMZk9MbnEyVVVKWU56RWhqLWNNU0tQVTdtSk05d2xaaFY1bjRGWXdWZmp4SEpJTWIydUw3ZzhTb015bFJob2dQdUFNNlJJeHhnVDlQYUVHdVNFaG1IblVwaVV0cUJwYnpabFZ6YW44LUtiSXI1eWFKZ3poaTlUdnh6Wi1zNVhjNXlSVGZGRFVpRUNSbVBiR3J0TzEyazlsUmFsTDRDaFB3a18tb3NkVzA3MGtEVzI4ek96QkYzd1E?oc=5",
       "source": "Economica.net",
@@ -1164,6 +1154,16 @@
       "region": "romania"
     },
     {
+      "title": "3 killed, 3 injured in Texas after warehouse under construction collapses - AP News",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNaGtndEhpSjdkNnFtWHZlb2J5MVk3a3ZBWmtoemVsUjVFbFdxV0JWY1d3dGtvTWtUeEN2Qm9YU1llTGU5ZmlOMmNULWZMODFWTlBaSW8wT09YU3VLTXBCUWM1LVlXcDVkbHlKRVRtU3J5YUhHZmVLOUVYMkozRW1IVHNib2Utd2Q2V0p2RQ?oc=5",
+      "source": "Associated Press",
+      "published": "2026-12-24T05:52:00+00:00",
+      "topics": [
+        "Imobiliare și construcții"
+      ],
+      "region": "international"
+    },
+    {
       "title": "Climate change cost London’s economy £2.5bn this summer - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZm5aWmFfTzhsQ3hHQXJZZndaZDNhMHZua0ppQW5XVl9qTEhCWkRPSExtcExaN1ZkdHNPR0libDk1bjlZZE9zaUk1NXlMOXVCUW9hTHl6WjlKYlptT0ZHckhMeXloS1Y3QzNnYWtvSTNtVFNWVUd6Z2Fqd3BRTkZaeXhmZGM?oc=5",
       "source": "Financial Times",
@@ -1200,16 +1200,6 @@
       "published": "2026-12-24T04:29:00+00:00",
       "topics": [
         "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "3 killed, 3 injured in Texas after warehouse under construction collapses - AP News",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNaGtndEhpSjdkNnFtWHZlb2J5MVk3a3ZBWmtoemVsUjVFbFdxV0JWY1d3dGtvTWtUeEN2Qm9YU1llTGU5ZmlOMmNULWZMODFWTlBaSW8wT09YU3VLTXBCUWM1LVlXcDVkbHlKRVRtU3J5YUhHZmVLOUVYMkozRW1IVHNib2Utd2Q2V0p2RQ?oc=5",
-      "source": "Associated Press",
-      "published": "2026-12-24T01:36:51+00:00",
-      "topics": [
-        "Imobiliare și construcții"
       ],
       "region": "international"
     },
@@ -1782,6 +1772,16 @@
       "region": "international"
     },
     {
+      "title": "Locuință de protocol pentru Luca Niculescu, deși are casă în București. Care este explicația sa - Money.ro",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVnBYT3VXbHpVNWxHLXdHNFZQdkFMcnY3YTZILW9maHhLZE9YRm9STWJaX1FYcHBNeVVxNmNaRnVWN0ZaZkdTSEpkSHZPQlJ2UEh1LUQwU3I5ZjdVRzdhTklBYXUxNWZNbE9aemYyNWdlZ01Hb0RIMmIzZ05XLWp0dFVHTDdrSlFzM2Q0WFROT2lCVTh2NjRmUHFWM0lwNFZvQ2JjU1k2MFhHcENZWWFwSExGVXE2T3M?oc=5",
+      "source": "Money.ro",
+      "published": "2026-12-23T14:20:00+00:00",
+      "topics": [
+        "Imobiliare și construcții"
+      ],
+      "region": "romania"
+    },
+    {
       "title": "Experts react to November PCE inflation data - CNBC",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQMXIteUJMS01wcFJPdlpPTkM2UkRZMl91Qjh6RFdFc1lLdklvRTFJZ3JJNUVfY1N3bEVOUHZvdE94NVVwaVFfX2pVN2ZyQXVPZklQaktmT2VNbGhzeG5EeTF0VlZZeUNITEpNRHI4c0w2VDA5OG5pQXBTUDMwUjNIdDh5NVc4eklQclJ3NExIMHE?oc=5",
       "source": "CNBC",
@@ -1798,16 +1798,6 @@
       "published": "2026-12-23T13:48:00+00:00",
       "topics": [
         "Macroeconomie"
-      ],
-      "region": "international"
-    },
-    {
-      "title": "Earn unlimited cash back on all your purchases with the Bank of America® Unlimited Cash Rewards credit card - CNBC",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPYUlGYTJld0ZLVkREa0g2Ql9vbncxQ3hYdURUelRrS0JBVkRqaTRDQ3drV19ENFFGeE51eDlJcWRpdWdodGluMmJfZWFVaGVmdklHblVVWG5UaVh2RGN5ZmkwWjFKc0YzV1pQa3hBYlpKUlBiNGt2TzF1allHdUx6eDU3Nk9sbi1hdzg5UjdoNNIBlAFBVV95cUxOclVVMmZiQ3Fzd3dOckRPRW1XQnlLcEpsOGI0UmxPb1hUaE5BV2NXWlNydU1PSlhIVnVMT05sTDU0Y0l0MGNNcFptWGFfM0FZYk1lbExjcXo5Nk4zR3VzSHY4TkdEOGNaU0dPMncycENFQmU5bWRnSXBMTnByS1gyeGdGRVZseERybTZrZEQtQkNfTlVl?oc=5",
-      "source": "CNBC",
-      "published": "2026-12-23T13:47:41+00:00",
-      "topics": [
-        "Bănci și creditare"
       ],
       "region": "international"
     },
@@ -1911,6 +1901,16 @@
       "published": "2026-12-23T10:51:00+00:00",
       "topics": [
         "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "PODCAST: Markets brace for French election showdown - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWGxzRUJnQmxMVjBhaC13c0tuOGYyMEREa05EVjY1S3MtblF1aElWTFBINWdXN1FSU1Brb2hQRF9fV0c2VVpCY2VGRGtsOTdWTkpGQXlZLUZjT0Y0anFDMkNUMEdVelBGZ29NVzVLQ1EwZ0xMQ0QxdXd3cTFVSmJJdVRsRjdkTnhXR2J6ZkItemUyRjNHSHczWWhlcnNFakdfWUhJcjV3?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-23T10:41:17+00:00",
+      "topics": [
+        "Energie și piețe"
       ],
       "region": "international"
     },
@@ -2026,16 +2026,6 @@
       "region": "international"
     },
     {
-      "title": "Lab equipment stocks soar on AI drug discovery bet - Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVXM4OHZIYjZSdVFZazFzUlhrZHNBTW5yYTN0OWZEZ2h0QWlMRlpMTjhyTHBvUU1iWEhSdTRJckJTV1pyeGhpVEhveUJ6c2V2QWRFTTQySmxlZTl4VXB3TXFJMVpUZUVMS2RtUmJseTZBMFJlelkySHdfUk5aMW4yWkpoX1M?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-23T05:02:01+00:00",
-      "topics": [
-        "Energie și piețe"
-      ],
-      "region": "international"
-    },
-    {
       "title": "Energy supply shock from Iran war will cast ‘dark and long shadow’, warns IEA - Financial Times",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQM1dNMnJuMnRzZERvTHIxMGtfeEt6VHpnTkRjNmtmdTE3MnFJMGpmMXdoUGxFVW16RGNzTFBPeWd3M1dkWm44SFdENE95elJneDhPLWd6bDh0UlVmbUZFaFVTOTVNNGpYYWtLZVkxbXVVTTJGaHZETVNuWDBRV0dTYm96RGM?oc=5",
       "source": "Financial Times",
@@ -2082,6 +2072,16 @@
       "published": "2026-12-23T02:02:00+00:00",
       "topics": [
         "Macroeconomie"
+      ],
+      "region": "international"
+    },
+    {
+      "title": "Argentina's YPF, Shell apply for investment scheme for $23 billion energy projects - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZjRjMkNWelpfcDk2Mm16dVhtS3RWX0VxQ1JyMk1rR0hodGpRNlcwTFZpRHVRZU1lUUY1TE5mSTVJRkwtdnB2QmZ3WWFVMzhlRGVPeDRqSEFVeUItelVDb2x0Z1hfaWF4b3NCVk5BR2ZOUzRFdURTTV9EakpVNXlOMVM0dkxmWXY0M2gxR1NGemJhMC1vWHV5aTU3MGg3ZGpWSWU0UUNFcjJyUDVvTUNidzN1amhDVUkwMjlubQ?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-22T22:27:57+00:00",
+      "topics": [
+        "Energie și piețe"
       ],
       "region": "international"
     }
