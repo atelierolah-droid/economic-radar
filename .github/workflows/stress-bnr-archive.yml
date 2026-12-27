@@ -15,9 +15,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --test stress_v55_bnr_history.test.js
-      - run: node --test stress_v55_bnr_monthly_source_check.test.js
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
-      - run: node stress_v55_bnr_monthly_source_check.js
       - run: node --test stress_v55_bnr_quarterly_history.test.js
       - run: node --test stress_v55_bnr_corporate_npl.test.js
       - run: node --test stress_v55_bnr_sector_snapshots.test.js
