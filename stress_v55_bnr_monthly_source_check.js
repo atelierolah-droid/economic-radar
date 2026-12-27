@@ -11,7 +11,8 @@ const months={ian:'01',feb:'02',mar:'03',apr:'04',mai:'05',iun:'06',iul:'07',aug
 function parseMonthlyRows(text){
  const startRe=/11\.1\.\s+Principalii\s+indicatori\s+de\s+pruden(?:ț|t)ialitate/gi;
  const endRe=/11\.2\.\s+Informa(?:ț|t)ii\s+de\s+risc\s+de\s+credit/i;
- const rowRe=/(20\d{2})\s+(ian\.?|feb\.?|mar\.?|apr\.?|mai|iun\.?|iul\.?|aug\.?|sep\.?|oct\.?|nov\.?|dec\.?)\s*\*?\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s*(?=\r?\n|\f|$)/gi;
+ const nplHeaderRe=/Rata\s+creditelor\s+neperformante\s+potrivit\s+defini/i;
+ const rowRe=/(20\d{2})\s+(ian\.?|feb\.?|mar\.?|apr\.?|mai|iun\.?|iul\.?|aug\.?|sep\.?|oct\.?|nov\.?|dec\.?)\s*\*?\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)\s+([0-9]+,[0-9]+)/gi;
  const starts=[...text.matchAll(startRe)];
  let best=new Map(),bestSection='';
  for(const start of starts){
