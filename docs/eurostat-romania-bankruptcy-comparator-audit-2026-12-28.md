@@ -68,3 +68,20 @@ https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Quarterly_reg
 This discovery provides a credible path for a separate V5.6/V5.11 quarterly cross-check from 2015-Q3 onward, subject to retrieving Romania's actual absolute quarterly observations, flags and vintages from Eurostat's API. It does not repair the missing ONRC December 2011 primary vintage, does not create monthly raw counts, and adds zero eligible monthly observations to the existing ONRC fixed-basket series.
 
 Keep the ONRC monthly archive gap explicit. Keep engine eligibility false until source-level reconciliation and fixed nominal coverage are independently demonstrated. The 75% current and historical nominal coverage threshold is unchanged. No V3.2 behavior, weights, main or Pages are changed.
+
+## Point-in-time limitation confirmed from Eurostat API policy
+
+Eurostat's official API documentation states that the database exposes the latest dataset version and does not provide versioning or documentation of past dataset versions. The statistics API is suitable for current automated retrieval, but a current API response cannot reconstruct the first-published value for each historical quarter.
+
+Official API documentation checked on 2026-12-28:
+https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-introduction
+https://ec.europa.eu/eurostat/data/web-services
+
+Consequences:
+- Store the exact retrieval timestamp and response metadata for every future extraction.
+- Do not label the current latest-value series as point-in-time or vintage-complete.
+- Do not backfill historical release dates from the T+40 transmission deadline; it is a deadline, not an observed publication timestamp.
+- A valid point-in-time backtest requires archived releases, INS release records, or another independently timestamped first-publication source. Until obtained, set point-in-time eligibility to false for this comparator.
+- The monthly and quarterly index datasets remain indices (not absolute counts). The national quarterly absolute-value transmission described in INS metadata is a distinct statistical product and must be retrieved and validated separately before use.
+
+No observation values were added in this amendment. No ONRC monthly gaps were filled, no fixed-basket weights changed, and the 75% current and historical nominal coverage gates remain unchanged.
