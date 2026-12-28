@@ -99,7 +99,7 @@ The report distinguishes three NPL concepts that must remain separate:
 
 The corporate figure is not the banking-system aggregate and must never be substituted into the aggregate series or the fixed-basket score. The report's sectoral charts contain additional breakdowns; values read approximately from charts remain discovery evidence unless an exact table or machine-readable official series is found.
 
-The report also states that the banking-system aggregate NPL ratio was 2.9% in September 2026 and above the EU average. This is consistent with the 2.95% exact value in the December 8 monthly bulletin after rounding, not evidence of a revision.
+The report also states that the banking-system aggregate NPL ratio was 2.9% in September 2026 and above the EU average. This is not numerically reconciled with the 2.95% exact value in the December 8 monthly bulletin: conventional rounding to one decimal percentage point would produce 3.0%. The available publications do not establish whether truncation, different underlying inputs, perimeter, or calculation convention explains the difference. Preserve both source values and mark the discrepancy unresolved; do not describe them as consistent after rounding.
 
 Provenance distinctions:
 - Report publication/document date: 2026-12-15 (report approved 2026-12-14).
