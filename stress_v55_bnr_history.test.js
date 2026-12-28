@@ -177,6 +177,10 @@ test('37 consecutive BNR monthly ABE observations are recovered without inventin
  assert.equal(monthlyCoverageEligible,false);
  assert.equal(require('./stress_v55_bnr_history').pointInTimeEligible,false);
  assert.equal(require('./stress_v55_bnr_history').engineEligible,false);
+ const mod=require('./stress_v55_bnr_history');
+ assert.match(mod.blocker,/37 observations/);
+ assert.equal(mod.methodology.monthlySeries.observations,rows.length);
+ assert.equal(mod.methodology.monthlySeries.consecutiveMonths,rows.length);
  assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2026-12-07'}).length,0);
  assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2026-12-08'}).length,13);
 });
