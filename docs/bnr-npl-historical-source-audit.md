@@ -188,7 +188,7 @@ For the first nine recovered 2025 observations, the adapter records the bulletin
 ### Eligibility decision after recovery
 
 - Monthly continuity: **37 consecutive observations**, enough for the 36-observation monthly history window.
-- `monthlyCoverageEligible=true` describes frequency/continuity only.
+- Monthly continuity is 37 consecutive observations, but `monthlyCoverageEligible=false` remains the explicit scoring/coverage gate until the vintage and calibration checks are complete.
 - `pointInTimeEligible=false`: historical bulletins do not provide a complete per-observation first-publication vintage archive. BNR-stated data-availability cut-offs are not silently promoted to release dates.
 - `engineEligible=false`: calibration, revision-aware point-in-time treatment and V5.8 nominal-coverage review remain pending.
 - The fixed-basket scoring registry is unchanged; the existing ECB NPL feed remains the scoring input for now.
