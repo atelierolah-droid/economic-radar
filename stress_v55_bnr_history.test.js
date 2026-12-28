@@ -211,3 +211,15 @@ test('BNR monthly backfill preserves source-specific data availability and revis
   ['2025-12-31',2.69,2.71],['2026-01-31',2.71,2.72],['2026-02-28',2.73,2.74]
  ]);
 });
+
+test('official October 2026 table 11.1 perimeter is Romanian legal-person banks only',()=>{
+ const {methodology,importHistory}=require('./stress_v55_bnr_history');
+ assert.equal(methodology.scope,'Romanian legal-person banks');
+ assert.match(methodology.scope,/legal-person banks/);
+ const latest=importHistory('EBA-FINREP-2025-3117').filter(o=>o.period>='2026-09-01');
+ assert.deepEqual(latest.map(o=>[o.period,o.value]),[
+  ['2026-09-30',2.95],['2026-10-31',2.91]
+ ]);
+ assert.ok(latest.every(o=>o.source.includes('2026-12-08buletinlunarnr.102026')));
+ assert.ok(latest.every(o=>o.engineEligible===false));
+});
