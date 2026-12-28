@@ -19,7 +19,7 @@ The October 2026 Monthly Bulletin Table 11.1 reports the EBA-defined prudential 
 - 2026-09: 2.95%
 - 2026-10: 2.91%
 
-The December 2026 Financial Stability Report describes the aggregate banking NPL ratio for September 2026 as 2.9%. This is consistent with the 2.95% table value rounded to one decimal percentage point. It is a cross-publication rounding check, not an independent new observation.
+The December 2026 Financial Stability Report describes the aggregate banking NPL ratio for September 2026 as 2.9%. This does not reconcile transparently with 2.95% under conventional rounding to one decimal percentage point (which would produce 3.0%). The report may use a different underlying precision, calculation perimeter, or rounding convention; the published sources cited here do not establish which. Treat this as an unresolved cross-publication discrepancy, not as a successful rounding check and not as an independent new observation. Keep 2.95% as the exact Table 11.1 observation and 2.9% as the separately reported rounded figure.
 
 The same Financial Stability Report reports September 2026:
 - non-financial corporations: 5.8%;
