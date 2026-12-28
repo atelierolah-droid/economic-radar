@@ -32,3 +32,12 @@ These are secondary publications, not the underlying ONRC release. They are reta
 ## Required next evidence
 
 Recover the original ONRC publication containing the December 2011 monthly value and annual reconciliation, including a verifiable publication date. Until then, preserve the 23-month official partial archive (2010 full year plus 2011 January-November) and keep it outside the production stress engine.
+
+
+## Additional official-archive search — 2026-12-28
+
+A distinct search of the ONRC statistical archive located `https://www.onrc.ro/statistici/is_decembrie_2011.pdf`. The PDF is an official ONRC publication dated “la 31 Decembrie 2011”, but its title and contents identify it as the statistical synthesis for companies with foreign capital (publication no. 164), not the national monthly insolvency series. Its contents list foreign-capital registrations, capital and deregistrations; it does not supply the missing national December 2011 insolvency observation. It is therefore a documented false-positive source lead and is not imported into `stress_v561_onrc_history.js`.
+
+A separate targeted search for an ONRC December 2011 insolvency PDF did not return a directly attributable official release. The missing national observation remains unresolved. The contemporaneous secondary value of 1,822 remains excluded. Do not treat the existence of an ONRC December 2011 statistical PDF as evidence that the insolvency table was recovered.
+
+Source inspection: ONRC, `is_decembrie_2011.pdf`, title page and contents, especially printed pages 2–5. The PDF states that its data are provisional and describes a different population (companies with foreign participation in capital).
