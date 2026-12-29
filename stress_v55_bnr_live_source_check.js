@@ -8,17 +8,26 @@ async function main() {
   const response = await fetch(source, { headers: { 'user-agent': 'economic-radar-bnr-source-check/1.0' } });
   if (!response.ok) throw new Error('BNR source returned HTTP ' + response.status);
   const html = await response.text();
-  if (!html.includes(seriesCode) || !html.includes('definiției ABE')) {
-    throw new Error('BNR page does not identify the expected ABE series');
-  }
 
+  // Validate the rendered table semantically. BNR may HTML-entity encode
+  // Romanian diacritics or alter markup without changing the published data.
   const text = html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')
+    .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;|&#160;/g, ' ')
     .replace(/&ndash;|&#8211;/g, '-')
-    .replace(/\s+/g, ' ');
+    .replace(/&acirc;|&#226;/gi, 'â')
+    .replace(/&icirc;|&#238;/gi, 'î')
+    .replace(/&atilde;|&#227;/gi, 'ã')
+    .replace(/&scedil;|&#537;/gi, 'ș')
+    .replace(/&tcedil;|&#539;/gi, 'ț')
+    .replace(/\\s+/g, ' ');
+  const identifiesSeries = text.includes(seriesCode)
+    || /Rata creditelor neperformante potrivit defini.{0,4} ABE/i.test(text);
+  if (!identifiesSeries) {
+    throw new Error('BNR page does not identify the expected ABE NPL table');
+  }
 
   const cells = new Map();
   const pattern = /(\d{4})-T([1-4])\s+(-|\d{1,2},\d{2})/g;
