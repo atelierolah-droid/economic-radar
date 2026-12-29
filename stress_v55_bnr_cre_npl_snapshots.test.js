@@ -14,6 +14,6 @@ test('CRE snapshots cannot enter aggregate monthly ABE or pre-publication point-
  assert.equal(a.engineEligible,false);
  assert.equal(a.importHistory({pointInTime:true,asOf:'2026-12-14'}).length,0);
  assert.equal(a.importHistory({pointInTime:true,asOf:'2026-12-15'}).length,13);
- assert.equal(a.importHistory({asOf:'2026-06-30'}).length,4);
+ assert.equal(a.importHistory({asOf:'2026-06-30'}).length,5);
  assert.ok(a.observations.every(o=>o.population!=='banking-system-aggregate'));
 });
