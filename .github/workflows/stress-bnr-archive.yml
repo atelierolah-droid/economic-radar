@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   archive-tests:
+    # Includes the CRE source-qualified snapshot adapter.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
