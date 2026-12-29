@@ -21,7 +21,7 @@ test('BNR sector snapshots retain text-stated scope, rate, period and provenance
 test('BNR rounded endpoint change is not forced to equal the separately stated 0.6 pp',()=>{
   const x=a.observations.find(o=>o.period==='2025-09-30'&&o.scope==='non-financial-corporations').value;
   const y=a.observations.find(o=>o.period==='2026-09-30'&&o.scope==='non-financial-corporations').value;
-  assert.equal(y-x,0.7);
+  assert.equal(Math.round((y-x)*10)/10,0.7);
   assert.notEqual(y-x,0.6);
 });
 test('sector snapshots never enter monthly aggregate ABE history or point-in-time before publication',()=>{
