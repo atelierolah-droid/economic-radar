@@ -22,7 +22,7 @@ const rows=[
  ['2026-09-30','commercial-real-estate-buildings','all',4.5]
 ];
 const observations=Object.freeze(rows.map(([period,population,segment,value])=>Object.freeze({
- period,population,segment,value,unit:'percent',frequency:'annual-snapshot',
+ period,population,segment,value,derived:(period==='2025-09-30'&&population==='CRE'&&segment==='all'),unit:'percent',frequency:'annual-snapshot',
  published,source,engineEligible:false
 })));
 function validate(){
