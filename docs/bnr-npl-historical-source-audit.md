@@ -231,3 +231,21 @@ The aggregate corporate rate and the two size-segment rates are different popula
 Official source: https://www.bnr.ro/uploads/2026-12-15raportasuprastabilit%C4%83%C8%9Biifinanciare-decembrie2026_documentpdf_545_1797332307.pdf#page=54 (corporate size split); page 53 (aggregate non-financial corporations).
 
 No monthly history coverage, score, nominal weight, point-in-time eligibility, or 75% threshold is changed by this addition.
+
+
+## 2026-12-29 — archival access route and pre-2014 exact-data boundary
+
+A fresh search of official BNR material found historical NPL discussion and chart-only observations, but did not recover an exact machine-readable monthly series before the already archived 2023-10 to 2026-10 window or an exact full pre-2014 monthly ABE-compatible series. For example, the December 2023 Financial Stability Report contains a chart on zombie-firm NPLs with approximate values read from the graphic; those values are a different restricted population and are not an aggregate banking-system NPL series. They are not imported.
+
+Official BNR archive access route identified: https://www.bnr.ro/1669-formular-de-acces-arhiva-bnr. BNR states that archival fonds are consulted in person in its study room, by prior application and appointment, subject to availability. The published schedule is Tuesday and Thursday 10:00–14:00; the study room is closed in August and December. The application requires applicant identity, profession/institution, home address, identity-document details, research purpose, email and telephone. No application was submitted by this automated repository task, and no access or appointment is claimed.
+
+This creates a specific external dependency for older primary records: an authorised researcher must submit the BNR archive application and obtain access to the relevant historical statistical bulletins/underlying series. The repository automation cannot supply the applicant's identity details or attend the physical archive. Until primary exact observations and their publication dates are obtained, pre-2012 legacy indicators, chart readings and approximate graph labels remain separate and ineligible.
+
+The BNR Monthly Bulletin October 2026, published 2026-12-08, explicitly notes that statistical data are those available on 2026-12-08 and that some observations are provisional and may be revised in later publications. This is a bulletin-level data-availability statement, not an individual first-release vintage for every row. The exact ABE ratio formula remains gross NPL loans and advances / gross total loans and advances, FINREP F18.00 lines 005, 070, 191 and 221, columns 60 / 10 respectively. The latest exact monthly observation remains 2026-10 = 2.91%.
+
+Sources checked in this pass:
+- BNR archive access and appointment form: https://www.bnr.ro/1669-formular-de-acces-arhiva-bnr
+- BNR Monthly Bulletin October 2026, notes and table 11.1: https://www.bnr.ro/uploads/2026-12-08buletinlunarnr.102026_documentpdf_545_1796733546.pdf#page=46
+- BNR Financial Stability Report December 2023, chart on zombie-firm NPL (discovery only, not aggregate exact series): https://www.bnr.ro/uploads/publicatii/RSF2023_2.pdf#page=112
+
+No observation is added, no score or weight changes, no nominal coverage is increased, and monthly/point-in-time/engine eligibility remain false. The 75% nominal fixed-basket gate is unchanged.
