@@ -34,7 +34,7 @@ function validate(){
   const k=[o.period,o.population,o.segment].join('|');if(keys.has(k))throw Error('Duplicate CRE snapshot '+k);keys.add(k);
  }
  const by=(population,segment,period)=>observations.find(o=>o.population===population&&o.segment===segment&&o.period===period)?.value;
- if(by('CRE','all','2026-09-30')-by('CRE','all','2025-09-30')!==0.9)throw Error('CRE aggregate annual change does not reconcile');
+ if(by('CRE','all','2026-09-30')-by('CRE','all','2025-09-30')-0.9)>1e-9)throw Error('CRE aggregate annual change does not reconcile');
  if(by('CRE','indirect-exposures','2026-09-30')!==8.4)throw Error('CRE indirect exposure snapshot mismatch');
  if(by('CRE','LTV-over-100','2026-09-30')!==9.1)throw Error('CRE LTV>100 snapshot mismatch');
  return {observations:observations.length,periods:2,published,engineEligible:false};
