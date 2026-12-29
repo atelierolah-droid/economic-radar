@@ -12,8 +12,8 @@ async function main() {
   // Validate the rendered table semantically. BNR may HTML-entity encode
   // Romanian diacritics or alter markup without changing the published data.
   const text = html
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;|&#160;/g, ' ')
     .replace(/&ndash;|&#8211;/g, '-')
@@ -22,7 +22,7 @@ async function main() {
     .replace(/&atilde;|&#227;/gi, 'ã')
     .replace(/&scedil;|&#537;/gi, 'ș')
     .replace(/&tcedil;|&#539;/gi, 'ț')
-    .replace(/\\s+/g, ' ');
+    .replace(/\s+/g, ' ');
   const identifiesSeries = text.includes(seriesCode)
     || /Rata creditelor neperformante potrivit defini.{0,4} ABE/i.test(text);
   if (!identifiesSeries) {
