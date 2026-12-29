@@ -28,7 +28,7 @@ const observations=Object.freeze(rows.map(([period,population,segment,value])=>O
 function validate(){
  const keys=new Set();
  for(const o of observations){
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(o.period)||!Number.isFinite(o.value)||o.value<0||o.value>100)throw Error('Invalid BNR CRE NPL snapshot');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(o.period)||!Number.isFinite(o.value)||o.value<0||o.value>100)throw Error('Invalid BNR CRE NPL snapshot');
   if(o.unit!=='percent'||o.frequency!=='annual-snapshot'||o.engineEligible!==false)throw Error('CRE snapshot eligibility/frequency violation');
   if(o.published!==published||o.source!==source)throw Error('CRE source provenance mismatch');
   const k=[o.period,o.population,o.segment].join('|');if(keys.has(k))throw Error('Duplicate CRE snapshot '+k);keys.add(k);
