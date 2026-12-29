@@ -9,6 +9,8 @@ test('BNR CRE NPL snapshots retain text-stated values, segment and provenance',(
  assert.equal(a.observations.find(o=>o.population==='CRE'&&o.segment==='LTV-over-100'&&o.period==='2026-09-30').value,9.1);
  assert.ok(a.observations.every(o=>o.unit==='percent'&&o.frequency==='annual-snapshot'&&o.engineEligible===false));
  assert.ok(a.observations.every(o=>o.source===a.source&&o.published==='2026-12-15'));
+ assert.equal(a.observations.find(o=>o.period==='2025-09-30'&&o.population==='CRE'&&o.segment==='all').derived,true);
+ assert.equal(a.observations.find(o=>o.period==='2026-09-30'&&o.population==='CRE'&&o.segment==='all').derived,false);
 });
 test('CRE snapshots cannot enter aggregate monthly ABE or pre-publication point-in-time history',()=>{
  assert.equal(a.engineEligible,false);
