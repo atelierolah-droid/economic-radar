@@ -16,7 +16,7 @@ const observations=Object.freeze([
 function validate(){
   if(observations.length!==8) throw new Error('BNR/EU comparator observation count mismatch');
   for(const o of observations){
-    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(o.period)||!Number.isFinite(o.romania)||o.romania<0||o.romania>100) throw new Error('Invalid Romania NPL comparator value');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(o.period)||!Number.isFinite(o.romania)||o.romania<0||o.romania>100) throw new Error('Invalid Romania NPL comparator value');
     if(o.europeanUnion!==null&&(!Number.isFinite(o.europeanUnion)||o.europeanUnion<0||o.europeanUnion>100)) throw new Error('Invalid EU NPL comparator value');
     if(o.unit!=='percent'||o.engineEligible!==false||o.pointInTimeEligible!==false||o.published!=='2026-12-15'||o.source!==source) throw new Error('Comparator provenance or eligibility mismatch');
   }
