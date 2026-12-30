@@ -34,3 +34,21 @@ The metadata specifies transmission within 40 calendar days after quarter-end, b
 ## Integration decision
 
 No numeric values are added by this note. Do not change the V5.8 fixed nominal basket, domain weights, the 75% nominal/current-and-historical threshold, V3.2, or production scoring. Keep this source out of the score until the absolute Romania quarterly series, its observation flags, retrieval provenance and vintage/revision treatment are verified.
+
+
+## Additional dissemination and vintage findings — 2026-12-30
+
+A fresh check of Eurostat's Statistics Explained publication confirms an annual absolute-bankruptcy file for 2015–2024. Eurostat states that annual totals are calculated as the sum of the four quarterly absolute values transmitted by countries; only the national total is published, without NACE breakdowns. The article says the annual absolute file was updated in February 2026. This is a separate dissemination product from `sts_rb_q` indices.
+
+The Statistics Explained service returned a temporary-unavailability notice during this run (23 December–4 January), so the linked annual file itself could not be downloaded and inspected in this execution. No Romanian annual values have therefore been copied into the project.
+
+Eurostat's API documentation also states that the database exposes the latest dataset version and does not provide versioning or documentation of past dataset versions. Consequently, a current API response alone cannot establish first-publication vintage or reconstruct historical revisions. Do not mark the Eurostat series point-in-time eligible from current API data alone. Preserve retrieval timestamps when a payload is actually downloaded, but keep them distinct from official publication timestamps.
+
+The quarterly absolute transmissions were voluntary through 2020-Q4 and mandatory from 2021-Q1 under the European Business Statistics Regulation. This transmission-status change is not, by itself, evidence of a Romanian definition break; the Romania national metadata says no major methodological changes were made for the series available from 2015. Keep the distinction between EU reporting obligation and Romania's national methodological continuity.
+
+Sources checked on 2026-12-30:
+- Eurostat Statistics Explained, annual bankruptcies in absolute figures: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Quarterly_registrations_of_new_businesses_and_declarations_of_bankruptcies_-_statistics
+- Eurostat API introduction, latest-version/no historical versioning statement: https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-introduction
+- Eurostat dataset `sts_rb_q`, last update 2026-12-11: https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table
+
+Decision unchanged: no numeric data added; do not infer annual totals from indices or assign vintage dates without an archived release.
