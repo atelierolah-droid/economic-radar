@@ -13,4 +13,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test stress_v4.test.js stress_v55_bnr_history.test.js stress_v55_bnr_sector_snapshots.test.js stress_v55_bnr_corporate_annual.test.js stress_v511_bnr_eu_npl_comparator.test.js stress_v58.test.js stress_v58_fixed_basket_manifest.test.js
+      - run: node --test stress_v4.test.js stress_v55_bnr_history.test.js stress_v55_bnr_sector_snapshots.test.js stress_v55_bnr_corporate_annual.test.js stress_v55_bnr_scope_reconciliation.test.js stress_v511_bnr_eu_npl_comparator.test.js stress_v58.test.js stress_v58_fixed_basket_manifest.test.js
