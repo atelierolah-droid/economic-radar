@@ -25,3 +25,9 @@ test('BNR legacy history is filtered by publication date for point-in-time queri
   assert.equal(legacy.importHistory({asOf:'2022-06-21',pointInTime:true}).length,9);
   assert.equal(legacy.importHistory({asOf:'2021',pointInTime:false}).length,8);
 });
+
+test('BNR legacy reference period and publication availability are independent',()=>{
+  assert.equal(legacy.importHistory({periodAsOf:'2021',availableAt:'2022-06-20',pointInTime:true}).length,0);
+  assert.equal(legacy.importHistory({periodAsOf:'2021',availableAt:'2022-06-21',pointInTime:true}).length,8);
+  assert.equal(legacy.importHistory({periodAsOf:'2022-03',availableAt:'2022-06-21',pointInTime:true}).length,9);
+});
