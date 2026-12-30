@@ -30,7 +30,12 @@ function validate(){
   if(observations[8].period!=='2022-03'||observations[8].frequency!=='quarterly-snapshot')throw Error('March 2022 must remain a separate partial-year snapshot');
   return {observations:9,first:'2014',last:'2022-03',published,informationCutoff,engineEligible:false,pointInTimeEligible:false};
 }
-function importHistory({asOf=null,pointInTime=false}={}){
-  return observations.filter(o=>(!asOf||o.period<=asOf)&&(!pointInTime||(asOf&&published<=asOf))).map(o=>({...o}));
+// Keep reference-period filtering separate from information-availability filtering.
+// The legacy asOf alias is retained for existing callers and applies to both dimensions.
+function importHistory({asOf=null,periodAsOf=asOf,availableAt=asOf,pointInTime=false}={}){
+  return observations.filter(o=>
+    (!periodAsOf||o.period<=periodAsOf)&&
+    (!pointInTime||(availableAt!==null&&o.published<=availableAt))
+  ).map(o=>({...o}));
 }
 module.exports={source,published,informationCutoff,observations,validate,importHistory,engineEligible:false};
