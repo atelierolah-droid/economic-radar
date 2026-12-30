@@ -27,7 +27,7 @@ function validate(){
   const years=observations.map(o=>o.period);
   if(new Set(years).size!==11||years[0]!=='2015'||years[10]!=='2025') throw new Error('BNR corporate annual NPL period coverage mismatch');
   for(const o of observations){
-    if(!/^20\\d{2}$/.test(o.period)||!Number.isFinite(o.value)||o.value<0||o.value>100) throw new Error('Invalid BNR corporate annual NPL observation');
+    if(!/^20\d{2}$/.test(o.period)||!Number.isFinite(o.value)||o.value<0||o.value>100) throw new Error('Invalid BNR corporate annual NPL observation');
     if(o.unit!=='percent'||o.frequency!=='annual'||o.scope!=='private non-financial companies'||o.engineEligible!==false||o.pointInTimeEligible!==false) throw new Error('BNR corporate annual NPL scope/eligibility mismatch');
     if(o.published!=='2026-06-25'||o.dataAvailableAt!=='2026-06-25'||o.source!==source) throw new Error('BNR corporate annual NPL provenance mismatch');
   }
