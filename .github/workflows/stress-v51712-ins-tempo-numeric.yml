@@ -18,13 +18,14 @@ jobs:
           from datetime import datetime, timezone
           root=pathlib.Path('tempo-numeric')
           root.mkdir()
-          base='http://statistici.insse.ro:8077/tempo-ins'
-          report={'engineEligible':False,'coverageAdded':0,'transport':'HTTP without TLS','checks':[]}
+          base='https://statistici.insse.ro:8077/tempo-ins'
+          report={'engineEligible':False,'coverageAdded':0,'transport':'HTTPS with certificate validation','checks':[]}
           def retrieve(path, name, payload=None):
               req=urllib.request.Request(base+path,data=None if payload is None else json.dumps(payload).encode(),headers={'User-Agent':'EconomicRadar/5.17.12 research','Content-Type':'application/json'})
               with urllib.request.urlopen(req,timeout=60) as response:
                   raw=response.read(5000001)
                   if response.geturl()!=base+path: raise ValueError('unexpected redirect')
+                  if response.url.lower().startswith('http://'): raise ValueError('insecure HTTP downgrade rejected')
               if len(raw)>5000000: raise ValueError('oversize')
               (root/name).write_bytes(raw)
               return raw, {'sha256':hashlib.sha256(raw).hexdigest(),'retrievedAt':datetime.now(timezone.utc).isoformat(),'bytes':len(raw)}
