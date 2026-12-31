@@ -53,3 +53,22 @@ At inspected branch head `36bd8284923bf8daf33456ff264630d815d3eb78`:
 4. Eurostat's absolute national bankruptcy file / API values for Romania, separately from the index dataset `sts_rb_q`.
 
 Until these are supplied and reconciled, neither ONRC adapter is score-eligible. Do not relax the nominal 75% coverage threshold and do not substitute developer counts.
+
+
+## Eurostat release and comparability boundary verified on 2026-12-31
+
+The Eurostat Statistics Explained PDF for the Q2 2026 release states that the article data were released on 17 August 2026 and that the annual absolute bankruptcies file covers 2015–2024. The article says annual absolute totals are calculated as the sum of the four quarterly absolute observations transmitted by each country; only national totals are published, without NACE breakdowns. The file also carries country-level methodological notes, legal forms included and source definitions.
+
+The same article states that quarterly absolute bankruptcy declarations were transmitted voluntarily before 2021 and became mandatory from Q1 2021 under the EBS Regulation (EU) 2019/2152. This is a reporting-regime boundary that must be recorded in metadata and investigated in any longitudinal robustness analysis; it is not, by itself, proof of a Romanian definition break. The Romania national metadata last updated 8 June 2026 states that no major methodological changes were made and defines the measure as legal units starting bankruptcy-declaration procedures by court declaration.
+
+The public quarterly dataset sts_rb_q is an index/percentage-change product, not an absolute-count series. Its Data Browser page reports last update 11 December 2026 and coverage 2015-Q1 to 2026-Q3. Do not ingest its index values as counts. The Eurostat API documentation also states that the database serves the latest dataset version and does not provide versioning/history of past data vintages; therefore the current API cannot by itself establish observation-level point-in-time vintages.
+
+The Eurostat PDF's plotted values and EU-level charts are not Romania's absolute quarterly counts and must not be reverse-engineered into national counts. The annual 2015–2024 file itself remains the required numeric artifact to retrieve and reconcile for Romania. No values were added to the adapter in this update.
+
+Sources checked:
+- Eurostat Q2 2026 release PDF, released 17 August 2026: https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/90576.pdf
+- Eurostat sts_rb_q Data Browser, last update 11 December 2026: https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table?lang=en
+- Romania national QBD metadata, last updated 8 June 2026: https://ec.europa.eu/eurostat/cache/metadata/en/sts_tot_rb_esms_ro.htm
+- Eurostat API documentation (latest-version database; no past-vintage versioning): https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-introduction
+
+Retrieval date: 2026-12-31. Retrieval date is not treated as the source publication date.
