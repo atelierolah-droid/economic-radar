@@ -72,3 +72,12 @@ Sources checked:
 - Eurostat API documentation (latest-version database; no past-vintage versioning): https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-introduction
 
 Retrieval date: 2026-12-31. Retrieval date is not treated as the source publication date.
+
+
+## Additional Eurostat release details checked on 2026-12-31
+
+The Q2 2026 Statistics Explained release (publication date 17 August 2026) states that the separate annual absolute bankruptcies file for 2015–2024 was updated in February 2026. This is the file update date, not the article publication date and not the retrieval date. The article also states that monthly registrations/bankruptcy declarations have been released since February 2023 on a voluntary basis. Monthly frequency must therefore not be treated as equivalent to the mandatory quarterly EBS transmission.
+
+The article cautions that the voluntary pre-2021 quarterly collection and the short length of the time series do not permit full-scale seasonal adjustment; further adjustments may occur as the series lengthens. Consequently, any future Romanian absolute-count ingestion must retain the raw quarterly counts as transmitted, preserve seasonal-adjustment status separately, and must not apply EU-level seasonal adjustment to Romanian counts. The annual absolute file is a sum of the four quarterly country counts and is not an independent fifth observation.
+
+Source: Eurostat Q2 2026 release PDF, pages 7–8, published 17 August 2026; annual file updated February 2026. Retrieved 31 December 2026.
