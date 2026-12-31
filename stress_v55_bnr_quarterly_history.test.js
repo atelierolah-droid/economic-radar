@@ -21,7 +21,7 @@ test('quarterly history never masquerades as monthly or point-in-time data',()=>
 
 test('quarterly observations retain the official source and provisional warning',()=>{
   assert.ok(q.observations.every(o=>o.source===q.source));
-  assert.match(q.source,/bnr\\.ro\\/report\\?i=/);
+  assert.ok(q.source.includes('https://www.bnr.ro/report?i='));
 });
 
 test('only same-regime, row-verified recent quarter ends reconcile to monthly bulletins',()=>{
@@ -29,9 +29,9 @@ test('only same-regime, row-verified recent quarter ends reconcile to monthly bu
   const monthlyByPeriod=new Map(monthly.map(o=>[o.period,o]));
   const checked=[];
   for(const row of q.observations.filter(o=>o.period>='2025-Q1')){
-    const match=row.period.match(/^(\\d{4})-Q([1-4])$/);
-    const month=String(Number(match[2])*3).padStart(2,'0');
-    const period=match[1]+'-'+month+'-'+new Date(Date.UTC(Number(match[1]),Number(month),0)).getUTCDate();
+    const parts=row.period.split('-Q');
+    const month=String(Number(parts[1])*3).padStart(2,'0');
+    const period=parts[0]+'-'+month+'-'+new Date(Date.UTC(Number(parts[0]),Number(month),0)).getUTCDate();
     const bulletin=monthlyByPeriod.get(period);
     assert.ok(bulletin,'missing monthly endpoint for '+row.period);
     assert.equal(bulletin.value,row.value,'quarter/month mismatch at '+row.period);
