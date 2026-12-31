@@ -73,7 +73,7 @@ test('quarterly year-end and latest-quarter values agree with the rounded BNR Fi
 
 test('BNR June 2022 year-end chart independently reconciles to quarterly year-end values without erasing regime boundaries',()=>{
   const legacy=require('./stress_v55_bnr_legacy_2014_2022');
-  const annualYearEnds=legacy.observations.filter(o=>/^\\d{4}$/.test(o.period));
+  const annualYearEnds=legacy.observations.filter(o=>/^\d{4}$/.test(o.period));
   assert.equal(annualYearEnds.length,8);
   for(const old of annualYearEnds){
     const quarter=q.observations.find(o=>o.period===old.period+'-Q4');
