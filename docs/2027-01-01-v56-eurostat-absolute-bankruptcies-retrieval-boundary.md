@@ -60,3 +60,18 @@ The six workflow results are software/source checks only. They do not establish 
 ## Release hold
 
 Keep the nominal fixed basket and 75% current-and-historical coverage threshold unchanged. Keep this Eurostat index diagnostic-only. Do not merge to `main`, publish Pages, or alter V3.2 based on this evidence.
+
+
+## Additional metadata verification — 2027-01-01
+
+The Romanian Eurostat reference metadata was reopened and checked at section level on 2027-01-01. It confirms the distinction more precisely:
+
+- Sections 3.1, 3.9, 4 and 18.5: national source observations are collected as absolute values; the unit is a count of registrations/bankruptcies; reference period is quarterly; no base period applies to the absolute transmission; absolute values are sent through e-DAMIS/SDMX using ESTAT+BCS+1.0.
+- Sections 10.1–10.6: no national news release, publication, online database, microdata access or methodology documentation is listed in this metadata. Dissemination is described as transmission to Eurostat for European aggregates and national release.
+- Sections 17.1–17.2: revisions follow the INS revision policy; routine QBD data are usually not revised, with revisions possible after major methodological changes. The same policy applies nationally and to Eurostat transmissions.
+- Sections 15.1–15.2: metadata states geographical comparability under the EBS requirements and availability from 2015, with no major methodological changes reported.
+- Sections 3.5–3.6: the unit is a market legal unit, including sole proprietors, in NACE B–S excluding O and division 94; this is not equivalent to the company-only ONRC insolvency headline series.
+
+This confirms that the absolute quarterly values exist in the national-to-Eurostat transmission, but does not establish that the exact Romanian quarterly count file is publicly retrievable from the currently accessible sts_rb_q dataset. The latter remains index/percentage-change dissemination. The annual absolute product remains the next public retrieval target; until the Romania row and its country notes are downloaded, V5.6 engine eligibility and coverage contribution remain false/zero.
+
+The metadata page's publication/last-update date is 2026-06-08. This is distinct from the 2027-01-01 access/retrieval date in this audit. No observation-level release vintage has been established.
