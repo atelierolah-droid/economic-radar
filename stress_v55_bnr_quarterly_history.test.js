@@ -70,3 +70,20 @@ test('quarterly year-end and latest-quarter values agree with the rounded BNR Fi
       period+' does not reconcile to BNR chart rounding: '+row.value+' vs '+roundedValue);
   }
 });
+
+test('BNR June 2022 year-end chart independently reconciles to quarterly year-end values without erasing regime boundaries',()=>{
+  const legacy=require('./stress_v55_bnr_legacy_2014_2022');
+  const annualYearEnds=legacy.observations.filter(o=>/^\\d{4}$/.test(o.period));
+  assert.equal(annualYearEnds.length,8);
+  for(const old of annualYearEnds){
+    const quarter=q.observations.find(o=>o.period===old.period+'-Q4');
+    assert.ok(quarter,'missing Q4 comparison for '+old.period);
+    assert.ok(Math.abs(quarter.value-old.value)<=0.051,
+      old.period+' year-end value differs beyond one-decimal chart rounding');
+    // Reconciliation is a rounded cross-publication check only. It does not
+    // prove identical definitions, populations or release vintages.
+    assert.equal(old.engineEligible,false);
+    assert.equal(quarter.engineEligible,false);
+    assert.equal(old.pointInTimeEligible,false);
+  }
+});
