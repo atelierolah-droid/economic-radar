@@ -81,3 +81,19 @@ The Q2 2026 Statistics Explained release (publication date 17 August 2026) state
 The article cautions that the voluntary pre-2021 quarterly collection and the short length of the time series do not permit full-scale seasonal adjustment; further adjustments may occur as the series lengthens. Consequently, any future Romanian absolute-count ingestion must retain the raw quarterly counts as transmitted, preserve seasonal-adjustment status separately, and must not apply EU-level seasonal adjustment to Romanian counts. The annual absolute file is a sum of the four quarterly country counts and is not an independent fifth observation.
 
 Source: Eurostat Q2 2026 release PDF, pages 7–8, published 17 August 2026; annual file updated February 2026. Retrieved 31 December 2026.
+
+
+## GitHub Actions evidence on the current branch head (2026-12-31)
+
+The branch head at this check is `d9c30b5a84fd1442f6c567ac12711bbe6f2c6afe`. Six push-triggered workflows completed successfully on this exact SHA:
+
+- BNR live reconciliation: run [53021221624](https://github.com/atelierolah-droid/economic-radar/actions/runs/53021221624). The job checked out the exact SHA, ran `node --test stress_v55_bnr_quarterly_history.test.js` (7 passed, 0 failed), then ran `node stress_v55_bnr_live_source_check.js`. The live result reports 49 numeric quarterly observations, 27 explicitly unavailable cells, first period 2014-Q3, last period 2026-Q3, and both monthly-coverage and point-in-time eligibility false. The endpoint does not supply release vintages; BNR marks the series provisional/revisable.
+- Stress V4 integration: run [53021221532](https://github.com/atelierolah-droid/economic-radar/actions/runs/53021221532), 46 tests passed, 0 failed. This includes fixed-basket nominal-weight checks; it does not certify the 75% real-data coverage gate.
+- Coverage tests: run [53021221522](https://github.com/atelierolah-droid/economic-radar/actions/runs/53021221522), the V5.8 and fixed-basket manifest test command completed successfully. These are software/manifest tests, not a measured current-and-historical coverage result.
+- BNR archive: run [53021221562](https://github.com/atelierolah-droid/economic-radar/actions/runs/53021221562), all six archive test commands completed successfully.
+- ONRC archive: run [53021221628](https://github.com/atelierolah-droid/economic-radar/actions/runs/53021221628), including assertions for 12 monthly observations and total 21,692 for 2010, and 23 monthly observations through November 2011. This validates adapter integrity, not equivalence with court-declared bankruptcies.
+- ANCPI archive: run [53021221559](https://github.com/atelierolah-droid/economic-radar/actions/runs/53021221559), 18 observations across nine years; monthly and point-in-time imports remain empty and the adapter remains score-ineligible.
+
+The BNR live log records the exact checked-out SHA and the full JSON verification result. No Actions artifact was attached to the Stress V4 run. These workflow successes establish software and source-reconciliation checks only; they do not establish the fixed nominal basket's 75% actual-data coverage, complete historical coverage, or V6.0 release readiness.
+
+The new workflow step on this SHA is therefore genuinely validated: the seven BNR quarterly-history/methodology tests ran before the live source reconciliation and all passed. This supersedes the earlier uncertainty about whether the new workflow step had executed.
