@@ -122,5 +122,18 @@
       "domain": "fiscalExternal",
       "weight": 0.03333333333333333
     }
-  ]
+  ],
+  "baselineReconciliation": {
+    "baselineCommit": "7f825396388c86e5d45b9d6322c17b208f3ad4e7",
+    "checkedFiles": [
+      "stress_v4.js",
+      "stress_v41.js"
+    ],
+    "registryIndicatorIdsMatch": true,
+    "registryDomainsMatch": true,
+    "sixDomainWeightsMatch": true,
+    "perIndicatorNominalWeightsVerified": false,
+    "engineEligible": false,
+    "note": "The V4.2 baseline contains the same 20 indicator IDs/domains and six domain weights. It does not define the individual nominal weights; those remain sourced from the later V5.14 production audit and are not certified as V4.2-origin weights."
+  }
 }
