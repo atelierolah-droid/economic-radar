@@ -21,7 +21,7 @@ test('quarterly history never masquerades as monthly or point-in-time data',()=>
 
 test('quarterly observations retain the official source and provisional warning',()=>{
   assert.ok(q.observations.every(o=>o.source===q.source));
-  assert.match(q.source,/bnr\.ro\/report\?i=/);
+  assert.match(q.source,/bnr\\.ro\\/report\\?i=/);
 });
 
 test('only same-regime, row-verified recent quarter ends reconcile to monthly bulletins',()=>{
@@ -29,7 +29,7 @@ test('only same-regime, row-verified recent quarter ends reconcile to monthly bu
   const monthlyByPeriod=new Map(monthly.map(o=>[o.period,o]));
   const checked=[];
   for(const row of q.observations.filter(o=>o.period>='2025-Q1')){
-    const match=row.period.match(/^(\d{4})-Q([1-4])$/);
+    const match=row.period.match(/^(\\d{4})-Q([1-4])$/);
     const month=String(Number(match[2])*3).padStart(2,'0');
     const period=match[1]+'-'+month+'-'+new Date(Date.UTC(Number(match[1]),Number(month),0)).getUTCDate();
     const bulletin=monthlyByPeriod.get(period);
@@ -51,4 +51,22 @@ test('legacy 2016 values with unresolved row provenance are not silently spliced
   assert.equal(current.value,9.62);
   assert.equal(current.engineEligible,false);
   assert.equal(legacy.engineEligible,false);
+});
+
+test('quarterly year-end and latest-quarter values agree with the rounded BNR Financial Stability Report chart',()=>{
+  // BNR Financial Stability Report, December 2026, chart 3.8:
+  // annual NPL rates: 2019 4.1, 2020 3.8, 2021 3.4, 2022 2.7,
+  // 2023 2.4, 2024 2.5, 2025 2.7; September 2026 2.9.
+  // The chart is rounded to one decimal, so tolerance is 0.051 percentage points.
+  const chart=[
+    ['2019-Q4',4.1],['2020-Q4',3.8],['2021-Q4',3.4],
+    ['2022-Q4',2.7],['2023-Q4',2.4],['2024-Q4',2.5],
+    ['2025-Q4',2.7],['2026-Q3',2.9]
+  ];
+  for(const [period,roundedValue] of chart){
+    const row=q.observations.find(o=>o.period===period);
+    assert.ok(row,'missing quarterly observation '+period);
+    assert.ok(Math.abs(row.value-roundedValue)<=0.051,
+      period+' does not reconcile to BNR chart rounding: '+row.value+' vs '+roundedValue);
+  }
 });
