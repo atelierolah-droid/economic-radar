@@ -87,3 +87,11 @@ test('BNR June 2022 year-end chart independently reconciles to quarterly year-en
     assert.equal(old.pointInTimeEligible,false);
   }
 });
+
+test('the 27 pre-series dash cells remain unavailable, never zero-filled or backcast',()=>{
+  assert.equal(q.observations.length,49);
+  assert.equal(q.observations[0].period,'2014-Q3');
+  assert.equal(q.importHistory({asOf:'2014-Q2'}).length,0);
+  assert.ok(q.observations.every(o=>o.value>0));
+  assert.equal(q.observations.some(o=>o.period<'2014-Q3'),false);
+});
