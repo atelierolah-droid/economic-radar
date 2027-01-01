@@ -2,10 +2,6 @@
   "gold": {
     "data": [
       {
-        "date": "2020-12-31",
-        "price": 1895.0999755859375
-      },
-      {
         "date": "2021-01-04",
         "price": 1946.5999755859375
       },
@@ -6039,11 +6035,11 @@
       },
       {
         "date": "2026-12-31",
-        "price": 3590.800048828125
+        "price": 3588.89990234375
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2026-12-31T18:43:37.921647+00:00",
+    "updated": "2027-01-01T00:32:44.145434+00:00",
     "error": null
   },
   "banks": {
@@ -6632,8 +6628,8 @@
       "source_url": "https://data.gov.ro/dataset/23742402-21db-4b9d-a535-07edf8a4a63c"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2026-12-31T18:43:46.549849+00:00",
-    "attempted": "2026-12-31T18:43:46.549858+00:00",
+    "updated": "2027-01-01T00:32:52.897008+00:00",
+    "attempted": "2027-01-01T00:32:52.897015+00:00",
     "error": null
   },
   "onrc_history": [
@@ -6776,13 +6772,6 @@
   ],
   "gold_ron": {
     "data": [
-      {
-        "date": "2020-12-31",
-        "price": 241.72314180458724,
-        "usd_price": 1895.0999755859375,
-        "fx_rate": 3.9673,
-        "fx_date": "2020-12-31"
-      },
       {
         "date": "2021-01-04",
         "price": 247.94157813504657,
@@ -17341,22 +17330,18 @@
       },
       {
         "date": "2026-12-31",
-        "price": 583.3993763278595,
-        "usd_price": 3590.800048828125,
+        "price": 583.090658421309,
+        "usd_price": 3588.89990234375,
         "fx_rate": 5.0534,
         "fx_date": "2026-12-31"
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2026-12-31T18:43:38.252347+00:00",
+    "updated": "2027-01-01T00:32:44.397894+00:00",
     "error": null
   },
   "brent": {
     "data": [
-      {
-        "date": "2020-12-31",
-        "price": 51.79999923706055
-      },
       {
         "date": "2021-01-04",
         "price": 51.09000015258789
@@ -23391,19 +23376,15 @@
       },
       {
         "date": "2026-12-31",
-        "price": 89.48999786376953
+        "price": 90.26000213623047
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2026-12-31T18:43:39.376943+00:00",
+    "updated": "2027-01-01T00:32:45.596132+00:00",
     "error": null
   },
   "eur_ron": {
     "data": [
-      {
-        "date": "2020-12-31",
-        "price": 4.8683
-      },
       {
         "date": "2021-01-04",
         "price": 4.8713
@@ -29554,15 +29535,11 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2026-12-31T18:43:46.138944+00:00",
+    "updated": "2027-01-01T00:32:52.669781+00:00",
     "error": null
   },
   "gasoline": {
     "data": [
-      {
-        "date": "2020-12-31",
-        "price": 0.37205993406035687
-      },
       {
         "date": "2021-01-04",
         "price": 0.36268181310106934
@@ -35597,19 +35574,15 @@
       },
       {
         "date": "2026-12-31",
-        "price": 0.6591620835792665
+        "price": 0.6619623311168421
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-31T18:43:46.329865+00:00",
+    "updated": "2027-01-01T00:32:52.788909+00:00",
     "error": null
   },
   "diesel": {
     "data": [
-      {
-        "date": "2020-12-31",
-        "price": 0.38999720119865544
-      },
       {
         "date": "2021-01-04",
         "price": 0.3862195438227563
@@ -41644,11 +41617,11 @@
       },
       {
         "date": "2026-12-31",
-        "price": 0.8294474289395588
+        "price": 0.8306625700943597
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2026-12-31T18:43:46.531673+00:00",
+    "updated": "2027-01-01T00:32:52.876117+00:00",
     "error": null
   },
   "property_sales": {
@@ -42410,6 +42383,22 @@
             91,
             121,
             21
+          ],
+          [
+            "2026-08",
+            1286,
+            362,
+            372,
+            410,
+            142
+          ],
+          [
+            "2026-09",
+            1145,
+            312,
+            298,
+            278,
+            257
           ]
         ],
         "CONSTANTA": [
@@ -43168,6 +43157,22 @@
             161,
             209,
             34
+          ],
+          [
+            "2026-08",
+            1878,
+            709,
+            620,
+            357,
+            192
+          ],
+          [
+            "2026-09",
+            2909,
+            971,
+            959,
+            586,
+            393
           ]
         ],
         "DAMBOVITA": [
@@ -43926,6 +43931,22 @@
             86,
             72,
             67
+          ],
+          [
+            "2026-08",
+            956,
+            126,
+            302,
+            244,
+            284
+          ],
+          [
+            "2026-09",
+            1448,
+            185,
+            450,
+            409,
+            404
           ]
         ],
         "NEAMT": [
@@ -44684,6 +44705,22 @@
             65,
             43,
             32
+          ],
+          [
+            "2026-08",
+            818,
+            214,
+            237,
+            227,
+            140
+          ],
+          [
+            "2026-09",
+            922,
+            215,
+            271,
+            256,
+            180
           ]
         ],
         "MARAMURES": [
@@ -45442,6 +45479,22 @@
             35,
             15,
             3
+          ],
+          [
+            "2026-08",
+            527,
+            160,
+            195,
+            142,
+            30
+          ],
+          [
+            "2026-09",
+            693,
+            203,
+            219,
+            191,
+            80
           ]
         ],
         "ARGES": [
@@ -46200,6 +46253,22 @@
             22,
             18,
             2
+          ],
+          [
+            "2026-08",
+            382,
+            110,
+            87,
+            116,
+            69
+          ],
+          [
+            "2026-09",
+            421,
+            91,
+            94,
+            105,
+            131
           ]
         ],
         "TIMIS": [
@@ -46958,6 +47027,22 @@
             310,
             69,
             126
+          ],
+          [
+            "2026-08",
+            2991,
+            1179,
+            1093,
+            317,
+            402
+          ],
+          [
+            "2026-09",
+            3679,
+            1232,
+            1188,
+            501,
+            758
           ]
         ],
         "HUNEDOARA": [
@@ -47716,6 +47801,22 @@
             20,
             9,
             23
+          ],
+          [
+            "2026-08",
+            337,
+            168,
+            61,
+            44,
+            64
+          ],
+          [
+            "2026-09",
+            801,
+            275,
+            139,
+            95,
+            292
           ]
         ],
         "NATIONAL": [
@@ -48505,11 +48606,19 @@
           ],
           [
             "2026-08",
-            38669
+            38669,
+            11526,
+            11840,
+            9353,
+            5950
           ],
           [
             "2026-09",
-            58353
+            58353,
+            15622,
+            16516,
+            14083,
+            12132
           ],
           [
             "2026-10",
@@ -49276,6 +49385,22 @@
             112,
             31,
             56
+          ],
+          [
+            "2026-08",
+            702,
+            223,
+            313,
+            101,
+            65
+          ],
+          [
+            "2026-09",
+            1359,
+            412,
+            494,
+            235,
+            218
           ]
         ],
         "ILFOV": [
@@ -50034,6 +50159,22 @@
             290,
             393,
             28
+          ],
+          [
+            "2026-08",
+            2160,
+            504,
+            698,
+            937,
+            21
+          ],
+          [
+            "2026-09",
+            4119,
+            982,
+            1079,
+            1963,
+            95
           ]
         ],
         "IALOMITA": [
@@ -50792,6 +50933,22 @@
             12,
             4,
             9
+          ],
+          [
+            "2026-08",
+            473,
+            38,
+            108,
+            35,
+            292
+          ],
+          [
+            "2026-09",
+            904,
+            66,
+            204,
+            64,
+            570
           ]
         ],
         "VRANCEA": [
@@ -51550,6 +51707,22 @@
             15,
             15,
             14
+          ],
+          [
+            "2026-08",
+            222,
+            48,
+            54,
+            50,
+            70
+          ],
+          [
+            "2026-09",
+            274,
+            58,
+            56,
+            42,
+            118
           ]
         ],
         "SALAJ": [
@@ -52308,6 +52481,22 @@
             23,
             21,
             26
+          ],
+          [
+            "2026-08",
+            313,
+            108,
+            113,
+            46,
+            46
+          ],
+          [
+            "2026-09",
+            386,
+            82,
+            112,
+            108,
+            84
           ]
         ],
         "CLUJ": [
@@ -53066,6 +53255,22 @@
             124,
             52,
             21
+          ],
+          [
+            "2026-08",
+            1561,
+            604,
+            577,
+            292,
+            88
+          ],
+          [
+            "2026-09",
+            2544,
+            883,
+            875,
+            492,
+            294
           ]
         ],
         "TULCEA": [
@@ -53824,6 +54029,22 @@
             17,
             8,
             35
+          ],
+          [
+            "2026-08",
+            348,
+            55,
+            107,
+            39,
+            147
+          ],
+          [
+            "2026-09",
+            751,
+            88,
+            171,
+            64,
+            428
           ]
         ],
         "BOTOSANI": [
@@ -54582,6 +54803,22 @@
             30,
             23,
             83
+          ],
+          [
+            "2026-08",
+            769,
+            151,
+            212,
+            176,
+            230
+          ],
+          [
+            "2026-09",
+            964,
+            129,
+            240,
+            209,
+            386
           ]
         ],
         "COVASNA": [
@@ -55340,6 +55577,22 @@
             20,
             14,
             32
+          ],
+          [
+            "2026-08",
+            206,
+            51,
+            38,
+            47,
+            70
+          ],
+          [
+            "2026-09",
+            325,
+            66,
+            82,
+            51,
+            126
           ]
         ],
         "BISTRITANASAUD": [
@@ -56098,6 +56351,22 @@
             59,
             40,
             32
+          ],
+          [
+            "2026-08",
+            504,
+            129,
+            182,
+            130,
+            63
+          ],
+          [
+            "2026-09",
+            800,
+            163,
+            237,
+            223,
+            177
           ]
         ],
         "PRAHOVA": [
@@ -56856,6 +57125,22 @@
             78,
             44,
             41
+          ],
+          [
+            "2026-08",
+            839,
+            213,
+            324,
+            186,
+            116
+          ],
+          [
+            "2026-09",
+            1360,
+            257,
+            484,
+            320,
+            299
           ]
         ],
         "SATUMARE": [
@@ -57614,6 +57899,22 @@
             49,
             41,
             73
+          ],
+          [
+            "2026-08",
+            891,
+            192,
+            261,
+            241,
+            197
+          ],
+          [
+            "2026-09",
+            1109,
+            155,
+            252,
+            208,
+            494
           ]
         ],
         "TELEORMAN": [
@@ -58372,6 +58673,22 @@
             0,
             0,
             0
+          ],
+          [
+            "2026-08",
+            30,
+            10,
+            8,
+            0,
+            12
+          ],
+          [
+            "2026-09",
+            26,
+            8,
+            9,
+            2,
+            7
           ]
         ],
         "BRAILA": [
@@ -59130,6 +59447,22 @@
             15,
             2,
             32
+          ],
+          [
+            "2026-08",
+            352,
+            77,
+            62,
+            23,
+            190
+          ],
+          [
+            "2026-09",
+            527,
+            66,
+            79,
+            32,
+            350
           ]
         ],
         "CARASSEVERIN": [
@@ -59888,6 +60221,22 @@
             10,
             5,
             6
+          ],
+          [
+            "2026-08",
+            330,
+            88,
+            100,
+            37,
+            105
+          ],
+          [
+            "2026-09",
+            553,
+            137,
+            140,
+            63,
+            213
           ]
         ],
         "DOLJ": [
@@ -60646,6 +60995,22 @@
             17,
             32,
             40
+          ],
+          [
+            "2026-08",
+            546,
+            116,
+            114,
+            81,
+            235
+          ],
+          [
+            "2026-09",
+            1343,
+            220,
+            275,
+            224,
+            624
           ]
         ],
         "SUCEAVA": [
@@ -61404,6 +61769,22 @@
             65,
             77,
             52
+          ],
+          [
+            "2026-08",
+            1394,
+            312,
+            373,
+            463,
+            246
+          ],
+          [
+            "2026-09",
+            1871,
+            350,
+            496,
+            632,
+            393
           ]
         ],
         "MEHEDINTI": [
@@ -62162,6 +62543,22 @@
             36,
             26,
             49
+          ],
+          [
+            "2026-08",
+            714,
+            113,
+            178,
+            105,
+            318
+          ],
+          [
+            "2026-09",
+            691,
+            113,
+            139,
+            91,
+            348
           ]
         ],
         "BRASOV": [
@@ -62920,6 +63317,22 @@
             122,
             163,
             42
+          ],
+          [
+            "2026-08",
+            971,
+            319,
+            341,
+            267,
+            44
+          ],
+          [
+            "2026-09",
+            1353,
+            399,
+            440,
+            404,
+            110
           ]
         ],
         "VALCEA": [
@@ -63678,6 +64091,22 @@
             77,
             59,
             26
+          ],
+          [
+            "2026-08",
+            682,
+            209,
+            230,
+            148,
+            95
+          ],
+          [
+            "2026-09",
+            752,
+            178,
+            214,
+            218,
+            142
           ]
         ],
         "BIHOR": [
@@ -64436,6 +64865,22 @@
             26,
             27,
             29
+          ],
+          [
+            "2026-08",
+            899,
+            225,
+            310,
+            144,
+            220
+          ],
+          [
+            "2026-09",
+            1591,
+            314,
+            453,
+            349,
+            475
           ]
         ],
         "GALATI": [
@@ -65194,6 +65639,22 @@
             55,
             39,
             81
+          ],
+          [
+            "2026-08",
+            785,
+            191,
+            210,
+            94,
+            290
+          ],
+          [
+            "2026-09",
+            1140,
+            284,
+            262,
+            162,
+            432
           ]
         ],
         "ALBA": [
@@ -65952,6 +66413,22 @@
             67,
             65,
             80
+          ],
+          [
+            "2026-08",
+            598,
+            176,
+            209,
+            126,
+            87
+          ],
+          [
+            "2026-09",
+            1020,
+            218,
+            336,
+            207,
+            259
           ]
         ],
         "IASI": [
@@ -66710,6 +67187,22 @@
             116,
             167,
             31
+          ],
+          [
+            "2026-08",
+            2049,
+            602,
+            500,
+            794,
+            153
+          ],
+          [
+            "2026-09",
+            2784,
+            771,
+            694,
+            1046,
+            273
           ]
         ],
         "HARGHITA": [
@@ -67468,6 +67961,22 @@
             42,
             20,
             30
+          ],
+          [
+            "2026-08",
+            430,
+            116,
+            148,
+            59,
+            107
+          ],
+          [
+            "2026-09",
+            780,
+            156,
+            287,
+            141,
+            196
           ]
         ],
         "ARAD": [
@@ -68226,6 +68735,22 @@
             69,
             24,
             89
+          ],
+          [
+            "2026-08",
+            633,
+            143,
+            217,
+            70,
+            203
+          ],
+          [
+            "2026-09",
+            1287,
+            213,
+            321,
+            172,
+            581
           ]
         ],
         "SIBIU": [
@@ -68984,6 +69509,22 @@
             47,
             22,
             14
+          ],
+          [
+            "2026-08",
+            795,
+            307,
+            298,
+            111,
+            79
+          ],
+          [
+            "2026-09",
+            1023,
+            340,
+            329,
+            199,
+            155
           ]
         ],
         "CALARASI": [
@@ -69742,6 +70283,22 @@
             15,
             3,
             12
+          ],
+          [
+            "2026-08",
+            285,
+            27,
+            75,
+            44,
+            139
+          ],
+          [
+            "2026-09",
+            433,
+            28,
+            87,
+            69,
+            249
           ]
         ],
         "BUZAU": [
@@ -70500,6 +71057,22 @@
             54,
             34,
             113
+          ],
+          [
+            "2026-08",
+            666,
+            106,
+            233,
+            75,
+            252
+          ],
+          [
+            "2026-09",
+            1180,
+            119,
+            331,
+            150,
+            580
           ]
         ],
         "GORJ": [
@@ -71258,6 +71831,22 @@
             16,
             13,
             22
+          ],
+          [
+            "2026-08",
+            372,
+            95,
+            96,
+            91,
+            90
+          ],
+          [
+            "2026-09",
+            667,
+            110,
+            148,
+            165,
+            244
           ]
         ],
         "OLT": [
@@ -72016,6 +72605,22 @@
             7,
             8,
             30
+          ],
+          [
+            "2026-08",
+            151,
+            33,
+            33,
+            29,
+            56
+          ],
+          [
+            "2026-09",
+            480,
+            58,
+            78,
+            59,
+            285
           ]
         ],
         "GIURGIU": [
@@ -72774,6 +73379,22 @@
             37,
             50,
             44
+          ],
+          [
+            "2026-08",
+            441,
+            34,
+            130,
+            143,
+            134
+          ],
+          [
+            "2026-09",
+            587,
+            38,
+            158,
+            217,
+            174
           ]
         ],
         "VASLUI": [
@@ -73532,6 +74153,22 @@
             37,
             37,
             136
+          ],
+          [
+            "2026-08",
+            594,
+            109,
+            205,
+            113,
+            167
+          ],
+          [
+            "2026-09",
+            696,
+            114,
+            208,
+            116,
+            258
           ]
         ],
         "BUCURESTI": [
@@ -74290,6 +74927,22 @@
             740,
             920,
             0
+          ],
+          [
+            "2026-08",
+            6789,
+            2774,
+            1816,
+            2199,
+            0
+          ],
+          [
+            "2026-09",
+            10656,
+            4563,
+            3128,
+            2965,
+            0
           ]
         ]
       },
@@ -74339,7 +74992,7 @@
       }
     },
     "source": "ANCPI · Anuntat.ro · Champions Radar (CC BY 4.0)",
-    "updated": "2026-12-31T02:40:46.066321+00:00",
+    "updated": "2027-01-01T00:32:54.308368+00:00",
     "error": null,
     "recovery_v31": [
       {
@@ -94077,7 +94730,7 @@
       ]
     },
     "source": "ANCPI, prelucrare Champions Radar · CC BY 4.0",
-    "updated": "2026-12-31T02:40:46.749325+00:00",
+    "updated": "2027-01-01T00:32:54.742107+00:00",
     "error": null
   },
   "editorial": {
@@ -94117,6 +94770,43 @@
       "ai_ok": true,
       "ai_fingerprint": "d2fb69e2fabeadf91bbe0f71e8135f61ca7629171b8e46adcb9acf42a743b9ce",
       "ai_attempt_date": "2026-12-02"
+    },
+    "2027-01": {
+      "edition": "2027-01",
+      "articles": [
+        {
+          "category": "Analiză economică",
+          "title": "Cererea imobiliară prezintă semne de încetinire",
+          "body": "În 2026, în lunile pentru care există statistici comparabile (ianuarie, februarie, martie, aprilie, mai, iunie), numărul tranzacțiilor imobiliare a scăzut cu 5,6%, iar cel al ipotecilor a scăzut cu 3,8% față de anul precedent. În noiembrie 2026, numărul imobilelor vândute a fost de 45.268, față de 50.059 în aceeași lună a anului anterior. În iunie 2026, numărul ipotecilor înregistrate a fost de 32.663, față de 27.235 în aceeași lună a anului anterior. Reducerea simultană a celor doi indicatori sugerează o piață mai prudentă, în care investitorii ar putea analiza mai atent lansarea proiectelor. Pentru arhitecți, studiile de fezabilitate și dimensionarea realistă a investițiilor rămân utile. Ipotecile nu reprezintă exclusiv credite pentru achiziții, iar lunile lipsă nu sunt estimate. Statisticile sunt publicate cu întârziere și nu descriu situația din luna curentă.",
+          "period": "2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06",
+          "source": "ANCPI / Anuntat.ro / Champions Radar"
+        },
+        {
+          "category": "Analiză economică",
+          "title": "Dezvoltatori și riscul contractual",
+          "body": "Ultima ediție ONRC identifică 83.414 firme cu CAEN de dezvoltare, dintre care 340 cu stare de insolvență și 751 cu stare de faliment. Aceste stocuri includ firme neactive și nu reprezintă proceduri nou-deschise. În contextul reducerii tranzacțiilor și ipotecilor, verificarea solvabilității înainte de contractare este cu atât mai utilă. Pentru proiectare: avans, facturare pe faze și limitarea creanțelor neîncasate.",
+          "period": "2026-12-03",
+          "source": "ONRC / data.gov.ro"
+        },
+        {
+          "category": "Analiză economică",
+          "title": "Energie, curs valutar și costurile construcțiilor",
+          "body": "Petrolul brent a încheiat perioada disponibilă (decembrie 2026) la 90,260 USD/baril; față de finalul lunii precedente, cotația a scăzut cu 5,6%. Motorina ulsd a încheiat perioada disponibilă (decembrie 2026) la 0,831 USD/litru; față de finalul lunii precedente, cotația a scăzut cu 13,8%. Benzina rbob a încheiat perioada disponibilă (decembrie 2026) la 0,662 USD/litru; față de finalul lunii precedente, cotația a crescut cu 2,9%. Cursul euro a încheiat perioada disponibilă (decembrie 2026) la 5,349 lei/euro; față de finalul lunii precedente, cotația a crescut cu 0,1%. Aurul a încheiat perioada disponibilă (decembrie 2026) la 583,091 lei/gram; față de finalul lunii precedente, cotația a crescut cu 0,8%. Energia și cursul valutar pot influența transportul și materialele importate, dar aceste cotații nu sunt prețuri de șantier. Pentru proiectele cu execuție amânată, este prudent ca devizele să fie actualizate înainte de contractare. Aurul oferă context financiar, nu un semnal direct despre cererea de construcții.",
+          "period": "2026-12-31",
+          "source": "Seriile de piață Radar economic"
+        },
+        {
+          "category": "Analiză economică",
+          "title": "Direcții profesionale și oportunități",
+          "body": "Prioritate pentru studii de fezabilitate, optimizarea suprafețelor și bugetelor, renovări și proiecte etapizate.  Randările și studiile preliminare pot sprijini deciziile investitorilor. Petrolul și cursul valutar oferă context pentru transport și importuri, dar nu măsoară costul efectiv al construcțiilor. Actualizați devizele înainte de contractare. Pentru o prognoză mai solidă sunt necesare autorizațiile de construire, costurile construcțiilor și dobânzile creditelor.",
+          "period": "2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06",
+          "source": "Interpretare editorială automată"
+        }
+      ],
+      "note": "Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real. Redactare pe baza regulilor statistice.",
+      "ai_ok": false,
+      "ai_fingerprint": "b43eaa8850c5b4bffa8ba5b9627723a8c8f3a99819b258b0b8fed769f554154d",
+      "ai_attempt_date": "2027-01-01"
     }
   },
   "ins_enterprises": {
@@ -94230,7 +94920,7 @@
         42814
       ]
     ],
-    "checked": "2026-12-31T02:40:50.431059+00:00",
+    "checked": "2027-01-01T00:32:57.629989+00:00",
     "error": null
   }
 }
