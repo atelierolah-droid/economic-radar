@@ -62,3 +62,11 @@ Therefore:
 Each imported row must retain: source institution, source URL or file identifier, indicator definition, legal/statistical unit, NACE population, value, unit, reference quarter, frequency, seasonal-adjustment status, publication date, download date (only when actually captured), revision/vintage identifier, observation flag, and any methodological regime identifier.
 
 No numeric observations are added by this document.
+
+## Coverage interpretation guardrail (verified 2027-01-01)
+
+The metadata statement that coverage is 100% refers only to the defined Romanian quarterly QBD population (market legal units in NACE Rev. 2 B-S with the stated exclusions) and to the national Trade Register collection. It is not evidence that the Economic Radar's separate fixed 20-indicator basket has 100% current or historical availability. It must not be used as numerator or denominator for the Radar's 75% nominal-basket gate.
+
+The quarterly absolute-count collection, the Eurostat disseminated index series, annual enterprise-demography deaths, and any developer-only insolvency series remain four distinct statistical objects. They cannot be substituted for one another. The Radar's 75% gate must be calculated from its own fixed manifest, with indicator-level eligible observations, reference periods, release dates, and historical windows.
+
+The metadata was last updated 2026-06-08. That is a metadata publication/update date, not the observation download date and not the release date of every quarterly value. No download timestamp is asserted here.
