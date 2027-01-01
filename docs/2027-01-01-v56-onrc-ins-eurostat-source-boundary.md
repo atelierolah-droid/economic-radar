@@ -70,3 +70,15 @@ The metadata statement that coverage is 100% refers only to the defined Romanian
 The quarterly absolute-count collection, the Eurostat disseminated index series, annual enterprise-demography deaths, and any developer-only insolvency series remain four distinct statistical objects. They cannot be substituted for one another. The Radar's 75% gate must be calculated from its own fixed manifest, with indicator-level eligible observations, reference periods, release dates, and historical windows.
 
 The metadata was last updated 2026-06-08. That is a metadata publication/update date, not the observation download date and not the release date of every quarterly value. No download timestamp is asserted here.
+
+
+## Additional classification boundary: annual business demography from reference year 2025
+
+Eurostat's current business-demography information states that data from reference year 2025 are collected under NACE Rev. 2.1. This applies to the annual business-demography collection (enterprise births, deaths, survivals and related rates). It must not be silently treated as a continuation of the quarterly Trade Register bankruptcy-declaration series documented above, which has its own legal-unit definition and NACE Rev. 2 population description.
+
+For any future annual enterprise-death comparator, retain the classification version per reference year and record any official correspondence/bridge used between NACE Rev. 2 and NACE Rev. 2.1. Do not recode historical observations without a documented official bridge and do not use annual enterprise deaths to fill quarterly bankruptcy-declaration gaps.
+
+The Eurostat information page was checked on 2027-01-01; it states the NACE Rev. 2.1 collection from reference year 2025. This is a classification regime fact, not a publication or download date for individual observations:
+https://ec.europa.eu/eurostat/web/business-demography/information-data
+
+No numeric observations or coverage claims are added by this section.
