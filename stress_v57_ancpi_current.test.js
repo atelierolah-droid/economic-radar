@@ -13,6 +13,13 @@ test('keeps property sales, mortgage registrations and future-goods operations s
   assert.equal(a.importHistory({ indicator: 'future_goods_registration_and_reception' })[0].value, 635);
 });
 
+test('preserves only comparisons explicitly stated in the ANCPI release', () => {
+  const sales = a.importHistory({ indicator: 'properties_sold' })[0];
+  const mortgages = a.importHistory({ indicator: 'mortgage_registrations' })[0];
+  assert.deepEqual(sales.comparison, { period: '2025-11', value: 50059, absoluteChange: -4791 });
+  assert.deepEqual(mortgages.comparison, { period: '2025-11', absoluteChange: -6043, priorYearValue: null });
+});
+
 test('does not expose the observation before its publication date', () => {
   assert.equal(a.importHistory({ asOf: '2026-12-02' }).length, 0);
 });
