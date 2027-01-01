@@ -50,7 +50,7 @@ test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
  assert.ok(rows.slice(0,9).every(o=>o.published===null&&o.publicationDate===null&&o.downloadDate===null));
  assert.ok(rows.every(o=>o.provisionalStatus==='not_individually_identified_in_bulletin'));
  assert.ok(rows.every(o=>!Object.hasOwn(o,'provisional')));
- assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,0);
+ assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,9);
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2025-09-22'}).length,0);
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2025-09-23'}).length,1);
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,9);
