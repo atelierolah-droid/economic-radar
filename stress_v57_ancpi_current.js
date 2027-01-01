@@ -7,8 +7,8 @@ const retrievedAt = '2026-12-26';
 const source = 'https://agerpres.ro/comunicate/2026/12/03/comunicat-de-presa---agentia-nationala-de-cadastru-si-publicitate-imobiliara--1618788';
 
 const observations = Object.freeze([
-  Object.freeze({ period: '2026-11', indicator: 'properties_sold', value: 45268, unit: 'property_count', scope: 'national', frequency: 'monthly', seasonalAdjustment: 'not_stated', publicationDate, retrievedAt, source }),
-  Object.freeze({ period: '2026-11', indicator: 'mortgage_registrations', value: 27790, unit: 'registration_operation_count', scope: 'national', frequency: 'monthly', seasonalAdjustment: 'not_stated', publicationDate, retrievedAt, source }),
+  Object.freeze({ period: '2026-11', indicator: 'properties_sold', value: 45268, unit: 'property_count', scope: 'national', frequency: 'monthly', seasonalAdjustment: 'not_stated', comparison: Object.freeze({ period: '2025-11', value: 50059, absoluteChange: -4791 }), publicationDate, retrievedAt, source }),
+  Object.freeze({ period: '2026-11', indicator: 'mortgage_registrations', value: 27790, unit: 'registration_operation_count', scope: 'national', frequency: 'monthly', seasonalAdjustment: 'not_stated', comparison: Object.freeze({ period: '2025-11', absoluteChange: -6043, priorYearValue: null }), publicationDate, retrievedAt, source }),
   Object.freeze({ period: '2026-11', indicator: 'future_goods_registration_and_reception', value: 635, unit: 'registration_operation_count', scope: 'national', frequency: 'monthly', seasonalAdjustment: 'not_stated', publicationDate, retrievedAt, source })
 ]);
 
