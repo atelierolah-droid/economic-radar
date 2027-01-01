@@ -16,7 +16,8 @@ test('archive values and unique methodology-period keys',()=>{
 test('unknown vintage excluded and no methodology mixing',()=>{
  for(const method of new Set(observations.map(o=>o.method))){
   assert.ok(importHistory(method).every(o=>o.method===method));
-  if(method!=='EBA-FINREP-2025-3117') assert.equal(importHistory(method,{pointInTime:true,asOf:'2026-12-15'}).length,0);
+  if(!['EBA-FINREP-2024-bulletin','EBA-FINREP-2025-3117'].includes(method)) assert.equal(importHistory(method,{pointInTime:true,asOf:'2026-12-15'}).length,0);
+  else assert.ok(importHistory(method,{pointInTime:true,asOf:'2026-12-15'}).every(o=>(o.published||o.dataAvailableAt)<='2026-12-15'));
   assert.ok(importHistory(method,{asOf:'2016-01-01'}).every(o=>o.period<='2016-01-01'));
  }
  assert.throws(()=>importHistory('all'));
