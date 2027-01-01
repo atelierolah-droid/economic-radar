@@ -64,11 +64,11 @@ const observations=Object.freeze([
 ]);
 function importHistory(method,{pointInTime=false,asOf=null}={}){
  if(!['BNR-standard','BNR-IFRS-transition','BNR-national','EBA-FINREP-pre-2015-06','EBA-FINREP','EBA-FINREP-2024-bulletin','EBA-FINREP-2025-3117'].includes(method))throw new Error('Explicit NPL methodology required');
- return observations.filter(o=>o.method===method&&(!asOf||o.period<=asOf)&&(!pointInTime||(o.published&&asOf&&o.published<=asOf))).map(o=>({...o})).sort((a,b)=>Date.parse(a.period)-Date.parse(b.period));
+ return observations.filter(o=>o.method===method&&(!asOf||o.period<=asOf)&&(!pointInTime&&true||pointInTime&&asOf&&(o.published||o.dataAvailableAt)&&(o.published||o.dataAvailableAt)<=asOf)).map(o=>({...o})).sort((a,b)=>Date.parse(a.period)-Date.parse(b.period));
 }
 function importMonthlyHistory({pointInTime=false,asOf=null}={}){
  const methods=new Set(['EBA-FINREP-2024-bulletin','EBA-FINREP-2025-3117']);
- return observations.filter(o=>methods.has(o.method)&&o.frequency==='monthly'&&(!asOf||o.period<=asOf)&&(!pointInTime||(o.published&&asOf&&o.published<=asOf))).map(o=>({...o})).sort((a,b)=>Date.parse(a.period)-Date.parse(b.period));
+ return observations.filter(o=>methods.has(o.method)&&o.frequency==='monthly'&&(!asOf||o.period<=asOf)&&(!pointInTime&&true||pointInTime&&asOf&&(o.published||o.dataAvailableAt)&&(o.published||o.dataAvailableAt)<=asOf)).map(o=>({...o})).sort((a,b)=>Date.parse(a.period)-Date.parse(b.period));
 }
 // Table 11.1, footnotes 4–6: May 2014 standard approach series discontinued;
 // June 2015 FINREP denominator/reporting change. No interpolation or vintage inference.
