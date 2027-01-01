@@ -53,15 +53,16 @@ test('legacy 2016 values with unresolved row provenance are not silently spliced
   assert.equal(legacy.engineEligible,false);
 });
 
-test('quarterly year-end and latest-quarter values agree with the rounded BNR Financial Stability Report chart',()=>{
-  // BNR Financial Stability Report, December 2026, chart 3.8:
-  // annual NPL rates: 2019 4.1, 2020 3.8, 2021 3.4, 2022 2.7,
-  // 2023 2.4, 2024 2.5, 2025 2.7; September 2026 2.9.
-  // The chart is rounded to one decimal, so tolerance is 0.051 percentage points.
+test('BNR rounded chart comparisons do not overwrite exact table values or conceal the September 2026 discrepancy',()=>{
+  // BNR Financial Stability Report, December 2026, chart 3.8.
+  // Earlier year-end points are rounded to one decimal. September 2026 is
+  // displayed as 2.9 there, while the October 2026 Monthly Bulletin table
+  // publishes 2.95. Standard half-up rounding would display 3.0; the source
+  // does not explain the chart convention or provide a matching vintage.
   const chart=[
     ['2019-Q4',4.1],['2020-Q4',3.8],['2021-Q4',3.4],
     ['2022-Q4',2.7],['2023-Q4',2.4],['2024-Q4',2.5],
-    ['2025-Q4',2.7],['2026-Q3',2.9]
+    ['2025-Q4',2.7]
   ];
   for(const [period,roundedValue] of chart){
     const row=q.observations.find(o=>o.period===period);
@@ -69,6 +70,13 @@ test('quarterly year-end and latest-quarter values agree with the rounded BNR Fi
     assert.ok(Math.abs(row.value-roundedValue)<=0.051,
       period+' does not reconcile to BNR chart rounding: '+row.value+' vs '+roundedValue);
   }
+  const september=q.observations.find(o=>o.period==='2026-Q3');
+  assert.equal(september.value,2.95,'retain exact BNR table value');
+  assert.equal(Math.round(september.value*10)/10,3.0,'standard one-decimal half-up comparison');
+  const monthly=require('./stress_v55_bnr_history').observations.find(o=>o.period==='2026-09-30');
+  assert.equal(monthly.value,2.95,'monthly bulletin table independently reports 2.95');
+  assert.equal(monthly.publicationDate,'2026-12-08');
+  assert.equal(september.engineEligible,false);
 });
 
 test('BNR June 2022 year-end chart independently reconciles to quarterly year-end values without erasing regime boundaries',()=>{
