@@ -47,11 +47,19 @@ BNR gives the calculation as the gross carrying amount of non-performing loans a
 
 ## Methodological transitions — do not splice automatically
 
-1. **January 2012 — IFRS/accounting transition.** BNR's methodological notes state that alignment of the chart of accounts and financial/prudential reporting with IFRS meant that some earlier portfolio-quality indicators based on financial statements and the item “overdue and doubtful claims” could no longer be calculated. They were replaced by three impaired-asset ratios. This is a genuine definition break for those legacy indicators, not a licence to backcast the ABE NPL rate.
-2. **June 2014 — supervisory reporting basis.** BNR notes that the relevant prudential indicators have been based on information submitted under Commission Implementing Regulation (EU) 680/2014 since June 2014.
-3. **28 June 2021 — reporting framework transition.** Regulation (EU) 451/2021 replaced 680/2014. Preserve the transition in metadata; do not assert a numerical break without overlapping evidence.
-4. **1 January 2025 — replacement of 451/2021.** BNR states that Regulation (EU) 3117/2024 replaced 451/2021 from this date. Keep the regulatory date separate from the reference month and publication date.
-5. **Revisions and vintage.** BNR says some data are provisional. A current bulletin snapshot is not an archived vintage. Use a point-in-time value only when a contemporaneous publication or other dated evidence establishes when that exact value became public.
+The adapter's source metadata records the following distinct transitions. They must not be collapsed into one generic “2014 break”:
+
+1. **January 2012 — IFRS/accounting transition.** BNR states that alignment of the chart of accounts and financial/prudential reporting with IFRS meant that some earlier portfolio-quality indicators based on “overdue and doubtful claims” could no longer be calculated. They were replaced by impaired-asset ratios. Do not backcast the ABE NPL definition through this transition.
+2. **March 2014 — reporting-population expansion.** BNR's 2014 Financial Stability Report describes inclusion of banks using internal-ratings models alongside banks using the standardised approach. This is a population/perimeter change; do not splice without a common-perimeter overlap.
+3. **May 2014 — national NPL calculation source change.** BNR's July 2018 methodological note says the national NPL indicator ceased to be calculated from the BNR 16/2012 classification/provisioning reports after April 2014. Keep this separate from the March reporting-population change.
+4. **September 2014 — ABE/EBA NPE definition.** BNR's 2015 Financial Stability Report documents the applicable EBA technical standard for forborne and non-performing exposures and publishes national-definition and ABE-definition aggregates separately. These are not interchangeable series.
+5. **June 2015 — individual FINREP form/perimeter change.** BNR documents the inclusion of cash balances at central banks and other demand deposits in the relevant individual FINREP reporting form. Preserve the transition; do not infer a numeric discontinuity without overlap evidence.
+6. **January 2018 — IFRS 9 accounting classification.** Record the accounting-context transition, but do not claim it independently changes the published ABE ratio formula absent evidence.
+7. **28 June 2021 — Regulation (EU) 2021/451 application.** It replaced Regulation (EU) 680/2014. This is a reporting-framework transition, not proof by itself of a numerical break.
+8. **1 January 2025 and 28 June 2025 — Regulation (EU) 2024/3117 transition.** Article 25 of Regulation 2024/3117 provides for the cessation of Regulation 2021/451 from 1 January 2025 subject to specified exceptions; Article 26 sets application of 2024/3117 from 28 June 2025. Do not describe 1 January as the full application date.
+9. **Revisions and vintage.** BNR says some data are provisional. A current bulletin snapshot is not a complete archived vintage. Use a point-in-time value only when contemporaneous dated evidence establishes when that exact value became public.
+
+The adapter metadata is the more granular machine-readable record. This document is a source/methodology guide, not a substitute for its row-level provenance.
 
 ## Important scope separation
 
