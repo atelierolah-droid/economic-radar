@@ -6035,11 +6035,11 @@
       },
       {
         "date": "2026-12-31",
-        "price": 3588.89990234375
+        "price": 3596.699951171875
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz",
-    "updated": "2027-01-01T00:32:44.145434+00:00",
+    "updated": "2027-01-01T08:16:29.069079+00:00",
     "error": null
   },
   "banks": {
@@ -6628,8 +6628,8 @@
       "source_url": "https://data.gov.ro/dataset/23742402-21db-4b9d-a535-07edf8a4a63c"
     },
     "source": "https://github.com/atelierolah-droid/economic-radar/blob/main/onrc_result.json",
-    "updated": "2027-01-01T00:32:52.897008+00:00",
-    "attempted": "2027-01-01T00:32:52.897015+00:00",
+    "updated": "2027-01-01T08:16:33.239523+00:00",
+    "attempted": "2027-01-01T08:16:33.239533+00:00",
     "error": null
   },
   "onrc_history": [
@@ -17330,14 +17330,14 @@
       },
       {
         "date": "2026-12-31",
-        "price": 583.090658421309,
-        "usd_price": 3588.89990234375,
+        "price": 584.3579368995801,
+        "usd_price": 3596.699951171875,
         "fx_rate": 5.0534,
         "fx_date": "2026-12-31"
       }
     ],
     "source": "Yahoo Finance GC=F · gold futures, USD/oz · Frankfurter USD/RON (ECB reference rates)",
-    "updated": "2027-01-01T00:32:44.397894+00:00",
+    "updated": "2027-01-01T08:16:29.268339+00:00",
     "error": null
   },
   "brent": {
@@ -23376,11 +23376,11 @@
       },
       {
         "date": "2026-12-31",
-        "price": 90.26000213623047
+        "price": 90.33000183105469
       }
     ],
     "source": "Yahoo Finance BZ=F · contracte futures Brent",
-    "updated": "2027-01-01T00:32:45.596132+00:00",
+    "updated": "2027-01-01T08:16:30.300421+00:00",
     "error": null
   },
   "eur_ron": {
@@ -29535,7 +29535,7 @@
       }
     ],
     "source": "BCE · curs de referință EUR/RON",
-    "updated": "2027-01-01T00:32:52.669781+00:00",
+    "updated": "2027-01-01T08:16:32.506493+00:00",
     "error": null
   },
   "gasoline": {
@@ -35574,11 +35574,11 @@
       },
       {
         "date": "2026-12-31",
-        "price": 0.6619623311168421
+        "price": 0.6603244445398143
       }
     ],
     "source": "Yahoo Finance RB=F · RBOB gasoline futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2027-01-01T00:32:52.788909+00:00",
+    "updated": "2027-01-01T08:16:32.794262+00:00",
     "error": null
   },
   "diesel": {
@@ -41617,11 +41617,11 @@
       },
       {
         "date": "2026-12-31",
-        "price": 0.8306625700943597
+        "price": 0.8264886518686482
       }
     ],
     "source": "Yahoo Finance HO=F · NY Harbor ULSD futures, NYMEX · USD/litru, conversie din USD/galon SUA",
-    "updated": "2027-01-01T00:32:52.876117+00:00",
+    "updated": "2027-01-01T08:16:33.052978+00:00",
     "error": null
   },
   "property_sales": {
@@ -94791,7 +94791,7 @@
         {
           "category": "Analiză economică",
           "title": "Energie, curs valutar și costurile construcțiilor",
-          "body": "Petrolul brent a încheiat perioada disponibilă (decembrie 2026) la 90,260 USD/baril; față de finalul lunii precedente, cotația a scăzut cu 5,6%. Motorina ulsd a încheiat perioada disponibilă (decembrie 2026) la 0,831 USD/litru; față de finalul lunii precedente, cotația a scăzut cu 13,8%. Benzina rbob a încheiat perioada disponibilă (decembrie 2026) la 0,662 USD/litru; față de finalul lunii precedente, cotația a crescut cu 2,9%. Cursul euro a încheiat perioada disponibilă (decembrie 2026) la 5,349 lei/euro; față de finalul lunii precedente, cotația a crescut cu 0,1%. Aurul a încheiat perioada disponibilă (decembrie 2026) la 583,091 lei/gram; față de finalul lunii precedente, cotația a crescut cu 0,8%. Energia și cursul valutar pot influența transportul și materialele importate, dar aceste cotații nu sunt prețuri de șantier. Pentru proiectele cu execuție amânată, este prudent ca devizele să fie actualizate înainte de contractare. Aurul oferă context financiar, nu un semnal direct despre cererea de construcții.",
+          "body": "Petrolul brent a încheiat perioada disponibilă (decembrie 2026) la 90,330 USD/baril; față de finalul lunii precedente, cotația a scăzut cu 5,6%. Motorina ulsd a încheiat perioada disponibilă (decembrie 2026) la 0,826 USD/litru; față de finalul lunii precedente, cotația a scăzut cu 14,2%. Benzina rbob a încheiat perioada disponibilă (decembrie 2026) la 0,660 USD/litru; față de finalul lunii precedente, cotația a crescut cu 2,7%. Cursul euro a încheiat perioada disponibilă (decembrie 2026) la 5,349 lei/euro; față de finalul lunii precedente, cotația a crescut cu 0,1%. Aurul a încheiat perioada disponibilă (decembrie 2026) la 584,358 lei/gram; față de finalul lunii precedente, cotația a crescut cu 1,1%. Energia și cursul valutar pot influența transportul și materialele importate, dar aceste cotații nu sunt prețuri de șantier. Pentru proiectele cu execuție amânată, este prudent ca devizele să fie actualizate înainte de contractare. Aurul oferă context financiar, nu un semnal direct despre cererea de construcții.",
           "period": "2026-12-31",
           "source": "Seriile de piață Radar economic"
         },
@@ -94805,7 +94805,7 @@
       ],
       "note": "Analiză automată a datelor disponibile. Perioadele diferă între surse; nu reprezintă știri în timp real. Redactare pe baza regulilor statistice.",
       "ai_ok": false,
-      "ai_fingerprint": "b43eaa8850c5b4bffa8ba5b9627723a8c8f3a99819b258b0b8fed769f554154d",
+      "ai_fingerprint": "43bfc41e4f7b5a8f19e1b290f53071a123f164420de05998b805405a0c518bc0",
       "ai_attempt_date": "2027-01-01"
     }
   },
