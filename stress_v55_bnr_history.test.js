@@ -51,7 +51,10 @@ test('BNR 2026 monthly ABE series is sourced, dated and method-separated',()=>{
  assert.ok(rows.every(o=>o.provisionalStatus==='not_individually_identified_in_bulletin'));
  assert.ok(rows.every(o=>!Object.hasOwn(o,'provisional')));
  assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,0);
- assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-08'}).length,13);
+ assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2025-09-22'}).length,0);
+ assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2025-09-23'}).length,1);
+ assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-07'}).length,9);
+ assert.equal(importHistory('EBA-FINREP-2025-3117',{pointInTime:true,asOf:'2026-12-08'}).length,22);
 });
 test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
  const {methodology}=require('./stress_v55_bnr_history');
@@ -191,8 +194,10 @@ test('37 consecutive BNR monthly ABE observations are recovered without inventin
  assert.match(mod.blocker,/37 observations/);
  assert.equal(mod.methodology.monthlySeries.observations,rows.length);
  assert.equal(mod.methodology.monthlySeries.consecutiveMonths,rows.length);
- assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2026-12-07'}).length,0);
- assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2026-12-08'}).length,13);
+ assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2024-12-26'}).length,0);
+ assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2024-12-27'}).length,1);
+ assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2026-12-07'}).length,24);
+ assert.equal(importMonthlyHistory({pointInTime:true,asOf:'2026-12-08'}).length,37);
 });
 test('BNR monthly backfill preserves source-specific data availability and revisions',()=>{
  const rows=importMonthlyHistory();
