@@ -58,7 +58,11 @@ test('BNR NPL definition and reporting-framework breaks are explicit',()=>{
  assert.equal(methodology.scope,'Romanian legal-person banks');
  assert.match(methodology.numerator,/F18\.00.*column 60/);
  assert.match(methodology.denominator,/F18\.00.*column 10/);
- assert.deepEqual(methodology.breaks.map(x=>x.effective),['2012-01','2014-06','2018-01','2021-06-28','2025-01-01','2025-06-28']);
+ assert.deepEqual(methodology.breaks.map(x=>x.effective),['2012-01','2014-06','2015-04','2018-01','2021-06-28','2025-01-01','2025-06-28']);
+ const eba=methodology.breaks.find(x=>x.effective==='2015-04');
+ assert.match(eba.detail,/more than 90 days past due/);
+ assert.match(eba.detail,/unlikely to be repaid in full/);
+ assert.match(eba.detail,/RSF2016dec\.pdf#page=48/);
  const jan2025=methodology.breaks.find(x=>x.effective==='2025-01-01');
  const jun2025=methodology.breaks.find(x=>x.effective==='2025-06-28');
  assert.match(jan2025.kind,/partial cessation.*carve-outs/i);
